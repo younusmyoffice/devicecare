@@ -16,6 +16,8 @@ class PurchaseForm
             ->components([
                 Select::make('supplier_id')
                     ->relationship('supplier', 'name')
+                    ->searchable()
+                    ->preload()
                     ->default(null),
                 TextInput::make('reference')
                     ->default(null),

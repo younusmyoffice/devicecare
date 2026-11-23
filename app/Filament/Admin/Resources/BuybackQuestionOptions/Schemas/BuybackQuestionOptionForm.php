@@ -2,6 +2,7 @@
 
 namespace App\Filament\Admin\Resources\BuybackQuestionOptions\Schemas;
 
+use Filament\Forms\Components\Select;
 use Filament\Forms\Components\TextInput;
 use Filament\Schemas\Schema;
 
@@ -11,9 +12,10 @@ class BuybackQuestionOptionForm
     {
         return $schema
             ->components([
-                TextInput::make('buyback_question_id')
-                    ->required()
-                    ->numeric(),
+                Select::make('buyback_question_id')
+                    ->relationship('question', 'question')
+                    ->searchable()
+                    ->preload(),
                 TextInput::make('label')
                     ->required(),
                 TextInput::make('deduction_type')

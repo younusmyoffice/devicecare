@@ -15,6 +15,8 @@ class TimeSlotForm
             ->components([
                 Select::make('city_id')
                     ->relationship('city', 'name')
+                    ->searchable()
+                    ->preload()
                     ->default(null),
                 TextInput::make('service_type')
                     ->required()

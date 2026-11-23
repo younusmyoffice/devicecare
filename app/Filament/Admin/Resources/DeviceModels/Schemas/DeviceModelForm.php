@@ -17,9 +17,13 @@ class DeviceModelForm
             ->components([
                 Select::make('category_id')
                     ->relationship('category', 'name')
+                    ->searchable()
+                    ->preload()
                     ->required(),
                 Select::make('brand_id')
                     ->relationship('brand', 'name')
+                    ->searchable()
+                    ->preload()
                     ->required(),
                 TextInput::make('name')
                     ->required(),

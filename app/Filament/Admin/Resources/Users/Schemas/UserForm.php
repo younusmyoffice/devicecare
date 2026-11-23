@@ -40,6 +40,8 @@ class UserForm
                     ->default(null),
                 Select::make('city_id')
                     ->relationship('city', 'name')
+                    ->searchable()
+                    ->preload()
                     ->default(null),
                 TextInput::make('avatar_path')
                     ->default(null),
@@ -51,9 +53,10 @@ class UserForm
                     ->default(0),
                 TextInput::make('referral_code')
                     ->default(null),
-                TextInput::make('referred_by_id')
-                    ->numeric()
-                    ->default(null),
+                Select::make('referred_by_id')
+                    ->relationship('referrer', 'name')
+                    ->searchable()
+                    ->preload(),
                 Textarea::make('two_factor_secret')
                     ->default(null)
                     ->columnSpanFull(),

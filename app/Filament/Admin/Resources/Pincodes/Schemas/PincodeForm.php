@@ -15,9 +15,13 @@ class PincodeForm
             ->components([
                 Select::make('city_id')
                     ->relationship('city', 'name')
+                    ->searchable()
+                    ->preload()
                     ->required(),
                 Select::make('area_id')
                     ->relationship('area', 'name')
+                    ->searchable()
+                    ->preload()
                     ->default(null),
                 TextInput::make('pincode')
                     ->required(),

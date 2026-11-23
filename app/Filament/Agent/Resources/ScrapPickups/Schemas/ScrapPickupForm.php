@@ -21,12 +21,16 @@ class ScrapPickupForm
                     ->required(),
                 Select::make('user_id')
                     ->relationship('user', 'name')
+                    ->searchable()
+                    ->preload()
                     ->default(null),
                 TextInput::make('type')
                     ->required()
                     ->default('household'),
                 Select::make('address_id')
                     ->relationship('address', 'name')
+                    ->searchable()
+                    ->preload()
                     ->default(null),
                 Textarea::make('address_snapshot')
                     ->default(null)
@@ -35,10 +39,14 @@ class ScrapPickupForm
                     ->default(null),
                 DatePicker::make('slot_date'),
                 Select::make('time_slot_id')
-                    ->relationship('timeSlot', 'id')
+                    ->relationship('timeSlot', 'start_time')
+                    ->searchable()
+                    ->preload()
                     ->default(null),
                 Select::make('agent_id')
                     ->relationship('agent', 'name')
+                    ->searchable()
+                    ->preload()
                     ->default(null),
                 Select::make('status')
                     ->options(ScrapStatus::class)

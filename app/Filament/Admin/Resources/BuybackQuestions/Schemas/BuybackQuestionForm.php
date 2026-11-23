@@ -15,6 +15,8 @@ class BuybackQuestionForm
             ->components([
                 Select::make('category_id')
                     ->relationship('category', 'name')
+                    ->searchable()
+                    ->preload()
                     ->default(null),
                 TextInput::make('key')
                     ->required(),

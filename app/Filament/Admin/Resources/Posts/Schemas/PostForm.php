@@ -20,11 +20,14 @@ class PostForm
                     ->required(),
                 TextInput::make('title')
                     ->required(),
-                TextInput::make('post_category_id')
-                    ->numeric()
-                    ->default(null),
+                Select::make('post_category_id')
+                    ->relationship('category', 'name')
+                    ->searchable()
+                    ->preload(),
                 Select::make('author_id')
                     ->relationship('author', 'name')
+                    ->searchable()
+                    ->preload()
                     ->default(null),
                 Textarea::make('excerpt')
                     ->default(null)

@@ -25,9 +25,13 @@ class InventoryUnitForm
                     ->default(null),
                 Select::make('device_model_id')
                     ->relationship('deviceModel', 'name')
+                    ->searchable()
+                    ->preload()
                     ->default(null),
                 Select::make('brand_id')
                     ->relationship('brand', 'name')
+                    ->searchable()
+                    ->preload()
                     ->default(null),
                 TextInput::make('name')
                     ->required(),
@@ -52,7 +56,9 @@ class InventoryUnitForm
                     ->default('acquired')
                     ->required(),
                 Select::make('product_unit_id')
-                    ->relationship('productUnit', 'id')
+                    ->relationship('productUnit', 'serial_no')
+                    ->searchable()
+                    ->preload()
                     ->default(null),
                 TextInput::make('sold_price')
                     ->numeric()

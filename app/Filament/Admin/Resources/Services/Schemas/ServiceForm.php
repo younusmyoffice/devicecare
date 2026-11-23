@@ -16,6 +16,8 @@ class ServiceForm
             ->components([
                 Select::make('category_id')
                     ->relationship('category', 'name')
+                    ->searchable()
+                    ->preload()
                     ->default(null),
                 TextInput::make('name')
                     ->required(),

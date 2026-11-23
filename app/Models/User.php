@@ -127,6 +127,12 @@ class User extends Authenticatable implements FilamentUser, HasName
         return $this->hasMany(Order::class);
     }
 
+    /** @return BelongsTo<User, $this> */
+    public function referrer(): BelongsTo
+    {
+        return $this->belongsTo(User::class, 'referred_by_id');
+    }
+
     /** @return HasMany<BuybackRequest, $this> */
     public function buybackRequests(): HasMany
     {

@@ -5,7 +5,6 @@ namespace App\Filament\Admin\Resources\WarrantyClaims\Schemas;
 use App\Enums\WarrantyClaimStatus;
 use Filament\Forms\Components\Select;
 use Filament\Forms\Components\Textarea;
-use Filament\Forms\Components\TextInput;
 use Filament\Schemas\Schema;
 
 class WarrantyClaimForm
@@ -15,11 +14,14 @@ class WarrantyClaimForm
         return $schema
             ->components([
                 Select::make('repair_job_id')
-                    ->relationship('repairJob', 'id')
+                    ->relationship('repairJob', 'code')
+                    ->searchable()
+                    ->preload()
                     ->required(),
-                TextInput::make('user_id')
-                    ->numeric()
-                    ->default(null),
+                Select::make('user_id')
+                    ->relationship('user', 'name')
+                    ->searchable()
+                    ->preload(),
                 Textarea::make('issue')
                     ->required()
                     ->columnSpanFull(),

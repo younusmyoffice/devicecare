@@ -21,6 +21,8 @@ class OrderForm
                     ->required(),
                 Select::make('user_id')
                     ->relationship('user', 'name')
+                    ->searchable()
+                    ->preload()
                     ->required(),
                 Select::make('status')
                     ->options(OrderStatus::class)

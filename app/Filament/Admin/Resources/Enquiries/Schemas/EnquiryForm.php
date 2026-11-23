@@ -31,6 +31,8 @@ class EnquiryForm
                     ->default(null),
                 Select::make('city_id')
                     ->relationship('city', 'name')
+                    ->searchable()
+                    ->preload()
                     ->default(null),
                 Textarea::make('message')
                     ->default(null)

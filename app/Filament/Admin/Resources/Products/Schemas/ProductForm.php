@@ -22,9 +22,13 @@ class ProductForm
                     ->required(),
                 Select::make('brand_id')
                     ->relationship('brand', 'name')
+                    ->searchable()
+                    ->preload()
                     ->default(null),
                 Select::make('device_model_id')
                     ->relationship('deviceModel', 'name')
+                    ->searchable()
+                    ->preload()
                     ->default(null),
                 Select::make('condition_type')
                     ->options(ProductCondition::class)

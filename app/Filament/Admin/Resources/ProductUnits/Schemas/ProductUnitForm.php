@@ -14,18 +14,23 @@ class ProductUnitForm
             ->components([
                 Select::make('product_id')
                     ->relationship('product', 'title')
+                    ->searchable()
+                    ->preload()
                     ->required(),
                 Select::make('inventory_unit_id')
                     ->relationship('inventoryUnit', 'name')
+                    ->searchable()
+                    ->preload()
                     ->default(null),
                 TextInput::make('serial_no')
                     ->default(null),
                 TextInput::make('status')
                     ->required()
                     ->default('available'),
-                TextInput::make('order_id')
-                    ->numeric()
-                    ->default(null),
+                Select::make('order_id')
+                    ->relationship('order', 'code')
+                    ->searchable()
+                    ->preload(),
             ]);
     }
 }

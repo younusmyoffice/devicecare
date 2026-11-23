@@ -15,6 +15,8 @@ class BuybackBasePriceForm
             ->components([
                 Select::make('device_model_id')
                     ->relationship('deviceModel', 'name')
+                    ->searchable()
+                    ->preload()
                     ->required(),
                 TextInput::make('variant')
                     ->required()

@@ -28,6 +28,16 @@ Cart with guest merge, coupons, wishlist, compare; checkout with Razorpay + COD,
 | Hardening | ✅ | Security headers, rate limiters, upload validation, activity log, backup schedule, indexes, cache |
 | Deployment kit | ✅ | `deploy.sh`, Supervisor config, cron, `.env.production.example`, GitHub Actions CI |
 
+## Phase 4 — Production Readiness
+| Item | Status | Notes |
+| --- | --- | --- |
+| P4.1 Filament relationship selects | [x] | Every FK field uses a searchable, preloaded relationship select with a human-readable label (time slots, repair codes, serial numbers); missing relations added (`NotificationLog::user`, `WarrantyClaim::user`, `ProductUnit::order`, `User::referrer`) |
+| P4.2 Razorpay web checkout | [ ] | |
+| P4.3 Edge-case test coverage 150+ | [ ] | |
+| P4.4 Production safety | [ ] | |
+| P4.5 Manual-QA crawl | [ ] | |
+| P4.6 Docs, gates, final commit | [ ] | |
+
 ## Final verification
 | Check | Result |
 | --- | --- |

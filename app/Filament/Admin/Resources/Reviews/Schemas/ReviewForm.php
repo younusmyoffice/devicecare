@@ -16,6 +16,8 @@ class ReviewForm
             ->components([
                 Select::make('user_id')
                     ->relationship('user', 'name')
+                    ->searchable()
+                    ->preload()
                     ->default(null),
                 TextInput::make('author_name')
                     ->default(null),

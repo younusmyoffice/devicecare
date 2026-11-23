@@ -44,6 +44,8 @@ class PartForm
                     ->prefix('$'),
                 Select::make('supplier_id')
                     ->relationship('supplier', 'name')
+                    ->searchable()
+                    ->preload()
                     ->default(null),
                 Toggle::make('is_active')
                     ->required(),

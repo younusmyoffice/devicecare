@@ -14,12 +14,18 @@ class ServicePriceForm
             ->components([
                 Select::make('service_id')
                     ->relationship('service', 'name')
+                    ->searchable()
+                    ->preload()
                     ->required(),
                 Select::make('device_model_id')
                     ->relationship('deviceModel', 'name')
+                    ->searchable()
+                    ->preload()
                     ->default(null),
                 Select::make('city_id')
                     ->relationship('city', 'name')
+                    ->searchable()
+                    ->preload()
                     ->default(null),
                 TextInput::make('min_price')
                     ->required()

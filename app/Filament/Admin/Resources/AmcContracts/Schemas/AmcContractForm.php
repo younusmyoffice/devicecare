@@ -20,10 +20,13 @@ class AmcContractForm
                     ->required(),
                 Select::make('user_id')
                     ->relationship('user', 'name')
+                    ->searchable()
+                    ->preload()
                     ->required(),
-                TextInput::make('amc_plan_id')
-                    ->numeric()
-                    ->default(null),
+                Select::make('amc_plan_id')
+                    ->relationship('plan', 'name')
+                    ->searchable()
+                    ->preload(),
                 TextInput::make('company_name')
                     ->required(),
                 TextInput::make('gstin')

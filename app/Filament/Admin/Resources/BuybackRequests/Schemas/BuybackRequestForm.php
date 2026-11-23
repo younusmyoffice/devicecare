@@ -21,9 +21,13 @@ class BuybackRequestForm
                     ->required(),
                 Select::make('user_id')
                     ->relationship('user', 'name')
+                    ->searchable()
+                    ->preload()
                     ->default(null),
                 Select::make('device_model_id')
                     ->relationship('deviceModel', 'name')
+                    ->searchable()
+                    ->preload()
                     ->default(null),
                 TextInput::make('variant')
                     ->required()
@@ -42,9 +46,13 @@ class BuybackRequestForm
                     ->prefix('$'),
                 Select::make('agent_id')
                     ->relationship('agent', 'name')
+                    ->searchable()
+                    ->preload()
                     ->default(null),
                 Select::make('address_id')
                     ->relationship('address', 'name')
+                    ->searchable()
+                    ->preload()
                     ->default(null),
                 Textarea::make('address_snapshot')
                     ->default(null)
@@ -53,7 +61,9 @@ class BuybackRequestForm
                     ->default(null),
                 DatePicker::make('slot_date'),
                 Select::make('time_slot_id')
-                    ->relationship('timeSlot', 'id')
+                    ->relationship('timeSlot', 'start_time')
+                    ->searchable()
+                    ->preload()
                     ->default(null),
                 Select::make('status')
                     ->options(BuybackStatus::class)

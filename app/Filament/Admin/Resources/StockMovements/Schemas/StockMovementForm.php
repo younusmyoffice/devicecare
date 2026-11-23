@@ -14,6 +14,8 @@ class StockMovementForm
             ->components([
                 Select::make('part_id')
                     ->relationship('part', 'name')
+                    ->searchable()
+                    ->preload()
                     ->required(),
                 TextInput::make('type')
                     ->required(),

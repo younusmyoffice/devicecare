@@ -19,6 +19,8 @@ class BusinessQuoteForm
                     ->required(),
                 Select::make('user_id')
                     ->relationship('user', 'name')
+                    ->searchable()
+                    ->preload()
                     ->default(null),
                 TextInput::make('type')
                     ->required()
@@ -38,6 +40,8 @@ class BusinessQuoteForm
                     ->default(null),
                 Select::make('city_id')
                     ->relationship('city', 'name')
+                    ->searchable()
+                    ->preload()
                     ->default(null),
                 Textarea::make('details')
                     ->default(null)

@@ -3,6 +3,7 @@
 namespace App\Filament\Admin\Resources\NotificationLogs\Schemas;
 
 use Filament\Forms\Components\DateTimePicker;
+use Filament\Forms\Components\Select;
 use Filament\Forms\Components\Textarea;
 use Filament\Forms\Components\TextInput;
 use Filament\Schemas\Schema;
@@ -13,9 +14,10 @@ class NotificationLogForm
     {
         return $schema
             ->components([
-                TextInput::make('user_id')
-                    ->numeric()
-                    ->default(null),
+                Select::make('user_id')
+                    ->relationship('user', 'name')
+                    ->searchable()
+                    ->preload(),
                 TextInput::make('channel')
                     ->required(),
                 TextInput::make('template_key')

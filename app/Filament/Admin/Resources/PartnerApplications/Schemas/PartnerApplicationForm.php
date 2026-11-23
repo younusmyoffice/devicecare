@@ -27,6 +27,8 @@ class PartnerApplicationForm
                     ->default('technician'),
                 Select::make('city_id')
                     ->relationship('city', 'name')
+                    ->searchable()
+                    ->preload()
                     ->default(null),
                 TextInput::make('experience')
                     ->default(null),
@@ -38,6 +40,8 @@ class PartnerApplicationForm
                     ->default('pending'),
                 Select::make('user_id')
                     ->relationship('user', 'name')
+                    ->searchable()
+                    ->preload()
                     ->default(null),
                 Textarea::make('admin_notes')
                     ->default(null)

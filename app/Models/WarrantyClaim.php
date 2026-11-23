@@ -23,4 +23,10 @@ class WarrantyClaim extends Model
     {
         return $this->belongsTo(RepairJob::class);
     }
+
+    /** @return BelongsTo<User, $this> */
+    public function user(): BelongsTo
+    {
+        return $this->belongsTo(User::class);
+    }
 }

@@ -14,6 +14,8 @@ class RewardTransactionForm
             ->components([
                 Select::make('user_id')
                     ->relationship('user', 'name')
+                    ->searchable()
+                    ->preload()
                     ->required(),
                 TextInput::make('points')
                     ->required()

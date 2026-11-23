@@ -15,9 +15,13 @@ class ScrapRateForm
             ->components([
                 Select::make('scrap_item_id')
                     ->relationship('scrapItem', 'name')
+                    ->searchable()
+                    ->preload()
                     ->required(),
                 Select::make('city_id')
                     ->relationship('city', 'name')
+                    ->searchable()
+                    ->preload()
                     ->required(),
                 TextInput::make('rate')
                     ->required()

@@ -22,15 +22,22 @@ class RepairJobForm
                     ->required(),
                 Select::make('user_id')
                     ->relationship('user', 'name')
+                    ->searchable()
+                    ->preload()
                     ->default(null),
-                TextInput::make('device_category_id')
-                    ->numeric()
-                    ->default(null),
+                Select::make('device_category_id')
+                    ->relationship('category', 'name')
+                    ->searchable()
+                    ->preload(),
                 Select::make('brand_id')
                     ->relationship('brand', 'name')
+                    ->searchable()
+                    ->preload()
                     ->default(null),
                 Select::make('device_model_id')
                     ->relationship('deviceModel', 'name')
+                    ->searchable()
+                    ->preload()
                     ->default(null),
                 Textarea::make('device_details')
                     ->default(null)
@@ -41,6 +48,8 @@ class RepairJobForm
                     ->required(),
                 Select::make('address_id')
                     ->relationship('address', 'name')
+                    ->searchable()
+                    ->preload()
                     ->default(null),
                 Textarea::make('address_snapshot')
                     ->default(null)
@@ -49,10 +58,14 @@ class RepairJobForm
                     ->default(null),
                 DatePicker::make('slot_date'),
                 Select::make('time_slot_id')
-                    ->relationship('timeSlot', 'id')
+                    ->relationship('timeSlot', 'start_time')
+                    ->searchable()
+                    ->preload()
                     ->default(null),
                 Select::make('technician_id')
                     ->relationship('technician', 'name')
+                    ->searchable()
+                    ->preload()
                     ->default(null),
                 Select::make('status')
                     ->options(RepairStatus::class)

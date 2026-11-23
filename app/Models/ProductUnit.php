@@ -8,6 +8,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 /**
  * @property-read Product|null $product
  * @property-read InventoryUnit|null $inventoryUnit
+ * @property-read Order|null $order
  */
 class ProductUnit extends Model
 {
@@ -23,6 +24,12 @@ class ProductUnit extends Model
     public function inventoryUnit(): BelongsTo
     {
         return $this->belongsTo(InventoryUnit::class, 'inventory_unit_id');
+    }
+
+    /** @return BelongsTo<Order, $this> */
+    public function order(): BelongsTo
+    {
+        return $this->belongsTo(Order::class);
     }
 
     public function scopeAvailable($query)
