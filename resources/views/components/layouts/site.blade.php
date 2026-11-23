@@ -39,7 +39,10 @@
     @if (setting('brand.favicon'))
         <link rel="icon" href="{{ asset('storage/'.setting('brand.favicon')) }}">
     @else
-        <link rel="icon" href="{{ asset('favicon.svg') }}" type="image/svg+xml">
+        <link rel="manifest" href="/manifest.webmanifest">
+    <meta name="theme-color" content="{{ brand('primary_color', '#0F766E') }}">
+    <link rel="apple-touch-icon" href="/icons/icon-192.png">
+    <link rel="icon" href="{{ asset('favicon.svg') }}" type="image/svg+xml">
     @endif
     <link rel="preconnect" href="https://fonts.bunny.net">
     <link href="https://fonts.bunny.net/css?family=inter:400,500,600,700,800&display=swap" rel="stylesheet">
@@ -74,6 +77,28 @@
     </a>
 
     @livewireScripts
+    <x-cookie-banner />
+    <x-pwa-install />
+
     @stack('scripts')
+
+    @production
+        <script>
+            if ('serviceWorker' in navigator) {
+                window.addEventListener('load', function () {
+                    navigator.serviceWorker.register('/sw.js').then(function (registration) {
+                        registration.addEventListener('updatefound', function () {
+                            const worker = registration.installing;
+                            worker?.addEventListener('statechange', function () {
+                                if (worker.state === 'installed' && navigator.serviceWorker.controller) {
+                                    window.dispatchEvent(new CustomEvent('app-update-available'));
+                                }
+                            });
+                        });
+                    });
+                });
+            }
+        </script>
+    @endproduction
 </body>
 </html>

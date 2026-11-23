@@ -14,6 +14,8 @@ use App\Http\Controllers\PageController;
 use App\Http\Controllers\PartnerController;
 use App\Http\Controllers\PayablePaymentController;
 use App\Http\Controllers\PayoutReceiptController;
+use App\Http\Controllers\PushSubscriptionController;
+use App\Http\Controllers\PwaController;
 use App\Http\Controllers\RepairController;
 use App\Http\Controllers\ScrapController;
 use App\Http\Controllers\SeoController;
@@ -30,6 +32,14 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', HomeController::class)->name('home');
+
+Route::get('/manifest.webmanifest', [PwaController::class, 'manifest'])->name('pwa.manifest');
+Route::get('/push/key', [PushSubscriptionController::class, 'key'])->name('push.key');
+Route::middleware('auth')->group(function () {
+    Route::post('/push/subscribe', [PushSubscriptionController::class, 'store'])->name('push.subscribe');
+    Route::delete('/push/subscribe', [PushSubscriptionController::class, 'destroy'])->name('push.unsubscribe');
+});
+Route::get('/offline', [PwaController::class, 'offline'])->name('pwa.offline');
 
 Route::post('/city', function (Request $request) {
     $request->validate(['city_slug' => ['required', 'exists:cities,slug']]);
@@ -148,6 +158,8 @@ Route::prefix('account')->name('account.')->middleware('auth')->group(function (
     Route::post('/addresses/{address}/delete', [AccountController::class, 'deleteAddress'])->name('addresses.delete');
     Route::get('/wishlist', [AccountController::class, 'wishlist'])->name('wishlist');
     Route::get('/profile', [AccountController::class, 'profile'])->name('profile');
+    Route::get('/data-export', [AccountController::class, 'exportData'])->name('data.export');
+    Route::post('/delete-request', [AccountController::class, 'requestDeletion'])->name('account.delete-request');
     Route::post('/profile', [AccountController::class, 'updateProfile'])->name('profile.update');
 });
 

@@ -1,0 +1,19 @@
+# Hostinger shared hosting: upload the Laravel app ABOVE public_html and put
+# this file in public_html so the document root serves Laravel's public/.
+# Adjust the path on the last line to your account layout if needed.
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # Force HTTPS
+    RewriteCond %{HTTPS} !=on
+    RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+    # Send everything to Laravel's public/index.php
+    RewriteRule ^(.*)$ /devicecare/public/$1 [L]
+</IfModule>
+
+# Alternative (recommended if the host allows it): make public_html a symlink:
+#   mv public_html public_html_old
+#   ln -s /home/USER/domains/example.com/devicecare/public public_html
+# Then delete this file.

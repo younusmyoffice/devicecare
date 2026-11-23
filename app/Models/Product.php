@@ -11,6 +11,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\MorphMany;
 use Illuminate\Database\Eloquent\SoftDeletes;
+use Laravel\Scout\Searchable;
 
 /**
  * @property-read Brand|null $brand
@@ -32,6 +33,7 @@ use Illuminate\Database\Eloquent\SoftDeletes;
  */
 class Product extends Model
 {
+    use Searchable;
     use SoftDeletes;
 
     protected $fillable = [
@@ -58,6 +60,23 @@ class Product extends Model
             'warranty_months' => 'integer',
             'is_active' => 'boolean',
             'is_featured' => 'boolean',
+        ];
+    }
+
+    /**
+     * @return array<string, mixed>
+     */
+    public function toSearchableArray(): array
+    {
+        return [
+            'id' => $this->id,
+            'title' => $this->title,
+            'sku' => $this->sku,
+            'brand' => $this->brand?->name,
+            'condition' => $this->condition_type,
+            'grade' => $this->grade,
+            'price' => $this->price,
+            'is_active' => (bool) $this->is_active,
         ];
     }
 

@@ -266,6 +266,52 @@ class AccountController extends Controller
         return back()->with('status', 'Profile updated.');
     }
 
+    public function exportData(): Response
+    {
+        $user = auth()->user()->load(['addresses', 'orders.items', 'repairJobs', 'buybackRequests', 'scrapPickups', 'rewardTransactions']);
+
+        $payload = [
+            'exported_at' => now()->toIso8601String(),
+            'account' => [
+                'name' => $user->name,
+                'phone' => $user->phone,
+                'email' => $user->email,
+                'company' => $user->company_name,
+                'gstin' => $user->gstin,
+                'reward_points' => $user->reward_points,
+                'referral_code' => $user->referral_code,
+                'created_at' => $user->created_at?->toIso8601String(),
+            ],
+            'addresses' => $user->addresses,
+            'orders' => $user->orders,
+            'repairs' => $user->repairJobs,
+            'buybacks' => $user->buybackRequests,
+            'scrap_pickups' => $user->scrapPickups,
+            'reward_transactions' => $user->rewardTransactions,
+        ];
+
+        activity()->performedOn($user)->withProperties(['type' => 'data_export'])->log('Personal data exported');
+
+        return response()->json($payload, 200, [
+            'Content-Disposition' => 'attachment; filename="devicecare-data-'.now()->format('Ymd').'.json"',
+        ]);
+    }
+
+    public function requestDeletion(Request $request): RedirectResponse
+    {
+        $data = $request->validate(['reason' => ['nullable', 'string', 'max:500']]);
+        $user = auth()->user();
+
+        $user->update([
+            'deletion_requested_at' => now(),
+            'deletion_reason' => $data['reason'] ?? null,
+        ]);
+
+        activity()->performedOn($user)->withProperties(['reason' => $data['reason'] ?? null])->log('Account deletion requested');
+
+        return back()->with('status', 'Your deletion request is recorded. Our privacy team will contact you within 30 days; records we must keep for tax and warranty purposes are retained as described in the privacy policy.');
+    }
+
     public function amc(): View
     {
         $contracts = AmcContract::where('user_id', auth()->id())->with('plan', 'visits')->latest('id')->get();

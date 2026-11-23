@@ -16,6 +16,88 @@
                 </div>
                 <button class="btn-primary mt-4">{{ __("Save changes") }}</button>
             </form>
+
+            <section class="card-pad mt-4">
+                <h2 class="text-base font-semibold">{{ __("Your data") }}</h2>
+                <p class="mt-1 text-xs text-slate-600">{{ __("Download a JSON copy of your account, orders, repairs, buybacks and pickups, or ask us to delete your account.") }}</p>
+                <div class="mt-3 flex flex-wrap gap-3">
+                    <a href="{{ route('account.data.export') }}" class="btn btn-secondary">{{ __("Download my data") }}</a>
+                    <button type="button" id="enable-push" class="btn btn-outline">{{ __("Enable status notifications") }}</button>
+                </div>
+                <p id="push-status" class="mt-2 text-xs text-slate-500"></p>
+
+                @if ($user->deletion_requested_at)
+                    <p class="mt-3 rounded-lg bg-amber-50 px-3 py-2 text-xs text-amber-800">{{ __('Deletion requested on :date. Our privacy team will contact you.', ['date' => $user->deletion_requested_at->format('d M Y')]) }}</p>
+                @else
+                    <form method="POST" action="{{ route('account.delete-request') }}" class="mt-3" onsubmit="return confirm('Request deletion of your account?')">
+                        @csrf
+                        <label class="label" for="d-reason">{{ __("Reason (optional)") }}</label>
+                        <input id="d-reason" name="reason" class="input" maxlength="500">
+                        <button class="btn-outline mt-2 text-rose-700">{{ __("Request account deletion") }}</button>
+                    </form>
+                @endif
+            </section>
         </div>
     </div>
+    @push('scripts')
+        <script>
+            (function () {
+                const button = document.getElementById('enable-push');
+                const status = document.getElementById('push-status');
+                if (!button) return;
+
+                if (!('serviceWorker' in navigator) || !('PushManager' in window)) {
+                    button.disabled = true;
+                    status.textContent = 'This browser does not support web push.';
+                    return;
+                }
+
+                function urlBase64ToUint8Array(base64String) {
+                    const padding = '='.repeat((4 - base64String.length % 4) % 4);
+                    const base64 = (base64String + padding).replace(/-/g, '+').replace(/_/g, '/');
+                    const raw = atob(base64);
+                    return Uint8Array.from([...raw].map((c) => c.charCodeAt(0)));
+                }
+
+                button.addEventListener('click', async function () {
+                    try {
+                        const keyResponse = await fetch('{{ route('push.key') }}', { headers: { Accept: 'application/json' } });
+                        const config = await keyResponse.json();
+
+                        if (!config.publicKey) {
+                            status.textContent = 'Notifications are not enabled on this environment yet.';
+                            return;
+                        }
+
+                        const permission = await Notification.requestPermission();
+                        if (permission !== 'granted') {
+                            status.textContent = 'Permission was not granted.';
+                            return;
+                        }
+
+                        const registration = await navigator.serviceWorker.register('/sw.js');
+                        const existing = await registration.pushManager.getSubscription();
+                        const subscription = existing || await registration.pushManager.subscribe({
+                            userVisibleOnly: true,
+                            applicationServerKey: urlBase64ToUint8Array(config.publicKey),
+                        });
+
+                        const response = await fetch('{{ route('push.subscribe') }}', {
+                            method: 'POST',
+                            headers: {
+                                'Content-Type': 'application/json',
+                                'Accept': 'application/json',
+                                'X-CSRF-TOKEN': document.querySelector('meta[name=csrf-token]').content,
+                            },
+                            body: JSON.stringify(subscription.toJSON()),
+                        });
+
+                        status.textContent = response.ok ? 'Status notifications are on for this device.' : 'Could not save the subscription.';
+                    } catch (error) {
+                        status.textContent = 'Could not enable notifications on this device.';
+                    }
+                });
+            })();
+        </script>
+    @endpush
 </x-layouts.site>

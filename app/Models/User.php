@@ -46,6 +46,7 @@ class User extends Authenticatable implements FilamentUser, HasName
         'city_id', 'avatar_path', 'is_active', 'reward_points', 'referral_code',
         'referred_by_id', 'phone_verified_at', 'two_factor_secret',
         'two_factor_recovery_codes', 'two_factor_confirmed_at',
+        'deletion_requested_at', 'deletion_reason',
     ];
 
     protected $hidden = ['password', 'remember_token', 'two_factor_secret', 'two_factor_recovery_codes'];
@@ -55,6 +56,7 @@ class User extends Authenticatable implements FilamentUser, HasName
         return [
             'email_verified_at' => 'datetime',
             'phone_verified_at' => 'datetime',
+            'deletion_requested_at' => 'datetime',
             'two_factor_confirmed_at' => 'datetime',
             'password' => 'hashed',
             'is_active' => 'boolean',
@@ -155,6 +157,12 @@ class User extends Authenticatable implements FilamentUser, HasName
     public function assignedScrapPickups(): HasMany
     {
         return $this->hasMany(ScrapPickup::class, 'agent_id');
+    }
+
+    /** @return HasMany<PushSubscription, $this> */
+    public function pushSubscriptions(): HasMany
+    {
+        return $this->hasMany(PushSubscription::class);
     }
 
     /** @return HasMany<RewardTransaction, $this> */

@@ -48,6 +48,12 @@ return [
         'token' => env('SHIPROCKET_TOKEN'),
     ],
 
+    'webpush' => [
+        'public_key' => env('VAPID_PUBLIC_KEY'),
+        'private_key' => env('VAPID_PRIVATE_KEY'),
+        'subject' => env('VAPID_SUBJECT', env('APP_URL')),
+    ],
+
     'google' => [
         'maps_key' => env('GOOGLE_MAPS_KEY'),
     ],

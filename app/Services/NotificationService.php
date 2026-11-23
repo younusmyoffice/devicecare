@@ -7,6 +7,7 @@ use App\Jobs\SendNotificationJob;
 use App\Models\NotificationLog;
 use App\Models\NotificationTemplate;
 use App\Models\User;
+use Illuminate\Support\Str;
 
 class NotificationService
 {
@@ -19,7 +20,18 @@ class NotificationService
     {
         $templates = NotificationTemplate::where('key', $key)->where('is_active', true)->get();
 
+        $pushSent = false;
+
         foreach ($templates as $template) {
+            if (! $pushSent && $user) {
+                app(WebPushService::class)->sendToUser($user->id, [
+                    'title' => $template->render($data)['subject'] ?: brand('name'),
+                    'body' => Str::limit($template->render($data)['body'], 160),
+                    'url' => $data['track_url'] ?? route('account.dashboard'),
+                ]);
+                $pushSent = true;
+            }
+
             $recipient = match ($template->channel) {
                 NotificationChannel::Email->value => $email ?? $user?->email,
                 default => $phone ?? $user?->phone,
