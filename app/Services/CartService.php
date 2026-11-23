@@ -142,7 +142,7 @@ class CartService
     }
 
     /**
-     * @return array{subtotal: int, discount: int, shipping: int, tax: int, total: int, coupon: ?Coupon}
+     * @return array{subtotal: int, discount: int, shipping: int, tax: int, total: int, coupon: ?Coupon, points_used: int, points_discount: int}
      */
     public function totals(): array
     {
@@ -150,7 +150,7 @@ class CartService
     }
 
     /**
-     * @return array{subtotal: int, discount: int, shipping: int, tax: int, total: int, coupon: ?Coupon}
+     * @return array{subtotal: int, discount: int, shipping: int, tax: int, total: int, coupon: ?Coupon, points_used: int, points_discount: int}
      */
     public function totalsFor(Cart $cart): array
     {
@@ -164,13 +164,28 @@ class CartService
         $taxable = max(0, $subtotal - $discount);
         $tax = (int) round($taxable * 18 / 118);
 
+        // Reward redemption: 1 point = ₹1, capped at 50% of the payable amount.
+        $pointsUsed = 0;
+        $pointsDiscount = 0;
+
+        if ($cart->user_id && auth()->id() === $cart->user_id) {
+            $balance = (int) (auth()->user()?->reward_points ?? 0);
+            $requested = (int) session('redeem_points', 0);
+            $cap = intdiv($taxable, 200);
+
+            $pointsUsed = max(0, min($requested, $balance, $cap));
+            $pointsDiscount = $pointsUsed * 100;
+        }
+
         return [
             'subtotal' => $subtotal,
             'discount' => $discount,
             'shipping' => $shipping,
             'tax' => $tax,
-            'total' => $taxable + $shipping,
+            'total' => max(0, $taxable - $pointsDiscount) + $shipping,
             'coupon' => $coupon,
+            'points_used' => $pointsUsed,
+            'points_discount' => $pointsDiscount,
         ];
     }
 }

@@ -101,6 +101,9 @@
                 @if ($totals['discount'])
                     <div class="flex justify-between text-emerald-700"><dt>Coupon</dt><dd>− {{ money($totals['discount']) }}</dd></div>
                 @endif
+                @if (($totals['points_discount'] ?? 0) > 0)
+                    <div class="flex justify-between text-emerald-700"><dt>Reward points ({{ $totals['points_used'] }})</dt><dd>− {{ money($totals['points_discount']) }}</dd></div>
+                @endif
                 <div class="flex justify-between"><dt class="text-slate-600">Delivery</dt><dd class="font-medium">{{ $totals['shipping'] === 0 ? 'Free' : money($totals['shipping']) }}</dd></div>
                 <div class="flex justify-between border-t border-slate-200 pt-2 text-base"><dt class="font-semibold">Payable</dt><dd class="font-bold">{{ money($totals['total']) }}</dd></div>
             </dl>

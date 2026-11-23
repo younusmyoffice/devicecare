@@ -52,6 +52,9 @@
                     @if ($totals['discount'])
                         <div class="flex justify-between text-emerald-700"><dt>Coupon discount</dt><dd>− {{ money($totals['discount']) }}</dd></div>
                     @endif
+                    @if (($totals['points_discount'] ?? 0) > 0)
+                        <div class="flex justify-between text-emerald-700"><dt>Reward points</dt><dd>− {{ money($totals['points_discount']) }}</dd></div>
+                    @endif
                     <div class="flex justify-between"><dt class="text-slate-600">Delivery</dt><dd class="font-medium">{{ $totals['shipping'] === 0 ? 'Free' : money($totals['shipping']) }}</dd></div>
                     <div class="flex justify-between text-xs text-slate-500"><dt>Includes GST</dt><dd>{{ money($totals['tax']) }}</dd></div>
                     <div class="mt-2 flex justify-between border-t border-slate-200 pt-3 text-base"><dt class="font-semibold">Total</dt><dd class="font-bold">{{ money($totals['total']) }}</dd></div>
@@ -70,6 +73,25 @@
                             <button type="button" wire:click="applyCoupon" class="btn-outline btn-sm">Apply</button>
                         </div>
                         @error('coupon') <p class="error">{{ $message }}</p> @enderror
+                    @endif
+                </div>
+
+                <div class="mt-4 rounded-lg border border-brand-100 bg-brand-50/60 p-3">
+                    <p class="text-xs font-semibold uppercase tracking-wide text-brand-800">Reward points</p>
+                    @if ($pointsApplied > 0)
+                        <div class="mt-1 flex items-center justify-between text-xs text-brand-900">
+                            <span>{{ $pointsApplied }} points applied (₹{{ number_format($pointsApplied) }} off)</span>
+                            <button type="button" wire:click="removePoints" class="font-semibold underline">Remove</button>
+                        </div>
+                    @elseif ($pointsBalance > 0 && auth()->check())
+                        <p class="mt-1 text-xs text-slate-600">You have {{ number_format($pointsBalance) }} points. 1 point = ₹1, up to 50% of the cart.</p>
+                        <div class="mt-2 flex gap-2">
+                            <input type="number" min="1" max="{{ $pointsBalance }}" wire:model="points" class="input" placeholder="Points to redeem">
+                            <button type="button" wire:click="applyPoints" class="btn-outline btn-sm">Redeem</button>
+                        </div>
+                        @error('points') <p class="error">{{ $message }}</p> @enderror
+                    @else
+                        <p class="mt-1 text-xs text-slate-600">Earn points on completed repairs, orders and pickups.</p>
                     @endif
                 </div>
 

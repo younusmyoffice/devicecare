@@ -22,8 +22,8 @@ Cart with guest merge, coupons, wishlist, compare; checkout with Razorpay + COD,
 | Programmatic SEO | ✅ | Repair model pages, city/area pages, JSON-LD, sitemap, robots |
 | Blog | ✅ | Posts, categories, related posts, SEO |
 | Partner onboarding | ✅ | Application form and admin review |
-| Referral + rewards | ✅ | Referral capture on signup, code sharing, points statement |
-| Localisation | 🟡 | `lang/hi.json` plus locale middleware and EN/हिं switcher; public copy is translated through `__()` only where wrapped, remaining strings still English |
+| Referral + rewards | ✅ | Referral capture on signup, code sharing, points statement, points redemption at checkout (1 point = ₹1, cap 50%) |
+| Localisation | 🟡 | `lang/hi.json`, locale middleware, EN/हिं switcher; shared header, footer, mobile bar and top bar are fully translated. Long-form page copy is still English |
 | REST API v1 | ✅ | 40 routes, Sanctum OTP, catalog/products/repair/buyback/scrap/cart/orders/account/tracking, resources, docs, tests |
 | Hardening | ✅ | Security headers, rate limiters, upload validation, activity log, backup schedule, indexes, cache |
 | Deployment kit | ✅ | `deploy.sh`, Supervisor config, cron, `.env.production.example`, GitHub Actions CI |
@@ -32,7 +32,7 @@ Cart with guest merge, coupons, wishlist, compare; checkout with Razorpay + COD,
 | Check | Result |
 | --- | --- |
 | `migrate:fresh --seed` | ✅ |
-| Tests (`./bin/php vendor/bin/pest`) | ✅ 62 passed, 326 assertions |
+| Tests (`./bin/php vendor/bin/pest`) | ✅ 67 passed, 349 assertions |
 | Pint | ✅ |
 | PHPStan level 5 | ✅ no errors |
 | `npm run build` | ✅ |
@@ -43,7 +43,7 @@ Cart with guest merge, coupons, wishlist, compare; checkout with Razorpay + COD,
 | F.5 final commit | ✅ |
 
 ## Known gaps
-1. Hindi translations cover the shared keys in `lang/hi.json`; most long-form page copy is still hardcoded English (see BLOCKERS B4).
+1. Hindi covers shared navigation/footer strings plus ~70 dictionary keys; long-form page copy is still hardcoded English (see BLOCKERS B4).
 2. Generated Filament forms for secondary resources still use raw FK inputs for some models (B7).
 3. No live Razorpay/Shiprocket/SMS credentials; fake drivers active (B10).
 4. Media files are placeholders (B11).

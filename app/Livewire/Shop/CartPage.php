@@ -12,6 +12,8 @@ class CartPage extends Component
 {
     public string $coupon = '';
 
+    public int $points = 0;
+
     public function add(int $itemId, CartService $carts): void
     {
         $item = $carts->cart()->items()->findOrFail($itemId);
@@ -47,6 +49,30 @@ class CartPage extends Component
         $carts->removeCoupon();
     }
 
+    public function applyPoints(CartService $carts): void
+    {
+        $balance = (int) (auth()->user()?->reward_points ?? 0);
+
+        $this->validate(['points' => ['required', 'integer', 'min:1', 'max:'.max(1, $balance)]]);
+
+        $totals = $carts->totals();
+        $cap = intdiv(max(0, $totals['subtotal'] - $totals['discount']), 200);
+
+        if ($cap < 1) {
+            $this->addError('points', 'This cart is too small to redeem points.');
+
+            return;
+        }
+
+        session(['redeem_points' => min($this->points, $balance, $cap)]);
+        $this->points = 0;
+    }
+
+    public function removePoints(): void
+    {
+        session()->forget('redeem_points');
+    }
+
     public function render(CartService $carts)
     {
         $cart = $carts->cart()->load('items.product.brand');
@@ -54,6 +80,8 @@ class CartPage extends Component
         return view('livewire.shop.cart-page', [
             'cart' => $cart,
             'totals' => $carts->totals(),
+            'pointsBalance' => (int) (auth()->user()?->reward_points ?? 0),
+            'pointsApplied' => (int) session('redeem_points', 0),
         ]);
     }
 }

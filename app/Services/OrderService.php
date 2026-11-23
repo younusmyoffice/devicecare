@@ -56,7 +56,7 @@ class OrderService
                 'payment_status' => PaymentStatus::Pending,
                 'payment_method' => $method,
                 'subtotal' => $totals['subtotal'],
-                'discount' => $totals['discount'],
+                'discount' => $totals['discount'] + $totals['points_discount'],
                 'shipping' => $totals['shipping'],
                 'tax' => $totals['tax'],
                 'total' => $totals['total'],
@@ -95,6 +95,18 @@ class OrderService
 
             if ($totals['coupon']) {
                 Coupon::whereKey($totals['coupon']->id)->increment('used_count');
+            }
+
+            if ($totals['points_used'] > 0) {
+                $user->decrement('reward_points', $totals['points_used']);
+                $user->rewardTransactions()->create([
+                    'points' => -$totals['points_used'],
+                    'type' => 'redeemed',
+                    'reason' => 'Redeemed on order '.$order->code,
+                    'reference_type' => Order::class,
+                    'reference_id' => $order->id,
+                ]);
+                session()->forget('redeem_points');
             }
 
             $cart->items()->delete();
