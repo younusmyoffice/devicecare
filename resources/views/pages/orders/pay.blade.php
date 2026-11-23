@@ -1,8 +1,8 @@
 <x-layouts.site title="Complete payment" description="Complete your payment securely." noindex>
     <div class="container-page py-14">
         <div class="mx-auto max-w-md text-center">
-            <h1 class="text-2xl font-bold">Complete your payment</h1>
-            <p class="mt-2 text-sm text-slate-600">Order <strong>{{ $order->code }}</strong> · {{ money($order->total) }}</p>
+            <h1 class="text-2xl font-bold">{{ __("Complete your payment") }}</h1>
+            <p class="mt-2 text-sm text-slate-600">{{ __("Order") }} <strong>{{ $order->code }}</strong> · {{ money($order->total) }}</p>
 
             @if (session('error'))
                 <div class="mt-4 rounded-xl bg-rose-50 px-4 py-3 text-sm text-rose-700">{{ session('error') }}</div>
@@ -10,7 +10,7 @@
 
             <div class="card-pad mt-6">
                 <button id="pay-now" class="btn-accent w-full">Pay {{ money($order->total) }}</button>
-                <p class="mt-3 text-xs text-slate-500">Payments are processed by Razorpay. We never store card details.</p>
+                <p class="mt-3 text-xs text-slate-500">{{ __("Payments are processed by Razorpay. We never store card details.") }}</p>
             </div>
         </div>
     </div>

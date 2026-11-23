@@ -1,7 +1,7 @@
 <x-layouts.site title="Frequently asked questions" description="Answers about repairs, buyback, scrap rates, warranties and data safety.">
     <div class="container-page py-10">
         <div class="mx-auto max-w-3xl">
-            <h1 class="text-3xl font-bold">Frequently asked questions</h1>
+            <h1 class="text-3xl font-bold">{{ __("Frequently asked questions") }}</h1>
             @foreach ($faqs as $page => $items)
                 <section class="mt-6">
                     <h2 class="text-sm font-semibold uppercase tracking-wide text-brand-700">{{ $page ?: 'General' }}</h2>

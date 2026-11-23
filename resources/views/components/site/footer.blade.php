@@ -32,7 +32,7 @@
                 <li><a href="{{ route('faq') }}" class="hover:text-white">{{ __('FAQ') }}</a></li>
                 <li><a href="{{ route('reviews') }}" class="hover:text-white">{{ __('Reviews') }}</a></li>
                 <li><a href="{{ route('partner') }}" class="hover:text-white">{{ __('Become a partner') }}</a></li>
-                <li><a href="{{ route('blog.index') }}" class="hover:text-white">Blog</a></li>
+                <li><a href="{{ route('blog.index') }}" class="hover:text-white">{{ __("Blog") }}</a></li>
             </ul>
             <h3 class="mb-3 mt-6 text-sm font-semibold uppercase tracking-wide text-white">{{ __('Policies') }}</h3>
             <ul class="space-y-2 text-sm">
@@ -58,7 +58,7 @@
     <div class="border-t border-slate-800">
         <div class="container-page flex flex-col items-center justify-between gap-2 py-5 text-xs text-slate-500 sm:flex-row">
             <p>© {{ date('Y') }} {{ config('brand.name') }}. All rights reserved.</p>
-            <p>Payments secured by Razorpay · UPI · Cards · Netbanking · COD</p>
+            <p>{{ __("Payments secured by Razorpay \u00b7 UPI \u00b7 Cards \u00b7 Netbanking \u00b7 COD") }}</p>
         </div>
     </div>
 </footer>

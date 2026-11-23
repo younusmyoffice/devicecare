@@ -24,9 +24,9 @@ The suite runs against `devicecare_test` (see `phpunit.xml`) instead of SQLite. 
 
 `/api/v1` (40 routes, Sanctum OTP, documented in `docs/api.md`) creates gateway orders, but a mobile client must open the Razorpay SDK and post the verified signature back to the web verification endpoint. The API never accepts unverified callbacks.
 
-### B4 — Hindi localisation is partial
+### B4 — Hindi localisation is complete for the public site
 
-`lang/hi.json` has about 70 keys, `SetLocale` middleware and the EN/हिं switcher work, and the header, footer, mobile action bar and top bar are fully translated (covered by `LocalizationTest`). Long-form page copy is still hardcoded English. Completing M3.8 means extracting every remaining public view string.
+`lang/hi.json` has 515 keys. Every text node in `resources/views/pages`, `resources/views/livewire` and `resources/views/components/site` is wrapped in `__()` (468 extracted strings, all translated), and `LocalizationTest` covers the switcher, home page and signed-in account pages in both locales. Data-driven values (city, brand, product and plan names) stay as stored and are not translated.
 
 ### B5 — Referral and rewards are complete
 

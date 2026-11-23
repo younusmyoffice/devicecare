@@ -2,7 +2,7 @@
     <div class="container-page grid gap-6 py-8 lg:grid-cols-[240px_1fr]">
         <x-site.account-nav />
         <div>
-            <h1 class="text-2xl font-bold">My repairs</h1>
+            <h1 class="text-2xl font-bold">{{ __("My repairs") }}</h1>
             <div class="mt-4 space-y-2">
                 @forelse ($jobs as $job)
                     <a href="{{ route('account.repairs.show', $job) }}" class="card flex flex-wrap items-center justify-between gap-2 p-4 text-sm hover:border-brand-400">
@@ -16,7 +16,7 @@
                         </div>
                     </a>
                 @empty
-                    <p class="card-pad text-sm text-slate-600">No repairs yet. <a href="{{ route('repair.book') }}" class="font-semibold text-brand-700">Book a repair →</a></p>
+                    <p class="card-pad text-sm text-slate-600">{{ __("No repairs yet.") }} <a href="{{ route('repair.book') }}" class="font-semibold text-brand-700">{{ __("Book a repair \u2192") }}</a></p>
                 @endforelse
             </div>
             <div class="mt-6">{{ $jobs->links() }}</div>

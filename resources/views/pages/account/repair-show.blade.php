@@ -9,16 +9,16 @@
             @if (session('status'))<div class="mt-3 rounded-xl bg-emerald-50 px-4 py-3 text-sm text-emerald-700">{{ session('status') }}</div>@endif
 
             <div class="card-pad mt-4 grid gap-3 text-sm sm:grid-cols-2">
-                <p><span class="text-slate-500">Device:</span> {{ $job->device_details['device'] ?? ($job->brand?->name.' '.$job->deviceModel?->name) }}</p>
-                <p><span class="text-slate-500">Mode:</span> {{ $job->service_mode?->label() }}</p>
-                <p><span class="text-slate-500">Technician:</span> {{ $job->technician?->name ?? 'Being assigned' }}</p>
-                <p><span class="text-slate-500">Warranty until:</span> {{ $job->warranty_until?->format('d M Y') ?? '—' }}</p>
-                <p><span class="text-slate-500">Quote:</span> {{ $job->quote_amount ? money($job->quote_amount) : 'Pending' }}</p>
-                <p><span class="text-slate-500">Total:</span> {{ $job->total ? money($job->total) : '—' }}</p>
+                <p><span class="text-slate-500">{{ __("Device:") }}</span> {{ $job->device_details['device'] ?? ($job->brand?->name.' '.$job->deviceModel?->name) }}</p>
+                <p><span class="text-slate-500">{{ __("Mode:") }}</span> {{ $job->service_mode?->label() }}</p>
+                <p><span class="text-slate-500">{{ __("Technician:") }}</span> {{ $job->technician?->name ?? 'Being assigned' }}</p>
+                <p><span class="text-slate-500">{{ __("Warranty until:") }}</span> {{ $job->warranty_until?->format('d M Y') ?? '—' }}</p>
+                <p><span class="text-slate-500">{{ __("Quote:") }}</span> {{ $job->quote_amount ? money($job->quote_amount) : 'Pending' }}</p>
+                <p><span class="text-slate-500">{{ __("Total:") }}</span> {{ $job->total ? money($job->total) : '—' }}</p>
             </div>
 
             @if ($job->diagnosis)
-                <div class="card-pad mt-4 text-sm"><p class="font-semibold">Diagnosis</p><p class="mt-1 text-slate-600">{{ $job->diagnosis }}</p></div>
+                <div class="card-pad mt-4 text-sm"><p class="font-semibold">{{ __("Diagnosis") }}</p><p class="mt-1 text-slate-600">{{ $job->diagnosis }}</p></div>
             @endif
 
             @if ($job->status === \App\Enums\RepairStatus::QuoteSent && $job->approval_token)
@@ -26,7 +26,7 @@
             @endif
 
             <div class="card-pad mt-4">
-                <h2 class="text-sm font-semibold">Timeline</h2>
+                <h2 class="text-sm font-semibold">{{ __("Timeline") }}</h2>
                 <ol class="mt-2 space-y-3 border-l border-slate-200 pl-4">
                     @foreach ($job->statusLogs as $log)
                         <li class="relative">
@@ -42,18 +42,18 @@
                 <div class="mt-4 grid gap-4 sm:grid-cols-2">
                     <form method="POST" action="{{ route('account.repairs.rate', $job) }}" class="card-pad">
                         @csrf
-                        <h2 class="text-sm font-semibold">Rate this repair</h2>
+                        <h2 class="text-sm font-semibold">{{ __("Rate this repair") }}</h2>
                         <select name="rating" class="input mt-2">
                             @for ($i = 5; $i >= 1; $i--)<option value="{{ $i }}" @selected($job->rating === $i)>{{ $i }} star{{ $i > 1 ? 's' : '' }}</option>@endfor
                         </select>
                         <textarea name="comment" rows="2" class="input mt-2" placeholder="Tell us how it went">{{ $job->rating_comment }}</textarea>
-                        <button class="btn-primary btn-sm mt-2">Submit rating</button>
+                        <button class="btn-primary btn-sm mt-2">{{ __("Submit rating") }}</button>
                     </form>
                     <form method="POST" action="{{ route('account.repairs.warranty', $job) }}" class="card-pad">
                         @csrf
-                        <h2 class="text-sm font-semibold">Raise a warranty claim</h2>
+                        <h2 class="text-sm font-semibold">{{ __("Raise a warranty claim") }}</h2>
                         <textarea name="issue" rows="3" class="input mt-2" required placeholder="Describe the issue"></textarea>
-                        <button class="btn-outline btn-sm mt-2">Submit claim</button>
+                        <button class="btn-outline btn-sm mt-2">{{ __("Submit claim") }}</button>
                         @error('issue')<p class="error">{{ $message }}</p>@enderror
                     </form>
                 </div>

@@ -8,13 +8,13 @@
             @foreach ($categories as $category)
                 <a href="{{ route('repair.category', $category) }}" class="card p-4 text-sm font-medium hover:border-brand-500">{{ $category->name }} repair</a>
             @endforeach
-            <a href="{{ route('sell.index') }}" class="card p-4 text-sm font-medium hover:border-brand-500">Sell your device</a>
-            <a href="{{ route('ewaste.schedule') }}" class="card p-4 text-sm font-medium hover:border-brand-500">Scrap pickup</a>
+            <a href="{{ route('sell.index') }}" class="card p-4 text-sm font-medium hover:border-brand-500">{{ __("Sell your device") }}</a>
+            <a href="{{ route('ewaste.schedule') }}" class="card p-4 text-sm font-medium hover:border-brand-500">{{ __("Scrap pickup") }}</a>
         </div>
 
         <div class="mt-8 flex flex-wrap gap-3">
-            <a href="{{ route('repair.book') }}" class="btn-primary">Book a repair</a>
-            <a href="{{ route('contact') }}" class="btn-outline">Contact us</a>
+            <a href="{{ route('repair.book') }}" class="btn-primary">{{ __("Book a repair") }}</a>
+            <a href="{{ route('contact') }}" class="btn-outline">{{ __("Contact us") }}</a>
         </div>
     </div>
 </x-layouts.site>

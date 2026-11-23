@@ -1,5 +1,5 @@
 <div class="container-page py-8">
-    <h1 class="text-2xl font-bold sm:text-3xl">Your cart</h1>
+    <h1 class="text-2xl font-bold sm:text-3xl">{{ __("Your cart") }}</h1>
 
     @if (session('status'))
         <div class="mt-4 rounded-xl bg-emerald-50 px-4 py-3 text-sm text-emerald-700">{{ session('status') }}</div>
@@ -7,8 +7,8 @@
 
     @if ($cart->items->isEmpty())
         <div class="card-pad mt-6 text-center">
-            <p class="text-sm text-slate-600">Your cart is empty.</p>
-            <a href="{{ route('laptops.index') }}" class="btn-primary mt-4">Browse refurbished laptops</a>
+            <p class="text-sm text-slate-600">{{ __("Your cart is empty.") }}</p>
+            <a href="{{ route('laptops.index') }}" class="btn-primary mt-4">{{ __("Browse refurbished laptops") }}</a>
         </div>
     @else
         <div class="mt-6 grid gap-6 lg:grid-cols-[1fr_360px]">
@@ -28,7 +28,7 @@
                                     <a href="{{ route('laptops.show', $item->product) }}" class="text-sm font-semibold text-slate-900 hover:text-brand-700">{{ $item->product->title }}</a>
                                     <p class="mt-1 text-xs text-slate-500">{{ $item->product->cpu }} · {{ $item->product->ram }} · {{ $item->product->storage }}</p>
                                 </div>
-                                <button type="button" wire:click="remove({{ $item->id }})" class="text-xs text-slate-400 hover:text-rose-600">Remove</button>
+                                <button type="button" wire:click="remove({{ $item->id }})" class="text-xs text-slate-400 hover:text-rose-600">{{ __("Remove") }}</button>
                             </div>
 
                             <div class="mt-auto flex items-center justify-between pt-3">
@@ -45,58 +45,58 @@
             </div>
 
             <aside class="card h-fit p-5">
-                <h2 class="text-sm font-semibold uppercase tracking-wide text-slate-500">Order summary</h2>
+                <h2 class="text-sm font-semibold uppercase tracking-wide text-slate-500">{{ __("Order summary") }}</h2>
 
                 <dl class="mt-4 space-y-2 text-sm">
-                    <div class="flex justify-between"><dt class="text-slate-600">Subtotal</dt><dd class="font-medium">{{ money($totals['subtotal']) }}</dd></div>
+                    <div class="flex justify-between"><dt class="text-slate-600">{{ __("Subtotal") }}</dt><dd class="font-medium">{{ money($totals['subtotal']) }}</dd></div>
                     @if ($totals['discount'])
-                        <div class="flex justify-between text-emerald-700"><dt>Coupon discount</dt><dd>− {{ money($totals['discount']) }}</dd></div>
+                        <div class="flex justify-between text-emerald-700"><dt>{{ __("Coupon discount") }}</dt><dd>− {{ money($totals['discount']) }}</dd></div>
                     @endif
                     @if (($totals['points_discount'] ?? 0) > 0)
-                        <div class="flex justify-between text-emerald-700"><dt>Reward points</dt><dd>− {{ money($totals['points_discount']) }}</dd></div>
+                        <div class="flex justify-between text-emerald-700"><dt>{{ __("Reward points") }}</dt><dd>− {{ money($totals['points_discount']) }}</dd></div>
                     @endif
-                    <div class="flex justify-between"><dt class="text-slate-600">Delivery</dt><dd class="font-medium">{{ $totals['shipping'] === 0 ? 'Free' : money($totals['shipping']) }}</dd></div>
-                    <div class="flex justify-between text-xs text-slate-500"><dt>Includes GST</dt><dd>{{ money($totals['tax']) }}</dd></div>
-                    <div class="mt-2 flex justify-between border-t border-slate-200 pt-3 text-base"><dt class="font-semibold">Total</dt><dd class="font-bold">{{ money($totals['total']) }}</dd></div>
+                    <div class="flex justify-between"><dt class="text-slate-600">{{ __("Delivery") }}</dt><dd class="font-medium">{{ $totals['shipping'] === 0 ? 'Free' : money($totals['shipping']) }}</dd></div>
+                    <div class="flex justify-between text-xs text-slate-500"><dt>{{ __("Includes GST") }}</dt><dd>{{ money($totals['tax']) }}</dd></div>
+                    <div class="mt-2 flex justify-between border-t border-slate-200 pt-3 text-base"><dt class="font-semibold">{{ __("Total") }}</dt><dd class="font-bold">{{ money($totals['total']) }}</dd></div>
                 </dl>
 
                 <div class="mt-4">
                     @if ($totals['coupon'])
                         <div class="flex items-center justify-between rounded-lg bg-emerald-50 px-3 py-2 text-xs text-emerald-700">
                             <span>Coupon {{ $totals['coupon']->code }} applied</span>
-                            <button type="button" wire:click="removeCoupon" class="font-semibold underline">Remove</button>
+                            <button type="button" wire:click="removeCoupon" class="font-semibold underline">{{ __("Remove") }}</button>
                         </div>
                     @else
-                        <label class="label" for="coupon">Coupon code</label>
+                        <label class="label" for="coupon">{{ __("Coupon code") }}</label>
                         <div class="flex gap-2">
                             <input id="coupon" type="text" wire:model="coupon" class="input" placeholder="SAVE10">
-                            <button type="button" wire:click="applyCoupon" class="btn-outline btn-sm">Apply</button>
+                            <button type="button" wire:click="applyCoupon" class="btn-outline btn-sm">{{ __("Apply") }}</button>
                         </div>
                         @error('coupon') <p class="error">{{ $message }}</p> @enderror
                     @endif
                 </div>
 
                 <div class="mt-4 rounded-lg border border-brand-100 bg-brand-50/60 p-3">
-                    <p class="text-xs font-semibold uppercase tracking-wide text-brand-800">Reward points</p>
+                    <p class="text-xs font-semibold uppercase tracking-wide text-brand-800">{{ __("Reward points") }}</p>
                     @if ($pointsApplied > 0)
                         <div class="mt-1 flex items-center justify-between text-xs text-brand-900">
                             <span>{{ $pointsApplied }} points applied (₹{{ number_format($pointsApplied) }} off)</span>
-                            <button type="button" wire:click="removePoints" class="font-semibold underline">Remove</button>
+                            <button type="button" wire:click="removePoints" class="font-semibold underline">{{ __("Remove") }}</button>
                         </div>
                     @elseif ($pointsBalance > 0 && auth()->check())
                         <p class="mt-1 text-xs text-slate-600">You have {{ number_format($pointsBalance) }} points. 1 point = ₹1, up to 50% of the cart.</p>
                         <div class="mt-2 flex gap-2">
                             <input type="number" min="1" max="{{ $pointsBalance }}" wire:model="points" class="input" placeholder="Points to redeem">
-                            <button type="button" wire:click="applyPoints" class="btn-outline btn-sm">Redeem</button>
+                            <button type="button" wire:click="applyPoints" class="btn-outline btn-sm">{{ __("Redeem") }}</button>
                         </div>
                         @error('points') <p class="error">{{ $message }}</p> @enderror
                     @else
-                        <p class="mt-1 text-xs text-slate-600">Earn points on completed repairs, orders and pickups.</p>
+                        <p class="mt-1 text-xs text-slate-600">{{ __("Earn points on completed repairs, orders and pickups.") }}</p>
                     @endif
                 </div>
 
-                <a href="{{ route('checkout') }}" class="btn-accent mt-5 w-full">Proceed to checkout</a>
-                <p class="mt-3 text-center text-[11px] text-slate-500">7-day replacement · GST invoice · Secure Razorpay payment</p>
+                <a href="{{ route('checkout') }}" class="btn-accent mt-5 w-full">{{ __("Proceed to checkout") }}</a>
+                <p class="mt-3 text-center text-[11px] text-slate-500">{{ __("7-day replacement \u00b7 GST invoice \u00b7 Secure Razorpay payment") }}</p>
             </aside>
         </div>
     @endif

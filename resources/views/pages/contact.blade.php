@@ -1,40 +1,40 @@
 <x-layouts.site title="Contact DeviceCare" description="Call, WhatsApp or email DeviceCare for repair, buyback and e-waste enquiries.">
     <div class="container-page grid gap-8 py-10 lg:grid-cols-2">
         <div>
-            <h1 class="text-3xl font-bold">Talk to us</h1>
-            <p class="mt-2 text-sm text-slate-600">Repair questions, buyback offers, business disposal — our team replies within one working day.</p>
+            <h1 class="text-3xl font-bold">{{ __("Talk to us") }}</h1>
+            <p class="mt-2 text-sm text-slate-600">{{ __("Repair questions, buyback offers, business disposal \u2014 our team replies within one working day.") }}</p>
 
             <div class="mt-6 space-y-2 text-sm">
-                <p><a href="{{ tel_link() }}" class="font-semibold text-brand-700">{{ config('brand.phone') }}</a> <span class="text-slate-500">· Mon–Sat, 9am–8pm</span></p>
+                <p><a href="{{ tel_link() }}" class="font-semibold text-brand-700">{{ config('brand.phone') }}</a> <span class="text-slate-500">{{ __("\u00b7 Mon\u2013Sat, 9am\u20138pm") }}</span></p>
                 <p><a href="mailto:{{ config('brand.email') }}" class="font-semibold text-brand-700">{{ config('brand.email') }}</a></p>
                 <p class="text-slate-600">{{ config('brand.address') }}</p>
-                <p><a href="{{ whatsapp_link('Hi DeviceCare, I need help.') }}" class="inline-flex font-semibold text-emerald-600" target="_blank" rel="noopener">Chat on WhatsApp →</a></p>
+                <p><a href="{{ whatsapp_link('Hi DeviceCare, I need help.') }}" class="inline-flex font-semibold text-emerald-600" target="_blank" rel="noopener">{{ __("Chat on WhatsApp \u2192") }}</a></p>
             </div>
 
             <div class="card-pad mt-6">
-                <h2 class="text-sm font-semibold">Quick links</h2>
+                <h2 class="text-sm font-semibold">{{ __("Quick links") }}</h2>
                 <div class="mt-2 flex flex-wrap gap-2 text-xs">
-                    <a href="{{ route('repair.book') }}" class="rounded-full bg-slate-100 px-3 py-1.5 hover:bg-brand-50">Book repair</a>
-                    <a href="{{ route('sell.quote') }}" class="rounded-full bg-slate-100 px-3 py-1.5 hover:bg-brand-50">Get buyback quote</a>
-                    <a href="{{ route('ewaste.schedule') }}" class="rounded-full bg-slate-100 px-3 py-1.5 hover:bg-brand-50">Scrap pickup</a>
-                    <a href="{{ route('track.form') }}" class="rounded-full bg-slate-100 px-3 py-1.5 hover:bg-brand-50">Track booking</a>
+                    <a href="{{ route('repair.book') }}" class="rounded-full bg-slate-100 px-3 py-1.5 hover:bg-brand-50">{{ __("Book repair") }}</a>
+                    <a href="{{ route('sell.quote') }}" class="rounded-full bg-slate-100 px-3 py-1.5 hover:bg-brand-50">{{ __("Get buyback quote") }}</a>
+                    <a href="{{ route('ewaste.schedule') }}" class="rounded-full bg-slate-100 px-3 py-1.5 hover:bg-brand-50">{{ __("Scrap pickup") }}</a>
+                    <a href="{{ route('track.form') }}" class="rounded-full bg-slate-100 px-3 py-1.5 hover:bg-brand-50">{{ __("Track booking") }}</a>
                 </div>
             </div>
         </div>
 
         <div class="card-pad">
-            <h2 class="text-lg font-bold">Send a message</h2>
+            <h2 class="text-lg font-bold">{{ __("Send a message") }}</h2>
             @if (session('status'))
                 <div class="mt-3 rounded-xl bg-emerald-50 px-4 py-3 text-sm text-emerald-700">{{ session('status') }}</div>
             @endif
             <form method="POST" action="{{ route('contact.store') }}" class="mt-4 grid gap-3 sm:grid-cols-2">
                 @csrf
-                <div><label class="label" for="c-name">Name</label><input id="c-name" name="name" class="input" required value="{{ old('name') }}">@error('name')<p class="error">{{ $message }}</p>@enderror</div>
-                <div><label class="label" for="c-phone">Mobile</label><input id="c-phone" name="phone" maxlength="10" class="input" required value="{{ old('phone') }}">@error('phone')<p class="error">{{ $message }}</p>@enderror</div>
-                <div class="sm:col-span-2"><label class="label" for="c-email">Email</label><input id="c-email" type="email" name="email" class="input" value="{{ old('email') }}"></div>
-                <div class="sm:col-span-2"><label class="label" for="c-subject">Subject</label><input id="c-subject" name="subject" class="input" value="{{ old('subject') }}"></div>
-                <div class="sm:col-span-2"><label class="label" for="c-message">Message</label><textarea id="c-message" name="message" rows="4" class="input" required>{{ old('message') }}</textarea>@error('message')<p class="error">{{ $message }}</p>@enderror</div>
-                <div class="sm:col-span-2"><button class="btn-primary">Send message</button></div>
+                <div><label class="label" for="c-name">{{ __("Name") }}</label><input id="c-name" name="name" class="input" required value="{{ old('name') }}">@error('name')<p class="error">{{ $message }}</p>@enderror</div>
+                <div><label class="label" for="c-phone">{{ __("Mobile") }}</label><input id="c-phone" name="phone" maxlength="10" class="input" required value="{{ old('phone') }}">@error('phone')<p class="error">{{ $message }}</p>@enderror</div>
+                <div class="sm:col-span-2"><label class="label" for="c-email">{{ __("Email") }}</label><input id="c-email" type="email" name="email" class="input" value="{{ old('email') }}"></div>
+                <div class="sm:col-span-2"><label class="label" for="c-subject">{{ __("Subject") }}</label><input id="c-subject" name="subject" class="input" value="{{ old('subject') }}"></div>
+                <div class="sm:col-span-2"><label class="label" for="c-message">{{ __("Message") }}</label><textarea id="c-message" name="message" rows="4" class="input" required>{{ old('message') }}</textarea>@error('message')<p class="error">{{ $message }}</p>@enderror</div>
+                <div class="sm:col-span-2"><button class="btn-primary">{{ __("Send message") }}</button></div>
             </form>
         </div>
     </div>

@@ -1,18 +1,18 @@
 <x-layouts.site title="Laptop, MacBook & mobile repair" description="Upfront repair pricing for laptops, MacBooks, mobiles and tablets. Doorstep pickup, certified technicians and written warranty.">
     <section class="bg-brand-900 py-12 text-white">
         <div class="container-page">
-            <p class="text-xs font-semibold uppercase tracking-wide text-accent-300">Repair services</p>
-            <h1 class="mt-2 text-3xl font-extrabold sm:text-4xl">Repairs with upfront pricing</h1>
+            <p class="text-xs font-semibold uppercase tracking-wide text-accent-300">{{ __("Repair services") }}</p>
+            <h1 class="mt-2 text-3xl font-extrabold sm:text-4xl">{{ __("Repairs with upfront pricing") }}</h1>
             <p class="mt-3 max-w-2xl text-sm text-white/80">Choose your device, see the exact price for every repair, then book a doorstep pickup or free diagnostics at our Bengaluru workshop. No hidden charges — you approve the quote before work begins.</p>
             <div class="mt-6 flex flex-wrap gap-3">
-                <a href="{{ route('repair.book') }}" class="btn-accent">Book a repair</a>
-                <a href="{{ route('track.form') }}" class="btn border border-white/30 text-white hover:bg-white/10">Track repair</a>
+                <a href="{{ route('repair.book') }}" class="btn-accent">{{ __("Book a repair") }}</a>
+                <a href="{{ route('track.form') }}" class="btn border border-white/30 text-white hover:bg-white/10">{{ __("Track repair") }}</a>
             </div>
         </div>
     </section>
 
     <section class="container-page py-10">
-        <h2 class="text-xl font-bold">Select your device</h2>
+        <h2 class="text-xl font-bold">{{ __("Select your device") }}</h2>
         <div class="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
             @foreach ($categories as $category)
                 <a href="{{ route('repair.category', $category) }}" class="card flex items-center justify-between p-5 hover:border-brand-500">
@@ -28,7 +28,7 @@
 
     <section class="bg-slate-50 py-10">
         <div class="container-page">
-            <h2 class="text-xl font-bold">Popular services</h2>
+            <h2 class="text-xl font-bold">{{ __("Popular services") }}</h2>
             <div class="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
                 @foreach ($services as $service)
                     <div class="card p-4">
@@ -43,7 +43,7 @@
     </section>
 
     <section class="container-page py-10">
-        <h2 class="text-xl font-bold">How it works</h2>
+        <h2 class="text-xl font-bold">{{ __("How it works") }}</h2>
         <ol class="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             @foreach ([['Book online', 'Pick your device, fault and a pickup slot.'], ['Free diagnosis', 'Technician confirms the fault and shares a fixed quote.'], ['You approve', 'Work starts only after you approve the price.'], ['Repair & warranty', 'Delivered with a written 30–180 day warranty.']] as $i => [$title, $copy])
                 <li class="card p-4">
@@ -57,7 +57,7 @@
 
     @if ($faqs->isNotEmpty())
         <section class="container-page pb-14">
-            <h2 class="text-xl font-bold">Repair FAQs</h2>
+            <h2 class="text-xl font-bold">{{ __("Repair FAQs") }}</h2>
             <div class="mt-4 space-y-2">
                 @foreach ($faqs as $faq)
                     <details class="card p-4">

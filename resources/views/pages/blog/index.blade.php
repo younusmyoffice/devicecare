@@ -1,10 +1,10 @@
 <x-layouts.site title="Repair guides, buying tips & e-waste insights" description="Practical guides on laptop repair, refurbished buying and responsible e-waste recycling from the DeviceCare team.">
     <div class="container-page py-10">
-        <h1 class="text-3xl font-bold">Blog</h1>
-        <p class="mt-2 max-w-2xl text-sm text-slate-600">Repair guides, buying advice and sustainability notes from our workshop.</p>
+        <h1 class="text-3xl font-bold">{{ __("Blog") }}</h1>
+        <p class="mt-2 max-w-2xl text-sm text-slate-600">{{ __("Repair guides, buying advice and sustainability notes from our workshop.") }}</p>
 
         <div class="mt-4 flex flex-wrap gap-2 text-xs">
-            <a href="{{ route('blog.index') }}" class="rounded-full px-3 py-1.5 font-medium ring-1 ring-slate-200 hover:ring-brand-500">All</a>
+            <a href="{{ route('blog.index') }}" class="rounded-full px-3 py-1.5 font-medium ring-1 ring-slate-200 hover:ring-brand-500">{{ __("All") }}</a>
             @foreach ($categories as $category)
                 <a href="{{ route('blog.index', ['category' => $category->slug]) }}" class="rounded-full px-3 py-1.5 font-medium ring-1 ring-slate-200 hover:ring-brand-500">{{ $category->name }} ({{ $category->posts_count }})</a>
             @endforeach
@@ -23,7 +23,7 @@
                     </div>
                 </a>
             @empty
-                <p class="text-sm text-slate-600">No articles yet.</p>
+                <p class="text-sm text-slate-600">{{ __("No articles yet.") }}</p>
             @endforelse
         </div>
 

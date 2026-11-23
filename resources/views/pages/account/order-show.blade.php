@@ -13,26 +13,26 @@
                 @foreach ($order->items as $item)
                     <div class="flex justify-between gap-3 p-4 text-sm"><span>{{ $item->title }} × {{ $item->qty }}</span><span class="font-medium">{{ money($item->total) }}</span></div>
                 @endforeach
-                <div class="flex justify-between p-4 text-sm"><span class="text-slate-600">Total</span><span class="font-bold">{{ money($order->total) }}</span></div>
+                <div class="flex justify-between p-4 text-sm"><span class="text-slate-600">{{ __("Total") }}</span><span class="font-bold">{{ money($order->total) }}</span></div>
             </div>
 
             <div class="mt-4 grid gap-3 sm:grid-cols-2">
                 <div class="card-pad text-sm">
-                    <p class="text-xs font-semibold uppercase text-slate-500">Shipping address</p>
+                    <p class="text-xs font-semibold uppercase text-slate-500">{{ __("Shipping address") }}</p>
                     <p class="mt-1">{{ $order->shipping_address['name'] ?? '' }}</p>
                     <p class="text-xs text-slate-600">{{ $order->shipping_address['line1'] ?? '' }}, {{ $order->shipping_address['city'] ?? '' }} — {{ $order->shipping_address['pincode'] ?? '' }}</p>
                 </div>
                 <div class="card-pad text-sm">
-                    <p class="text-xs font-semibold uppercase text-slate-500">Payment</p>
+                    <p class="text-xs font-semibold uppercase text-slate-500">{{ __("Payment") }}</p>
                     <p class="mt-1">{{ $order->payment_method?->label() }} · {{ $order->payment_status->label() }}</p>
                     @if ($order->tracking_no)<p class="mt-1 text-xs text-slate-600">{{ $order->courier }} · {{ $order->tracking_no }}</p>@endif
                 </div>
             </div>
 
             <div class="mt-4 flex flex-wrap gap-3">
-                <a href="{{ route('account.orders.invoice', $order) }}" class="btn-outline btn-sm">Download invoice</a>
+                <a href="{{ route('account.orders.invoice', $order) }}" class="btn-outline btn-sm">{{ __("Download invoice") }}</a>
                 @if ($order->status === \App\Enums\OrderStatus::Delivered)
-                    <form method="POST" action="{{ route('account.orders.return', $order) }}">@csrf<button class="btn-ghost btn-sm">Request return</button></form>
+                    <form method="POST" action="{{ route('account.orders.return', $order) }}">@csrf<button class="btn-ghost btn-sm">{{ __("Request return") }}</button></form>
                 @endif
             </div>
         </div>

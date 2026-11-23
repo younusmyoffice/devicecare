@@ -9,7 +9,7 @@
             <input type="hidden" name="redirect" value="{{ url()->current() }}">
             <label for="city-picker" class="flex items-center gap-1">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" class="h-4 w-4" aria-hidden="true"><path d="M12 21s-7-5.6-7-11a7 7 0 1 1 14 0c0 5.4-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>
-                <span class="sr-only">Your city</span>
+                <span class="sr-only">{{ __("Your city") }}</span>
             </label>
             <select id="city-picker" name="city_slug" onchange="this.form.submit()" class="rounded bg-brand-800 px-2 py-1 text-xs text-white outline-none">
                 @foreach ($topCities as $city)
@@ -20,7 +20,7 @@
 
         <div class="flex items-center gap-3">
             <div class="flex items-center gap-1.5" aria-label="Language">
-                <a href="{{ route('language.switch', 'en') }}" class="rounded px-1.5 py-0.5 {{ app()->getLocale() === 'en' ? 'bg-brand-800 font-semibold' : 'hover:text-accent-300' }}">EN</a>
+                <a href="{{ route('language.switch', 'en') }}" class="rounded px-1.5 py-0.5 {{ app()->getLocale() === 'en' ? 'bg-brand-800 font-semibold' : 'hover:text-accent-300' }}">{{ __("EN") }}</a>
                 <span aria-hidden="true" class="text-brand-600">·</span>
                 <a href="{{ route('language.switch', 'hi') }}" class="rounded px-1.5 py-0.5 {{ app()->getLocale() === 'hi' ? 'bg-brand-800 font-semibold' : 'hover:text-accent-300' }}">हिं</a>
             </div>

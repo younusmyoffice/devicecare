@@ -2,7 +2,7 @@
     <div class="container-page grid gap-6 py-8 lg:grid-cols-[240px_1fr]">
         <x-site.account-nav />
         <div>
-            <h1 class="text-2xl font-bold">My buyback requests</h1>
+            <h1 class="text-2xl font-bold">{{ __("My buyback requests") }}</h1>
             @if (session('status'))<div class="mt-3 rounded-xl bg-emerald-50 px-4 py-3 text-sm text-emerald-700">{{ session('status') }}</div>@endif
             @if (session('error'))<div class="mt-3 rounded-xl bg-rose-50 px-4 py-3 text-sm text-rose-700">{{ session('error') }}</div>@endif
             <div class="mt-4 space-y-2">
@@ -17,13 +17,13 @@
                         </div>
                         @if ($item->status === \App\Enums\BuybackStatus::OfferFinal)
                             <div class="mt-3 flex gap-2">
-                                <form method="POST" action="{{ route('account.sell.accept', $item) }}">@csrf<button class="btn-primary btn-sm">Accept offer</button></form>
-                                <form method="POST" action="{{ route('account.sell.reject', $item) }}">@csrf<button class="btn-outline btn-sm">Decline</button></form>
+                                <form method="POST" action="{{ route('account.sell.accept', $item) }}">@csrf<button class="btn-primary btn-sm">{{ __("Accept offer") }}</button></form>
+                                <form method="POST" action="{{ route('account.sell.reject', $item) }}">@csrf<button class="btn-outline btn-sm">{{ __("Decline") }}</button></form>
                             </div>
                         @endif
                     </div>
                 @empty
-                    <p class="card-pad text-sm text-slate-600">No buyback requests. <a href="{{ route('sell.quote') }}" class="font-semibold text-brand-700">Get a quote →</a></p>
+                    <p class="card-pad text-sm text-slate-600">{{ __("No buyback requests.") }} <a href="{{ route('sell.quote') }}" class="font-semibold text-brand-700">{{ __("Get a quote \u2192") }}</a></p>
                 @endforelse
             </div>
             <div class="mt-6">{{ $requests->links() }}</div>

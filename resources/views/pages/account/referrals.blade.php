@@ -3,15 +3,15 @@
         <x-site.account-nav />
         <div>
             <h1 class="text-2xl font-bold">Referrals & rewards</h1>
-            <p class="mt-1 text-sm text-slate-600">Share DeviceCare, earn points when a friend completes their first repair, order or pickup.</p>
+            <p class="mt-1 text-sm text-slate-600">{{ __("Share DeviceCare, earn points when a friend completes their first repair, order or pickup.") }}</p>
 
             <div class="mt-4 grid gap-3 sm:grid-cols-3">
                 <div class="card-pad">
-                    <p class="text-xs uppercase text-slate-400">Points balance</p>
+                    <p class="text-xs uppercase text-slate-400">{{ __("Points balance") }}</p>
                     <p class="mt-1 text-3xl font-bold text-brand-700">{{ number_format($user->reward_points) }}</p>
                 </div>
                 <div class="card-pad sm:col-span-2">
-                    <p class="text-xs uppercase text-slate-400">Your referral code</p>
+                    <p class="text-xs uppercase text-slate-400">{{ __("Your referral code") }}</p>
                     <div class="mt-1 flex flex-wrap items-center gap-2">
                         <input readonly value="{{ $user->referral_code }}" class="input max-w-[180px] font-mono uppercase" onfocus="this.select()">
                         @php($link = url('/?ref='.$user->referral_code))

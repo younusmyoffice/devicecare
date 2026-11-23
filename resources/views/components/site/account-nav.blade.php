@@ -20,7 +20,7 @@
         @endforeach
         <form method="POST" action="{{ route('logout') }}" class="mt-1 border-t border-slate-100 pt-1">
             @csrf
-            <button class="w-full rounded-lg px-3 py-2 text-left text-slate-500 hover:bg-rose-50 hover:text-rose-600">Sign out</button>
+            <button class="w-full rounded-lg px-3 py-2 text-left text-slate-500 hover:bg-rose-50 hover:text-rose-600">{{ __("Sign out") }}</button>
         </form>
     </nav>
 </aside>

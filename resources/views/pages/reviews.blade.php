@@ -2,10 +2,10 @@
     <div class="container-page py-10">
         <div class="flex flex-wrap items-end justify-between gap-3">
             <div>
-                <h1 class="text-3xl font-bold">Customer reviews</h1>
+                <h1 class="text-3xl font-bold">{{ __("Customer reviews") }}</h1>
                 <p class="mt-1 text-sm text-slate-600">{{ $average }} / 5 from {{ $count }} reviews</p>
             </div>
-            <a href="{{ route('contact') }}" class="btn-outline btn-sm">Share your experience</a>
+            <a href="{{ route('contact') }}" class="btn-outline btn-sm">{{ __("Share your experience") }}</a>
         </div>
         <div class="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             @foreach ($testimonials as $testimonial)

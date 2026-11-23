@@ -6,9 +6,9 @@
     <div class="mx-auto max-w-4xl">
         @if ($step < 9)
             <div class="mb-6">
-                <p class="text-xs font-semibold uppercase tracking-wide text-brand-700">Repair booking</p>
-                <h1 class="mt-1 text-2xl font-bold sm:text-3xl">Book a doorstep repair</h1>
-                <p class="mt-1 text-sm text-slate-600">Upfront estimates · approval before repair · 90-day service warranty.</p>
+                <p class="text-xs font-semibold uppercase tracking-wide text-brand-700">{{ __("Repair booking") }}</p>
+                <h1 class="mt-1 text-2xl font-bold sm:text-3xl">{{ __("Book a doorstep repair") }}</h1>
+                <p class="mt-1 text-sm text-slate-600">{{ __("Upfront estimates \u00b7 approval before repair \u00b7 90-day service warranty.") }}</p>
             </div>
 
             <ol class="mb-6 grid grid-cols-4 gap-2 sm:grid-cols-8">
@@ -23,7 +23,7 @@
 
         <div class="card-pad">
             @if ($step === 1)
-                <h2 class="text-lg font-semibold">What would you like to repair?</h2>
+                <h2 class="text-lg font-semibold">{{ __("What would you like to repair?") }}</h2>
                 <div class="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-3">
                     @foreach ($categories as $item)
                         <button type="button" wire:click="selectCategory({{ $item->id }})"
@@ -36,7 +36,7 @@
             @endif
 
             @if ($step === 2)
-                <h2 class="text-lg font-semibold">Select the brand</h2>
+                <h2 class="text-lg font-semibold">{{ __("Select the brand") }}</h2>
                 <p class="mt-1 text-sm text-slate-600">{{ $categoryModel?->name }}</p>
                 <div class="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-4">
                     @foreach ($brands as $item)
@@ -46,11 +46,11 @@
                         </button>
                     @endforeach
                 </div>
-                <button type="button" wire:click="back" class="btn-ghost btn-sm mt-4">← Back</button>
+                <button type="button" wire:click="back" class="btn-ghost btn-sm mt-4">{{ __("\u2190 Back") }}</button>
             @endif
 
             @if ($step === 3)
-                <h2 class="text-lg font-semibold">Choose your model</h2>
+                <h2 class="text-lg font-semibold">{{ __("Choose your model") }}</h2>
                 <p class="mt-1 text-sm text-slate-600">{{ $brandModel?->name }} {{ $categoryModel?->name }}</p>
 
                 <div class="mt-4 max-h-80 space-y-2 overflow-y-auto pr-1">
@@ -71,13 +71,13 @@
                 @error('modelId') <p class="error">{{ $message }}</p> @enderror
 
                 <div class="mt-5 flex items-center gap-3">
-                    <button type="button" wire:click="back" class="btn-ghost btn-sm">← Back</button>
-                    <button type="button" wire:click="confirmModel" class="btn-primary">Continue</button>
+                    <button type="button" wire:click="back" class="btn-ghost btn-sm">{{ __("\u2190 Back") }}</button>
+                    <button type="button" wire:click="confirmModel" class="btn-primary">{{ __("Continue") }}</button>
                 </div>
             @endif
 
             @if ($step === 4)
-                <h2 class="text-lg font-semibold">What's the problem?</h2>
+                <h2 class="text-lg font-semibold">{{ __("What's the problem?") }}</h2>
                 <p class="mt-1 text-sm text-slate-600">
                     {{ $deviceModel?->fullName() ?? ($brandModel?->name.' device') }} · Select everything that applies. Final price is confirmed after diagnosis.
                 </p>
@@ -101,19 +101,19 @@
                 @error('serviceIds') <p class="error mt-2">{{ $message }}</p> @enderror
 
                 <div class="mt-5 rounded-xl bg-slate-50 p-4 text-sm">
-                    <span class="font-medium text-slate-700">Estimated total:</span>
+                    <span class="font-medium text-slate-700">{{ __("Estimated total:") }}</span>
                     <span class="font-bold text-brand-800">{{ money($estimate['min']) }} – {{ money($estimate['max']) }}</span>
-                    <span class="ml-2 text-xs text-slate-500">Final quote after free diagnosis</span>
+                    <span class="ml-2 text-xs text-slate-500">{{ __("Final quote after free diagnosis") }}</span>
                 </div>
 
                 <div class="mt-5 flex items-center gap-3">
-                    <button type="button" wire:click="back" class="btn-ghost btn-sm">← Back</button>
-                    <button type="button" wire:click="continueToMode" class="btn-primary">Continue</button>
+                    <button type="button" wire:click="back" class="btn-ghost btn-sm">{{ __("\u2190 Back") }}</button>
+                    <button type="button" wire:click="continueToMode" class="btn-primary">{{ __("Continue") }}</button>
                 </div>
             @endif
 
             @if ($step === 5)
-                <h2 class="text-lg font-semibold">How should we repair it?</h2>
+                <h2 class="text-lg font-semibold">{{ __("How should we repair it?") }}</h2>
                 <div class="mt-4 grid gap-3">
                     @foreach ($modes as $mode)
                         <label class="flex cursor-pointer items-start gap-3 rounded-xl border px-4 py-3 transition {{ $serviceMode === $mode->value ? 'border-brand-600 bg-brand-50' : 'border-slate-200' }}">
@@ -129,58 +129,58 @@
                 </div>
 
                 <div class="mt-5 flex items-center gap-3">
-                    <button type="button" wire:click="back" class="btn-ghost btn-sm">← Back</button>
-                    <button type="button" wire:click="continueToAddress" class="btn-primary">Continue</button>
+                    <button type="button" wire:click="back" class="btn-ghost btn-sm">{{ __("\u2190 Back") }}</button>
+                    <button type="button" wire:click="continueToAddress" class="btn-primary">{{ __("Continue") }}</button>
                 </div>
             @endif
 
             @if ($step === 6)
-                <h2 class="text-lg font-semibold">Where should we come?</h2>
+                <h2 class="text-lg font-semibold">{{ __("Where should we come?") }}</h2>
 
                 <div class="mt-4 grid gap-4 sm:grid-cols-2">
                     <div>
-                        <label class="label" for="pincode">Pincode</label>
+                        <label class="label" for="pincode">{{ __("Pincode") }}</label>
                         <div class="flex gap-2">
                             <input id="pincode" type="text" inputmode="numeric" maxlength="6" wire:model="pincode" class="input" placeholder="560001">
-                            <button type="button" wire:click="checkPincode" class="btn-outline btn-sm whitespace-nowrap">Check</button>
+                            <button type="button" wire:click="checkPincode" class="btn-outline btn-sm whitespace-nowrap">{{ __("Check") }}</button>
                         </div>
                         @error('pincode') <p class="error">{{ $message }}</p> @enderror
                         @if ($serviceable)
-                            <p class="mt-1 text-xs font-medium text-emerald-600">✓ We serve this pincode</p>
+                            <p class="mt-1 text-xs font-medium text-emerald-600">{{ __("\u2713 We serve this pincode") }}</p>
                         @endif
                     </div>
                     <div>
-                        <label class="label" for="address1">Address line 1</label>
+                        <label class="label" for="address1">{{ __("Address line 1") }}</label>
                         <input id="address1" type="text" wire:model="addressLine1" class="input" placeholder="Flat / house no, street">
                         @error('addressLine1') <p class="error">{{ $message }}</p> @enderror
                     </div>
                     <div>
-                        <label class="label" for="address2">Address line 2</label>
+                        <label class="label" for="address2">{{ __("Address line 2") }}</label>
                         <input id="address2" type="text" wire:model="addressLine2" class="input" placeholder="Area (optional)">
                     </div>
                     <div>
-                        <label class="label" for="landmark">Landmark</label>
+                        <label class="label" for="landmark">{{ __("Landmark") }}</label>
                         <input id="landmark" type="text" wire:model="landmark" class="input" placeholder="Near… (optional)">
                     </div>
                 </div>
 
                 <div class="mt-5 flex items-center gap-3">
-                    <button type="button" wire:click="back" class="btn-ghost btn-sm">← Back</button>
-                    <button type="button" wire:click="continueToSlot" class="btn-primary">Continue</button>
+                    <button type="button" wire:click="back" class="btn-ghost btn-sm">{{ __("\u2190 Back") }}</button>
+                    <button type="button" wire:click="continueToSlot" class="btn-primary">{{ __("Continue") }}</button>
                 </div>
             @endif
 
             @if ($step === 7)
-                <h2 class="text-lg font-semibold">Pick a date and time</h2>
+                <h2 class="text-lg font-semibold">{{ __("Pick a date and time") }}</h2>
 
                 <div class="mt-4">
-                    <label class="label" for="slotDate">Preferred date</label>
+                    <label class="label" for="slotDate">{{ __("Preferred date") }}</label>
                     <input id="slotDate" type="date" wire:model="slotDate" min="{{ now()->toDateString() }}" max="{{ now()->addDays(14)->toDateString() }}" class="input max-w-xs">
                     @error('slotDate') <p class="error">{{ $message }}</p> @enderror
                 </div>
 
                 <div class="mt-4">
-                    <span class="label">Time slot</span>
+                    <span class="label">{{ __("Time slot") }}</span>
                     <div class="grid grid-cols-2 gap-2 sm:grid-cols-3">
                         @foreach ($slots as $slot)
                             <label class="cursor-pointer rounded-xl border px-3 py-2 text-sm {{ $timeSlotId === $slot->id ? 'border-brand-600 bg-brand-50 font-semibold' : 'border-slate-200' }}">
@@ -193,14 +193,14 @@
                 </div>
 
                 <div class="mt-5 flex items-center gap-3">
-                    <button type="button" wire:click="back" class="btn-ghost btn-sm">← Back</button>
-                    <button type="button" wire:click="continueToVerify" class="btn-primary">Continue</button>
+                    <button type="button" wire:click="back" class="btn-ghost btn-sm">{{ __("\u2190 Back") }}</button>
+                    <button type="button" wire:click="continueToVerify" class="btn-primary">{{ __("Continue") }}</button>
                 </div>
             @endif
 
             @if ($step === 8)
-                <h2 class="text-lg font-semibold">Verify your mobile number</h2>
-                <p class="mt-1 text-sm text-slate-600">We'll send booking updates on WhatsApp and SMS. In local mode the OTP is <strong>123456</strong>.</p>
+                <h2 class="text-lg font-semibold">{{ __("Verify your mobile number") }}</h2>
+                <p class="mt-1 text-sm text-slate-600">{{ __("We'll send booking updates on WhatsApp and SMS. In local mode the OTP is") }} <strong>123456</strong>.</p>
 
                 @if (session('otp_sent'))
                     <div class="mt-3 rounded-xl bg-emerald-50 px-4 py-3 text-sm text-emerald-700">{{ session('otp_sent') }}</div>
@@ -208,12 +208,12 @@
 
                 <div class="mt-4 grid gap-4 sm:grid-cols-2">
                     <div>
-                        <label class="label" for="name">Your name</label>
+                        <label class="label" for="name">{{ __("Your name") }}</label>
                         <input id="name" type="text" wire:model="name" class="input" autocomplete="name">
                         @error('name') <p class="error">{{ $message }}</p> @enderror
                     </div>
                     <div>
-                        <label class="label" for="phone">Mobile number</label>
+                        <label class="label" for="phone">{{ __("Mobile number") }}</label>
                         <input id="phone" type="tel" inputmode="numeric" maxlength="10" wire:model="phone" class="input" placeholder="10-digit mobile">
                         @error('phone') <p class="error">{{ $message }}</p> @enderror
                     </div>
@@ -221,27 +221,27 @@
 
                 <div class="mt-4">
                     @if (! $otpSent)
-                        <button type="button" wire:click="sendOtp" class="btn-outline">Send OTP</button>
+                        <button type="button" wire:click="sendOtp" class="btn-outline">{{ __("Send OTP") }}</button>
                     @else
-                        <label class="label" for="otp">Enter OTP</label>
+                        <label class="label" for="otp">{{ __("Enter OTP") }}</label>
                         <div class="flex max-w-sm gap-2">
                             <input id="otp" type="text" inputmode="numeric" maxlength="6" wire:model="otp" class="input tracking-[0.4em]">
-                            <button type="button" wire:click="sendOtp" class="btn-ghost btn-sm whitespace-nowrap">Resend</button>
+                            <button type="button" wire:click="sendOtp" class="btn-ghost btn-sm whitespace-nowrap">{{ __("Resend") }}</button>
                         </div>
                         @error('otp') <p class="error">{{ $message }}</p> @enderror
                     @endif
                 </div>
 
                 <div class="mt-4">
-                    <label class="label" for="notes">Anything else we should know?</label>
+                    <label class="label" for="notes">{{ __("Anything else we should know?") }}</label>
                     <textarea id="notes" wire:model="notes" rows="3" class="input" placeholder="Damage details, data backup request, buzzer instructions…"></textarea>
                 </div>
 
                 <div class="mt-5 flex items-center gap-3">
-                    <button type="button" wire:click="back" class="btn-ghost btn-sm">← Back</button>
+                    <button type="button" wire:click="back" class="btn-ghost btn-sm">{{ __("\u2190 Back") }}</button>
                     <button type="button" wire:click="book" class="btn-accent" wire:loading.attr="disabled">
-                        <span wire:loading.remove>Confirm booking</span>
-                        <span wire:loading>Booking…</span>
+                        <span wire:loading.remove>{{ __("Confirm booking") }}</span>
+                        <span wire:loading>{{ __("Booking\u2026") }}</span>
                     </button>
                 </div>
             @endif
@@ -251,25 +251,25 @@
                     <div class="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-emerald-100 text-emerald-700">
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" class="h-7 w-7" aria-hidden="true"><path d="m5 13 4 4L19 7"/></svg>
                     </div>
-                    <h2 class="mt-4 text-2xl font-bold">Booking confirmed</h2>
-                    <p class="mt-2 text-sm text-slate-600">Your repair request <strong class="text-slate-900">{{ $bookingCode }}</strong> is in. Our team will call you shortly to confirm the visit.</p>
+                    <h2 class="mt-4 text-2xl font-bold">{{ __("Booking confirmed") }}</h2>
+                    <p class="mt-2 text-sm text-slate-600">{{ __("Your repair request") }} <strong class="text-slate-900">{{ $bookingCode }}</strong> {{ __("is in. Our team will call you shortly to confirm the visit.") }}</p>
 
                     <div class="mx-auto mt-6 max-w-sm rounded-2xl bg-slate-50 p-5 text-left text-sm">
-                        <p class="flex justify-between"><span class="text-slate-500">Booking code</span><span class="font-semibold">{{ $bookingCode }}</span></p>
-                        <p class="mt-2 flex justify-between"><span class="text-slate-500">Slot</span><span class="font-semibold">{{ $slotDate }} · {{ $slots->firstWhere('id', $timeSlotId)?->label() }}</span></p>
-                        <p class="mt-2 flex justify-between"><span class="text-slate-500">Track</span><a href="{{ route('track.show', ['code' => $bookingCode]) }}" class="link">View timeline</a></p>
+                        <p class="flex justify-between"><span class="text-slate-500">{{ __("Booking code") }}</span><span class="font-semibold">{{ $bookingCode }}</span></p>
+                        <p class="mt-2 flex justify-between"><span class="text-slate-500">{{ __("Slot") }}</span><span class="font-semibold">{{ $slotDate }} · {{ $slots->firstWhere('id', $timeSlotId)?->label() }}</span></p>
+                        <p class="mt-2 flex justify-between"><span class="text-slate-500">{{ __("Track") }}</span><a href="{{ route('track.show', ['code' => $bookingCode]) }}" class="link">{{ __("View timeline") }}</a></p>
                     </div>
 
                     <div class="mt-6 flex flex-wrap justify-center gap-3">
-                        <a href="{{ route('track.show', ['code' => $bookingCode]) }}" class="btn-primary">Track my repair</a>
-                        <a href="{{ route('account.dashboard') }}" class="btn-outline">Go to my account</a>
+                        <a href="{{ route('track.show', ['code' => $bookingCode]) }}" class="btn-primary">{{ __("Track my repair") }}</a>
+                        <a href="{{ route('account.dashboard') }}" class="btn-outline">{{ __("Go to my account") }}</a>
                     </div>
                 </div>
             @endif
         </div>
 
         @if ($step < 9)
-            <p class="mt-4 text-center text-xs text-slate-500">No advance payment. Pay after the repair is approved and completed.</p>
+            <p class="mt-4 text-center text-xs text-slate-500">{{ __("No advance payment. Pay after the repair is approved and completed.") }}</p>
         @endif
     </div>
 </div>

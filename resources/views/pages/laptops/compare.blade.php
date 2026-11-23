@@ -1,19 +1,19 @@
 <x-layouts.site title="Compare laptops" description="Compare refurbished laptops side by side." noindex>
     <div class="container-page py-8">
-        <h1 class="text-2xl font-bold">Compare laptops</h1>
+        <h1 class="text-2xl font-bold">{{ __("Compare laptops") }}</h1>
         @if ($products->isEmpty())
             <div class="card-pad mt-4 text-sm text-slate-600">Add up to 3 laptops from any product page to compare them here.
-                <a href="{{ route('laptops.index') }}" class="ml-2 font-semibold text-brand-700 hover:underline">Browse laptops →</a>
+                <a href="{{ route('laptops.index') }}" class="ml-2 font-semibold text-brand-700 hover:underline">{{ __("Browse laptops \u2192") }}</a>
             </div>
         @else
             <div class="card mt-4 overflow-x-auto">
                 <table class="w-full min-w-[600px] text-sm">
                     <tbody class="divide-y divide-slate-100">
-                        <tr><th class="w-40 bg-slate-50 px-4 py-3 text-left text-xs uppercase text-slate-500">Laptop</th>
+                        <tr><th class="w-40 bg-slate-50 px-4 py-3 text-left text-xs uppercase text-slate-500">{{ __("Laptop") }}</th>
                             @foreach ($products as $product)
                                 <td class="px-4 py-3">
                                     <a href="{{ route('laptops.show', $product) }}" class="font-semibold text-brand-700 hover:underline">{{ $product->title }}</a>
-                                    <form method="POST" action="{{ route('compare.toggle', $product) }}" class="mt-1">@csrf<button class="text-[11px] text-slate-400 hover:text-rose-600">Remove</button></form>
+                                    <form method="POST" action="{{ route('compare.toggle', $product) }}" class="mt-1">@csrf<button class="text-[11px] text-slate-400 hover:text-rose-600">{{ __("Remove") }}</button></form>
                                 </td>
                             @endforeach
                         </tr>

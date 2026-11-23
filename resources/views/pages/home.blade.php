@@ -6,15 +6,15 @@
                     Bengaluru · Hyderabad · Chennai · Pune · Mumbai · Delhi NCR
                 </p>
                 <h1 class="mt-5 text-3xl font-extrabold leading-tight sm:text-4xl lg:text-5xl">
-                    Laptop repair, buyback and e-waste recycling — <span class="text-accent-400">at your doorstep.</span>
+                    Laptop repair, buyback and e-waste recycling — <span class="text-accent-400">{{ __("at your doorstep.") }}</span>
                 </h1>
                 <p class="mt-4 max-w-xl text-base text-white/80">
                     Upfront pricing, certified technicians, genuine parts and a written warranty. Sell your old laptop for instant payment, or recycle it responsibly with a data-destruction certificate.
                 </p>
                 <div class="mt-7 flex flex-wrap gap-3">
-                    <a href="{{ route('repair.index') }}" class="btn-accent">Book a repair</a>
-                    <a href="{{ route('sell.index') }}" class="btn bg-white text-brand-900 hover:bg-slate-100">Get buyback price</a>
-                    <a href="{{ route('ewaste.schedule') }}" class="btn border border-white/30 text-white hover:bg-white/10">Schedule scrap pickup</a>
+                    <a href="{{ route('repair.index') }}" class="btn-accent">{{ __("Book a repair") }}</a>
+                    <a href="{{ route('sell.index') }}" class="btn bg-white text-brand-900 hover:bg-slate-100">{{ __("Get buyback price") }}</a>
+                    <a href="{{ route('ewaste.schedule') }}" class="btn border border-white/30 text-white hover:bg-white/10">{{ __("Schedule scrap pickup") }}</a>
                 </div>
                 <dl class="mt-8 grid grid-cols-2 gap-4 sm:grid-cols-4">
                     @foreach ([['customers', 'Happy customers'], ['repairs', 'Devices repaired'], ['rating', 'Average rating'], ['cities', 'Cities served']] as [$key, $label])
@@ -27,7 +27,7 @@
             </div>
             <div class="relative">
                 <div class="rounded-3xl bg-white/10 p-6 backdrop-blur">
-                    <p class="text-sm font-semibold text-accent-300">Today's scrap rates</p>
+                    <p class="text-sm font-semibold text-accent-300">{{ __("Today's scrap rates") }}</p>
                     <ul class="mt-3 divide-y divide-white/10">
                         @foreach ($rates as $rate)
                             <li class="flex items-center justify-between py-2 text-sm">
@@ -36,7 +36,7 @@
                             </li>
                         @endforeach
                     </ul>
-                    <a href="{{ route('scrap.rates') }}" class="mt-4 inline-flex text-xs font-semibold text-accent-300 hover:underline">See full rate card →</a>
+                    <a href="{{ route('scrap.rates') }}" class="mt-4 inline-flex text-xs font-semibold text-accent-300 hover:underline">{{ __("See full rate card \u2192") }}</a>
                 </div>
             </div>
         </div>
@@ -65,10 +65,10 @@
         <div class="container-page">
             <div class="flex flex-wrap items-end justify-between gap-3">
                 <div>
-                    <h2 class="text-2xl font-bold">Repair what you own</h2>
-                    <p class="mt-1 text-sm text-slate-600">Pick your device — transparent pricing for every model.</p>
+                    <h2 class="text-2xl font-bold">{{ __("Repair what you own") }}</h2>
+                    <p class="mt-1 text-sm text-slate-600">{{ __("Pick your device \u2014 transparent pricing for every model.") }}</p>
                 </div>
-                <a href="{{ route('repair.index') }}" class="btn-outline btn-sm">All services</a>
+                <a href="{{ route('repair.index') }}" class="btn-outline btn-sm">{{ __("All services") }}</a>
             </div>
             <div class="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
                 @foreach ($categories as $category)
@@ -90,10 +90,10 @@
         <section class="container-page py-12">
             <div class="flex flex-wrap items-end justify-between gap-3">
                 <div>
-                    <h2 class="text-2xl font-bold">Refurbished laptops, ready to ship</h2>
-                    <p class="mt-1 text-sm text-slate-600">Tested on 40+ checkpoints. 6-month warranty. Free delivery.</p>
+                    <h2 class="text-2xl font-bold">{{ __("Refurbished laptops, ready to ship") }}</h2>
+                    <p class="mt-1 text-sm text-slate-600">{{ __("Tested on 40+ checkpoints. 6-month warranty. Free delivery.") }}</p>
                 </div>
-                <a href="{{ route('laptops.index') }}" class="btn-outline btn-sm">Shop all</a>
+                <a href="{{ route('laptops.index') }}" class="btn-outline btn-sm">{{ __("Shop all") }}</a>
             </div>
             <div class="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
                 @foreach ($featured as $product)
@@ -106,20 +106,20 @@
     <section class="bg-brand-900 py-12 text-white">
         <div class="container-page grid gap-8 lg:grid-cols-2 lg:items-center">
             <div>
-                <h2 class="text-2xl font-bold">Get paid to upgrade</h2>
+                <h2 class="text-2xl font-bold">{{ __("Get paid to upgrade") }}</h2>
                 <p class="mt-2 text-sm text-white/75">Answer a few questions and get an instant estimate for your laptop, MacBook, phone or tablet. Free pickup, on-the-spot payment, and the device is either refurbished or recycled responsibly.</p>
                 <ul class="mt-4 space-y-2 text-sm text-white/85">
-                    <li>✓ Instant online estimate, no haggling</li>
+                    <li>{{ __("\u2713 Instant online estimate, no haggling") }}</li>
                     <li>✓ Free doorstep pickup in {{ $stats['cities'] }} cities</li>
-                    <li>✓ UPI or bank transfer before the agent leaves</li>
+                    <li>{{ __("\u2713 UPI or bank transfer before the agent leaves") }}</li>
                 </ul>
                 <div class="mt-6 flex flex-wrap gap-3">
-                    <a href="{{ route('sell.quote') }}" class="btn-accent">Get my estimate</a>
-                    <a href="{{ route('ewaste.household') }}" class="btn border border-white/30 text-white hover:bg-white/10">Recycle instead</a>
+                    <a href="{{ route('sell.quote') }}" class="btn-accent">{{ __("Get my estimate") }}</a>
+                    <a href="{{ route('ewaste.household') }}" class="btn border border-white/30 text-white hover:bg-white/10">{{ __("Recycle instead") }}</a>
                 </div>
             </div>
             <div class="rounded-2xl bg-white/10 p-6">
-                <p class="text-sm font-semibold text-accent-300">Why DeviceCare</p>
+                <p class="text-sm font-semibold text-accent-300">{{ __("Why DeviceCare") }}</p>
                 <div class="mt-4 grid gap-4 sm:grid-cols-2">
                     @foreach ([
                         ['Certified technicians', 'Background-verified, trained on 40+ brands.'],
@@ -160,8 +160,8 @@
         <section class="bg-slate-50 py-12">
             <div class="container-page">
                 <div class="flex items-end justify-between">
-                    <h2 class="text-2xl font-bold">From the blog</h2>
-                    <a href="{{ route('blog.index') }}" class="text-sm font-semibold text-brand-700 hover:underline">All articles</a>
+                    <h2 class="text-2xl font-bold">{{ __("From the blog") }}</h2>
+                    <a href="{{ route('blog.index') }}" class="text-sm font-semibold text-brand-700 hover:underline">{{ __("All articles") }}</a>
                 </div>
                 <div class="mt-6 grid gap-4 sm:grid-cols-3">
                     @foreach ($posts as $post)
@@ -178,7 +178,7 @@
 
     @if ($faqs->isNotEmpty())
         <section class="container-page py-12">
-            <h2 class="text-2xl font-bold">Questions, answered</h2>
+            <h2 class="text-2xl font-bold">{{ __("Questions, answered") }}</h2>
             <div class="mt-5 space-y-2">
                 @foreach ($faqs as $faq)
                     <details class="card p-4">
@@ -187,17 +187,17 @@
                     </details>
                 @endforeach
             </div>
-            <a href="{{ route('faq') }}" class="mt-4 inline-flex text-sm font-semibold text-brand-700 hover:underline">All FAQs →</a>
+            <a href="{{ route('faq') }}" class="mt-4 inline-flex text-sm font-semibold text-brand-700 hover:underline">{{ __("All FAQs \u2192") }}</a>
         </section>
     @endif
 
     <section class="container-page pb-16">
         <div class="rounded-3xl bg-accent-50 px-6 py-10 text-center">
-            <h2 class="text-2xl font-bold">Need a hand deciding?</h2>
-            <p class="mx-auto mt-2 max-w-xl text-sm text-slate-700">Tell us the device and the problem. We'll suggest the most economical option — repair, buyback or recycle.</p>
+            <h2 class="text-2xl font-bold">{{ __("Need a hand deciding?") }}</h2>
+            <p class="mx-auto mt-2 max-w-xl text-sm text-slate-700">{{ __("Tell us the device and the problem. We'll suggest the most economical option \u2014 repair, buyback or recycle.") }}</p>
             <div class="mt-5 flex flex-wrap justify-center gap-3">
-                <a href="{{ route('contact') }}" class="btn-primary">Talk to us</a>
-                <a href="{{ route('track.form') }}" class="btn-outline">Track a booking</a>
+                <a href="{{ route('contact') }}" class="btn-primary">{{ __("Talk to us") }}</a>
+                <a href="{{ route('track.form') }}" class="btn-outline">{{ __("Track a booking") }}</a>
             </div>
         </div>
     </section>

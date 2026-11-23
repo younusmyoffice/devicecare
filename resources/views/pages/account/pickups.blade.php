@@ -2,7 +2,7 @@
     <div class="container-page grid gap-6 py-8 lg:grid-cols-[240px_1fr]">
         <x-site.account-nav />
         <div>
-            <h1 class="text-2xl font-bold">My scrap pickups</h1>
+            <h1 class="text-2xl font-bold">{{ __("My scrap pickups") }}</h1>
             <div class="mt-4 space-y-2">
                 @forelse ($pickups as $pickup)
                     <div class="card p-4 text-sm">
@@ -18,7 +18,7 @@
                         </div>
                     </div>
                 @empty
-                    <p class="card-pad text-sm text-slate-600">No pickups booked. <a href="{{ route('ewaste.schedule') }}" class="font-semibold text-brand-700">Schedule one →</a></p>
+                    <p class="card-pad text-sm text-slate-600">{{ __("No pickups booked.") }} <a href="{{ route('ewaste.schedule') }}" class="font-semibold text-brand-700">{{ __("Schedule one \u2192") }}</a></p>
                 @endforelse
             </div>
             <div class="mt-6">{{ $pickups->links() }}</div>

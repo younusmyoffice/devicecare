@@ -1,6 +1,6 @@
 <x-layouts.site :title="$product->title" :description="$product->seo_description ?? Str::limit($product->description, 155)">
     <div class="container-page py-8">
-        <nav class="text-xs text-slate-500"><a href="{{ route('laptops.index') }}" class="hover:underline">Laptops</a> / <a href="{{ route('laptops.brand', $product->brand) }}" class="hover:underline">{{ $product->brand?->name }}</a> / <span>{{ $product->title }}</span></nav>
+        <nav class="text-xs text-slate-500"><a href="{{ route('laptops.index') }}" class="hover:underline">{{ __("Laptops") }}</a> / <a href="{{ route('laptops.brand', $product->brand) }}" class="hover:underline">{{ $product->brand?->name }}</a> / <span>{{ $product->title }}</span></nav>
 
         <div class="mt-4 grid gap-8 lg:grid-cols-2">
             <div>
@@ -48,7 +48,7 @@
                         @endif
                     @endforeach
                     @if ($product->battery_health)
-                        <div><dt class="text-xs text-slate-500">Battery health</dt><dd class="font-medium">{{ $product->battery_health }}%</dd></div>
+                        <div><dt class="text-xs text-slate-500">{{ __("Battery health") }}</dt><dd class="font-medium">{{ $product->battery_health }}%</dd></div>
                     @endif
                 </dl>
 
@@ -56,32 +56,32 @@
                     @if ($product->inStock())
                         <form method="POST" action="{{ route('cart.add', $product) }}" class="flex items-center gap-2">
                             @csrf
-                            <button class="btn-accent">Add to cart</button>
+                            <button class="btn-accent">{{ __("Add to cart") }}</button>
                         </form>
-                        <a href="{{ route('cart.index') }}" class="btn-outline">View cart</a>
+                        <a href="{{ route('cart.index') }}" class="btn-outline">{{ __("View cart") }}</a>
                     @else
-                        <span class="rounded-lg bg-slate-100 px-4 py-2.5 text-sm font-semibold text-slate-500">Out of stock</span>
+                        <span class="rounded-lg bg-slate-100 px-4 py-2.5 text-sm font-semibold text-slate-500">{{ __("Out of stock") }}</span>
                     @endif
-                    <form method="POST" action="{{ route('wishlist.toggle', $product) }}">@csrf<button class="btn-ghost">Save</button></form>
-                    <form method="POST" action="{{ route('compare.toggle', $product) }}">@csrf<button class="btn-ghost">Compare</button></form>
+                    <form method="POST" action="{{ route('wishlist.toggle', $product) }}">@csrf<button class="btn-ghost">{{ __("Save") }}</button></form>
+                    <form method="POST" action="{{ route('compare.toggle', $product) }}">@csrf<button class="btn-ghost">{{ __("Compare") }}</button></form>
                 </div>
                 <p class="mt-2 text-xs text-slate-500">{{ $product->stock_qty }} unit(s) available · Ships from Bengaluru</p>
 
                 <div class="mt-6 grid gap-2 text-xs text-slate-600 sm:grid-cols-3">
-                    <p class="rounded-lg bg-slate-50 px-3 py-2">7-day replacement</p>
-                    <p class="rounded-lg bg-slate-50 px-3 py-2">GST invoice</p>
-                    <p class="rounded-lg bg-slate-50 px-3 py-2">Free delivery</p>
+                    <p class="rounded-lg bg-slate-50 px-3 py-2">{{ __("7-day replacement") }}</p>
+                    <p class="rounded-lg bg-slate-50 px-3 py-2">{{ __("GST invoice") }}</p>
+                    <p class="rounded-lg bg-slate-50 px-3 py-2">{{ __("Free delivery") }}</p>
                 </div>
             </div>
         </div>
 
         <div class="mt-10 grid gap-8 lg:grid-cols-3">
             <div class="lg:col-span-2">
-                <h2 class="text-lg font-bold">About this laptop</h2>
+                <h2 class="text-lg font-bold">{{ __("About this laptop") }}</h2>
                 <div class="prose prose-sm mt-3 max-w-none text-slate-700">{!! nl2br(e($product->description)) !!}</div>
 
                 @if (! empty($product->condition_report))
-                    <h2 class="mt-8 text-lg font-bold">Condition report</h2>
+                    <h2 class="mt-8 text-lg font-bold">{{ __("Condition report") }}</h2>
                     <dl class="mt-3 grid gap-2 sm:grid-cols-2">
                         @foreach ($product->condition_report as $key => $value)
                             <div class="flex justify-between rounded-lg border border-slate-200 px-3 py-2 text-sm">
@@ -93,18 +93,18 @@
                 @endif
             </div>
             <div class="card h-fit p-5">
-                <h2 class="text-sm font-semibold uppercase tracking-wide text-slate-500">What's in the box</h2>
+                <h2 class="text-sm font-semibold uppercase tracking-wide text-slate-500">{{ __("What's in the box") }}</h2>
                 <p class="mt-2 text-sm text-slate-700">{{ $product->accessories ?: 'Laptop and charger' }}</p>
-                <h2 class="mt-4 text-sm font-semibold uppercase tracking-wide text-slate-500">Warranty</h2>
+                <h2 class="mt-4 text-sm font-semibold uppercase tracking-wide text-slate-500">{{ __("Warranty") }}</h2>
                 <p class="mt-2 text-sm text-slate-700">{{ $product->warranty_months }} months on hardware, excluding physical and liquid damage.</p>
-                <h2 class="mt-4 text-sm font-semibold uppercase tracking-wide text-slate-500">Returns</h2>
-                <p class="mt-2 text-sm text-slate-700">7-day replacement for functional issues. Raise a request from your account.</p>
+                <h2 class="mt-4 text-sm font-semibold uppercase tracking-wide text-slate-500">{{ __("Returns") }}</h2>
+                <p class="mt-2 text-sm text-slate-700">{{ __("7-day replacement for functional issues. Raise a request from your account.") }}</p>
             </div>
         </div>
 
         @if ($similar->isNotEmpty())
             <section class="mt-12">
-                <h2 class="text-lg font-bold">Similar laptops</h2>
+                <h2 class="text-lg font-bold">{{ __("Similar laptops") }}</h2>
                 <div class="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
                     @foreach ($similar as $item)
                         <x-product-card :product="$item" />

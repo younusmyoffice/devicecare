@@ -2,7 +2,7 @@
     <div class="container-page grid gap-6 py-8 lg:grid-cols-[240px_1fr]">
         <x-site.account-nav />
         <div>
-            <h1 class="text-2xl font-bold">My orders</h1>
+            <h1 class="text-2xl font-bold">{{ __("My orders") }}</h1>
             <div class="mt-4 space-y-2">
                 @forelse ($orders as $order)
                     <a href="{{ route('account.orders.show', $order) }}" class="card flex flex-wrap items-center justify-between gap-2 p-4 text-sm hover:border-brand-400">
@@ -16,7 +16,7 @@
                         </div>
                     </a>
                 @empty
-                    <p class="card-pad text-sm text-slate-600">No orders yet. <a href="{{ route('laptops.index') }}" class="font-semibold text-brand-700">Shop laptops →</a></p>
+                    <p class="card-pad text-sm text-slate-600">{{ __("No orders yet.") }} <a href="{{ route('laptops.index') }}" class="font-semibold text-brand-700">{{ __("Shop laptops \u2192") }}</a></p>
                 @endforelse
             </div>
             <div class="mt-6">{{ $orders->links() }}</div>

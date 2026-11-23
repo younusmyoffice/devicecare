@@ -2,7 +2,7 @@
     <div class="container-page py-10">
         <div class="mx-auto max-w-3xl">
             <p class="text-xs font-semibold uppercase tracking-wide text-brand-700">Repair {{ $job->code }}</p>
-            <h1 class="mt-1 text-2xl font-bold">Your repair quote</h1>
+            <h1 class="mt-1 text-2xl font-bold">{{ __("Your repair quote") }}</h1>
 
             @if (session('status'))
                 <div class="mt-4 rounded-xl bg-emerald-50 px-4 py-3 text-sm text-emerald-700">{{ session('status') }}</div>
@@ -19,7 +19,7 @@
 
                 @if ($job->diagnosis)
                     <div class="mt-4 rounded-xl bg-slate-50 p-4 text-sm">
-                        <p class="font-semibold">Diagnosis</p>
+                        <p class="font-semibold">{{ __("Diagnosis") }}</p>
                         <p class="mt-1 text-slate-600">{{ $job->diagnosis }}</p>
                     </div>
                 @endif
@@ -42,10 +42,10 @@
                         </form>
                         <form method="POST" action="{{ route('repair.quote.reject', [$job->code, $job->approval_token]) }}">
                             @csrf
-                            <button class="btn-outline">Decline quote</button>
+                            <button class="btn-outline">{{ __("Decline quote") }}</button>
                         </form>
                     </div>
-                    <p class="mt-3 text-xs text-slate-500">Approving authorises the technician to proceed. Payment is collected after the repair is completed and tested.</p>
+                    <p class="mt-3 text-xs text-slate-500">{{ __("Approving authorises the technician to proceed. Payment is collected after the repair is completed and tested.") }}</p>
                 @else
                     <p class="mt-4 text-sm text-slate-600">This quote is {{ $job->status === \App\Enums\RepairStatus::Approved ? 'approved' : 'closed' }}. Track progress from your account.</p>
                 @endif
