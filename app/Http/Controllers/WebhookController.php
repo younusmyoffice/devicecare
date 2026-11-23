@@ -47,11 +47,24 @@ class WebhookController extends Controller
             }
         }
 
+        if ($event === 'payment.failed') {
+            $entity = $payload['payload']['payment']['entity'] ?? [];
+            $order = Order::where('razorpay_order_id', $entity['order_id'] ?? '')->first();
+
+            if ($order && $order->payment_status !== PaymentStatus::Paid) {
+                $order->payments()->latest('id')->first()?->update([
+                    'gateway_id' => $entity['id'] ?? null,
+                    'status' => PaymentStatus::Failed,
+                    'raw' => $entity,
+                ]);
+            }
+        }
+
         if ($event === 'refund.processed') {
             $entity = $payload['payload']['refund']['entity'] ?? [];
             $order = Order::where('razorpay_payment_id', $entity['payment_id'] ?? '')->first();
 
-            if ($order) {
+            if ($order && ! $order->payments()->where('gateway_id', $entity['id'] ?? '')->exists()) {
                 $order->update(['payment_status' => PaymentStatus::Refunded]);
                 $order->payments()->create([
                     'gateway' => 'razorpay',

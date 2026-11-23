@@ -101,9 +101,12 @@ class OtpService
         return (bool) preg_match('/^[6-9]\d{9}$/', $this->normalise($phone));
     }
 
+    /**
+     * The fixed 123456 code is only available on a developer machine and in
+     * the automated suite. Production and staging always send a random code.
+     */
     protected function isTestMode(): bool
     {
-        return in_array(app()->environment(), ['local', 'testing'], true)
-            || config('services.otp.driver') === 'log';
+        return app()->environment('local') || app()->runningUnitTests();
     }
 }

@@ -32,9 +32,9 @@ Cart with guest merge, coupons, wishlist, compare; checkout with Razorpay + COD,
 | Item | Status | Notes |
 | --- | --- | --- |
 | P4.1 Filament relationship selects | [x] | Every FK field uses a searchable, preloaded relationship select with a human-readable label (time slots, repair codes, serial numbers); missing relations added (`NotificationLog::user`, `WarrantyClaim::user`, `ProductUnit::order`, `User::referrer`) |
-| P4.2 Razorpay web checkout | [ ] | |
-| P4.3 Edge-case test coverage 150+ | [ ] | |
-| P4.4 Production safety | [ ] | |
+| P4.2 Razorpay web checkout | [x] | checkout.js on `/checkout/pay`, server order creation, signature verification, webhook with replay-safe paid/failed/refund handling; works with TEST keys, fake gateway in local |
+| P4.3 Edge-case test coverage 150+ | [x] | **319 tests / 633 assertions**: slot capacity, pincode, quote rejection, cancellation, COD limit, stock/unit reservation, webhook replay, coupon expiry, buyback floor, scrap rates, 219 panel authorization checks |
+| P4.4 Production safety | [x] | fixed OTP and fake gateways restricted to local/testing, production boot guard for payment/SMS/WhatsApp/shipping keys, no demo users seeded in production, `app:create-admin` command |
 | P4.5 Manual-QA crawl | [ ] | |
 | P4.6 Docs, gates, final commit | [ ] | |
 

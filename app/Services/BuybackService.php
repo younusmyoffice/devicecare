@@ -29,6 +29,8 @@ class BuybackService
         $estimate = $this->pricing->estimate($model, $answers);
 
         return DB::transaction(function () use ($data, $user, $model, $answers, $estimate) {
+            app(BookingCapacityService::class)->ensureAvailable($data['time_slot_id'] ?? null, $data['slot_date'] ?? null);
+
             $request = BuybackRequest::create([
                 'code' => CodeGenerator::next('SEL'),
                 'user_id' => $user?->id,

@@ -20,12 +20,19 @@ class ScrapService
 {
     public function currentRate(int $scrapItemId, ?int $cityId): int
     {
-        return (int) ScrapRate::query()
+        $query = ScrapRate::query()
             ->where('scrap_item_id', $scrapItemId)
-            ->when($cityId, fn ($q) => $q->where('city_id', $cityId))
             ->where('effective_from', '<=', now()->toDateString())
-            ->orderByDesc('effective_from')
+            ->orderByDesc('effective_from');
+
+        $rate = (clone $query)
+            ->when($cityId, fn ($q) => $q->where('city_id', $cityId))
             ->value('rate');
+
+        // Fall back to the national rate when a city has no published rate yet.
+        $rate ??= (clone $query)->whereNull('city_id')->value('rate');
+
+        return (int) $rate;
     }
 
     /**
@@ -54,6 +61,8 @@ class ScrapService
         $cityId = $data['city_id'] ?? null;
 
         return DB::transaction(function () use ($data, $items, $user, $cityId) {
+            app(BookingCapacityService::class)->ensureAvailable($data['time_slot_id'] ?? null, $data['slot_date'] ?? null);
+
             $pickup = ScrapPickup::create([
                 'code' => CodeGenerator::next('SCR'),
                 'user_id' => $user?->id,

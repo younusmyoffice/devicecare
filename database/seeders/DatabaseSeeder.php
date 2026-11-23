@@ -559,6 +559,11 @@ class DatabaseSeeder extends Seeder
         Role::findByName('technician', 'web')->syncPermissions(['repair.view', 'repair.quote', 'repair.update']);
         Role::findByName('pickup_agent', 'web')->syncPermissions(['buyback.view', 'buyback.inspect', 'buyback.pay', 'scrap.view', 'scrap.weigh', 'scrap.pay']);
 
+        // Never create demo accounts (or their sample records) on a production install.
+        if (app()->environment('production')) {
+            return;
+        }
+
         $cityId = DB::table('cities')->where('slug', 'bengaluru')->value('id');
         $bengaluru = DB::table('cities')->where('slug', 'bengaluru')->value('id');
 

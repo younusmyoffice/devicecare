@@ -28,6 +28,8 @@ class RepairService
     public function book(array $data, ?User $user = null): RepairJob
     {
         return DB::transaction(function () use ($data, $user) {
+            app(BookingCapacityService::class)->ensureAvailable($data['time_slot_id'] ?? null, $data['slot_date'] ?? null);
+
             $addressId = $data['address_id'] ?? null;
             $addressSnapshot = $data['address_snapshot'] ?? null;
 
