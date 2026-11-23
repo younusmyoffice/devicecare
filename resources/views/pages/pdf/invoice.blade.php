@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>{{ $invoice->number }}</title>
+<style>
+    body { font-family: DejaVu Sans, sans-serif; font-size: 11px; color: #0f172a; margin: 28px; }
+    h1 { font-size: 18px; margin: 0; color: #0F766E; }
+    table { width: 100%; border-collapse: collapse; margin-top: 14px; }
+    th, td { border-bottom: 1px solid #e2e8f0; padding: 7px 6px; text-align: left; }
+    th { background: #f8fafc; font-size: 10px; text-transform: uppercase; color: #475569; }
+    .right { text-align: right; }
+    .muted { color: #64748b; }
+    .totals td { border: none; padding: 3px 6px; }
+</style></head>
+<body>
+    <table style="margin-top:0"><tr>
+        <td style="border:none">
+            <h1>TAX INVOICE</h1>
+            <p class="muted" style="margin:4px 0 0">{{ config('brand.name') }}<br>{{ config('brand.address') }}<br>GSTIN: {{ config('brand.gstin') }}</p>
+        </td>
+        <td style="border:none" class="right">
+            <p style="margin:0"><strong>{{ $invoice->number }}</strong></p>
+            <p class="muted" style="margin:2px 0 0">Date: {{ $invoice->issued_at?->format('d M Y') }}</p>
+            <p class="muted" style="margin:2px 0 0">Place of supply: {{ $invoice->state }}</p>
+        </td>
+    </tr></table>
+
+    <table><tr>
+        <td style="border:none; width:50%">
+            <strong>Billed to</strong><br>
+            {{ $invoice->customer_name }}<br>
+            @if ($invoice->customer_gstin) GSTIN: {{ $invoice->customer_gstin }}<br>@endif
+            @isset($order)
+                {{ $order->shipping_address['line1'] ?? '' }}<br>
+                {{ $order->shipping_address['city'] ?? '' }} — {{ $order->shipping_address['pincode'] ?? '' }}
+            @endisset
+        </td>
+        <td style="border:none" class="right">
+            @isset($order)<p style="margin:0">Order: {{ $order->code }}</p>@endisset
+            @isset($job)<p style="margin:0">Repair: {{ $job->code }}</p>@endisset
+        </td>
+    </tr></table>
+
+    <table>
+        <thead><tr><th>Description</th><th class="right">Qty</th><th class="right">Amount</th></tr></thead>
+        <tbody>
+        @isset($order)
+            @foreach ($order->items as $item)
+                <tr><td>{{ $item->title }}</td><td class="right">{{ $item->qty }}</td><td class="right">{{ money($item->total) }}</td></tr>
+            @endforeach
+        @endisset
+        @isset($job)
+            @foreach ($job->services as $line)
+                <tr><td>{{ $line->name ?? $line->service?->name }}</td><td class="right">1</td><td class="right">{{ money($line->total ?? $line->price) }}</td></tr>
+            @endforeach
+            @foreach ($job->parts as $part)
+                <tr><td>{{ $part->name }}</td><td class="right">{{ $part->qty }}</td><td class="right">{{ money($part->total ?? $part->price) }}</td></tr>
+            @endforeach
+        @endisset
+        </tbody>
+    </table>
+
+    <table class="totals" style="width:45%; margin-left:auto">
+        <tr><td class="muted">Taxable value</td><td class="right">{{ money($invoice->taxable_amount) }}</td></tr>
+        @if ($intraState)
+            <tr><td class="muted">CGST @ 9%</td><td class="right">{{ money($invoice->cgst) }}</td></tr>
+            <tr><td class="muted">SGST @ 9%</td><td class="right">{{ money($invoice->sgst) }}</td></tr>
+        @else
+            <tr><td class="muted">IGST @ 18%</td><td class="right">{{ money($invoice->igst) }}</td></tr>
+        @endif
+        <tr><td><strong>Total</strong></td><td class="right"><strong>{{ money($invoice->total) }}</strong></td></tr>
+    </table>
+
+    <p class="muted" style="margin-top:24px">This is a computer-generated invoice. Prices are inclusive of GST. Goods once sold are subject to our warranty and returns policy.</p>
+</body></html>

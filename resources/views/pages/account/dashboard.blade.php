@@ -1,0 +1,42 @@
+<x-layouts.site title="My account" noindex>
+    <div class="container-page grid gap-6 py-8 lg:grid-cols-[240px_1fr]">
+        <x-site.account-nav />
+        <div>
+            <h1 class="text-2xl font-bold">Hello, {{ $user->name }}</h1>
+            <p class="mt-1 text-sm text-slate-600">Reward points: <strong>{{ $counts['points'] }}</strong></p>
+
+            <div class="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-4">
+                @foreach ([['Repairs', 'repairs', $counts['repairs']], ['Orders', 'orders', $counts['orders']], ['Buybacks', 'sell', $counts['buybacks']], ['Pickups', 'pickups', $counts['pickups']]] as [$label, $route, $count])
+                    <a href="{{ route('account.'.$route) }}" class="card p-4">
+                        <p class="text-xs uppercase tracking-wide text-slate-500">{{ $label }}</p>
+                        <p class="mt-1 text-2xl font-bold text-brand-800">{{ $count }}</p>
+                    </a>
+                @endforeach
+            </div>
+
+            <section class="mt-6">
+                <h2 class="text-sm font-semibold uppercase tracking-wide text-slate-500">Active repairs</h2>
+                @forelse ($activeRepairs as $job)
+                    <a href="{{ route('account.repairs.show', $job) }}" class="card mt-2 flex items-center justify-between p-4 text-sm hover:border-brand-400">
+                        <span>{{ $job->code }} · {{ $job->deviceModel?->name ?? 'Device' }}</span>
+                        <span class="text-xs font-semibold text-brand-700">{{ $job->status->label() }}</span>
+                    </a>
+                @empty
+                    <p class="card-pad mt-2 text-sm text-slate-600">No active repairs. <a href="{{ route('repair.book') }}" class="font-semibold text-brand-700">Book one →</a></p>
+                @endforelse
+            </section>
+
+            <section class="mt-6">
+                <h2 class="text-sm font-semibold uppercase tracking-wide text-slate-500">Recent orders</h2>
+                @forelse ($recentOrders as $order)
+                    <a href="{{ route('account.orders.show', $order) }}" class="card mt-2 flex items-center justify-between p-4 text-sm hover:border-brand-400">
+                        <span>{{ $order->code }} · {{ $order->items->count() }} item(s)</span>
+                        <span class="font-medium">{{ money($order->total) }}</span>
+                    </a>
+                @empty
+                    <p class="card-pad mt-2 text-sm text-slate-600">No orders yet. <a href="{{ route('laptops.index') }}" class="font-semibold text-brand-700">Shop laptops →</a></p>
+                @endforelse
+            </section>
+        </div>
+    </div>
+</x-layouts.site>

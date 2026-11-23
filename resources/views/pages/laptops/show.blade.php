@@ -1,0 +1,116 @@
+<x-layouts.site :title="$product->title" :description="$product->seo_description ?? Str::limit($product->description, 155)">
+    <div class="container-page py-8">
+        <nav class="text-xs text-slate-500"><a href="{{ route('laptops.index') }}" class="hover:underline">Laptops</a> / <a href="{{ route('laptops.brand', $product->brand) }}" class="hover:underline">{{ $product->brand?->name }}</a> / <span>{{ $product->title }}</span></nav>
+
+        <div class="mt-4 grid gap-8 lg:grid-cols-2">
+            <div>
+                <div class="overflow-hidden rounded-2xl border border-slate-200 bg-slate-100">
+                    @if ($product->primaryPhoto())
+                        <img src="{{ asset('storage/'.$product->primaryPhoto()) }}" alt="{{ $product->title }}" class="aspect-[4/3] w-full object-cover">
+                    @else
+                        <div class="flex aspect-[4/3] items-center justify-center text-sm font-semibold text-brand-800">{{ $product->brand?->name }} {{ $product->deviceModel?->name }}</div>
+                    @endif
+                </div>
+                @if (count($product->photos ?? []) > 1)
+                    <div class="mt-3 grid grid-cols-4 gap-2">
+                        @foreach (array_slice($product->photos, 1, 4) as $photo)
+                            <img src="{{ asset('storage/'.$photo) }}" alt="{{ $product->title }} photo" class="aspect-square w-full rounded-lg object-cover ring-1 ring-slate-200">
+                        @endforeach
+                    </div>
+                @endif
+            </div>
+
+            <div>
+                <div class="flex flex-wrap gap-2 text-[11px] font-semibold uppercase tracking-wide">
+                    <span class="rounded-full bg-brand-50 px-2.5 py-1 text-brand-800">{{ $product->condition_type?->label() }}</span>
+                    @if ($product->grade)
+                        <span class="rounded-full bg-accent-50 px-2.5 py-1 text-accent-700">Grade {{ $product->grade->value }}</span>
+                    @endif
+                    @if ($product->warranty_months)
+                        <span class="rounded-full bg-slate-100 px-2.5 py-1 text-slate-600">{{ $product->warranty_months }}-month warranty</span>
+                    @endif
+                </div>
+
+                <h1 class="mt-3 text-2xl font-bold sm:text-3xl">{{ $product->title }}</h1>
+                <div class="mt-2 flex items-baseline gap-3">
+                    <span class="text-3xl font-extrabold">{{ money($product->price) }}</span>
+                    @if ($product->mrp > $product->price)
+                        <span class="text-sm text-slate-400 line-through">{{ money($product->mrp) }}</span>
+                        <span class="text-sm font-semibold text-emerald-600">{{ $product->discountPercent() }}% off</span>
+                    @endif
+                </div>
+                <p class="mt-1 text-xs text-slate-500">Inclusive of GST · {{ $deliveryEstimate['estimate'] ?? 'Delivery in 2–4 days' }}</p>
+
+                <dl class="mt-5 grid grid-cols-2 gap-x-4 gap-y-2 text-sm">
+                    @foreach (['Processor' => $product->cpu, 'RAM' => $product->ram, 'Storage' => trim($product->storage.' '.$product->storage_type), 'Display' => trim($product->screen_size.' '.$product->resolution), 'Graphics' => $product->gpu, 'OS' => $product->os] as $label => $value)
+                        @if ($value)
+                            <div><dt class="text-xs text-slate-500">{{ $label }}</dt><dd class="font-medium">{{ $value }}</dd></div>
+                        @endif
+                    @endforeach
+                    @if ($product->battery_health)
+                        <div><dt class="text-xs text-slate-500">Battery health</dt><dd class="font-medium">{{ $product->battery_health }}%</dd></div>
+                    @endif
+                </dl>
+
+                <div class="mt-6 flex flex-wrap items-center gap-3">
+                    @if ($product->inStock())
+                        <form method="POST" action="{{ route('cart.add', $product) }}" class="flex items-center gap-2">
+                            @csrf
+                            <button class="btn-accent">Add to cart</button>
+                        </form>
+                        <a href="{{ route('cart.index') }}" class="btn-outline">View cart</a>
+                    @else
+                        <span class="rounded-lg bg-slate-100 px-4 py-2.5 text-sm font-semibold text-slate-500">Out of stock</span>
+                    @endif
+                    <form method="POST" action="{{ route('wishlist.toggle', $product) }}">@csrf<button class="btn-ghost">Save</button></form>
+                    <form method="POST" action="{{ route('compare.toggle', $product) }}">@csrf<button class="btn-ghost">Compare</button></form>
+                </div>
+                <p class="mt-2 text-xs text-slate-500">{{ $product->stock_qty }} unit(s) available · Ships from Bengaluru</p>
+
+                <div class="mt-6 grid gap-2 text-xs text-slate-600 sm:grid-cols-3">
+                    <p class="rounded-lg bg-slate-50 px-3 py-2">7-day replacement</p>
+                    <p class="rounded-lg bg-slate-50 px-3 py-2">GST invoice</p>
+                    <p class="rounded-lg bg-slate-50 px-3 py-2">Free delivery</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="mt-10 grid gap-8 lg:grid-cols-3">
+            <div class="lg:col-span-2">
+                <h2 class="text-lg font-bold">About this laptop</h2>
+                <div class="prose prose-sm mt-3 max-w-none text-slate-700">{!! nl2br(e($product->description)) !!}</div>
+
+                @if (! empty($product->condition_report))
+                    <h2 class="mt-8 text-lg font-bold">Condition report</h2>
+                    <dl class="mt-3 grid gap-2 sm:grid-cols-2">
+                        @foreach ($product->condition_report as $key => $value)
+                            <div class="flex justify-between rounded-lg border border-slate-200 px-3 py-2 text-sm">
+                                <dt class="text-slate-600">{{ Str::headline($key) }}</dt>
+                                <dd class="font-medium">{{ is_bool($value) ? ($value ? 'Yes' : 'No') : $value }}</dd>
+                            </div>
+                        @endforeach
+                    </dl>
+                @endif
+            </div>
+            <div class="card h-fit p-5">
+                <h2 class="text-sm font-semibold uppercase tracking-wide text-slate-500">What's in the box</h2>
+                <p class="mt-2 text-sm text-slate-700">{{ $product->accessories ?: 'Laptop and charger' }}</p>
+                <h2 class="mt-4 text-sm font-semibold uppercase tracking-wide text-slate-500">Warranty</h2>
+                <p class="mt-2 text-sm text-slate-700">{{ $product->warranty_months }} months on hardware, excluding physical and liquid damage.</p>
+                <h2 class="mt-4 text-sm font-semibold uppercase tracking-wide text-slate-500">Returns</h2>
+                <p class="mt-2 text-sm text-slate-700">7-day replacement for functional issues. Raise a request from your account.</p>
+            </div>
+        </div>
+
+        @if ($similar->isNotEmpty())
+            <section class="mt-12">
+                <h2 class="text-lg font-bold">Similar laptops</h2>
+                <div class="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+                    @foreach ($similar as $item)
+                        <x-product-card :product="$item" />
+                    @endforeach
+                </div>
+            </section>
+        @endif
+    </div>
+</x-layouts.site>

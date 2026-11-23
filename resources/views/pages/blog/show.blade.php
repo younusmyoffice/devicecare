@@ -1,0 +1,32 @@
+<x-layouts.site :title="$post->meta_title ?? $post->title" :description="$post->meta_description ?? $post->excerpt" :image="$post->image_path ? asset('storage/'.$post->image_path) : null">
+    <article class="container-page py-10">
+        <div class="mx-auto max-w-3xl">
+            <nav class="text-xs text-slate-500"><a href="{{ route('blog.index') }}" class="hover:underline">Blog</a> / {{ $post->category?->name ?? 'Article' }}</nav>
+            <h1 class="mt-2 text-3xl font-bold">{{ $post->title }}</h1>
+            <p class="mt-2 text-xs text-slate-500">{{ $post->author?->name ?? 'DeviceCare team' }} · {{ $post->published_at?->format('d M Y') }} · {{ $post->views }} views</p>
+            @if ($post->image_path)
+                <img src="{{ asset('storage/'.$post->image_path) }}" alt="{{ $post->title }}" class="mt-5 w-full rounded-2xl object-cover">
+            @endif
+            <div class="prose prose-slate mt-6 max-w-none text-slate-700">{!! $post->body !!}</div>
+
+            <div class="mt-8 rounded-2xl bg-brand-50 p-5">
+                <p class="text-sm font-semibold text-brand-900">Need a repair or a buyback quote?</p>
+                <div class="mt-3 flex flex-wrap gap-2">
+                    <a href="{{ route('repair.book') }}" class="btn-primary btn-sm">Book repair</a>
+                    <a href="{{ route('sell.quote') }}" class="btn-outline btn-sm">Get buyback price</a>
+                </div>
+            </div>
+        </div>
+
+        @if ($related->isNotEmpty())
+            <div class="mx-auto mt-10 max-w-3xl">
+                <h2 class="text-lg font-bold">Related reading</h2>
+                <div class="mt-3 grid gap-3 sm:grid-cols-3">
+                    @foreach ($related as $item)
+                        <a href="{{ route('blog.show', $item) }}" class="card p-4 text-sm font-medium hover:border-brand-400">{{ $item->title }}</a>
+                    @endforeach
+                </div>
+            </div>
+        @endif
+    </article>
+</x-layouts.site>

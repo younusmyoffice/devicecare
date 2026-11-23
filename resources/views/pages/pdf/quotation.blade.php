@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>Quotation {{ $job->code }}</title>
+<style>body{font-family:DejaVu Sans,sans-serif;font-size:11px;margin:30px;color:#0f172a} h1{font-size:17px;color:#0F766E;margin:0} table{width:100%;border-collapse:collapse;margin-top:12px} th,td{border-bottom:1px solid #e2e8f0;padding:6px;text-align:left} th{background:#f8fafc;font-size:10px;text-transform:uppercase;color:#475569} .muted{color:#64748b}</style></head>
+<body>
+    <h1>Repair quotation</h1>
+    <p class="muted">{{ config('brand.name') }} · {{ $job->code }} · {{ now()->format('d M Y') }}</p>
+    <p>Dear {{ $job->user?->name ?? 'Customer' }},</p>
+    <p>Based on our diagnosis of your {{ $job->device_details['device'] ?? ($job->brand?->name.' '.$job->deviceModel?->name) }}, the following repair is recommended:</p>
+    @if ($job->diagnosis)<p class="muted">{{ $job->diagnosis }}</p>@endif
+    <table>
+        <thead><tr><th>Item</th><th>Amount</th></tr></thead>
+        <tbody>
+        @foreach ($job->services as $line)
+            <tr><td>{{ $line->name ?? $line->service?->name }}</td><td>{{ money($line->total ?? $line->price) }}</td></tr>
+        @endforeach
+        @foreach ($job->parts as $part)
+            <tr><td>{{ $part->name }}</td><td>{{ money($part->total ?? $part->price) }}</td></tr>
+        @endforeach
+        <tr><td><strong>Total</strong></td><td><strong>{{ money($job->quote_amount) }}</strong></td></tr>
+        </tbody>
+    </table>
+    <p style="margin-top:14px">Approve online: {{ route('repair.quote.show', [$job->code, $job->approval_token]) }}</p>
+    <p class="muted">Quote valid for 7 days. No work begins until you approve. Warranty applies to the replaced part and workmanship.</p>
+</body></html>

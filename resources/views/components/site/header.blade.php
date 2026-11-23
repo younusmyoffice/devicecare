@@ -1,0 +1,62 @@
+@php
+    $navCategories = cache()->remember('nav.categories', 3600, fn () => \App\Models\DeviceCategory::active()->get());
+    $navBrands = cache()->remember('nav.brands', 3600, fn () => \App\Models\Brand::active()->take(8)->get());
+    $cartCount = \Illuminate\Support\Facades\Auth::check()
+        ? \App\Models\Cart::where('user_id', auth()->id())->withCount('items')->first()?->items_count ?? 0
+        : 0;
+@endphp
+<header class="sticky top-0 z-30 border-b border-slate-200 bg-white/95 backdrop-blur" x-data="{ mobile: false }">
+    <div class="container-page flex items-center justify-between gap-4 py-3">
+        <a href="{{ route('home') }}" class="flex shrink-0 items-center gap-2" aria-label="{{ config('brand.name') }} home">
+            <img src="{{ asset('images/logo.svg') }}" alt="{{ config('brand.name') }}" class="h-9 w-auto" width="180" height="36">
+        </a>
+
+        <nav class="hidden items-center gap-1 lg:flex" aria-label="Main">
+            <a href="{{ route('repair.index') }}" class="rounded-lg px-3 py-2 text-sm font-medium text-slate-700 hover:bg-brand-50 hover:text-brand-800">Repair</a>
+            <a href="{{ route('laptops.index') }}" class="rounded-lg px-3 py-2 text-sm font-medium text-slate-700 hover:bg-brand-50 hover:text-brand-800">Buy Laptops</a>
+            <a href="{{ route('sell.index') }}" class="rounded-lg px-3 py-2 text-sm font-medium text-slate-700 hover:bg-brand-50 hover:text-brand-800">Sell Device</a>
+            <a href="{{ route('scrap.rates') }}" class="rounded-lg px-3 py-2 text-sm font-medium text-slate-700 hover:bg-brand-50 hover:text-brand-800">Scrap Rates</a>
+            <a href="{{ route('business') }}" class="rounded-lg px-3 py-2 text-sm font-medium text-slate-700 hover:bg-brand-50 hover:text-brand-800">Business</a>
+            <a href="{{ route('blog.index') }}" class="rounded-lg px-3 py-2 text-sm font-medium text-slate-700 hover:bg-brand-50 hover:text-brand-800">Blog</a>
+        </nav>
+
+        <div class="flex items-center gap-2">
+            <a href="{{ route('track.form') }}" class="hidden rounded-lg px-3 py-2 text-sm font-medium text-slate-600 hover:text-brand-700 sm:block">Track</a>
+            <a href="{{ route('cart.index') }}" class="relative rounded-lg p-2 text-slate-700 hover:bg-slate-100" aria-label="Cart">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" class="h-6 w-6" aria-hidden="true"><path d="M3 4h2l2.4 11.2a2 2 0 0 0 2 1.6h7.8a2 2 0 0 0 2-1.6L21 8H6"/><circle cx="10" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/></svg>
+                @if ($cartCount)
+                    <span class="absolute -right-0.5 -top-0.5 flex h-5 min-w-5 items-center justify-center rounded-full bg-accent-500 px-1 text-[10px] font-bold text-slate-900">{{ $cartCount }}</span>
+                @endif
+            </a>
+            @auth
+                <a href="{{ route('account.dashboard') }}" class="btn-outline btn-sm hidden sm:inline-flex">My account</a>
+            @else
+                <a href="{{ route('login') }}" class="btn-primary btn-sm hidden sm:inline-flex">Login</a>
+            @endauth
+            <button type="button" class="rounded-lg p-2 text-slate-700 lg:hidden" @click="mobile = !mobile" aria-label="Toggle menu" :aria-expanded="mobile">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="h-6 w-6" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+            </button>
+        </div>
+    </div>
+
+    <div class="lg:hidden" x-show="mobile" x-cloak x-transition>
+        <div class="container-page grid gap-1 border-t border-slate-200 py-3">
+            <a href="{{ route('repair.index') }}" class="rounded-lg px-3 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50">Repair</a>
+            <a href="{{ route('laptops.index') }}" class="rounded-lg px-3 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50">Buy Laptops</a>
+            <a href="{{ route('sell.index') }}" class="rounded-lg px-3 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50">Sell Device</a>
+            <a href="{{ route('scrap.rates') }}" class="rounded-lg px-3 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50">Scrap Rates</a>
+            <a href="{{ route('ewaste.index') }}" class="rounded-lg px-3 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50">E-waste Pickup</a>
+            <a href="{{ route('business') }}" class="rounded-lg px-3 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50">Business / AMC</a>
+            <a href="{{ route('track.form') }}" class="rounded-lg px-3 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50">Track order</a>
+            <a href="{{ route('blog.index') }}" class="rounded-lg px-3 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50">Blog</a>
+            <div class="mt-2 grid grid-cols-2 gap-2">
+                <a href="{{ route('repair.book') }}" class="btn-primary">Book repair</a>
+                @auth
+                    <a href="{{ route('account.dashboard') }}" class="btn-outline">My account</a>
+                @else
+                    <a href="{{ route('login') }}" class="btn-outline">Login</a>
+                @endauth
+            </div>
+        </div>
+    </div>
+</header>
