@@ -11,6 +11,11 @@ use Illuminate\Support\Str;
  */
 class FakePaymentGateway implements PaymentGateway
 {
+    public function name(): string
+    {
+        return 'fake';
+    }
+
     public function createOrder(int $amountPaise, string $receipt, array $notes = []): array
     {
         return [
@@ -33,7 +38,17 @@ class FakePaymentGateway implements PaymentGateway
         return hash_hmac('sha256', ($payload['razorpay_order_id'] ?? '').'|'.($payload['razorpay_payment_id'] ?? ''), 'fake-secret');
     }
 
-    public function refund(string $gatewayPaymentId, int $amountPaise, array $notes = []): array
+    public function fetchPayment(string $gatewayOrderId, string $gatewayPaymentId): array
+    {
+        return ['id' => $gatewayPaymentId, 'status' => 'captured', 'amount' => 0, 'order_id' => $gatewayOrderId];
+    }
+
+    public function verifyWebhook(string $body, string $signature, ?string $timestamp = null): bool
+    {
+        return $signature !== '' && $signature === hash_hmac('sha256', $body, 'fake-secret');
+    }
+
+    public function refund(string $gatewayPaymentId, int $amountPaise, array $notes = [], ?string $gatewayOrderId = null): array
     {
         return ['id' => 'rfnd_fake_'.Str::lower(Str::random(12)), 'status' => 'processed', 'amount' => $amountPaise];
     }

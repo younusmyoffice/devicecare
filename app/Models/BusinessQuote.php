@@ -52,6 +52,12 @@ class BusinessQuote extends Model
         return $this->belongsTo(City::class);
     }
 
+    /** @return MorphMany<Payment, $this> */
+    public function payments(): MorphMany
+    {
+        return $this->morphMany(Payment::class, 'payable');
+    }
+
     /** @return MorphMany<Certificate, $this> */
     public function certificates(): MorphMany
     {

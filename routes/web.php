@@ -11,6 +11,8 @@ use App\Http\Controllers\HomeController;
 use App\Http\Controllers\LocationController;
 use App\Http\Controllers\PageController;
 use App\Http\Controllers\PartnerController;
+use App\Http\Controllers\PayablePaymentController;
+use App\Http\Controllers\PayoutReceiptController;
 use App\Http\Controllers\RepairController;
 use App\Http\Controllers\ScrapController;
 use App\Http\Controllers\SeoController;
@@ -153,6 +155,30 @@ Route::post('/webhooks/razorpay', [WebhookController::class, 'razorpay'])
     ->withoutMiddleware([VerifyCsrfToken::class])
     ->middleware('throttle:webhooks')
     ->name('webhooks.razorpay');
+
+Route::post('/webhooks/cashfree', [WebhookController::class, 'cashfree'])
+    ->withoutMiddleware([VerifyCsrfToken::class])
+    ->middleware('throttle:webhooks')
+    ->name('webhooks.cashfree');
+
+Route::get('/pay/{type}/{code}', [PayablePaymentController::class, 'pay'])
+    ->whereIn('type', ['repair', 'amc', 'business'])
+    ->middleware('auth')
+    ->name('payables.pay');
+
+Route::post('/pay/{type}/{code}', [PayablePaymentController::class, 'verify'])
+    ->whereIn('type', ['repair', 'amc', 'business'])
+    ->middleware('auth')
+    ->name('payables.verify');
+
+Route::get('/payouts/{payout}/receipt', PayoutReceiptController::class)
+    ->middleware('auth')
+    ->name('payouts.receipt');
+
+Route::post('/webhooks/payouts', [WebhookController::class, 'payouts'])
+    ->withoutMiddleware([VerifyCsrfToken::class])
+    ->middleware('throttle:webhooks')
+    ->name('webhooks.payouts');
 
 /* -------------------------------- Pages -------------------------------- */
 Route::get('/{slug}', [PageController::class, 'show'])

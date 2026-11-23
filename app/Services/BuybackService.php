@@ -6,8 +6,8 @@ use App\Enums\BuybackStatus;
 use App\Enums\PayoutMethod;
 use App\Models\BuybackRequest;
 use App\Models\DeviceModel;
-use App\Models\Payout;
 use App\Models\User;
+use App\Services\Payouts\PayoutService;
 use App\Support\CodeGenerator;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\ValidationException;
@@ -122,24 +122,23 @@ class BuybackService
         return $this->transition($request, BuybackStatus::Rejected, $request->user, $reason ?? 'Offer declined by seller');
     }
 
-    public function pay(BuybackRequest $request, PayoutMethod $method, ?string $reference, ?User $agent = null): BuybackRequest
+    /**
+     * @param  array{name?: string, vpa?: string, account?: string, ifsc?: string, phone?: string, email?: string}  $beneficiary
+     */
+    public function pay(BuybackRequest $request, PayoutMethod $method, ?string $reference, ?User $agent = null, array $beneficiary = []): BuybackRequest
     {
-        return DB::transaction(function () use ($request, $method, $reference, $agent) {
+        return DB::transaction(function () use ($request, $method, $reference, $agent, $beneficiary) {
             if ($request->status !== BuybackStatus::Accepted) {
                 throw ValidationException::withMessages(['status' => 'Only accepted offers can be paid.']);
             }
 
             $amount = $request->agreedPrice();
 
-            Payout::create([
-                'payable_type' => BuybackRequest::class,
-                'payable_id' => $request->id,
-                'amount' => $amount,
-                'method' => $method,
-                'reference' => $reference,
-                'paid_by' => $agent?->id,
-                'paid_at' => now(),
-            ]);
+            app(PayoutService::class)->send($request, $amount, $method, $beneficiary ?: [
+                'name' => $request->seller_name,
+                'phone' => $request->seller_phone,
+                'email' => $request->seller_email,
+            ], $agent, 'Buyback '.$request->code, $reference, false);
 
             $request->update([
                 'payout_method' => $method,

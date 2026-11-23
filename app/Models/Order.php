@@ -35,7 +35,7 @@ use Illuminate\Support\Carbon;
 class Order extends Model
 {
     protected $fillable = [
-        'code', 'user_id', 'status', 'payment_status', 'payment_method', 'subtotal', 'discount',
+        'code', 'user_id', 'status', 'payment_status', 'payment_method', 'payment_gateway', 'gateway_order_id', 'subtotal', 'discount',
         'shipping', 'tax', 'total', 'coupon_code', 'shipping_address', 'billing_address',
         'customer_name', 'customer_phone', 'customer_email', 'gstin', 'delivery_type', 'courier',
         'tracking_no', 'razorpay_order_id', 'razorpay_payment_id', 'paid_at', 'shipped_at',

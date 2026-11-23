@@ -2,7 +2,6 @@
 
 namespace App\Services;
 
-use App\Contracts\PaymentGateway;
 use App\Enums\OrderStatus;
 use App\Enums\PaymentMethod;
 use App\Enums\PaymentStatus;
@@ -12,13 +11,14 @@ use App\Models\Coupon;
 use App\Models\Order;
 use App\Models\ProductUnit;
 use App\Models\User;
+use App\Services\Payments\PaymentManager;
 use App\Support\CodeGenerator;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\ValidationException;
 
 class OrderService
 {
-    public function __construct(protected CartService $carts, protected PaymentGateway $gateway) {}
+    public function __construct(protected CartService $carts, protected PaymentManager $gateways) {}
 
     /**
      * @param  array<string, mixed>  $data
@@ -48,13 +48,22 @@ class OrderService
             ]);
         }
 
-        return DB::transaction(function () use ($user, $cart, $data, $totals, $method) {
+        $gatewayName = $method->isOnline()
+            ? ($data['gateway'] ?? $this->gateways->default())
+            : null;
+
+        if ($gatewayName && ! $this->gateways->enabled($gatewayName) && ! $this->gateways->isFakeMode()) {
+            throw ValidationException::withMessages(['payment_method' => 'That payment method is not available right now.']);
+        }
+
+        return DB::transaction(function () use ($user, $cart, $data, $totals, $method, $gatewayName) {
             $order = Order::create([
                 'code' => CodeGenerator::next('ORD'),
                 'user_id' => $user->id,
                 'status' => OrderStatus::Placed,
                 'payment_status' => PaymentStatus::Pending,
                 'payment_method' => $method,
+                'payment_gateway' => $gatewayName,
                 'subtotal' => $totals['subtotal'],
                 'discount' => $totals['discount'] + $totals['points_discount'],
                 'shipping' => $totals['shipping'],
@@ -113,7 +122,7 @@ class OrderService
             $cart->update(['coupon_code' => null]);
 
             $order->payments()->create([
-                'gateway' => $method === PaymentMethod::Razorpay ? 'razorpay' : $method->value,
+                'gateway' => $gatewayName ?? $method->value,
                 'amount' => $order->total,
                 'method' => $method->value,
                 'status' => PaymentStatus::Pending,
@@ -128,13 +137,35 @@ class OrderService
     /**
      * @return array{id: string, amount: int, currency: string, key?: string}
      */
-    public function createOnlinePayment(Order $order): array
+    public function createOnlinePayment(Order $order, ?string $gateway = null): array
     {
-        $gatewayOrder = $this->gateway->createOrder($order->total, $order->code, ['order' => $order->code]);
+        $gateway = $gateway ?: ($order->payment_gateway ?: $this->gateways->default());
+        $driver = $this->gateways->gateway($gateway);
 
-        $order->update(['razorpay_order_id' => $gatewayOrder['id']]);
+        $gatewayOrder = $driver->createOrder($order->total, $order->code, [
+            'order' => $order->code,
+            'order_id' => $order->id,
+            'user_id' => (string) $order->user_id,
+            'name' => $order->customer_name,
+            'phone' => $order->customer_phone,
+            'email' => $order->customer_email,
+            'return_url' => route('checkout.pay', $order->code),
+            'notify_url' => url('/webhooks/'.$gateway),
+        ]);
 
-        return $gatewayOrder;
+        $order->update([
+            'payment_gateway' => $gateway,
+            'gateway_order_id' => $gatewayOrder['id'],
+            'razorpay_order_id' => $gateway === 'razorpay' ? $gatewayOrder['id'] : $order->razorpay_order_id,
+        ]);
+
+        $order->payments()->latest('id')->first()?->update([
+            'gateway' => $gateway,
+            'gateway_order_id' => $gatewayOrder['id'],
+            'raw' => $gatewayOrder,
+        ]);
+
+        return $gatewayOrder + ['gateway' => $gateway];
     }
 
     /**
@@ -149,7 +180,7 @@ class OrderService
         return DB::transaction(function () use ($order, $gatewayPaymentId, $raw) {
             $order->update([
                 'payment_status' => PaymentStatus::Paid,
-                'razorpay_payment_id' => $gatewayPaymentId,
+                'razorpay_payment_id' => $order->payment_gateway === 'cashfree' ? $order->razorpay_payment_id : $gatewayPaymentId,
                 'paid_at' => now(),
             ]);
 
@@ -212,14 +243,24 @@ class OrderService
     {
         $amount = $amountPaise ?? $order->total;
 
-        if (! $order->razorpay_payment_id) {
+        $paid = $order->payments()->where('status', PaymentStatus::Paid)->latest('id')->first();
+        $paymentId = $paid?->gateway_id ?: $order->razorpay_payment_id;
+
+        if (! $paymentId) {
             throw ValidationException::withMessages(['refund' => 'This order has no captured online payment to refund.']);
         }
 
-        $refund = $this->gateway->refund($order->razorpay_payment_id, $amount, ['order' => $order->code]);
+        $gatewayName = $paid?->gateway ?: ($order->payment_gateway ?: 'razorpay');
+        $refund = $this->gateways->gateway($gatewayName)->refund(
+            $paymentId,
+            $amount,
+            ['order' => $order->code],
+            $order->gateway_order_id ?: $order->razorpay_order_id
+        );
 
         $order->payments()->create([
-            'gateway' => 'razorpay',
+            'gateway' => $gatewayName,
+            'gateway_order_id' => $order->gateway_order_id,
             'gateway_id' => $refund['id'],
             'amount' => $amount,
             'method' => 'refund',

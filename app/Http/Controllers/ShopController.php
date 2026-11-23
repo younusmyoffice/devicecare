@@ -2,7 +2,6 @@
 
 namespace App\Http\Controllers;
 
-use App\Contracts\PaymentGateway;
 use App\Enums\PaymentStatus;
 use App\Models\Brand;
 use App\Models\Order;
@@ -10,6 +9,8 @@ use App\Models\Product;
 use App\Models\Review;
 use App\Services\CartService;
 use App\Services\OrderService;
+use App\Services\Payments\CashfreePaymentGateway;
+use App\Services\Payments\PaymentManager;
 use App\Services\ServiceabilityService;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -80,7 +81,7 @@ class ShopController extends Controller
         return redirect()->route('cart.index')->with('status', 'Added '.$product->title.' to your cart.');
     }
 
-    public function pay(Order $order): View|RedirectResponse
+    public function pay(Order $order, PaymentManager $gateways): View|RedirectResponse
     {
         abort_unless($order->user_id === auth()->id(), 403);
 
@@ -88,25 +89,50 @@ class ShopController extends Controller
             return redirect()->route('orders.thank-you', $order->code);
         }
 
-        if (! $order->razorpay_order_id) {
+        if (! $order->gateway_order_id) {
             app(OrderService::class)->createOnlinePayment($order);
             $order->refresh();
         }
 
+        $gatewayName = $order->payment_gateway ?: $gateways->default();
+
         return view('pages.orders.pay', [
             'order' => $order,
+            'gateway' => $gatewayName,
             'gatewayOrder' => [
-                'id' => $order->razorpay_order_id,
+                'id' => $order->gateway_order_id,
                 'amount' => $order->total,
                 'currency' => 'INR',
-                'key' => config('services.razorpay.key', 'rzp_test_fake'),
+                'key' => $gatewayName === 'cashfree' ? config('payments.cashfree.client_id') : config('services.razorpay.key', 'rzp_test_fake'),
+                'payment_session_id' => $gatewayName === 'cashfree'
+                    ? ($order->payments()->latest('id')->first()?->raw['payment_session_id'] ?? null)
+                    : null,
             ],
         ]);
     }
 
-    public function verifyPayment(Request $request, Order $order, PaymentGateway $gateway, OrderService $orders): RedirectResponse
+    public function verifyPayment(Request $request, Order $order, PaymentManager $gateways, OrderService $orders): RedirectResponse
     {
         abort_unless($order->user_id === auth()->id(), 403);
+
+        $gateway = $gateways->gateway($order->payment_gateway ?: $gateways->default());
+
+        if ($order->payment_gateway === 'cashfree') {
+            $data = $request->validate(['cf_payment_id' => ['nullable', 'string']]);
+            $payment = ! empty($data['cf_payment_id'])
+                ? $gateway->fetchPayment((string) $order->gateway_order_id, $data['cf_payment_id'])
+                : ($gateway instanceof CashfreePaymentGateway
+                    ? $gateway->latestPayment((string) $order->gateway_order_id)
+                    : ['id' => '', 'status' => 'pending', 'amount' => 0]);
+
+            if ($payment['status'] !== 'captured' || $payment['id'] === '') {
+                return back()->with('error', 'Payment is not complete yet. If money was debited, it will be reconciled automatically.');
+            }
+
+            $orders->markPaid($order, $payment['id'], $payment + ['verified' => true]);
+
+            return redirect()->route('orders.thank-you', $order->code)->with('status', 'Payment received. Thank you!');
+        }
 
         $data = $request->validate([
             'razorpay_order_id' => ['required', 'string'],
@@ -118,7 +144,13 @@ class ShopController extends Controller
             return back()->with('error', 'Payment could not be verified. If money was debited, it will be refunded automatically.');
         }
 
-        $orders->markPaid($order, $data['razorpay_payment_id'], $data);
+        $verified = $gateway->fetchPayment((string) ($order->gateway_order_id ?: $order->razorpay_order_id), $data['razorpay_payment_id']);
+
+        if (! in_array($verified['status'], ['captured', 'authorized'], true)) {
+            return back()->with('error', 'The payment is not captured yet. Please contact support if money was debited.');
+        }
+
+        $orders->markPaid($order, $data['razorpay_payment_id'], $data + $verified);
 
         return redirect()->route('orders.thank-you', $order->code)->with('status', 'Payment received. Thank you!');
     }

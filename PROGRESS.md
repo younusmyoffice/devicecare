@@ -38,6 +38,15 @@ Cart with guest merge, coupons, wishlist, compare; checkout with Razorpay + COD,
 | P4.5 Manual-QA crawl | [x] | Browser QA at desktop and 390px mobile. Fixed: missing Filament assets (unstyled panels), blocked Google Fonts CSP, invalid `m-recycle` icon, literal `\u2192` escapes, config-only brand phone, raw FK columns in tables. Panels verified with searchable selects and dashboard widgets |
 | P4.6 Docs, gates, final commit | [x] | README (Razorpay testing, production checklist, server/intl note), BLOCKERS B1/B3/B7/B10 updated, all gates green |
 
+## Phase 5 — Cashfree payments and payouts
+| Item | Status | Notes |
+| --- | --- | --- |
+| P5.1 Cashfree PG driver | [x] | Server-side order creation (PG API 2023-08-01), JS SDK v3 checkout, authoritative status fetch before paid, HMAC-SHA256(timestamp+body) webhook verification, replay-safe paid/failed/refund handling, sandbox/production base URLs |
+| P5.2 Gateway selection | [x] | Admin Settings page toggles Razorpay/Cashfree; checkout lets the customer choose; repair quotes, AMC contracts and business quotes pay through `/pay/{type}/{code}`; payments store the gateway and refunds use the capturing gateway |
+| P5.3 Payout gateways | [x] | `PayoutGateway` with Cashfree Payouts, RazorpayX, Manual and Fake drivers; beneficiary validation, idempotent send, retry, status webhook + scheduled polling, audit log, PDF receipt, duplicate guard |
+| P5.4 Tests | [x] | 15 new tests: order create, verify success/pending, webhook valid/invalid/replay, refund, gateway switching, payout manual/fake/retry/webhook/receipt permissions |
+| P5.5 Docs | [x] | README sandbox keys, test cards/UPI, webhook URLs, payout setup; `.env.example` entries |
+
 ## Final verification
 | Check | Result |
 | --- | --- |

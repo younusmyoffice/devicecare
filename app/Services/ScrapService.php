@@ -11,6 +11,7 @@ use App\Models\ScrapPickup;
 use App\Models\ScrapPickupItem;
 use App\Models\ScrapRate;
 use App\Models\User;
+use App\Services\Payouts\PayoutService;
 use App\Support\CodeGenerator;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\DB;
@@ -179,22 +180,20 @@ class ScrapService
         });
     }
 
-    public function pay(ScrapPickup $pickup, PayoutMethod $method, ?string $reference, ?User $agent = null): ScrapPickup
+    /**
+     * @param  array{name?: string, vpa?: string, account?: string, ifsc?: string, phone?: string, email?: string}  $beneficiary
+     */
+    public function pay(ScrapPickup $pickup, PayoutMethod $method, ?string $reference, ?User $agent = null, array $beneficiary = []): ScrapPickup
     {
-        return DB::transaction(function () use ($pickup, $method, $reference, $agent) {
+        return DB::transaction(function () use ($pickup, $method, $reference, $agent, $beneficiary) {
             if (! in_array($pickup->status, [ScrapStatus::Collected, ScrapStatus::AgentAssigned], true)) {
                 throw ValidationException::withMessages(['status' => 'Pickup must be collected before payout.']);
             }
 
-            Payout::create([
-                'payable_type' => ScrapPickup::class,
-                'payable_id' => $pickup->id,
-                'amount' => $pickup->final_amount,
-                'method' => $method,
-                'reference' => $reference,
-                'paid_by' => $agent?->id,
-                'paid_at' => now(),
-            ]);
+            app(PayoutService::class)->send($pickup, $pickup->final_amount, $method, $beneficiary ?: [
+                'name' => $pickup->customer_name,
+                'phone' => $pickup->customer_phone,
+            ], $agent, 'Scrap '.$pickup->code, $reference, false);
 
             $pickup->update([
                 'payout_method' => $method,

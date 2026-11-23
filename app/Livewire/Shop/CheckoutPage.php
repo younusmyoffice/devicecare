@@ -2,10 +2,9 @@
 
 namespace App\Livewire\Shop;
 
-use App\Contracts\PaymentGateway;
 use App\Services\CartService;
 use App\Services\OrderService;
-use App\Services\Payments\FakePaymentGateway;
+use App\Services\Payments\PaymentManager;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Str;
 use Livewire\Attributes\Layout;
@@ -36,8 +35,10 @@ class CheckoutPage extends Component
 
     public string $notes = '';
 
-    public function mount(CartService $carts): void
+    public function mount(CartService $carts, PaymentManager $gateways): void
     {
+        $this->paymentMethod = $gateways->default();
+
         if ($carts->cart()->items()->count() === 0) {
             $this->redirect(route('cart.index'), navigate: false);
 
@@ -56,14 +57,20 @@ class CheckoutPage extends Component
         }
     }
 
-    public function placeOrder(CartService $carts, OrderService $orders): void
+    public function placeOrder(CartService $carts, OrderService $orders, PaymentManager $gateways): void
     {
         $user = Auth::user();
 
         $this->validate([
             'deliveryType' => ['required', 'in:shipping,store_pickup'],
-            'paymentMethod' => ['required', 'in:razorpay,cod'],
+            'paymentMethod' => ['required', 'in:razorpay,cashfree,cod'],
         ]);
+
+        if ($this->paymentMethod !== 'cod' && ! $gateways->enabled($this->paymentMethod) && ! $gateways->isFakeMode()) {
+            $this->addError('paymentMethod', 'That payment method is not available right now.');
+
+            return;
+        }
 
         if ($this->useNewAddress || ! $this->addressId) {
             $this->validate([
@@ -113,6 +120,7 @@ class CheckoutPage extends Component
             'customer_email' => $user->email,
             'delivery_type' => $this->deliveryType,
             'payment_method' => $this->paymentMethod,
+            'gateway' => $this->paymentMethod === 'cod' ? null : $this->paymentMethod,
             'notes' => $this->notes,
         ]);
 
@@ -122,9 +130,9 @@ class CheckoutPage extends Component
             return;
         }
 
-        $gatewayOrder = $orders->createOnlinePayment($order);
+        $gatewayOrder = $orders->createOnlinePayment($order, $this->paymentMethod);
 
-        if (app(PaymentGateway::class) instanceof FakePaymentGateway) {
+        if ($gateways->isFakeMode()) {
             $orders->markPaid($order, 'fake_'.strtolower(Str::random(12)), ['fake' => true]);
 
             $this->redirect(route('orders.thank-you', $order->code));
@@ -136,12 +144,13 @@ class CheckoutPage extends Component
         $this->redirect(route('checkout.pay', $order->code));
     }
 
-    public function render(CartService $carts)
+    public function render(CartService $carts, PaymentManager $gateways)
     {
         return view('livewire.shop.checkout-page', [
             'addresses' => Auth::user()->addresses()->with('city')->get(),
             'totals' => $carts->totals(),
             'codMax' => (int) config('brand.cod_max_amount'),
+            'gatewayOptions' => $gateways->options(),
         ]);
     }
 }

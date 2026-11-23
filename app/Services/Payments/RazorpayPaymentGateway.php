@@ -25,6 +25,16 @@ class RazorpayPaymentGateway implements PaymentGateway
         $this->webhookSecret = (string) config('services.razorpay.webhook_secret');
     }
 
+    public function name(): string
+    {
+        return 'razorpay';
+    }
+
+    public function isFake(): bool
+    {
+        return false;
+    }
+
     public function createOrder(int $amountPaise, string $receipt, array $notes = []): array
     {
         $order = $this->api->order->create([
@@ -53,7 +63,19 @@ class RazorpayPaymentGateway implements PaymentGateway
         return hash_equals($expected, $signature);
     }
 
-    public function verifyWebhook(string $body, string $signature): bool
+    public function fetchPayment(string $gatewayOrderId, string $gatewayPaymentId): array
+    {
+        $payment = $this->api->payment->fetch($gatewayPaymentId);
+
+        return [
+            'id' => (string) $payment['id'],
+            'status' => (string) $payment['status'],
+            'amount' => (int) $payment['amount'],
+            'order_id' => (string) ($payment['order_id'] ?? $gatewayOrderId),
+        ];
+    }
+
+    public function verifyWebhook(string $body, string $signature, ?string $timestamp = null): bool
     {
         if (! $this->webhookSecret) {
             return false;
@@ -62,7 +84,7 @@ class RazorpayPaymentGateway implements PaymentGateway
         return hash_equals(hash_hmac('sha256', $body, $this->webhookSecret), $signature);
     }
 
-    public function refund(string $gatewayPaymentId, int $amountPaise, array $notes = []): array
+    public function refund(string $gatewayPaymentId, int $amountPaise, array $notes = [], ?string $gatewayOrderId = null): array
     {
         $refund = $this->api->refund->create([
             'payment_id' => $gatewayPaymentId,

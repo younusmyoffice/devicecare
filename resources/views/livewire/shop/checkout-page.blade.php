@@ -71,13 +71,15 @@
             <section class="card-pad">
                 <h2 class="text-base font-semibold">{{ __("Payment") }}</h2>
                 <div class="mt-3 space-y-2">
-                    <label class="flex cursor-pointer items-start gap-3 rounded-xl border px-4 py-3 text-sm {{ $paymentMethod === 'razorpay' ? 'border-brand-600 bg-brand-50' : 'border-slate-200' }}">
-                        <input type="radio" wire:model.live="paymentMethod" value="razorpay" class="mt-1 border-slate-300 text-brand-700">
-                        <span>
-                            <span class="block font-semibold">{{ __("Pay online — UPI, cards, netbanking") }}</span>
-                            <span class="block text-xs text-slate-500">{{ __("Secured by Razorpay. EMI options available on checkout.") }}</span>
-                        </span>
-                    </label>
+                    @foreach ($gatewayOptions as $option)
+                        <label class="flex cursor-pointer items-start gap-3 rounded-xl border px-4 py-3 text-sm {{ $paymentMethod === $option['name'] ? 'border-brand-600 bg-brand-50' : 'border-slate-200' }}">
+                            <input type="radio" wire:model.live="paymentMethod" value="{{ $option['name'] }}" class="mt-1 border-slate-300 text-brand-700">
+                            <span>
+                                <span class="block font-semibold">{{ __("Pay online — UPI, cards, netbanking") }} · {{ $option['label'] }}</span>
+                                <span class="block text-xs text-slate-500">{{ __('Secured by :gateway. EMI options available on checkout.', ['gateway' => $option['label']]) }}</span>
+                            </span>
+                        </label>
+                    @endforeach
                     <label class="flex cursor-pointer items-start gap-3 rounded-xl border px-4 py-3 text-sm {{ $paymentMethod === 'cod' ? 'border-brand-600 bg-brand-50' : 'border-slate-200' }} {{ $totals['total'] > $codMax ? 'opacity-60' : '' }}">
                         <input type="radio" wire:model.live="paymentMethod" value="cod" class="mt-1 border-slate-300 text-brand-700" @disabled($totals['total'] > $codMax)>
                         <span>

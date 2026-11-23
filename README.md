@@ -131,6 +131,40 @@ When `APP_ENV=production` the app fails fast on boot if any of those drivers or 
 ./bin/php artisan app:create-admin
 ```
 
+## Cashfree payments and payouts
+
+Both Razorpay and Cashfree are implemented behind `App\Contracts\PaymentGateway`. Enable either or both in **Admin → Settings → Payments & payouts**; customers then choose the gateway at checkout. COD is unchanged. The same flow powers shop orders, repair quote payments (`/pay/repair/{code}`), AMC contracts (`/pay/amc/{code}`) and business quotations (`/pay/business/{code}`).
+
+```dotenv
+CASHFREE_CLIENT_ID=TEST_xxxxxxxx
+CASHFREE_CLIENT_SECRET=xxxxxxxx
+CASHFREE_WEBHOOK_SECRET=xxxxxxxx
+CASHFREE_ENV=sandbox
+CASHFREE_BASE_URL=https://sandbox.cashfree.com/pg
+CASHFREE_API_VERSION=2023-08-01
+```
+
+- Sandbox test card: `4111 1111 1111 1111`, any future expiry, CVV `123`, OTP `123456`. Test UPI: `success@cashfree`.
+- Webhook: `POST https://your-domain/webhooks/cashfree` with events `PAYMENT_SUCCESS_WEBHOOK`, `PAYMENT_FAILED_WEBHOOK`, `REFUND_STATUS_WEBHOOK`. Signature is `base64(HMAC-SHA256(timestamp + raw body, secret))` sent in `x-webhook-signature` with `x-webhook-timestamp`.
+- The server always re-queries `GET /pg/orders/{order_id}/payments/{payment_id}` before marking paid; a browser callback alone is never trusted.
+
+### Payouts (buyback and scrap)
+
+`PAYOUT_DRIVER=manual|cashfree|razorpayx`. Manual records cash/UPI/bank payouts made outside the system; the online drivers register a beneficiary (UPI VPA or bank account + IFSC) and request the transfer.
+
+```dotenv
+PAYOUT_DRIVER=cashfree
+CASHFREE_PAYOUT_BASE_URL=https://sandbox.cashfree.com
+# or RazorpayX
+RAZORPAYX_KEY=
+RAZORPAYX_SECRET=
+RAZORPAYX_ACCOUNT_NUMBER=
+```
+
+- Payout webhook: `POST /webhooks/payouts`; `php artisan payouts:poll` (scheduled every 10 minutes) reconciles pending transfers.
+- Failed payouts keep the beneficiary details and can be retried from **Admin → Payouts → Retry**, or paid manually.
+- Every payout produces a PDF receipt (`/payouts/{payout}/receipt`, owner or staff only) and an activity-log entry.
+
 ## Tests and quality gates
 
 ```bash

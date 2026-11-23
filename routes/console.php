@@ -3,6 +3,7 @@
 use Illuminate\Support\Facades\Schedule;
 
 Schedule::command('orders:expire-pending')->everyFifteenMinutes()->withoutOverlapping();
+Schedule::command('payouts:poll')->everyTenMinutes()->withoutOverlapping();
 Schedule::command('amc:send-expiry-reminders')->dailyAt('09:00')->withoutOverlapping();
 Schedule::command('backup:run --only-db')->dailyAt('02:00')->withoutOverlapping();
 Schedule::command('sitemap:generate')->dailyAt('03:15')->withoutOverlapping();

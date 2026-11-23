@@ -20,6 +20,9 @@
                             <p><span class="text-slate-400">{{ __("Renews \/ expires") }}</span><br>{{ $contract->end_date?->format('d M Y') }}</p>
                             <p><span class="text-slate-400">{{ __("Contract value") }}</span><br>₹{{ number_format($contract->amount / 100) }}</p>
                         </div>
+                        @if ($contract->status === \App\Enums\AmcStatus::Draft && $contract->amount > 0)
+                            <a href="{{ route('payables.pay', ['amc', $contract->code]) }}" class="btn btn-primary mt-3">{{ __("Pay contract amount") }}</a>
+                        @endif
                         @if ($contract->visits->isNotEmpty())
                             <p class="mt-3 text-xs font-semibold uppercase text-slate-400">{{ __("Scheduled visits") }}</p>
                             <ul class="mt-1 grid gap-1 text-xs text-slate-600">

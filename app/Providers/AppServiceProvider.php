@@ -4,8 +4,7 @@ namespace App\Providers;
 
 use App\Contracts\PaymentGateway;
 use App\Contracts\ShippingProvider;
-use App\Services\Payments\FakePaymentGateway;
-use App\Services\Payments\RazorpayPaymentGateway;
+use App\Services\Payments\PaymentManager;
 use App\Services\Shipping\FakeShippingProvider;
 use App\Services\Shipping\ShiprocketShippingProvider;
 use Illuminate\Cache\RateLimiting\Limit;
@@ -19,17 +18,9 @@ class AppServiceProvider extends ServiceProvider
 {
     public function register(): void
     {
-        $this->app->singleton(PaymentGateway::class, function () {
-            if (config('services.razorpay.driver') === 'razorpay') {
-                return new RazorpayPaymentGateway;
-            }
+        $this->app->singleton(PaymentManager::class, fn () => new PaymentManager);
 
-            if ($this->app->environment('production')) {
-                throw new RuntimeException('PAYMENT_DRIVER must be "razorpay" in production. The fake payment gateway is disabled.');
-            }
-
-            return new FakePaymentGateway;
-        });
+        $this->app->singleton(PaymentGateway::class, fn () => $this->app->make(PaymentManager::class)->gateway());
 
         $this->app->singleton(ShippingProvider::class, function () {
             return config('services.shiprocket.driver') === 'shiprocket'
@@ -71,6 +62,34 @@ class AppServiceProvider extends ServiceProvider
         foreach (['RAZORPAY_KEY' => 'services.razorpay.key', 'RAZORPAY_SECRET' => 'services.razorpay.secret', 'RAZORPAY_WEBHOOK_SECRET' => 'services.razorpay.webhook_secret'] as $env => $key) {
             if (! config($key)) {
                 $missing[] = $env;
+            }
+        }
+
+        $active = $this->app->make(PaymentManager::class)->active();
+
+        if (in_array('cashfree', $active, true)) {
+            foreach (['CASHFREE_CLIENT_ID' => 'payments.cashfree.client_id', 'CASHFREE_CLIENT_SECRET' => 'payments.cashfree.client_secret', 'CASHFREE_WEBHOOK_SECRET' => 'payments.cashfree.webhook_secret'] as $env => $key) {
+                if (! config($key)) {
+                    $missing[] = $env;
+                }
+            }
+        }
+
+        if (config('payments.payouts.driver') !== 'manual') {
+            if (config('payments.payouts.driver') === 'cashfree') {
+                foreach (['services cashfree payout client id' => 'payments.payouts.cashfree.client_id', 'services cashfree payout secret' => 'payments.payouts.cashfree.client_secret'] as $env => $key) {
+                    if (! config($key)) {
+                        $missing[] = $env;
+                    }
+                }
+            }
+
+            if (config('payments.payouts.driver') === 'razorpayx') {
+                foreach (['RAZORPAYX_KEY' => 'payments.payouts.razorpayx.key', 'RAZORPAYX_SECRET' => 'payments.payouts.razorpayx.secret', 'RAZORPAYX_ACCOUNT_NUMBER' => 'payments.payouts.razorpayx.account_number'] as $env => $key) {
+                    if (! config($key)) {
+                        $missing[] = $env;
+                    }
+                }
             }
         }
 

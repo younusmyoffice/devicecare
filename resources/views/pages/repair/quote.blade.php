@@ -48,6 +48,9 @@
                     <p class="mt-3 text-xs text-slate-500">{{ __("Approving authorises the technician to proceed. Payment is collected after the repair is completed and tested.") }}</p>
                 @else
                     <p class="mt-4 text-sm text-slate-600">This quote is {{ $job->status === \App\Enums\RepairStatus::Approved ? 'approved' : 'closed' }}. Track progress from your account.</p>
+                    @if ($job->status === \App\Enums\RepairStatus::Approved && $job->payment_status !== \App\Enums\PaymentStatus::Paid && auth()->id() === $job->user_id)
+                        <a href="{{ route('payables.pay', ['repair', $job->code]) }}" class="btn btn-accent mt-3">{{ __("Pay online now") }}</a>
+                    @endif
                 @endif
             </div>
         </div>
