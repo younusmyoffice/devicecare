@@ -212,21 +212,24 @@ database/
 - COD is capped by `brand.cod_max_amount` (₹30,000 by default).
 - Technician and agent panels only expose records assigned to the signed-in user.
 
-## REST API
+## PWA is the app
 
-`/api/v1` exposes catalog, products, repairs, buyback, scrap, cart, orders, account and public tracking with Sanctum OTP tokens, plus a staff surface (`/staff/jobs`, `/staff/visits`, `/staff/pickups`) for technicians and pickup agents. Full reference and curl examples: [`docs/api.md`](docs/api.md).
+There is no native app: the site installs as a PWA on Android (Chrome/Edge install prompt), iOS Safari (Share → Add to Home Screen) and desktop. That keeps one codebase, one deploy and instant updates.
 
-## Mobile app (Flutter)
+- **Manifest** — `/manifest.webmanifest` is generated from branding settings (name, colours, icons, language) and includes `any` + `maskable` 192/512 icons and three shortcuts.
+- **Service worker** — `public/sw.js` caches the public shell only. `/admin`, `/technician`, `/agent`, `/account`, `/cart`, `/checkout`, `/pay`, `/api` and webhooks are never cached or served from cache.
+- **Offline** — `/offline` is the navigation fallback; the cart and account pages stay private and require a connection.
+- **Install surfaces** — a dismissible install banner plus an “Install our app” section on the home page and the customer dashboard; iOS gets explicit Add-to-Home-Screen steps.
+- **Updates** — when a new service worker installs, the page shows an “A new version is ready” bar with a refresh action.
+- **Staff apps** — the technician and agent panels are installable too, with their own manifests (`/panel-manifests/technician.webmanifest`, `/panel-manifests/agent.webmanifest`) and `start_url`, and a network-only service worker (`sw-panel.js`) so panel data is never cached.
 
-The customer and staff app lives in [`mobile/`](mobile) — Flutter, Riverpod, go_router and dio, English + Hindi, Razorpay and Cashfree checkout, push-token registration and a staff mode for technicians and agents.
+Web push (VAPID) is the notification channel for installed customers; set `VAPID_PUBLIC_KEY`/`VAPID_PRIVATE_KEY` and opt in from the profile page.
 
-```bash
-cd mobile
-flutter pub get
-flutter run --dart-define=API_BASE_URL=http://10.0.2.2:8899/api/v1
-```
+## REST API (off by default)
 
-Use `http://127.0.0.1:8899/api/v1` on the iOS simulator and your LAN IP on a physical device. Staff mode appears for technician/agent/admin accounts, or can be forced on under Account. Details, endpoints and build notes: [`mobile/README.md`](mobile/README.md). The Flutter SDK is not installed on this machine, so `flutter analyze`/`flutter test` could not be run here (see `BLOCKERS.md`).
+`/api/v1` exposes catalog, products, repairs, buyback, scrap, cart, orders, account and public tracking with Sanctum OTP tokens, plus a staff surface (`/staff/jobs`, `/staff/visits`, `/staff/pickups`) for technicians and pickup agents.
+
+The API ships **disabled**: set `API_ENABLED=true` in `.env` (config `api.enabled`) to expose it. While disabled, every `/api/v1/*` request returns `404`. The feature tests set the flag in `phpunit.xml`. Full reference and curl examples: [`docs/api.md`](docs/api.md).
 
 ## Deployment
 

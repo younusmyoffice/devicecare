@@ -103,3 +103,9 @@ Architecture and product decisions, with the reasoning behind them. Newest broad
 **Decision:** Ship the structural performance work (indexes verified against every hot query, 10-minute product cache, image `loading`/`decoding`/dimensions) but do not claim Lighthouse scores that were not measured. `preventLazyLoading` stays off globally because Filament panels intentionally lazy-load relations and tests would fail on framework code; N+1s in the storefront/API are instead covered by explicit eager loads and the response-time expectations in feature tests.
 
 **Why:** An unmeasured score is worse than an honest gap. The measurement command is documented in README and BLOCKERS for whoever has Lighthouse available.
+
+## D23 — The PWA is the app; the API is opt-in
+
+**Decision:** The native Flutter app was deleted in Phase 10. The site itself installs as a PWA (Android install prompt, iOS Add to Home Screen, desktop) with a public-shell-only service worker; the technician and agent panels get their own manifests, `start_url` and a network-only service worker so installability never costs panel privacy. `/api/v1` stays in the codebase but is gated by `api.enabled` (`API_ENABLED`, default `false`) and returns `404` while off.
+
+**Why:** One deployable, one design system and instant updates beat maintaining a Flutter release pipeline for a small field team, and the repair/shop/buyback flows already work well in a mobile browser. The API is still useful for integrations and future clients, but an unused public surface is attack surface, so it is off unless explicitly enabled. The 404 (not 403) keeps a disabled API indistinguishable from a missing route.

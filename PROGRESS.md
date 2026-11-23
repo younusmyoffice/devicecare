@@ -76,13 +76,37 @@ Cart with guest merge, coupons, wishlist, compare; checkout with Razorpay + COD,
 | P8.3 Install prompt + update notice | [x] | Dismissible install banner driven by `beforeinstallprompt` (hidden when already installed), service-worker update event (`app-update-available`) for the update notice |
 | P8.4 Web push | [x] | VAPID env-gated (`VAPID_PUBLIC_KEY`/`VAPID_PRIVATE_KEY`); subscription endpoint per user/device, key endpoint, unsubscribe, push/notificationclick handlers in the service worker, opt-in on the profile page; logs instead of sending when keys are absent |
 
-## Phase 9 — Mobile app and API v1
+## Phase 9 — Mobile app and API v1 — ⚠️ Removed (scope change, see Phase 10)
+
+_Phase 9 was built and shipped, then removed in Phase 10: the PWA replaced the native Flutter app. The API v1 code and tests remain, now gated behind `API_ENABLED`._
 | Item | Status | Notes |
 | --- | --- | --- |
-| P9.1 API additions | [x] | `device_tokens` table/model, payment init/verify for Razorpay **and** Cashfree (order create also accepts Cashfree now), notifications list, reviews, AMC contracts, plus the staff endpoints. Covered by `ApiExtrasTest` (5 tests) and `ApiStaffTest` (6 tests) |
+| P9.1 API additions | [x] (device tokens removed in P10.2) | payment init/verify for Razorpay **and** Cashfree (order create also accepts Cashfree now), notifications list, reviews, AMC contracts, plus the staff endpoints. Covered by `ApiExtrasTest` (5 tests) and `ApiStaffTest` (6 tests) |
 | P9.2 API docs | [x] | `docs/api.md`: payments for both gateways, devices/notifications/reviews/AMC and the full staff-mode table |
-| P9.3 Flutter app | [x] | `mobile/`: Riverpod, go_router (4-tab shell), dio with Sanctum token in secure storage, English + Hindi (`l10n/strings.dart`), OTP login, home, catalogue/search/sort, product, cart + coupons, checkout with COD/Razorpay/Cashfree, orders, repair booking wizard with live price matrix, tracking timeline, buyback quote + pickup, scrap rate card + pickup, account (summary, AMC, addresses, notifications, language), branded theme. `test/models_test.dart` covers parsing and en/hi string parity |
-| P9.4 Staff mode | [x] | `/api/v1/staff/*`: scoped jobs, status transitions validated by the repair state machine, multipart photo upload, AMC visits with check-in + customer OTP sign-off, scrap weighing and payout. Flutter staff screens: job list (active/today), job detail with status chips/photos/timeline, visits, pickups with weigh + pay dialogs. Customers and non-assigned staff get 403 (`ApiStaffTest`) |
+| P9.3 Flutter app | ❌ removed in P10.1 | Was `mobile/`: Riverpod, go_router (4-tab shell), dio with Sanctum token in secure storage, English + Hindi (`l10n/strings.dart`), OTP login, home, catalogue/search/sort, product, cart + coupons, checkout with COD/Razorpay/Cashfree, orders, repair booking wizard with live price matrix, tracking timeline, buyback quote + pickup, scrap rate card + pickup, account (summary, AMC, addresses, notifications, language), branded theme. `test/models_test.dart` covers parsing and en/hi string parity |
+| P9.4 Staff mode | [x] (API only from P10) | `/api/v1/staff/*`: scoped jobs, status transitions validated by the repair state machine, multipart photo upload, AMC visits with check-in + customer OTP sign-off, scrap weighing and payout. Flutter staff screens: job list (active/today), job detail with status chips/photos/timeline, visits, pickups with weigh + pay dialogs. Customers and non-assigned staff get 403 (`ApiStaffTest`) |
+
+## Phase 10 — Scope change: web app + PWA only
+| Item | Status | Notes |
+| --- | --- | --- |
+| P10.1 Remove Flutter app and push-token code | [x] | Delete `mobile/`, every reference, FCM/APNs code; keep web push |
+| P10.2 Gate API v1 behind `API_ENABLED` | [x] | Default false → 404; tests enable it; drop `device_tokens` via new migration; docs |
+| P10.3 PWA as the app | [x] | Branding manifest, maskable icons, Android + iOS install, offline, update notice, install sections, staff panel PWAs |
+| P10.4 Docs and phase closure | [x] | PROGRESS/DECISIONS/BLOCKERS/README rewritten for web-only scope |
+
+## Phase 11 — Web app completion & real-browser verification
+| Item | Status | Notes |
+| --- | --- | --- |
+| P11.1 Fresh-clone install test | [ ] | Clone to temp, `devicecare_fresh`, install/build/migrate/test, document |
+| P11.2 Playwright E2E suite | [ ] | Desktop 1366×768 + mobile 390×844, guest/customer/technician/agent/admin flows, screenshots |
+| P11.3 Visual & UX review | [ ] | Inspect every screenshot; fix overflow, spacing, empty/loading/validation/toast/destructive states |
+| P11.4 Content completeness | [ ] | No placeholders, professional copy, unique title/meta/OG, complete Hindi with a failing test |
+| P11.5 Accessibility | [ ] | axe-core in the E2E suite; fix serious/critical issues |
+| P11.6 Performance & SEO measurement | [ ] | Lighthouse mobile on 5 pages, targets met; sitemap/robots/canonical/JSON-LD |
+| P11.7 Documents & notifications check | [ ] | Render every PDF and email; fix branding/GST math; snapshot tests |
+| P11.8 Security re-check | [ ] | IDOR E2E, signed URL expiry, rate limits, role isolation, headers |
+| P11.9 Handover documentation | [ ] | ADMIN_GUIDE, STAFF_GUIDE, GO_LIVE |
+| P11.10 Deployment package | [ ] | `composer run build-release` producing a verified release zip |
 
 ## Final verification
 | Check | Result |

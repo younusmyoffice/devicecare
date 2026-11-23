@@ -37,6 +37,8 @@
                     <p class="card-pad mt-2 text-sm text-slate-600">{{ __("No orders yet.") }} <a href="{{ route('laptops.index') }}" class="font-semibold text-brand-700">{{ __("Shop laptops →") }}</a></p>
                 @endforelse
             </section>
+
+            <x-pwa-install-section compact class="mt-6" />
         </div>
     </div>
 </x-layouts.site>

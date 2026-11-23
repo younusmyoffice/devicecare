@@ -2,7 +2,6 @@
 
 use App\Enums\OrderStatus;
 use App\Enums\PaymentStatus;
-use App\Models\DeviceToken;
 use App\Models\Order;
 use App\Models\Product;
 use App\Models\Review;
@@ -14,19 +13,6 @@ uses(RefreshDatabase::class);
 
 beforeEach(function () {
     $this->seed();
-});
-
-it('registers and removes device tokens for the signed-in user', function () {
-    $user = User::where('phone', '9000000001')->firstOrFail();
-    Sanctum::actingAs($user);
-
-    $this->postJson('/api/v1/me/devices', ['token' => 'fcm-token-1', 'platform' => 'android'])
-        ->assertCreated();
-
-    expect(DeviceToken::where('user_id', $user->id)->count())->toBe(1);
-
-    $this->deleteJson('/api/v1/me/devices/fcm-token-1')->assertOk();
-    expect(DeviceToken::count())->toBe(0);
 });
 
 it('lists notifications and AMC contracts only for the owner', function () {

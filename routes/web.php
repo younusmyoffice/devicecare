@@ -34,6 +34,9 @@ use Illuminate\Support\Facades\Route;
 Route::get('/', HomeController::class)->name('home');
 
 Route::get('/manifest.webmanifest', [PwaController::class, 'manifest'])->name('pwa.manifest');
+Route::get('/panel-manifests/{panel}.webmanifest', [PwaController::class, 'staffManifest'])
+    ->whereIn('panel', ['technician', 'agent'])
+    ->name('pwa.staff-manifest');
 Route::get('/push/key', [PushSubscriptionController::class, 'key'])->name('push.key');
 Route::middleware('auth')->group(function () {
     Route::post('/push/subscribe', [PushSubscriptionController::class, 'store'])->name('push.subscribe');

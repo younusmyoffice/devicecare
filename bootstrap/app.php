@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Middleware\EnsureApiEnabled;
 use App\Http\Middleware\SecurityHeaders;
 use App\Http\Middleware\SetLocale;
 use App\Http\Middleware\StagingAccess;
@@ -24,6 +25,10 @@ return Application::configure(basePath: dirname(__DIR__))
             StagingAccess::class,
         ]);
 
+        $middleware->api(prepend: [
+            EnsureApiEnabled::class,
+        ]);
+
         $middleware->api(append: [
             SecurityHeaders::class,
         ]);
@@ -32,6 +37,7 @@ return Application::configure(basePath: dirname(__DIR__))
             'role' => RoleMiddleware::class,
             'permission' => PermissionMiddleware::class,
             'role_or_permission' => RoleOrPermissionMiddleware::class,
+            'api.enabled' => EnsureApiEnabled::class,
         ]);
     })
     ->withExceptions(function (Exceptions $exceptions): void {

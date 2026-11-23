@@ -9,6 +9,7 @@ use Filament\Http\Middleware\DispatchServingFilamentEvent;
 use Filament\Pages\Dashboard;
 use Filament\Panel;
 use Filament\PanelProvider;
+use Filament\View\PanelsRenderHook;
 use Filament\Widgets\AccountWidget;
 use Illuminate\Cookie\Middleware\AddQueuedCookiesToResponse;
 use Illuminate\Cookie\Middleware\EncryptCookies;
@@ -28,6 +29,7 @@ class AgentPanelProvider extends PanelProvider
             ->brandName(config('brand.name').' Pickup Agent')
             ->favicon(asset('favicon.svg'))
             ->colors(['primary' => '#F59E0B'])
+            ->renderHook(PanelsRenderHook::HEAD_START, fn () => view('components.panel-pwa-head', ['panel' => 'agent']))
             ->discoverResources(in: app_path('Filament/Agent/Resources'), for: 'App\\Filament\\Agent\\Resources')
             ->discoverPages(in: app_path('Filament/Agent/Pages'), for: 'App\\Filament\\Agent\\Pages')
             ->pages([Dashboard::class])

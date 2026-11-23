@@ -5,7 +5,6 @@ use App\Http\Controllers\Api\V1\AuthController;
 use App\Http\Controllers\Api\V1\BuybackController;
 use App\Http\Controllers\Api\V1\CartController;
 use App\Http\Controllers\Api\V1\CatalogController;
-use App\Http\Controllers\Api\V1\DeviceController;
 use App\Http\Controllers\Api\V1\ExtrasController;
 use App\Http\Controllers\Api\V1\OrderController;
 use App\Http\Controllers\Api\V1\PaymentController;
@@ -73,8 +72,6 @@ Route::prefix('v1')->name('api.v1.')->group(function () {
         Route::post('orders/{code}/payments', [PaymentController::class, 'create'])->name('orders.payments.create');
         Route::post('orders/{code}/payments/verify', [PaymentController::class, 'verify'])->name('orders.payments.verify');
 
-        Route::post('me/devices', [DeviceController::class, 'store'])->name('me.devices.store');
-        Route::delete('me/devices/{token}', [DeviceController::class, 'destroy'])->name('me.devices.destroy');
         Route::get('me/notifications', [ExtrasController::class, 'notifications'])->name('me.notifications');
         Route::get('me/amc', [ExtrasController::class, 'amc'])->name('me.amc');
         Route::post('reviews', [ExtrasController::class, 'reviews'])->middleware('throttle:forms')->name('reviews.store');

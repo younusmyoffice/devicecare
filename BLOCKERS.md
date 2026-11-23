@@ -22,7 +22,7 @@ The suite runs against `devicecare_test` (see `phpunit.xml`) instead of SQLite. 
 
 ### B3 — Payment integrations are code-complete; live keys still required
 
-Web uses Razorpay Checkout and Cashfree JS SDK v3 with server-side verification and replay-safe webhooks. The Flutter app opens the Razorpay SDK and the Cashfree hosted checkout, then verifies server-side (`/orders/{code}/payments/verify`). The fake driver stays the local default. Only TEST/live credentials are outstanding (see README).
+Web uses Razorpay Checkout and Cashfree JS SDK v3 with server-side verification and replay-safe webhooks; the API exposes the same server-authoritative init/verify endpoints for integrations. The fake driver stays the local default. Only TEST/live credentials are outstanding (see README).
 
 ### B4 — Hindi localisation is complete for the public site
 
@@ -34,7 +34,7 @@ Referral capture (`?ref=`), the account referral page, the points statement and 
 
 ### B6 — AMC visits are complete; only real customers/rates are needed
 
-`amc:schedule-visits` builds visit calendars from plan frequency, visits are assigned to technicians, check-in issues a customer OTP, completion stores checklist/photos/notes, PDF reports are downloadable, and renewals pay through the payable checkout. Technicians can run the same flow from the mobile staff mode (`/api/v1/staff/visits/*`).
+`amc:schedule-visits` builds visit calendars from plan frequency, visits are assigned to technicians, check-in issues a customer OTP, completion stores checklist/photos/notes, PDF reports are downloadable, and renewals pay through the payable checkout. Technicians can run the same flow from the installable technician panel, or from `/api/v1/staff/visits/*` when the API is enabled.
 
 ### B7 — Filament relation inputs are complete
 
@@ -59,21 +59,6 @@ Fake drivers are active locally. Add Razorpay TEST keys to exercise the real web
 
 Product, blog and brand imagery render as branded placeholders; upload real assets through Filament's media library.
 
-### B13 — Flutter SDK is not installed on this machine
-
-`mobile/` contains the complete app source (customer + staff mode), but `which flutter` finds nothing here, so `flutter pub get`, `flutter analyze` and `flutter test` could not run and no APK/IPA was produced. Build steps:
-
-```bash
-# Install Flutter 3.22+ (stable), then:
-cd mobile
-flutter pub get
-flutter analyze                 # expected clean
-flutter test                    # models + en/hi parity tests
-flutter run --dart-define=API_BASE_URL=http://10.0.2.2:8899/api/v1
-```
-
-Before store release: set the application id/bundle id, add signing configs, a real FCM `google-services.json`/APNs key (push is env-gated server-side), and confirm the Razorpay/Cashfree keys in the Laravel `.env` match the app environment.
-
 ### B14 — Lighthouse scores not measured
 
 No Lighthouse CLI or headless Chrome automation is available to this build, so the P7.6 mobile ≥ 85 targets are unproven. Structural work is in place (indexes, 10-minute product cache, image lazy-loading and intrinsic dimensions). Measure with:
@@ -88,8 +73,6 @@ npx lighthouse http://127.0.0.1:8899 --preset=desktop --view
 - DLT registration for SMS sender IDs and WhatsApp Business approval.
 - Shiprocket live credentials for label generation and pickup tracking.
 - Real product/blog photography and final legal copy reviewed by a lawyer (DPDP privacy notice, grievance officer).
-- Apple Developer and Google Play accounts for app distribution, plus FCM/APNs credentials.
-- Flutter build + `flutter analyze`/`flutter test` on a machine with the SDK (B13).
 - Lighthouse run where the CLI is available (B14).
 
 ## Verification not performed

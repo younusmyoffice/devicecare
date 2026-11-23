@@ -13,8 +13,11 @@ it('serves the PWA manifest with icons and theme colour', function () {
         ->assertOk()
         ->assertHeader('Content-Type', 'application/manifest+json')
         ->assertJsonPath('display', 'standalone')
-        ->assertJsonCount(2, 'icons')
+        ->assertJsonCount(4, 'icons')
         ->assertJsonCount(3, 'shortcuts');
+
+    expect(collect($this->get('/manifest.webmanifest')->json('icons'))->pluck('purpose'))
+        ->toContain('any', 'maskable');
 });
 
 it('serves the offline fallback page without auth', function () {

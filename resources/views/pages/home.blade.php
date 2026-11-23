@@ -191,6 +191,10 @@
         </section>
     @endif
 
+    <section class="container-page pb-12">
+        <x-pwa-install-section />
+    </section>
+
     <section class="container-page pb-16">
         <div class="rounded-3xl bg-accent-50 px-6 py-10 text-center">
             <h2 class="text-2xl font-bold">{{ __("Need a hand deciding?") }}</h2>

@@ -2,6 +2,8 @@
 
 Base URL: `/api/v1` · JSON in, JSON out · Bearer tokens via Laravel Sanctum.
 
+> **Disabled by default.** The PWA is the app, so the JSON API ships switched off: set `API_ENABLED=true` in `.env` (config key `api.enabled`) to expose these routes. While it is off every `/api/v1/*` request returns `404`, exactly as if the route did not exist. The test suite sets `API_ENABLED=true` in `phpunit.xml`.
+
 All money fields are objects: `{ "paise": 499900, "formatted": "₹4,999" }`. Never send or store rupees as decimals. Codes are prefixed by domain: `RPR-` repairs, `ORD-` orders, `SEL-` buyback requests, `SCR-` scrap pickups, `QTE-` business quotes.
 
 Rate limits: 60 requests/minute per user or IP (`throttle:api`), 3 OTP requests/minute per phone. Exceeding a limit returns `429`.
@@ -199,12 +201,12 @@ Accepts any code prefix. Returns `type` (`repair|order|buyback|scrap`), `status`
 
 Cashfree verification fetches the payment from Cashfree and checks status `PAID` and amount ≥ order total. Fake gateway (local/testing only) auto-approves.
 
-## Devices, notifications, reviews and AMC (auth)
+## Notifications, reviews and AMC (auth)
+
+Push notifications on the web app use the VAPID web-push endpoints (`/push/key`, `/push/subscribe`), not this API. The mobile device-token endpoints were removed with the native app (Phase 10).
 
 | Method | Path | Notes |
 | --- | --- | --- |
-| POST | `/me/devices` | Register FCM/APNs token: `token`, `platform` (`android|ios|web`), `app_version` |
-| DELETE | `/me/devices/{token}` | Remove a device on logout |
 | GET | `/me/notifications` | Paginated notification log (channel, template, subject, body, sent_at) |
 | POST | `/reviews` | `product_slug`, `rating` 1–5, optional `title`/`comment`; stored unapproved for moderation |
 | GET | `/me/amc` | AMC contracts with plan, dates, devices, amount and renewal URL |
@@ -239,4 +241,4 @@ curl -s localhost:8899/api/v1/me -H "Authorization: Bearer $TOKEN" | jq
 
 ## Versioning
 
-Routes live under `/api/v1`; breaking changes ship as `/api/v2`. Additive fields may appear without a version bump. `api/v1` is covered by `tests/Feature/ApiV1Test.php`.
+Routes live under `/api/v1`; breaking changes ship as `/api/v2`. Additive fields may appear without a version bump. `api/v1` is covered by `tests/Feature/ApiV1Test.php`, `ApiExtrasTest`, `ApiStaffTest` and the `ApiGateTest` that asserts the 404 behaviour when `API_ENABLED=false`.
