@@ -27,9 +27,20 @@
                             <p class="mt-3 text-xs font-semibold uppercase text-slate-400">{{ __("Scheduled visits") }}</p>
                             <ul class="mt-1 grid gap-1 text-xs text-slate-600">
                                 @foreach ($contract->visits as $visit)
-                                    <li>{{ $visit->visit_date?->format('d M Y') }} — {{ $visit->status?->label() ?? 'Scheduled' }}</li>
+                                    <li class="flex flex-wrap items-center gap-2">
+                                        <span>{{ $visit->scheduled_for?->format('d M Y, h:i A') }} — {{ ucfirst(str_replace('_', ' ', $visit->status)) }}</span>
+                                        @if ($visit->status === 'completed')
+                                            <a class="text-brand-700 underline" href="{{ route('amc.visits.report', $visit) }}">{{ __('Visit report') }}</a>
+                                        @endif
+                                    </li>
                                 @endforeach
                             </ul>
+                        @endif
+                        @if (in_array($contract->status, [\App\Enums\AmcStatus::Active, \App\Enums\AmcStatus::Expired], true))
+                            <form method="POST" action="{{ route('account.amc.renew', $contract->code) }}" class="mt-3">
+                                @csrf
+                                <button class="btn btn-outline">{{ __('Renew this contract') }}</button>
+                            </form>
                         @endif
                     </div>
                 @empty

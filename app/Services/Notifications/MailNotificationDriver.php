@@ -10,9 +10,13 @@ class MailNotificationDriver implements NotificationDriver
 {
     public function send(NotificationLog $log): void
     {
-        Mail::raw($log->body, function ($message) use ($log) {
-            $message->to($log->recipient)
-                ->subject($log->subject ?: config('brand.name').' update');
+        $subject = $log->subject ?: brand('name').' update';
+
+        Mail::send('emails.branded', [
+            'subjectLine' => $subject,
+            'bodyText' => $log->body,
+        ], function ($message) use ($log, $subject) {
+            $message->to($log->recipient)->subject($subject);
         });
 
         $log->update(['status' => 'sent', 'sent_at' => now()]);

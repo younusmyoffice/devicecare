@@ -6,6 +6,8 @@ use App\Filament\Admin\Actions\RepairActions;
 use Filament\Actions\BulkActionGroup;
 use Filament\Actions\DeleteBulkAction;
 use Filament\Actions\EditAction;
+use Filament\Actions\ExportAction;
+use Filament\Actions\Exports\Enums\ExportFormat;
 use Filament\Actions\ForceDeleteBulkAction;
 use Filament\Actions\RestoreBulkAction;
 use Filament\Actions\ViewAction;
@@ -108,6 +110,14 @@ class RepairJobsTable
                     ->dateTime()
                     ->sortable()
                     ->toggleable(isToggledHiddenByDefault: true),
+            ])
+            ->persistFiltersInSession()
+            ->headerActions([
+                ExportAction::make()
+                    ->label('Export repairs')
+                    ->formats([ExportFormat::Csv, ExportFormat::Xlsx])
+                    ->columns(['code' => 'Repair', 'status' => 'Status', 'payment_status' => 'Payment', 'total' => 'Total (paise)', 'technician.name' => 'Technician', 'created_at' => 'Booked at'])
+                    ->fileName('repairs-'.now()->format('Ymd-His')),
             ])
             ->filters([
                 TrashedFilter::make(),

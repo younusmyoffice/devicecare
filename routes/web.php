@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\AccountController;
+use App\Http\Controllers\Admin\BulkDataController;
 use App\Http\Controllers\Admin\ReportController;
 use App\Http\Controllers\AmcController;
 use App\Http\Controllers\Auth\LogoutController;
@@ -161,6 +162,14 @@ Route::post('/webhooks/cashfree', [WebhookController::class, 'cashfree'])
     ->middleware('throttle:webhooks')
     ->name('webhooks.cashfree');
 
+Route::get('/amc-visits/{visit}/report', [AmcController::class, 'report'])
+    ->middleware('auth')
+    ->name('amc.visits.report');
+
+Route::post('/account/amc/{contract:code}/renew', [AmcController::class, 'renew'])
+    ->middleware('auth')
+    ->name('account.amc.renew');
+
 Route::get('/pay/{type}/{code}', [PayablePaymentController::class, 'pay'])
     ->whereIn('type', ['repair', 'amc', 'business'])
     ->middleware('auth')
@@ -184,6 +193,12 @@ Route::post('/webhooks/payouts', [WebhookController::class, 'payouts'])
 Route::get('/{slug}', [PageController::class, 'show'])
     ->where('slug', '[a-z0-9-]+')
     ->name('pages.show');
+
+Route::middleware(['auth', 'role:super_admin|admin'])->prefix('admin/bulk/{type}')->group(function () {
+    Route::get('/template.csv', [BulkDataController::class, 'template'])->name('admin.bulk.template');
+    Route::get('/export.csv', [BulkDataController::class, 'export'])->name('admin.bulk.export');
+    Route::get('/export.xlsx', [BulkDataController::class, 'xlsx'])->name('admin.bulk.xlsx');
+});
 
 Route::get('/admin/reports/gst.csv', [ReportController::class, 'gstCsv'])
     ->middleware(['auth', 'role:super_admin|admin'])

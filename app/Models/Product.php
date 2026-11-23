@@ -38,7 +38,7 @@ class Product extends Model
         'slug', 'title', 'brand_id', 'device_model_id', 'condition_type', 'grade', 'cpu', 'generation',
         'ram', 'storage', 'storage_type', 'screen_size', 'resolution', 'gpu', 'os', 'battery_health',
         'warranty_months', 'accessories', 'cosmetic_notes', 'description', 'usage_tags',
-        'condition_report', 'photos', 'price', 'mrp', 'stock_qty', 'sku', 'is_active', 'is_featured',
+        'condition_report', 'photos', 'photo_alts', 'price', 'mrp', 'stock_qty', 'sku', 'is_active', 'is_featured',
         'seo_title', 'seo_description',
     ];
 
@@ -50,6 +50,7 @@ class Product extends Model
             'usage_tags' => 'array',
             'condition_report' => 'array',
             'photos' => 'array',
+            'photo_alts' => 'array',
             'price' => 'integer',
             'mrp' => 'integer',
             'stock_qty' => 'integer',

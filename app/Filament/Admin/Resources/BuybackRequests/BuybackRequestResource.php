@@ -8,11 +8,13 @@ use App\Filament\Admin\Resources\BuybackRequests\Pages\ListBuybackRequests;
 use App\Filament\Admin\Resources\BuybackRequests\Schemas\BuybackRequestForm;
 use App\Filament\Admin\Resources\BuybackRequests\Tables\BuybackRequestsTable;
 use App\Models\BuybackRequest;
+use App\Models\Pincode;
 use BackedEnum;
 use Filament\Resources\Resource;
 use Filament\Schemas\Schema;
 use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Table;
+use Illuminate\Database\Eloquent\Builder;
 use UnitEnum;
 
 class BuybackRequestResource extends Resource
@@ -22,6 +24,18 @@ class BuybackRequestResource extends Resource
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedRectangleStack;
 
     protected static string|UnitEnum|null $navigationGroup = 'Buyback & Scrap';
+
+    public static function getEloquentQuery(): Builder
+    {
+        $query = parent::getEloquentQuery();
+        $cityId = auth()->user()?->city_id;
+
+        if ($cityId && ! auth()->user()->hasRole('super_admin')) {
+            $query->whereIn('pincode', Pincode::where('city_id', $cityId)->select('pincode'));
+        }
+
+        return $query;
+    }
 
     public static function form(Schema $schema): Schema
     {

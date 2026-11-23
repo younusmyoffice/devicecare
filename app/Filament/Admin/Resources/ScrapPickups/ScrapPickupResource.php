@@ -7,12 +7,14 @@ use App\Filament\Admin\Resources\ScrapPickups\Pages\EditScrapPickup;
 use App\Filament\Admin\Resources\ScrapPickups\Pages\ListScrapPickups;
 use App\Filament\Admin\Resources\ScrapPickups\Schemas\ScrapPickupForm;
 use App\Filament\Admin\Resources\ScrapPickups\Tables\ScrapPickupsTable;
+use App\Models\Pincode;
 use App\Models\ScrapPickup;
 use BackedEnum;
 use Filament\Resources\Resource;
 use Filament\Schemas\Schema;
 use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Table;
+use Illuminate\Database\Eloquent\Builder;
 use UnitEnum;
 
 class ScrapPickupResource extends Resource
@@ -22,6 +24,18 @@ class ScrapPickupResource extends Resource
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedRectangleStack;
 
     protected static string|UnitEnum|null $navigationGroup = 'Buyback & Scrap';
+
+    public static function getEloquentQuery(): Builder
+    {
+        $query = parent::getEloquentQuery();
+        $cityId = auth()->user()?->city_id;
+
+        if ($cityId && ! auth()->user()->hasRole('super_admin')) {
+            $query->whereIn('pincode', Pincode::where('city_id', $cityId)->select('pincode'));
+        }
+
+        return $query;
+    }
 
     public static function form(Schema $schema): Schema
     {

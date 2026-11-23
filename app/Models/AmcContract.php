@@ -23,7 +23,7 @@ use Illuminate\Support\Carbon;
  */
 class AmcContract extends Model
 {
-    protected $fillable = ['code', 'user_id', 'amc_plan_id', 'company_name', 'gstin', 'devices_count', 'start_date', 'end_date', 'amount', 'status', 'notes', 'reminder_sent_at'];
+    protected $fillable = ['code', 'user_id', 'amc_plan_id', 'renewal_of_id', 'company_name', 'gstin', 'devices_count', 'start_date', 'end_date', 'amount', 'status', 'notes', 'reminder_sent_at'];
 
     protected function casts(): array
     {
@@ -58,6 +58,12 @@ class AmcContract extends Model
     public function visits(): HasMany
     {
         return $this->hasMany(AmcVisit::class);
+    }
+
+    /** @return HasMany<AmcContract, $this> */
+    public function renewal(): HasMany
+    {
+        return $this->hasMany(AmcContract::class, 'renewal_of_id');
     }
 
     /** @return MorphMany<Payment, $this> */

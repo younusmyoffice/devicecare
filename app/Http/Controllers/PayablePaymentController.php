@@ -114,7 +114,19 @@ class PayablePaymentController extends Controller
         [$payable, $amount] = $this->resolve($type, $code);
 
         $payment = Payment::where('payable_type', $payable::class)->where('payable_id', $payable->getKey())
-            ->where('status', PaymentStatus::Pending)->latest('id')->firstOrFail();
+            ->where('status', PaymentStatus::Pending)->latest('id')->first();
+
+        if (! $payment) {
+            $payment = Payment::create([
+                'payable_type' => $payable::class,
+                'payable_id' => $payable->getKey(),
+                'gateway' => $gateways->default(),
+                'amount' => $amount,
+                'method' => $gateways->default(),
+                'status' => PaymentStatus::Pending,
+            ]);
+        }
+
         $driver = $gateways->gateway($payment->gateway);
 
         if ($driver->isFake()) {

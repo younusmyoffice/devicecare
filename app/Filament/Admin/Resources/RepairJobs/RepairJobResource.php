@@ -9,6 +9,7 @@ use App\Filament\Admin\Resources\RepairJobs\Pages\ViewRepairJob;
 use App\Filament\Admin\Resources\RepairJobs\Schemas\RepairJobForm;
 use App\Filament\Admin\Resources\RepairJobs\Schemas\RepairJobInfolist;
 use App\Filament\Admin\Resources\RepairJobs\Tables\RepairJobsTable;
+use App\Models\Pincode;
 use App\Models\RepairJob;
 use BackedEnum;
 use Filament\Resources\Resource;
@@ -26,6 +27,18 @@ class RepairJobResource extends Resource
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedRectangleStack;
 
     protected static string|UnitEnum|null $navigationGroup = 'Repairs & Service';
+
+    public static function getEloquentQuery(): Builder
+    {
+        $query = parent::getEloquentQuery();
+        $cityId = auth()->user()?->city_id;
+
+        if ($cityId && ! auth()->user()->hasRole('super_admin')) {
+            $query->whereIn('pincode', Pincode::where('city_id', $cityId)->select('pincode'));
+        }
+
+        return $query;
+    }
 
     public static function form(Schema $schema): Schema
     {
@@ -65,5 +78,15 @@ class RepairJobResource extends Resource
             ->withoutGlobalScopes([
                 SoftDeletingScope::class,
             ]);
+    }
+
+    public static function getGloballySearchableAttributes(): array
+    {
+        return ['code', 'customer_name', 'customer_phone'];
+    }
+
+    public static function getRecordTitleAttribute(): ?string
+    {
+        return 'code';
     }
 }

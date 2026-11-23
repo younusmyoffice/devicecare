@@ -6,6 +6,8 @@ use App\Filament\Admin\Actions\OrderActions;
 use Filament\Actions\BulkActionGroup;
 use Filament\Actions\DeleteBulkAction;
 use Filament\Actions\EditAction;
+use Filament\Actions\ExportAction;
+use Filament\Actions\Exports\Enums\ExportFormat;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Table;
 
@@ -84,8 +86,20 @@ class OrdersTable
                     ->sortable()
                     ->toggleable(isToggledHiddenByDefault: true),
             ])
+            ->persistFiltersInSession()
             ->filters([
                 //
+            ])
+            ->headerActions([
+                ExportAction::make()
+                    ->label('Export orders')
+                    ->formats([ExportFormat::Csv, ExportFormat::Xlsx])
+                    ->columns([
+                        'code' => 'Order', 'status' => 'Status', 'payment_status' => 'Payment', 'payment_method' => 'Method',
+                        'payment_gateway' => 'Gateway', 'total' => 'Total (paise)', 'customer_name' => 'Customer',
+                        'customer_phone' => 'Phone', 'created_at' => 'Placed at',
+                    ])
+                    ->fileName('orders-'.now()->format('Ymd-His')),
             ])
             ->recordActions([
                 ...OrderActions::make(),

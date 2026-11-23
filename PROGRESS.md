@@ -47,6 +47,16 @@ Cart with guest merge, coupons, wishlist, compare; checkout with Razorpay + COD,
 | P5.4 Tests | [x] | 15 new tests: order create, verify success/pending, webhook valid/invalid/replay, refund, gateway switching, payout manual/fake/retry/webhook/receipt permissions |
 | P5.5 Docs | [x] | README sandbox keys, test cards/UPI, webhook URLs, payout setup; `.env.example` entries |
 
+## Phase 6 — Remaining features & admin data tools
+| Item | Status | Notes |
+| --- | --- | --- |
+| P6.1 AMC completion | [x] | `amc:schedule-visits` builds visit calendars from plan frequency and assigns technicians; check-in issues a sign-off OTP, completion validates it and stores checklist/photos/notes; technician AMC resource, PDF visit report, customer visit history + report links, renewal quotation paid through the payable checkout |
+| P6.2 Bulk import/export | [x] | Admin Bulk data page: CSV/XLSX templates, dry-run validation report per row, import for 14 catalogue datasets with FK resolution by slug, CSV + XLSX exports; operational exports (orders, repairs, pickups, payouts, GST) |
+| P6.3 Bulk media upload | [x] | ZIP or multi-file upload mapped by SKU, GD WebP conversion, per-photo alt text (`photo_alts`), skipped-file report |
+| P6.4 Branding settings | [x] | Admin Branding page: logo, favicon, OG image, colours, business name/address/GSTIN/phone/WhatsApp/emails, social links, store locations with map + hours; consumed by site meta, PDFs, emails and schema |
+| P6.5 Branded emails + preview | [x] | Branded HTML transaction email (logo, colours, contact footer) for every mail notification; template preview action renders mail and SMS/WhatsApp bodies with sample data |
+| P6.6 Admin QoL | [x] | Global search on orders/repairs/products/users/parts/units (codes, phones, SKUs, serials, IMEI); filters persisted in session; CSV/XLSX export on list pages; staff city scoping on repairs, scrap pickups and buyback requests |
+
 ## Final verification
 | Check | Result |
 | --- | --- |

@@ -48,4 +48,14 @@ class PartResource extends Resource
             'edit' => EditPart::route('/{record}/edit'),
         ];
     }
+
+    public static function getGloballySearchableAttributes(): array
+    {
+        return ['name', 'sku'];
+    }
+
+    public static function getRecordTitleAttribute(): ?string
+    {
+        return 'name';
+    }
 }

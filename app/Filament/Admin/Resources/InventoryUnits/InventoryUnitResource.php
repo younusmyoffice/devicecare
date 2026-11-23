@@ -48,4 +48,14 @@ class InventoryUnitResource extends Resource
             'edit' => EditInventoryUnit::route('/{record}/edit'),
         ];
     }
+
+    public static function getGloballySearchableAttributes(): array
+    {
+        return ['code', 'serial_no', 'imei'];
+    }
+
+    public static function getRecordTitleAttribute(): ?string
+    {
+        return 'code';
+    }
 }

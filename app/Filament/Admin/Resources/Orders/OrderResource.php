@@ -48,4 +48,14 @@ class OrderResource extends Resource
             'edit' => EditOrder::route('/{record}/edit'),
         ];
     }
+
+    public static function getGloballySearchableAttributes(): array
+    {
+        return ['code', 'customer_name', 'customer_phone'];
+    }
+
+    public static function getRecordTitleAttribute(): ?string
+    {
+        return 'code';
+    }
 }

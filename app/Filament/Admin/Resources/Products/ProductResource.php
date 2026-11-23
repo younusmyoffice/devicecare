@@ -58,4 +58,14 @@ class ProductResource extends Resource
                 SoftDeletingScope::class,
             ]);
     }
+
+    public static function getGloballySearchableAttributes(): array
+    {
+        return ['title', 'sku'];
+    }
+
+    public static function getRecordTitleAttribute(): ?string
+    {
+        return 'title';
+    }
 }

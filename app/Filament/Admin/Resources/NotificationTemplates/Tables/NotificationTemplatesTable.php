@@ -2,6 +2,7 @@
 
 namespace App\Filament\Admin\Resources\NotificationTemplates\Tables;
 
+use Filament\Actions\Action;
 use Filament\Actions\BulkActionGroup;
 use Filament\Actions\DeleteBulkAction;
 use Filament\Actions\EditAction;
@@ -36,6 +37,13 @@ class NotificationTemplatesTable
                 //
             ])
             ->recordActions([
+                Action::make('preview')
+                    ->label('Preview')
+                    ->icon('heroicon-o-eye')
+                    ->modalHeading('Template preview')
+                    ->modalContent(fn ($record) => view('filament.notification-preview', ['template' => $record]))
+                    ->modalSubmitAction(false)
+                    ->modalCancelActionLabel('Close'),
                 EditAction::make(),
             ])
             ->toolbarActions([

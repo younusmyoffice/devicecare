@@ -5,11 +5,14 @@ namespace App\Http\Controllers;
 use App\Enums\AmcStatus;
 use App\Models\AmcContract;
 use App\Models\AmcPlan;
+use App\Models\AmcVisit;
+use App\Services\AmcService;
 use App\Services\NotificationService;
 use App\Support\CodeGenerator;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
+use Symfony\Component\HttpFoundation\Response;
 
 class AmcController extends Controller
 {
@@ -60,6 +63,32 @@ class AmcController extends Controller
             'end_date' => $contract->end_date->format('d M Y'),
         ], $user->phone, $user->email);
 
+        app(AmcService::class)->scheduleVisits($contract);
+
         return redirect()->route('account.amc')->with('status', 'AMC '.$contract->code.' is active until '.$contract->end_date->format('d M Y').'.');
+    }
+
+    public function report(AmcVisit $visit, AmcService $amc): Response
+    {
+        $user = auth()->user();
+        $ownerId = $visit->contract?->user_id;
+
+        abort_unless($user && ($ownerId === $user->id || $user->hasAnyRole(['super_admin', 'admin', 'technician'])), 403);
+        abort_unless(in_array($visit->status, ['completed'], true), 404);
+
+        return response($amc->report($visit), 200, [
+            'Content-Type' => 'application/pdf',
+            'Content-Disposition' => 'inline; filename="amc-visit-'.$visit->id.'.pdf"',
+        ]);
+    }
+
+    public function renew(AmcContract $contract, AmcService $amc): RedirectResponse
+    {
+        abort_unless($contract->user_id === auth()->id(), 403);
+
+        $renewal = $amc->renew($contract);
+
+        return redirect()->route('payables.pay', ['amc', $renewal->code])
+            ->with('status', 'Renewal quotation '.$renewal->code.' created. Complete payment to activate it.');
     }
 }

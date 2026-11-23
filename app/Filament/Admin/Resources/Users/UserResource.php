@@ -58,4 +58,14 @@ class UserResource extends Resource
                 SoftDeletingScope::class,
             ]);
     }
+
+    public static function getGloballySearchableAttributes(): array
+    {
+        return ['name', 'phone', 'email'];
+    }
+
+    public static function getRecordTitleAttribute(): ?string
+    {
+        return 'name';
+    }
 }

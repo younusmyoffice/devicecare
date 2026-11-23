@@ -10,7 +10,7 @@
     $brand = brand('name');
     $metaTitle = $title ? $title.' | '.$brand : $brand.' — '.brand('tagline');
     $metaDescription = $description ?? 'Repair, buy, sell or recycle your laptop, MacBook, mobile and tablet. Doorstep service across India with upfront pricing, warranty and free pickups.';
-    $metaImage = $image ?? asset('images/logo.svg');
+    $metaImage = $image ?? (setting('brand.og_image') ? asset('storage/'.setting('brand.og_image')) : asset('images/logo.svg'));
 @endphp
 
 <!DOCTYPE html>
@@ -36,7 +36,11 @@
     <meta property="og:image" content="{{ $metaImage }}">
     <meta name="twitter:card" content="summary_large_image">
 
-    <link rel="icon" href="{{ asset('favicon.svg') }}" type="image/svg+xml">
+    @if (setting('brand.favicon'))
+        <link rel="icon" href="{{ asset('storage/'.setting('brand.favicon')) }}">
+    @else
+        <link rel="icon" href="{{ asset('favicon.svg') }}" type="image/svg+xml">
+    @endif
     <link rel="preconnect" href="https://fonts.bunny.net">
     <link href="https://fonts.bunny.net/css?family=inter:400,500,600,700,800&display=swap" rel="stylesheet">
 
