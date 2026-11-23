@@ -1,0 +1,81 @@
+# DECISIONS
+
+Architecture and product decisions, with the reasoning behind them. Newest broadly at the bottom.
+
+## D1 — Single Laravel monolith with three Filament panels
+
+**Decision:** One codebase, one database, one deployable, with `/admin`, `/technician` and `/agent` panels.
+
+**Why:** Repair, retail, buyback and scrap share customers, devices, addresses, inventory and invoices. Splitting services would duplicate master data and transactions for a launch-stage business. Filament panels give role-specific back offices without a second frontend.
+
+## D2 — Money as integer paise everywhere
+
+**Decision:** No floats or decimals for money. `Money` handles parsing, formatting (Indian grouping) and words for invoices.
+
+**Why:** Rupee rounding errors accumulate across discounts, GST splits and payouts. Indian digit grouping (lakh/crore) is not what `number_format` produces, and ext-intl is unavailable on the target machine, so a small formatter was written and unit-tested.
+
+## D3 — Enums own labels, colours and transitions
+
+**Decision:** Each status enum exposes `label()`, `color()` and `canTransitionTo()`. Services call the guard before writing.
+
+**Why:** State rules (e.g. a repair cannot jump from booked to delivered) belong with the state definition. This keeps Filament badges, public timelines and services consistent, and makes invalid transitions a validation error rather than silent corruption.
+
+## D4 — Codes via a locked settings sequence
+
+**Decision:** `CodeGenerator::next('RPR')` increments `settings.sequence.RPR.YY` inside a transaction with `lockForUpdate()`.
+
+**Why:** Human-readable codes (`RPR-26-000123`) are required by support and invoices. A dedicated sequence table was unnecessary; settings already exists and row locking makes it safe under concurrency.
+
+## D5 — Fake gateways by default, real ones by config
+
+**Decision:** `PaymentGateway` and `ShippingProvider` are container-bound. Local/test use deterministic fakes; production switches to Razorpay/Shiprocket when credentials exist.
+
+**Why:** The whole order lifecycle must be testable without network access or keys. The fake mirrors Razorpay's order/signature/refund shapes so tests exercise the same code path.
+
+## D6 — GST-inclusive retail pricing
+
+**Decision:** Product prices include GST. Invoices extract tax (`total × 18/118`) and split CGST/SGST or IGST based on the shipping state versus `brand.state`.
+
+**Why:** Indian D2C laptop pricing is quoted inclusive. Splitting after the fact matches how customers compare prices and keeps the storefront arithmetic simple.
+
+## D7 — Buyback: base price minus itemised deductions, floored
+
+**Decision:** A model has a base price and a floor. Questionnaire options deduct fixed amounts or percentages of base; the result never drops below the floor.
+
+**Why:** Customers need a quote that moves predictably with condition, and the business needs a hard lower bound so a heavily damaged device is not over-quoted. Deductions are itemised in the estimate response.
+
+## D8 — Quote approval is a signed link, not a login
+
+**Decision:** Repair quotes are approved through `/repair/quote/{code}/{token}` with a 40-character token.
+
+**Why:** Most repair customers are first-time, OTP-only users who should not have to sign in to approve a ₹4,000 screen. The token is per-job, unguessable and revocable by regenerating it.
+
+## D9 — Cart is session-or-user, merged on login
+
+**Decision:** Guests get a session-keyed cart; on OTP login the guest cart merges into the user's cart, capped by stock.
+
+**Why:** Forcing login before adding to cart loses conversions, and a hard swap loses the guest's selection.
+
+## D10 — Tests use a MySQL schema, not SQLite
+
+**Decision:** `phpunit.xml` points at `devicecare_test` on MySQL.
+
+**Why:** The spec prefers SQLite for tests, but this machine's PHP build has no `pdo_sqlite` (the compiled extension was never produced successfully). Rather than weaken tests or ship an unverifiable suite, the suite runs against MySQL with `RefreshDatabase`. This is recorded in `BLOCKERS.md`; on a normal PHP build, switching back to `:memory:` is a two-line change.
+
+## D11 — Larastan relation and cast annotations in models
+
+**Decision:** Every relation carries `@return BelongsTo<Related, $this>` (etc.) and every enum/date/int cast carries a matching `@property` annotation.
+
+**Why:** Larastan cannot infer custom enum casts or relation generics on its own; without annotations it treats every relation as `Model` and every status as `string`, producing ~119 false errors. With them, level 5 is clean and the annotations double as IDE help. One rule (`nullsafe.neverNull`) is ignored in `phpstan.neon` because it misfires on nullable relation properties that Larastan types non-null.
+
+## D12 — Technician and agent panels scope queries, not just menus
+
+**Decision:** `getEloquentQuery()` on the technician repair resource and the agent buyback/scrap resources filters by the signed-in user's assignment.
+
+**Why:** Hiding navigation is not access control. A technician must not be able to open another technician's job by guessing an ID.
+
+## D13 — Placeholder-first imagery
+
+**Decision:** Product and blog imagery is optional; views render branded placeholders when no file exists.
+
+**Why:** The storefront must look finished without licensed photography, and uploading binaries is not part of the build. Real photos can be added through Filament/media library later without template changes.
