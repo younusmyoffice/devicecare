@@ -36,7 +36,7 @@ class NotifyRepairStatusChange
             'status' => $event->to->label(),
             'device' => $job->deviceLabel(),
             'track_url' => $trackUrl,
-            'approve_url' => $job->approval_token ? route('repair.quote.show', ['code' => $job->code, 'token' => $job->approval_token]) : $trackUrl,
+            'approve_url' => $job->approval_token ? route('repair.quote.show', ['job' => $job->code, 'token' => $job->approval_token]) : $trackUrl,
             'amount' => money((int) ($job->quote_amount ?? $job->total)),
             'technician' => $job->technician?->name ?? 'Our technician',
         ]);

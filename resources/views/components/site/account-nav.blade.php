@@ -6,6 +6,8 @@
         ['account.sell', 'Buyback'],
         ['account.pickups', 'Pickups'],
         ['account.invoices', 'Invoices & certificates'],
+        ['account.amc', 'AMC contracts'],
+        ['account.referrals', 'Referrals & rewards'],
         ['account.addresses', 'Addresses'],
         ['account.wishlist', 'Wishlist'],
         ['account.profile', 'Profile'],

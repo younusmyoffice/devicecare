@@ -44,7 +44,7 @@ class InvoiceService
             'issued_at' => now(),
         ]);
 
-        $this->render($invoice, 'pdf.invoice', [
+        $this->render($invoice, 'pages.pdf.invoice', [
             'invoice' => $invoice->fresh(),
             'order' => $order->load('items'),
             'intraState' => $intraState,
@@ -81,7 +81,7 @@ class InvoiceService
             'issued_at' => now(),
         ]);
 
-        $this->render($invoice, 'pdf.invoice', [
+        $this->render($invoice, 'pages.pdf.invoice', [
             'invoice' => $invoice->fresh(),
             'job' => $job->load('services', 'parts'),
             'intraState' => $intraState,

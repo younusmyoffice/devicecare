@@ -19,6 +19,11 @@
         </form>
 
         <div class="flex items-center gap-3">
+            <div class="flex items-center gap-1.5" aria-label="Language">
+                <a href="{{ route('language.switch', 'en') }}" class="rounded px-1.5 py-0.5 {{ app()->getLocale() === 'en' ? 'bg-brand-800 font-semibold' : 'hover:text-accent-300' }}">EN</a>
+                <span aria-hidden="true" class="text-brand-600">·</span>
+                <a href="{{ route('language.switch', 'hi') }}" class="rounded px-1.5 py-0.5 {{ app()->getLocale() === 'hi' ? 'bg-brand-800 font-semibold' : 'hover:text-accent-300' }}">हिं</a>
+            </div>
             <a href="{{ tel_link() }}" class="hidden items-center gap-1.5 hover:text-accent-300 sm:flex">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" class="h-4 w-4" aria-hidden="true"><path d="M4 5c0-.6.4-1 1-1h3l2 5-2.5 1.5a11 11 0 0 0 5 5L14 13l5 2v3c0 .6-.4 1-1 1A15 15 0 0 1 4 5z"/></svg>
                 {{ config('brand.phone') }}

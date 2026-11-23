@@ -26,7 +26,7 @@ class CertificateService
             'issued_at' => now(),
         ]);
 
-        $pdf = Pdf::loadView('pdf.certificate', [
+        $pdf = Pdf::loadView('pages.pdf.certificate', [
             'certificate' => $certificate,
             'certifiable' => $certifiable,
         ])->setPaper('a4');

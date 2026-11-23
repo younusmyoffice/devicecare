@@ -17,6 +17,10 @@ class HomeController extends Controller
 {
     public function __invoke(ScrapService $scrap): View
     {
+        if (request()->filled('ref')) {
+            session(['ref' => request()->string('ref')->toString()]);
+        }
+
         $cityId = current_city()?->id;
 
         $rateCard = $scrap->rateCard($cityId)->filter(fn ($row) => $row['rate'] > 0)->take(8);

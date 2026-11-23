@@ -1,0 +1,5 @@
+# Laravel scheduler (once a minute)
+* * * * * cd /var/www/devicecare && php artisan schedule:run >> /dev/null 2>&1
+
+# Queue worker fallback if Supervisor is unavailable
+# * * * * * cd /var/www/devicecare && php artisan queue:work --stop-when-empty >> /dev/null 2>&1

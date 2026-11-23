@@ -32,6 +32,14 @@ class CartService
         return $cart;
     }
 
+    /**
+     * Deterministic cart for token-authenticated API users, who have no session.
+     */
+    public function userCart(User $user): Cart
+    {
+        return Cart::firstOrCreate(['user_id' => $user->id]);
+    }
+
     public function add(Product $product, int $qty = 1): Cart
     {
         $cart = $this->cart();
@@ -138,7 +146,15 @@ class CartService
      */
     public function totals(): array
     {
-        $cart = $this->cart()->load('items.product');
+        return $this->totalsFor($this->cart());
+    }
+
+    /**
+     * @return array{subtotal: int, discount: int, shipping: int, tax: int, total: int, coupon: ?Coupon}
+     */
+    public function totalsFor(Cart $cart): array
+    {
+        $cart->load('items.product');
         $subtotal = $cart->subtotal();
 
         $coupon = $cart->coupon_code ? Coupon::where('code', $cart->coupon_code)->first() : null;

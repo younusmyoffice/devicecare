@@ -2,6 +2,7 @@
 
 namespace App\Filament\Admin\Resources\BuybackRequests\Tables;
 
+use App\Filament\Admin\Actions\BuybackActions;
 use Filament\Actions\BulkActionGroup;
 use Filament\Actions\DeleteBulkAction;
 use Filament\Actions\EditAction;
@@ -78,6 +79,7 @@ class BuybackRequestsTable
                 //
             ])
             ->recordActions([
+                ...BuybackActions::make(),
                 EditAction::make(),
             ])
             ->toolbarActions([

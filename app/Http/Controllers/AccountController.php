@@ -5,6 +5,8 @@ namespace App\Http\Controllers;
 use App\Enums\BuybackStatus;
 use App\Enums\OrderStatus;
 use App\Models\Address;
+use App\Models\AmcContract;
+use App\Models\AmcPlan;
 use App\Models\BusinessQuote;
 use App\Models\BuybackRequest;
 use App\Models\Certificate;
@@ -14,6 +16,7 @@ use App\Models\Order;
 use App\Models\Product;
 use App\Models\RepairJob;
 use App\Models\ScrapPickup;
+use App\Models\User;
 use App\Models\WarrantyClaim;
 use App\Services\BuybackService;
 use App\Services\InvoiceService;
@@ -261,5 +264,24 @@ class AccountController extends Controller
         auth()->user()->update($data);
 
         return back()->with('status', 'Profile updated.');
+    }
+
+    public function amc(): View
+    {
+        $contracts = AmcContract::where('user_id', auth()->id())->with('plan', 'visits')->latest('id')->get();
+        $plans = AmcPlan::where('is_active', true)->orderBy('price_per_device')->get();
+
+        return view('pages.account.amc', ['contracts' => $contracts, 'plans' => $plans]);
+    }
+
+    public function referrals(): View
+    {
+        $user = auth()->user();
+
+        return view('pages.account.referrals', [
+            'user' => $user,
+            'invited' => User::where('referred_by_id', $user->id)->latest('id')->get(),
+            'transactions' => $user->rewardTransactions()->latest('id')->take(30)->get(),
+        ]);
     }
 }

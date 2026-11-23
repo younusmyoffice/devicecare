@@ -29,6 +29,7 @@
                             <p class="font-semibold">{{ $plan->name }}</p>
                             <p class="mt-1 text-xs text-slate-600">{{ $plan->description }}</p>
                             <p class="mt-3 text-lg font-bold text-brand-700">{{ money($plan->price_per_device) }}</p>
+                            <a href="{{ route('business.amc', $plan->slug) }}" class="btn btn-secondary mt-3 w-full">View & buy</a>
                         </div>
                     @endforeach
                 </div>

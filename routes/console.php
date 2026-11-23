@@ -1,8 +1,10 @@
 <?php
 
-use Illuminate\Foundation\Inspiring;
-use Illuminate\Support\Facades\Artisan;
+use Illuminate\Support\Facades\Schedule;
 
-Artisan::command('inspire', function () {
-    $this->comment(Inspiring::quote());
-})->purpose('Display an inspiring quote');
+Schedule::command('orders:expire-pending')->everyFifteenMinutes()->withoutOverlapping();
+Schedule::command('amc:send-expiry-reminders')->dailyAt('09:00')->withoutOverlapping();
+Schedule::command('backup:run --only-db')->dailyAt('02:00')->withoutOverlapping();
+Schedule::command('sitemap:generate')->dailyAt('03:15')->withoutOverlapping();
+Schedule::command('queue:prune-failed --hours=168')->weekly();
+Schedule::command('model:prune')->daily();

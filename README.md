@@ -76,13 +76,14 @@ All demo users have the password `password`; the storefront signs in by OTP, whi
 ## Tests and quality gates
 
 ```bash
-./bin/php artisan test        # Pest suite (43 tests)
+./bin/php vendor/bin/pest     # Pest suite (62 tests) — see note below
+php artisan test              # only on a PHP build with intl
 ./vendor/bin/pint --test      # code style
 ./vendor/bin/phpstan analyse  # Larastan level 5
 npm run build                 # Vite production build
 ```
 
-Tests run against a dedicated MySQL schema, `devicecare_test` (see `BLOCKERS.md` for why SQLite is not used here).
+Tests run against a dedicated MySQL schema, `devicecare_test` (see `BLOCKERS.md` for why SQLite is not used here). Locally, run Pest through `./bin/php`: `artisan test` re-spawns PHP without the wrapper's intl extension, which Filament needs.
 
 ## Project layout
 
@@ -116,6 +117,22 @@ database/
 - Orders are GST-inclusive (18%), split CGST/SGST intra-state or IGST inter-state.
 - COD is capped by `brand.cod_max_amount` (₹30,000 by default).
 - Technician and agent panels only expose records assigned to the signed-in user.
+
+## REST API
+
+`/api/v1` exposes catalog, products, repairs, buyback, scrap, cart, orders, account and public tracking with Sanctum OTP tokens. Full reference and curl examples: [`docs/api.md`](docs/api.md).
+
+## Deployment
+
+Production files live in `deploy/`:
+
+- `deploy.sh` — pull, install, build, migrate and cache on a VPS.
+- `deploy/supervisor-devicecare.conf` — queue workers and the scheduler loop.
+- `deploy/crontab.example` — one-minute `schedule:run` entry.
+- `.env.production.example` — complete production environment template.
+- `.github/workflows/ci.yml` — Pint, PHPStan, build and the MySQL-backed test suite.
+
+Health check: `/up`. Scheduled jobs: `orders:expire-pending`, `amc:send-expiry-reminders`, `backup:run`, `sitemap:generate` (see `routes/console.php`).
 
 ## Documentation
 

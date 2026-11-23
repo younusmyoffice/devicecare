@@ -1,6 +1,8 @@
 <?php
 
 use App\Http\Controllers\AccountController;
+use App\Http\Controllers\Admin\ReportController;
+use App\Http\Controllers\AmcController;
 use App\Http\Controllers\Auth\LogoutController;
 use App\Http\Controllers\BlogController;
 use App\Http\Controllers\CertificateController;
@@ -46,6 +48,8 @@ Route::prefix('repair')->name('repair.')->group(function () {
     Route::get('/{category}/{brand}/{model}', [RepairController::class, 'model'])->name('model');
 });
 
+Route::get('/compare', [ShopController::class, 'compare'])->name('compare');
+
 /* -------------------------------- Shop --------------------------------- */
 Route::prefix('laptops')->name('laptops.')->group(function () {
     Route::get('/', [ShopController::class, 'index'])->name('index');
@@ -53,13 +57,12 @@ Route::prefix('laptops')->name('laptops.')->group(function () {
     Route::get('/second-hand', [ShopController::class, 'secondHand'])->name('second-hand');
     Route::get('/brand/{brand}', [ShopController::class, 'brand'])->name('brand');
     Route::get('/under-{price}', [ShopController::class, 'underPrice'])->name('under-price');
+    Route::get('/compare', [ShopController::class, 'compare'])->name('compare');
     Route::get('/{product:slug}', [ShopController::class, 'show'])->name('show');
 });
 
 Route::post('/wishlist/{product}', [ShopController::class, 'toggleWishlist'])->name('wishlist.toggle');
 Route::post('/compare/{product}', [ShopController::class, 'toggleCompare'])->name('compare.toggle');
-Route::get('/compare', [ShopController::class, 'compare'])->name('compare');
-
 Route::post('/cart/add/{product}', [ShopController::class, 'addToCart'])->name('cart.add');
 Route::get('/cart', CartPage::class)->name('cart.index');
 Route::get('/checkout', CheckoutPage::class)->middleware('auth')->name('checkout');
@@ -155,3 +158,21 @@ Route::post('/webhooks/razorpay', [WebhookController::class, 'razorpay'])
 Route::get('/{slug}', [PageController::class, 'show'])
     ->where('slug', '[a-z0-9-]+')
     ->name('pages.show');
+
+Route::get('/admin/reports/gst.csv', [ReportController::class, 'gstCsv'])
+    ->middleware(['auth', 'role:super_admin|admin'])
+    ->name('admin.reports.gst');
+
+Route::get('/repair/job-card/{job:code}', [RepairController::class, 'jobCard'])->middleware('auth')->name('repair.jobcard');
+
+Route::get('/business/amc/{plan:slug}', [AmcController::class, 'show'])->name('business.amc');
+Route::post('/business/amc/{plan:slug}', [AmcController::class, 'store'])->middleware(['auth', 'throttle:forms'])->name('business.amc.store');
+Route::get('/account/amc', [AccountController::class, 'amc'])->middleware('auth')->name('account.amc');
+Route::get('/account/referrals', [AccountController::class, 'referrals'])->middleware('auth')->name('account.referrals');
+
+Route::get('/language/{locale}', function (string $locale) {
+    abort_unless(in_array($locale, ['en', 'hi'], true), 404);
+    session(['locale' => $locale]);
+
+    return back();
+})->name('language.switch');

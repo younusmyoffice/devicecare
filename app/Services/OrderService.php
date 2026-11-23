@@ -39,7 +39,7 @@ class OrderService
             }
         }
 
-        $totals = $this->carts->totals();
+        $totals = $this->carts->totalsFor($cart);
         $method = PaymentMethod::from($data['payment_method']);
 
         if ($method === PaymentMethod::Cod && $totals['total'] > (int) config('brand.cod_max_amount')) {
@@ -97,7 +97,8 @@ class OrderService
                 Coupon::whereKey($totals['coupon']->id)->increment('used_count');
             }
 
-            $this->carts->clear();
+            $cart->items()->delete();
+            $cart->update(['coupon_code' => null]);
 
             $order->payments()->create([
                 'gateway' => $method === PaymentMethod::Razorpay ? 'razorpay' : $method->value,

@@ -535,7 +535,7 @@ class DatabaseSeeder extends Seeder
 
     private function accessAndUsers(): void
     {
-        $roles = ['super_admin', 'admin', 'manager', 'technician', 'agent', 'customer'];
+        $roles = ['super_admin', 'admin', 'store_manager', 'technician', 'pickup_agent', 'customer', 'business_customer'];
 
         foreach ($roles as $role) {
             Role::findOrCreate($role, 'web');
@@ -555,23 +555,23 @@ class DatabaseSeeder extends Seeder
 
         Role::findByName('super_admin', 'web')->syncPermissions($permissions);
         Role::findByName('admin', 'web')->syncPermissions($permissions);
-        Role::findByName('manager', 'web')->syncPermissions(['repair.view', 'repair.assign', 'order.view', 'buyback.view', 'scrap.view', 'reports.view']);
+        Role::findByName('store_manager', 'web')->syncPermissions(['repair.view', 'repair.assign', 'order.view', 'buyback.view', 'scrap.view', 'reports.view']);
         Role::findByName('technician', 'web')->syncPermissions(['repair.view', 'repair.quote', 'repair.update']);
-        Role::findByName('agent', 'web')->syncPermissions(['buyback.view', 'buyback.inspect', 'buyback.pay', 'scrap.view', 'scrap.weigh', 'scrap.pay']);
+        Role::findByName('pickup_agent', 'web')->syncPermissions(['buyback.view', 'buyback.inspect', 'buyback.pay', 'scrap.view', 'scrap.weigh', 'scrap.pay']);
 
         $cityId = DB::table('cities')->where('slug', 'bengaluru')->value('id');
         $bengaluru = DB::table('cities')->where('slug', 'bengaluru')->value('id');
 
         $users = [
-            ['Admin', '9000000001', 'admin@devicecare.in', 'admin', null],
-            ['Ravi Kumar', '9000000002', 'technician@devicecare.in', 'technician', null],
-            ['Meena Joseph', '9000000003', 'agent@devicecare.in', 'agent', null],
-            ['Demo Customer', '9000000004', 'customer@devicecare.in', 'customer', 1],
-            ['Ananya Rao', '9000000005', 'ananya@example.com', 'customer', 0],
-            ['Rohit Menon', '9000000006', 'rohit@example.com', 'customer', 0],
+            ['Admin', '9000000001', 'admin@devicecare.in', 'staff', null, 'admin'],
+            ['Ravi Kumar', '9000000002', 'technician@devicecare.in', 'staff', null, 'technician'],
+            ['Meena Joseph', '9000000003', 'agent@devicecare.in', 'staff', null, 'pickup_agent'],
+            ['Demo Customer', '9000000004', 'customer@devicecare.in', 'customer', 1, 'customer'],
+            ['Ananya Rao', '9000000005', 'ananya@example.com', 'customer', 0, 'customer'],
+            ['Rohit Menon', '9000000006', 'rohit@example.com', 'customer', 0, 'customer'],
         ];
 
-        foreach ($users as [$name, $phone, $email, $type, $reward]) {
+        foreach ($users as [$name, $phone, $email, $type, $reward, $role]) {
             $id = DB::table('users')->insertGetId([
                 'name' => $name, 'phone' => $phone, 'email' => $email,
                 'phone_verified_at' => now(), 'email_verified_at' => now(),
@@ -582,7 +582,7 @@ class DatabaseSeeder extends Seeder
                 'created_at' => now(), 'updated_at' => now(),
             ]);
 
-            User::find($id)?->assignRole($type);
+            User::find($id)?->assignRole($role);
         }
 
         $customer = User::where('phone', '9000000004')->first();
@@ -728,6 +728,8 @@ class DatabaseSeeder extends Seeder
             ['certificate_issued', 'mail', 'Your {{type}} certificate', 'Certificate {{number}} is ready. Download: {{download_url}}. Verify: {{verify_url}}'],
             ['contact_message', 'mail', 'New contact enquiry', 'From {{name}} ({{phone}}): {{message}}'],
             ['business_quote_received', 'mail', 'Business enquiry {{code}}', 'New enquiry from {{company}} ({{name}}).'],
+            ['amc_purchased', 'mail', 'Your AMC {{code}} is active', 'Hi {{name}}, {{plan}} is active for {{company}} until {{end_date}}. Contract value {{amount}}.'],
+            ['amc_expiring', 'mail', 'AMC {{code}} expires soon', 'Hi {{name}}, {{plan}} for {{company}} expires on {{end_date}}. Renew to keep priority support.'],
         ];
 
         foreach ($templates as [$key, $channel, $subject, $body]) {

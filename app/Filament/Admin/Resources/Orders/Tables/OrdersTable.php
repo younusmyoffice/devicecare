@@ -2,6 +2,7 @@
 
 namespace App\Filament\Admin\Resources\Orders\Tables;
 
+use App\Filament\Admin\Actions\OrderActions;
 use Filament\Actions\BulkActionGroup;
 use Filament\Actions\DeleteBulkAction;
 use Filament\Actions\EditAction;
@@ -87,6 +88,7 @@ class OrdersTable
                 //
             ])
             ->recordActions([
+                ...OrderActions::make(),
                 EditAction::make(),
             ])
             ->toolbarActions([

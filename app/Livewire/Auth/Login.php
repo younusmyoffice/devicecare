@@ -65,6 +65,14 @@ class Login extends Component
             ]
         );
 
+        if ($user->wasRecentlyCreated && session('ref')) {
+            $referrer = User::where('referral_code', strtoupper((string) session('ref')))->first();
+
+            if ($referrer && $referrer->id !== $user->id) {
+                $user->update(['referred_by_id' => $referrer->id]);
+            }
+        }
+
         if (! $user->is_active) {
             $this->addError('phone', 'This account is disabled. Please contact support.');
 

@@ -50,6 +50,7 @@ class AdminPanelProvider extends PanelProvider
                 'Content',
                 'Locations',
                 'Customers & Growth',
+                'Reports',
                 'Settings',
             ])
             ->sidebarCollapsibleOnDesktop()

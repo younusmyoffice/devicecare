@@ -2,6 +2,7 @@
 
 namespace App\Filament\Admin\Resources\ScrapPickups\Tables;
 
+use App\Filament\Admin\Actions\ScrapActions;
 use Filament\Actions\BulkActionGroup;
 use Filament\Actions\DeleteBulkAction;
 use Filament\Actions\EditAction;
@@ -68,6 +69,7 @@ class ScrapPickupsTable
                 //
             ])
             ->recordActions([
+                ...ScrapActions::make(),
                 EditAction::make(),
             ])
             ->toolbarActions([

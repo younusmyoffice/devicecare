@@ -11,9 +11,11 @@ use App\Models\RepairJob;
 use App\Models\Service;
 use App\Services\PricingService;
 use App\Services\RepairService;
+use Barryvdh\DomPDF\Facade\Pdf;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
+use Symfony\Component\HttpFoundation\Response;
 
 class RepairController extends Controller
 {
@@ -108,5 +110,19 @@ class RepairController extends Controller
 
         return redirect()->route('repair.quote.show', [$job->code, $token])
             ->with('status', 'You have declined the quote. Our team will contact you about return or inspection charges.');
+    }
+
+    public function jobCard(RepairJob $job): Response
+    {
+        $user = auth()->user();
+
+        abort_unless($user && ($user->id === $job->user_id || $user->hasAnyRole(['super_admin', 'admin', 'store_manager', 'technician'])), 403);
+
+        $job->load('services', 'parts', 'technician', 'user', 'brand', 'deviceModel');
+
+        $pdf = Pdf::loadView('pages.pdf.jobcard', ['job' => $job])
+            ->setPaper('a4');
+
+        return $pdf->download("job-card-{$job->code}.pdf");
     }
 }
