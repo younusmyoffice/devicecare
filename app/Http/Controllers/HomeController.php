@@ -1,0 +1,42 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use App\Models\Banner;
+use App\Models\Brand;
+use App\Models\DeviceCategory;
+use App\Models\Faq;
+use App\Models\Post;
+use App\Models\Product;
+use App\Models\ScrapItem;
+use App\Models\Testimonial;
+use App\Services\ScrapService;
+use Illuminate\View\View;
+
+class HomeController extends Controller
+{
+    public function __invoke(ScrapService $scrap): View
+    {
+        $cityId = current_city()?->id;
+
+        $rateCard = $scrap->rateCard($cityId)->filter(fn ($row) => $row['rate'] > 0)->take(8);
+
+        return view('pages.home', [
+            'categories' => DeviceCategory::active()->withCount('models')->get(),
+            'brands' => Brand::active()->take(10)->get(),
+            'featured' => Product::active()->inStock()->orderByDesc('is_featured')->latest()->take(6)->get(),
+            'rates' => $rateCard,
+            'testimonials' => Testimonial::where('is_active', true)->orderByDesc('is_featured')->latest()->take(6)->get(),
+            'faqs' => Faq::where('is_active', true)->where('page', 'home')->orderBy('sort_order')->take(6)->get(),
+            'posts' => Post::published()->latest('published_at')->take(3)->get(),
+            'banners' => Banner::where('is_active', true)->where('position', 'home')->orderBy('sort_order')->get(),
+            'scrapItems' => ScrapItem::where('is_active', true)->count(),
+            'stats' => [
+                'customers' => setting('stats.customers', '25,000+'),
+                'rating' => setting('stats.rating', '4.8'),
+                'repairs' => setting('stats.repairs', '48,000+'),
+                'cities' => setting('stats.cities', '6'),
+            ],
+        ]);
+    }
+}

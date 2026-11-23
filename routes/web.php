@@ -1,0 +1,157 @@
+<?php
+
+use App\Http\Controllers\AccountController;
+use App\Http\Controllers\Auth\LogoutController;
+use App\Http\Controllers\BlogController;
+use App\Http\Controllers\CertificateController;
+use App\Http\Controllers\ContactController;
+use App\Http\Controllers\HomeController;
+use App\Http\Controllers\LocationController;
+use App\Http\Controllers\PageController;
+use App\Http\Controllers\PartnerController;
+use App\Http\Controllers\RepairController;
+use App\Http\Controllers\ScrapController;
+use App\Http\Controllers\SeoController;
+use App\Http\Controllers\ShopController;
+use App\Http\Controllers\TrackController;
+use App\Http\Controllers\WebhookController;
+use App\Livewire\Auth\Login;
+use App\Livewire\Scrap\PickupWizard;
+use App\Livewire\Sell\QuoteWizard;
+use App\Livewire\Shop\CartPage;
+use App\Livewire\Shop\CheckoutPage;
+use Illuminate\Foundation\Http\Middleware\VerifyCsrfToken;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Route;
+
+Route::get('/', HomeController::class)->name('home');
+
+Route::post('/city', function (Request $request) {
+    $request->validate(['city_slug' => ['required', 'exists:cities,slug']]);
+    session(['city_slug' => $request->input('city_slug')]);
+    cookie()->queue('city_slug', $request->input('city_slug'), 60 * 24 * 30);
+
+    return redirect()->to($request->input('redirect') ?: route('home'));
+})->name('city.switch');
+
+/* ------------------------------- Repair -------------------------------- */
+Route::prefix('repair')->name('repair.')->group(function () {
+    Route::get('/', [RepairController::class, 'index'])->name('index');
+    Route::get('/book', [RepairController::class, 'book'])->name('book');
+    Route::get('/quote/{job:code}/{token}', [RepairController::class, 'quote'])->name('quote.show');
+    Route::post('/quote/{job:code}/{token}/approve', [RepairController::class, 'approveQuote'])->name('quote.approve');
+    Route::post('/quote/{job:code}/{token}/reject', [RepairController::class, 'rejectQuote'])->name('quote.reject');
+    Route::get('/{category}', [RepairController::class, 'category'])->name('category');
+    Route::get('/{category}/{brand}', [RepairController::class, 'brand'])->name('brand');
+    Route::get('/{category}/{brand}/{model}', [RepairController::class, 'model'])->name('model');
+});
+
+/* -------------------------------- Shop --------------------------------- */
+Route::prefix('laptops')->name('laptops.')->group(function () {
+    Route::get('/', [ShopController::class, 'index'])->name('index');
+    Route::get('/refurbished', [ShopController::class, 'refurbished'])->name('refurbished');
+    Route::get('/second-hand', [ShopController::class, 'secondHand'])->name('second-hand');
+    Route::get('/brand/{brand}', [ShopController::class, 'brand'])->name('brand');
+    Route::get('/under-{price}', [ShopController::class, 'underPrice'])->name('under-price');
+    Route::get('/{product:slug}', [ShopController::class, 'show'])->name('show');
+});
+
+Route::post('/wishlist/{product}', [ShopController::class, 'toggleWishlist'])->name('wishlist.toggle');
+Route::post('/compare/{product}', [ShopController::class, 'toggleCompare'])->name('compare.toggle');
+Route::get('/compare', [ShopController::class, 'compare'])->name('compare');
+
+Route::post('/cart/add/{product}', [ShopController::class, 'addToCart'])->name('cart.add');
+Route::get('/cart', CartPage::class)->name('cart.index');
+Route::get('/checkout', CheckoutPage::class)->middleware('auth')->name('checkout');
+Route::get('/checkout/pay/{order:code}', [ShopController::class, 'pay'])->middleware('auth')->name('checkout.pay');
+Route::post('/checkout/pay/{order:code}', [ShopController::class, 'verifyPayment'])->middleware('auth')->name('checkout.verify');
+Route::get('/order/{order:code}/thank-you', [ShopController::class, 'thankYou'])->middleware('auth')->name('orders.thank-you');
+
+/* ------------------------------ Buyback -------------------------------- */
+Route::prefix('sell')->name('sell.')->group(function () {
+    Route::get('/', [ScrapController::class, 'sellIndex'])->name('index');
+    Route::get('/quote', QuoteWizard::class)->name('quote');
+    Route::get('/{category}/{brand}/{model}', [ScrapController::class, 'sellModel'])->name('model');
+});
+
+/* ------------------------------- E-waste ------------------------------- */
+Route::prefix('e-waste')->name('ewaste.')->group(function () {
+    Route::get('/', [ScrapController::class, 'index'])->name('index');
+    Route::get('/household', [ScrapController::class, 'household'])->name('household');
+    Route::get('/business', [ScrapController::class, 'business'])->name('business');
+    Route::get('/data-destruction', [ScrapController::class, 'dataDestruction'])->name('data-destruction');
+    Route::get('/schedule-pickup', PickupWizard::class)->name('schedule');
+    Route::post('/business', [ScrapController::class, 'storeBusinessQuote'])->middleware('throttle:forms')->name('business.store');
+});
+
+Route::get('/scrap-rates', [ScrapController::class, 'rates'])->name('scrap.rates');
+
+/* ------------------------------- Business ------------------------------ */
+Route::get('/business', [ScrapController::class, 'businessLanding'])->name('business');
+Route::post('/business/enquiry', [ScrapController::class, 'storeEnquiry'])->middleware('throttle:forms')->name('business.enquiry');
+
+/* -------------------------------- Track -------------------------------- */
+Route::get('/track', [TrackController::class, 'form'])->name('track.form');
+Route::post('/track', [TrackController::class, 'lookup'])->middleware('throttle:forms')->name('track.lookup');
+Route::get('/track/{code}', [TrackController::class, 'show'])->name('track.show');
+Route::get('/track/{code}/invoice', [TrackController::class, 'invoice'])->name('track.invoice');
+
+/* ------------------------------ Locations ------------------------------ */
+Route::get('/locations/{city}', [LocationController::class, 'city'])->name('locations.city');
+Route::get('/locations/{city}/{area}', [LocationController::class, 'area'])->name('locations.area');
+
+/* -------------------------------- Content ------------------------------ */
+Route::get('/blog', [BlogController::class, 'index'])->name('blog.index');
+Route::get('/blog/{post:slug}', [BlogController::class, 'show'])->name('blog.show');
+Route::get('/about', [PageController::class, 'about'])->name('about');
+Route::get('/faq', [PageController::class, 'faq'])->name('faq');
+Route::get('/reviews', [PageController::class, 'reviews'])->name('reviews');
+Route::get('/contact', [ContactController::class, 'index'])->name('contact');
+Route::post('/contact', [ContactController::class, 'store'])->middleware('throttle:forms')->name('contact.store');
+Route::post('/newsletter', [ContactController::class, 'newsletter'])->middleware('throttle:forms')->name('newsletter.store');
+Route::get('/become-a-partner', [PartnerController::class, 'index'])->name('partner');
+Route::post('/become-a-partner', [PartnerController::class, 'store'])->middleware('throttle:forms')->name('partner.store');
+
+Route::get('/verify/{number}', [CertificateController::class, 'verify'])->name('certificates.verify');
+
+Route::get('/sitemap.xml', [SeoController::class, 'sitemap'])->name('sitemap');
+Route::get('/robots.txt', [SeoController::class, 'robots'])->name('robots');
+
+/* ------------------------------- Auth ---------------------------------- */
+Route::get('/login', Login::class)->middleware('guest')->name('login');
+Route::post('/logout', LogoutController::class)->middleware('auth')->name('logout');
+
+/* ------------------------------- Account ------------------------------- */
+Route::prefix('account')->name('account.')->middleware('auth')->group(function () {
+    Route::get('/', [AccountController::class, 'dashboard'])->name('dashboard');
+    Route::get('/repairs', [AccountController::class, 'repairs'])->name('repairs');
+    Route::get('/repairs/{job:code}', [AccountController::class, 'repair'])->name('repairs.show');
+    Route::post('/repairs/{job:code}/rate', [AccountController::class, 'rateRepair'])->name('repairs.rate');
+    Route::post('/repairs/{job:code}/warranty', [AccountController::class, 'warrantyClaim'])->name('repairs.warranty');
+    Route::get('/orders', [AccountController::class, 'orders'])->name('orders');
+    Route::get('/orders/{order:code}', [AccountController::class, 'order'])->name('orders.show');
+    Route::post('/orders/{order:code}/return', [AccountController::class, 'requestReturn'])->name('orders.return');
+    Route::get('/orders/{order:code}/invoice', [AccountController::class, 'orderInvoice'])->name('orders.invoice');
+    Route::get('/sell', [AccountController::class, 'buybacks'])->name('sell');
+    Route::post('/sell/{request:code}/accept', [AccountController::class, 'acceptBuyback'])->name('sell.accept');
+    Route::post('/sell/{request:code}/reject', [AccountController::class, 'rejectBuyback'])->name('sell.reject');
+    Route::get('/pickups', [AccountController::class, 'pickups'])->name('pickups');
+    Route::get('/invoices', [AccountController::class, 'invoices'])->name('invoices');
+    Route::get('/addresses', [AccountController::class, 'addresses'])->name('addresses');
+    Route::post('/addresses', [AccountController::class, 'storeAddress'])->name('addresses.store');
+    Route::post('/addresses/{address}/delete', [AccountController::class, 'deleteAddress'])->name('addresses.delete');
+    Route::get('/wishlist', [AccountController::class, 'wishlist'])->name('wishlist');
+    Route::get('/profile', [AccountController::class, 'profile'])->name('profile');
+    Route::post('/profile', [AccountController::class, 'updateProfile'])->name('profile.update');
+});
+
+/* ------------------------------- Webhooks ------------------------------ */
+Route::post('/webhooks/razorpay', [WebhookController::class, 'razorpay'])
+    ->withoutMiddleware([VerifyCsrfToken::class])
+    ->middleware('throttle:webhooks')
+    ->name('webhooks.razorpay');
+
+/* -------------------------------- Pages -------------------------------- */
+Route::get('/{slug}', [PageController::class, 'show'])
+    ->where('slug', '[a-z0-9-]+')
+    ->name('pages.show');

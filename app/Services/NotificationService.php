@@ -1,0 +1,67 @@
+<?php
+
+namespace App\Services;
+
+use App\Enums\NotificationChannel;
+use App\Jobs\SendNotificationJob;
+use App\Models\NotificationLog;
+use App\Models\NotificationTemplate;
+use App\Models\User;
+
+class NotificationService
+{
+    /**
+     * Queue notifications for every active template matching the key.
+     *
+     * @param  array<string, mixed>  $data
+     */
+    public function send(string $key, ?User $user = null, array $data = [], ?string $phone = null, ?string $email = null): void
+    {
+        $templates = NotificationTemplate::where('key', $key)->where('is_active', true)->get();
+
+        foreach ($templates as $template) {
+            $recipient = match ($template->channel) {
+                NotificationChannel::Email->value => $email ?? $user?->email,
+                default => $phone ?? $user?->phone,
+            };
+
+            if (! $recipient) {
+                continue;
+            }
+
+            $rendered = $template->render($data);
+
+            $log = NotificationLog::create([
+                'user_id' => $user?->id,
+                'channel' => $template->channel,
+                'template_key' => $key,
+                'recipient' => $recipient,
+                'subject' => $rendered['subject'],
+                'body' => $rendered['body'],
+                'status' => 'queued',
+            ]);
+
+            SendNotificationJob::dispatch($log->id);
+        }
+    }
+
+    public function sendOtp(string $phone, string $code): void
+    {
+        $templates = NotificationTemplate::where('key', 'otp')->where('is_active', true)->get();
+
+        foreach ($templates as $template) {
+            $rendered = $template->render(['code' => $code, 'minutes' => 10]);
+
+            $log = NotificationLog::create([
+                'channel' => $template->channel,
+                'template_key' => 'otp',
+                'recipient' => $phone,
+                'subject' => $rendered['subject'],
+                'body' => $rendered['body'],
+                'status' => 'queued',
+            ]);
+
+            SendNotificationJob::dispatch($log->id);
+        }
+    }
+}

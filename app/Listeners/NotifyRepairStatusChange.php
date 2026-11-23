@@ -1,0 +1,44 @@
+<?php
+
+namespace App\Listeners;
+
+use App\Enums\RepairStatus;
+use App\Events\RepairStatusChanged;
+use App\Services\NotificationService;
+
+class NotifyRepairStatusChange
+{
+    public function __construct(protected NotificationService $notifications) {}
+
+    public function handle(RepairStatusChanged $event): void
+    {
+        $key = match ($event->to) {
+            RepairStatus::Booked => 'repair_booked',
+            RepairStatus::TechnicianAssigned => 'technician_assigned',
+            RepairStatus::QuoteSent => 'quote_sent',
+            RepairStatus::Ready => 'repair_ready',
+            RepairStatus::Delivered => 'repair_delivered',
+            RepairStatus::Completed => 'repair_completed',
+            RepairStatus::Cancelled => 'repair_cancelled',
+            default => null,
+        };
+
+        if (! $key) {
+            return;
+        }
+
+        $job = $event->job;
+        $trackUrl = route('track.show', ['code' => $job->code]);
+
+        $this->notifications->send($key, $job->user, [
+            'name' => $job->user?->name ?? 'Customer',
+            'code' => $job->code,
+            'status' => $event->to->label(),
+            'device' => $job->deviceLabel(),
+            'track_url' => $trackUrl,
+            'approve_url' => $job->approval_token ? route('repair.quote.show', ['code' => $job->code, 'token' => $job->approval_token]) : $trackUrl,
+            'amount' => money((int) ($job->quote_amount ?? $job->total)),
+            'technician' => $job->technician?->name ?? 'Our technician',
+        ]);
+    }
+}

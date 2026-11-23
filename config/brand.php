@@ -1,0 +1,22 @@
+<?php
+
+return [
+    'name' => env('BRAND_NAME', 'DeviceCare'),
+    'tagline' => 'Repair. Buy. Sell. Recycle.',
+    'phone' => env('BRAND_PHONE', '+918000000000'),
+    'whatsapp' => env('BRAND_WHATSAPP', '918000000000'),
+    'email' => env('BRAND_EMAIL', 'hello@devicecare.in'),
+    'gstin' => env('BRAND_GSTIN', '29ABCDE1234F1Z5'),
+    'address' => env('BRAND_ADDRESS', 'Bengaluru, Karnataka'),
+    'state' => env('BRAND_STATE', 'Karnataka'),
+    'state_code' => env('BRAND_STATE_CODE', '29'),
+    'primary_color' => '#0F766E',
+    'accent_color' => '#F59E0B',
+    'cod_max_amount' => (int) env('COD_MAX_AMOUNT', 3000000),
+    'gst_rate' => 18,
+    'inspection_fee' => 29900,
+    'free_shipping_above' => 0,
+    'shipping_fee' => 0,
+    'currency' => 'INR',
+    'logo_text' => env('BRAND_NAME', 'DeviceCare'),
+];

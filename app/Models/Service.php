@@ -1,0 +1,46 @@
+<?php
+
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Collection;
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasMany;
+
+/**
+ * @property-read DeviceCategory|null $category
+ * @property-read Collection<int, ServicePrice> $prices
+ * @property bool $is_active
+ * @property int $warranty_days
+ */
+class Service extends Model
+{
+    protected $fillable = ['category_id', 'name', 'slug', 'description', 'warranty_days', 'base_price', 'is_active', 'sort_order'];
+
+    protected function casts(): array
+    {
+        return ['is_active' => 'boolean', 'warranty_days' => 'integer', 'base_price' => 'integer'];
+    }
+
+    public function getRouteKeyName(): string
+    {
+        return 'slug';
+    }
+
+    /** @return BelongsTo<DeviceCategory, $this> */
+    public function category(): BelongsTo
+    {
+        return $this->belongsTo(DeviceCategory::class, 'category_id');
+    }
+
+    /** @return HasMany<ServicePrice, $this> */
+    public function prices(): HasMany
+    {
+        return $this->hasMany(ServicePrice::class);
+    }
+
+    public function scopeActive($query)
+    {
+        return $query->where('is_active', true)->orderBy('sort_order');
+    }
+}

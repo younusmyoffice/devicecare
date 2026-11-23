@@ -1,0 +1,15 @@
+includes:
+    - vendor/larastan/larastan/extension.neon
+
+parameters:
+    paths:
+        - app
+    level: 5
+    excludePaths:
+        - app/Filament
+    treatPhpDocTypesAsCertain: false
+    ignoreErrors:
+        - identifier: nullsafe.neverNull
+        -
+            message: '#Access to an undefined property Razorpay\\Api\\Api::\$#'
+            path: app/Services/Payments/RazorpayPaymentGateway.php

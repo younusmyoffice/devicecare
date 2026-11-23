@@ -1,0 +1,58 @@
+<?php
+
+use App\Models\City;
+use App\Models\Setting;
+use App\Support\Money;
+
+if (! function_exists('money')) {
+    function money(int|float|null $paise, bool $decimals = false): string
+    {
+        return Money::format((int) ($paise ?? 0), $decimals);
+    }
+}
+
+if (! function_exists('setting')) {
+    function setting(string $key, mixed $default = null): mixed
+    {
+        try {
+            return Setting::get($key, $default);
+        } catch (Throwable) {
+            return $default;
+        }
+    }
+}
+
+if (! function_exists('brand')) {
+    function brand(string $key, mixed $default = null): mixed
+    {
+        return config('brand.'.$key, $default);
+    }
+}
+
+if (! function_exists('whatsapp_link')) {
+    function whatsapp_link(?string $message = null): string
+    {
+        $number = preg_replace('/\D+/', '', (string) config('brand.whatsapp'));
+
+        return 'https://wa.me/'.$number.($message ? '?text='.urlencode($message) : '');
+    }
+}
+
+if (! function_exists('tel_link')) {
+    function tel_link(): string
+    {
+        return 'tel:'.preg_replace('/[^\d+]/', '', (string) config('brand.phone'));
+    }
+}
+
+if (! function_exists('current_city')) {
+    function current_city(): ?City
+    {
+        $slug = session('city_slug') ?? request()->cookie('city_slug');
+
+        return City::query()
+            ->when($slug, fn ($q) => $q->where('slug', $slug))
+            ->when(! $slug, fn ($q) => $q->where('is_active', true)->orderBy('sort_order'))
+            ->first();
+    }
+}

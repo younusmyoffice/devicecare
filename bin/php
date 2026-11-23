@@ -1,0 +1,9 @@
+#!/bin/bash
+# Local PHP wrapper: loads extensions compiled for this machine (intl, iconv, exif, sqlite).
+DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+EXT="$DIR/.php-ext"
+ARGS=()
+for so in iconv intl exif sqlite3 pdo_sqlite; do
+  [ -f "$EXT/$so.so" ] && ARGS+=("-d" "extension=$EXT/$so.so")
+done
+exec /opt/local/bin/php83 "${ARGS[@]}" "$@"

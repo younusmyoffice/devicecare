@@ -1,0 +1,121 @@
+<?php
+
+namespace App\Services;
+
+use App\Models\Invoice;
+use App\Models\Order;
+use App\Models\RepairJob;
+use Barryvdh\DomPDF\Facade\Pdf;
+use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Str;
+
+class InvoiceService
+{
+    /**
+     * GST invoice for a shop order. Prices are GST-inclusive, so the tax is
+     * extracted and split as CGST+SGST (intra-state) or IGST (inter-state).
+     */
+    public function forOrder(Order $order): Invoice
+    {
+        $existing = $order->invoices()->first();
+
+        if ($existing) {
+            return $existing;
+        }
+
+        $state = $order->shipping_address['state'] ?? config('brand.state');
+        $intraState = $this->normaliseState($state) === $this->normaliseState(config('brand.state'));
+
+        $tax = (int) round(($order->subtotal - $order->discount) * 18 / 118);
+        $taxable = $order->total - $tax;
+
+        $invoice = Invoice::create([
+            'number' => $this->nextNumber(),
+            'invoiceable_type' => Order::class,
+            'invoiceable_id' => $order->id,
+            'customer_name' => $order->customer_name,
+            'customer_gstin' => $order->gstin,
+            'state' => $state,
+            'taxable_amount' => $taxable,
+            'cgst' => $intraState ? (int) round($tax / 2) : 0,
+            'sgst' => $intraState ? $tax - (int) round($tax / 2) : 0,
+            'igst' => $intraState ? 0 : $tax,
+            'total' => $order->total,
+            'issued_at' => now(),
+        ]);
+
+        $this->render($invoice, 'pdf.invoice', [
+            'invoice' => $invoice->fresh(),
+            'order' => $order->load('items'),
+            'intraState' => $intraState,
+        ]);
+
+        return $invoice->fresh();
+    }
+
+    public function forRepair(RepairJob $job): Invoice
+    {
+        $existing = $job->invoice()->first();
+
+        if ($existing) {
+            return $existing;
+        }
+
+        $state = $job->address_snapshot['state'] ?? config('brand.state');
+        $intraState = $this->normaliseState($state) === $this->normaliseState(config('brand.state'));
+        $total = max($job->total, (int) $job->quote_amount);
+        $tax = (int) round($total * 18 / 118);
+
+        $invoice = Invoice::create([
+            'number' => $this->nextNumber(),
+            'invoiceable_type' => RepairJob::class,
+            'invoiceable_id' => $job->id,
+            'customer_name' => $job->user?->name ?? 'Customer',
+            'customer_gstin' => $job->user?->gstin,
+            'state' => $state,
+            'taxable_amount' => $total - $tax,
+            'cgst' => $intraState ? (int) round($tax / 2) : 0,
+            'sgst' => $intraState ? $tax - (int) round($tax / 2) : 0,
+            'igst' => $intraState ? 0 : $tax,
+            'total' => $total,
+            'issued_at' => now(),
+        ]);
+
+        $this->render($invoice, 'pdf.invoice', [
+            'invoice' => $invoice->fresh(),
+            'job' => $job->load('services', 'parts'),
+            'intraState' => $intraState,
+        ]);
+
+        return $invoice->fresh();
+    }
+
+    public function nextNumber(): string
+    {
+        $prefix = 'INV-'.now()->format('y');
+
+        do {
+            $number = $prefix.str_pad((string) random_int(1, 99999), 5, '0', STR_PAD_LEFT);
+        } while (Invoice::where('number', $number)->exists());
+
+        return $number;
+    }
+
+    /**
+     * @param  array<string, mixed>  $data
+     */
+    public function render(Invoice $invoice, string $view, array $data): void
+    {
+        $pdf = Pdf::loadView($view, $data)->setPaper('a4');
+
+        $path = 'invoices/'.$invoice->number.'.pdf';
+        Storage::disk('public')->put($path, $pdf->output());
+
+        $invoice->update(['pdf_path' => $path]);
+    }
+
+    protected function normaliseState(?string $state): string
+    {
+        return Str::lower(trim((string) $state));
+    }
+}

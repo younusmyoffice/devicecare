@@ -1,0 +1,109 @@
+<?php
+
+namespace App\Services;
+
+use App\Enums\OtpPurpose;
+use App\Models\OtpCode;
+use Illuminate\Support\Facades\Cache;
+use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Facades\RateLimiter;
+use Illuminate\Validation\ValidationException;
+
+class OtpService
+{
+    public const TEST_CODE = '123456';
+
+    /**
+     * Send an OTP to a phone number. In local/testing the code is always 123456
+     * and is logged to storage/logs/laravel.log.
+     */
+    public function send(string $phone, OtpPurpose $purpose = OtpPurpose::Login): string
+    {
+        $phone = $this->normalise($phone);
+
+        $key = 'otp-send:'.$phone;
+        if (RateLimiter::tooManyAttempts($key, 3)) {
+            throw ValidationException::withMessages([
+                'phone' => 'Too many OTP requests. Please try again in '.RateLimiter::availableIn($key).' seconds.',
+            ]);
+        }
+        RateLimiter::hit($key, 600);
+
+        OtpCode::where('phone', $phone)
+            ->where('purpose', $purpose->value)
+            ->whereNull('consumed_at')
+            ->update(['consumed_at' => now()]);
+
+        $code = $this->isTestMode() ? self::TEST_CODE : (string) random_int(100000, 999999);
+
+        OtpCode::create([
+            'phone' => $phone,
+            'code' => $code,
+            'purpose' => $purpose->value,
+            'expires_at' => now()->addMinutes(10),
+            'ip' => request()->ip(),
+        ]);
+
+        Cache::put('otp-last:'.$phone, $code, now()->addMinutes(10));
+
+        Log::info('OTP generated', ['phone' => $phone, 'purpose' => $purpose->value, 'code' => $code]);
+        app(NotificationService::class)->sendOtp($phone, $code);
+
+        return $code;
+    }
+
+    public function verify(string $phone, string $code, OtpPurpose $purpose = OtpPurpose::Login): bool
+    {
+        $phone = $this->normalise($phone);
+
+        if ($this->isTestMode() && $code === self::TEST_CODE) {
+            return true;
+        }
+
+        $otp = OtpCode::where('phone', $phone)
+            ->where('purpose', $purpose->value)
+            ->whereNull('consumed_at')
+            ->latest('id')
+            ->first();
+
+        if (! $otp || ! $otp->isUsable()) {
+            return false;
+        }
+
+        if ($otp->attempts >= 5) {
+            return false;
+        }
+
+        if (! hash_equals($otp->code, $code)) {
+            $otp->increment('attempts');
+
+            return false;
+        }
+
+        $otp->update(['consumed_at' => now()]);
+
+        return true;
+    }
+
+    public function normalise(string $phone): string
+    {
+        $digits = preg_replace('/\D+/', '', $phone) ?? '';
+
+        if (str_starts_with($digits, '91') && strlen($digits) === 12) {
+            $digits = substr($digits, 2);
+        }
+
+        return $digits;
+    }
+
+    public function isValidIndianMobile(string $phone): bool
+    {
+        return (bool) preg_match('/^[6-9]\d{9}$/', $this->normalise($phone));
+    }
+
+    protected function isTestMode(): bool
+    {
+        return in_array(app()->environment(), ['local', 'testing'], true)
+            || config('services.otp.driver') === 'log';
+    }
+}

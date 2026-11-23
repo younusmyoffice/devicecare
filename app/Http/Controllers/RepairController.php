@@ -1,0 +1,112 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use App\Enums\RepairStatus;
+use App\Models\Brand;
+use App\Models\DeviceCategory;
+use App\Models\DeviceModel;
+use App\Models\Faq;
+use App\Models\RepairJob;
+use App\Models\Service;
+use App\Services\PricingService;
+use App\Services\RepairService;
+use Illuminate\Http\RedirectResponse;
+use Illuminate\Http\Request;
+use Illuminate\View\View;
+
+class RepairController extends Controller
+{
+    public function __construct(protected PricingService $pricing) {}
+
+    public function index(): View
+    {
+        return view('pages.repair.index', [
+            'categories' => DeviceCategory::active()->withCount('models')->get(),
+            'services' => Service::active()->whereNull('category_id')->take(8)->get(),
+            'faqs' => Faq::where('is_active', true)->where('page', 'repair')->orderBy('sort_order')->get(),
+            'startingPrice' => 29900,
+        ]);
+    }
+
+    public function category(DeviceCategory $category): View
+    {
+        $category->loadCount('models');
+
+        return view('pages.repair.category', [
+            'category' => $category,
+            'brands' => Brand::active()->whereHas('models', fn ($q) => $q->where('category_id', $category->id))->get(),
+            'services' => Service::active()->where(fn ($q) => $q->where('category_id', $category->id)->orWhereNull('category_id'))->get(),
+            'popularModels' => DeviceModel::active()->where('category_id', $category->id)->take(8)->get(),
+        ]);
+    }
+
+    public function brand(DeviceCategory $category, Brand $brand): View
+    {
+        $models = DeviceModel::active()->where('category_id', $category->id)->where('brand_id', $brand->id)->orderBy('name')->get();
+
+        return view('pages.repair.brand', [
+            'category' => $category,
+            'brand' => $brand,
+            'models' => $models,
+            'services' => Service::active()->where(fn ($q) => $q->where('category_id', $category->id)->orWhereNull('category_id'))->get(),
+        ]);
+    }
+
+    public function model(DeviceCategory $category, Brand $brand, DeviceModel $model): View
+    {
+        abort_unless($model->brand_id === $brand->id && $model->category_id === $category->id, 404);
+
+        $services = Service::active()
+            ->where(fn ($q) => $q->where('category_id', $category->id)->orWhereNull('category_id'))
+            ->get()
+            ->map(fn (Service $service) => [
+                'service' => $service,
+                'price' => $this->pricing->priceFor($service, $model, current_city()?->id),
+            ]);
+
+        return view('pages.repair.model', [
+            'category' => $category,
+            'brand' => $brand,
+            'model' => $model,
+            'prices' => $services,
+            'minPrice' => $services->min(fn ($row) => $row['price']['min']),
+        ]);
+    }
+
+    public function book(): View
+    {
+        return view('pages.repair.book');
+    }
+
+    public function quote(RepairJob $job, string $token): View
+    {
+        abort_unless(hash_equals((string) $job->approval_token, $token), 403);
+
+        return view('pages.repair.quote', ['job' => $job->load('services', 'parts', 'user')]);
+    }
+
+    public function approveQuote(RepairJob $job, string $token, RepairService $repairs): RedirectResponse
+    {
+        abort_unless(hash_equals((string) $job->approval_token, $token), 403);
+
+        if ($job->status === RepairStatus::QuoteSent) {
+            $repairs->approveQuote($job);
+        }
+
+        return redirect()->route('repair.quote.show', [$job->code, $token])
+            ->with('status', 'Thank you! The repair has been approved and our technician will begin shortly.');
+    }
+
+    public function rejectQuote(Request $request, RepairJob $job, string $token, RepairService $repairs): RedirectResponse
+    {
+        abort_unless(hash_equals((string) $job->approval_token, $token), 403);
+
+        if ($job->status === RepairStatus::QuoteSent) {
+            $repairs->rejectQuote($job, $request->input('reason'));
+        }
+
+        return redirect()->route('repair.quote.show', [$job->code, $token])
+            ->with('status', 'You have declined the quote. Our team will contact you about return or inspection charges.');
+    }
+}
