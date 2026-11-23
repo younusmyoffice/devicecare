@@ -16,7 +16,7 @@ class OrderController extends Controller
     public function store(Request $request, CartService $carts, OrderService $orders): JsonResponse
     {
         $data = $request->validate([
-            'payment_method' => ['required', 'string', 'in:razorpay,cod'],
+            'payment_method' => ['required', 'string', 'in:razorpay,cashfree,cod'],
             'customer_name' => ['required', 'string', 'max:120'],
             'customer_phone' => ['required', 'string', 'max:20'],
             'customer_email' => ['nullable', 'email', 'max:190'],
@@ -53,16 +53,17 @@ class OrderController extends Controller
 
         $payment = null;
 
-        if ($data['payment_method'] === 'razorpay') {
-            $gatewayOrder = $orders->createOnlinePayment($order);
+        if ($data['payment_method'] !== 'cod') {
+            $gatewayOrder = $orders->createOnlinePayment($order, $data['payment_method']);
             $order->refresh();
 
             $payment = [
-                'gateway' => 'razorpay',
+                'gateway' => $order->payment_gateway,
                 'order_id' => $gatewayOrder['id'],
                 'amount' => ['paise' => $order->total, 'formatted' => money($order->total)],
                 'currency' => $gatewayOrder['currency'] ?? 'INR',
-                'key' => config('services.razorpay.key'),
+                'key' => $gatewayOrder['key'] ?? null,
+                'payment_session_id' => $gatewayOrder['payment_session_id'] ?? null,
             ];
         }
 

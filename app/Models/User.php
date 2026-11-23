@@ -159,6 +159,12 @@ class User extends Authenticatable implements FilamentUser, HasName
         return $this->hasMany(ScrapPickup::class, 'agent_id');
     }
 
+    /** @return HasMany<DeviceToken, $this> */
+    public function deviceTokens(): HasMany
+    {
+        return $this->hasMany(DeviceToken::class);
+    }
+
     /** @return HasMany<PushSubscription, $this> */
     public function pushSubscriptions(): HasMany
     {

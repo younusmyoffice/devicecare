@@ -85,3 +85,21 @@ Architecture and product decisions, with the reasoning behind them. Newest broad
 **Decision:** Dashboard widgets render eagerly (`$isLazyLoaded = false`); panel tables and infolists display related labels; the built-in dev server must be started through `./bin/php` so the child process inherits `intl`; production boot refuses fake payment/SMS/WhatsApp/shipping drivers.
 
 **Why:** Filament 4's lazy schema placeholders depend on published JS that was missing locally, so eager widgets guarantee a usable dashboard; raw ids and unstyled panels were the visual breaks found in manual QA; failing fast beats silently taking live payments through a fake gateway.
+
+## D20 — Staff mode is an API surface, not a second app
+
+**Decision:** Technicians, pickup agents and administrators use `/api/v1/staff/*` from the same Flutter app (staff mode is shown when the profile type/roles allow it). Every query is scoped in the controller: technicians see assigned repairs, agents see assigned or unassigned pickups, administrators see everything; customers and non-assigned staff get 403. Status changes go through `RepairService::transition`, so the same state machine guards the web, panel and mobile paths.
+
+**Why:** A separate staff app doubles the release surface for a small field team. Scoping in controllers rather than only in the UI mirrors D12 and keeps IDOR regressions covered by `ApiStaffTest`.
+
+## D21 — Mobile payments stay server-authoritative
+
+**Decision:** The app never trusts a checkout success callback. Razorpay returns `payment_id` + signature and Cashfree returns a payment id; both are posted to `/orders/{code}/payments/verify`, which re-verifies Razorpay's signature or fetches the Cashfree payment before marking the order paid. Orders can be created with `payment_method` `razorpay`, `cashfree` or `cod`, and the init endpoint returns the gateway order id/key or the Cashfree `payment_session_id`.
+
+**Why:** Client callbacks are spoofable. Keeping verification in one server method means web, API and mobile share the same trust boundary.
+
+## D22 — Performance work without a Lighthouse claim
+
+**Decision:** Ship the structural performance work (indexes verified against every hot query, 10-minute product cache, image `loading`/`decoding`/dimensions) but do not claim Lighthouse scores that were not measured. `preventLazyLoading` stays off globally because Filament panels intentionally lazy-load relations and tests would fail on framework code; N+1s in the storefront/API are instead covered by explicit eager loads and the response-time expectations in feature tests.
+
+**Why:** An unmeasured score is worse than an honest gap. The measurement command is documented in README and BLOCKERS for whoever has Lighthouse available.

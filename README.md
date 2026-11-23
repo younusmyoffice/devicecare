@@ -168,7 +168,7 @@ RAZORPAYX_ACCOUNT_NUMBER=
 ## Tests and quality gates
 
 ```bash
-./bin/php vendor/bin/pest     # Pest suite (319 tests) — see note below
+./bin/php vendor/bin/pest     # Pest suite (363 tests) — see note below
 php artisan test              # only on a PHP build with intl
 ./vendor/bin/pint --test      # code style
 ./vendor/bin/phpstan analyse  # Larastan level 5
@@ -176,6 +176,8 @@ npm run build                 # Vite production build
 ```
 
 Tests run against a dedicated MySQL schema, `devicecare_test` (see `BLOCKERS.md` for why SQLite is not used here). Locally, run Pest through `./bin/php`: `artisan test` re-spawns PHP without the wrapper's intl extension, which Filament needs.
+
+**Lighthouse was not measured.** This machine has no Lighthouse CLI or headless-Chrome automation available to the build, so no home/listing/product/repair-book score is claimed. The performance work that did land is structural: all hot-path indexes are in the schema, product detail is cached for 10 minutes, and storefront images carry `loading`, `decoding` and intrinsic dimensions. Run `npx lighthouse http://127.0.0.1:8899 --preset=desktop` against a seeded local server to record the mobile ≥ 85 targets.
 
 ## Project layout
 
@@ -212,7 +214,19 @@ database/
 
 ## REST API
 
-`/api/v1` exposes catalog, products, repairs, buyback, scrap, cart, orders, account and public tracking with Sanctum OTP tokens. Full reference and curl examples: [`docs/api.md`](docs/api.md).
+`/api/v1` exposes catalog, products, repairs, buyback, scrap, cart, orders, account and public tracking with Sanctum OTP tokens, plus a staff surface (`/staff/jobs`, `/staff/visits`, `/staff/pickups`) for technicians and pickup agents. Full reference and curl examples: [`docs/api.md`](docs/api.md).
+
+## Mobile app (Flutter)
+
+The customer and staff app lives in [`mobile/`](mobile) — Flutter, Riverpod, go_router and dio, English + Hindi, Razorpay and Cashfree checkout, push-token registration and a staff mode for technicians and agents.
+
+```bash
+cd mobile
+flutter pub get
+flutter run --dart-define=API_BASE_URL=http://10.0.2.2:8899/api/v1
+```
+
+Use `http://127.0.0.1:8899/api/v1` on the iOS simulator and your LAN IP on a physical device. Staff mode appears for technician/agent/admin accounts, or can be forced on under Account. Details, endpoints and build notes: [`mobile/README.md`](mobile/README.md). The Flutter SDK is not installed on this machine, so `flutter analyze`/`flutter test` could not be run here (see `BLOCKERS.md`).
 
 ## Deployment
 

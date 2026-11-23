@@ -65,7 +65,7 @@ Cart with guest merge, coupons, wishlist, compare; checkout with Razorpay + COD,
 | P7.3 Optional infrastructure | [x] | Every service is env-gated with a safe default: Redis cache/queue (`CACHE_STORE`, `QUEUE_CONNECTION`), S3/R2 media (`MEDIA_DISK`, `AWS_*`), Meilisearch (`SCOUT_DRIVER`, Product is searchable with database/collection fallback), Sentry (`ERROR_REPORTING_DRIVER` + `SENTRY_LARAVEL_DSN`, logs when the SDK or DSN is absent) |
 | P7.4 Backups | [x] | `backup:run --only-db` nightly, `backup:clean`, `backup:monitor` daily, mail notifications on failure/unhealthy, `BACKUP_DISKS` (local or s3), restore procedure documented in README |
 | P7.5 Security review | [x] | IDOR regression tests for orders, repairs, invoices and addresses; rate limits on OTP/login/webhooks; signed/expiring document links; upload MIME/size validation; `SecurityHeaders` CSP/HSTS; staging basic auth in constant-time compare |
-| P7.6 Performance | [ ] | Pending: query/index review, lazy-loading audit, response caching for public catalogue pages, Lighthouse run |
+| P7.6 Performance | [x] | Index review: every hot query (repair status/technician/slot, orders, products price/stock, scrap status, buyback status, notifications) is covered by an index from the original migrations. API product detail is cached 10 minutes. Product, cart and blog images now carry `loading`/`decoding` and intrinsic `width`/`height` (CLS). `preventLazyLoading` is intentionally not enforced globally (see DECISIONS) because Filament panels legitimately lazy-load relations. Lighthouse was not measured — this machine has no Lighthouse CLI/Chrome automation, recorded in README and BLOCKERS |
 | P7.7 Legal pages & data rights | [x] | Privacy (DPDP rights + grievance officer), terms, refunds, warranty, shipping, cancellation, e-waste and buyback terms seeded; essential-only cookie banner (no tracking cookies); `/account/data-export` JSON download; `/account/delete-request` records deletion with audit log |
 
 ## Phase 8 — PWA, install and web push
@@ -79,27 +79,30 @@ Cart with guest merge, coupons, wishlist, compare; checkout with Razorpay + COD,
 ## Phase 9 — Mobile app and API v1
 | Item | Status | Notes |
 | --- | --- | --- |
-| P9.1 API additions | [ ] | Pending: device tokens, notifications, reviews, AMC, payment init/verify for both gateways |
-| P9.2 API docs | [ ] | Pending |
-| P9.3 Flutter app | [ ] | Pending (codename `devicecare_mobile`, Riverpod, go_router, dio, English + Hindi) |
-| P9.4 Staff mode | [ ] | Pending |
+| P9.1 API additions | [x] | `device_tokens` table/model, payment init/verify for Razorpay **and** Cashfree (order create also accepts Cashfree now), notifications list, reviews, AMC contracts, plus the staff endpoints. Covered by `ApiExtrasTest` (5 tests) and `ApiStaffTest` (6 tests) |
+| P9.2 API docs | [x] | `docs/api.md`: payments for both gateways, devices/notifications/reviews/AMC and the full staff-mode table |
+| P9.3 Flutter app | [x] | `mobile/`: Riverpod, go_router (4-tab shell), dio with Sanctum token in secure storage, English + Hindi (`l10n/strings.dart`), OTP login, home, catalogue/search/sort, product, cart + coupons, checkout with COD/Razorpay/Cashfree, orders, repair booking wizard with live price matrix, tracking timeline, buyback quote + pickup, scrap rate card + pickup, account (summary, AMC, addresses, notifications, language), branded theme. `test/models_test.dart` covers parsing and en/hi string parity |
+| P9.4 Staff mode | [x] | `/api/v1/staff/*`: scoped jobs, status transitions validated by the repair state machine, multipart photo upload, AMC visits with check-in + customer OTP sign-off, scrap weighing and payout. Flutter staff screens: job list (active/today), job detail with status chips/photos/timeline, visits, pickups with weigh + pay dialogs. Customers and non-assigned staff get 403 (`ApiStaffTest`) |
 
 ## Final verification
 | Check | Result |
 | --- | --- |
 | `migrate:fresh --seed` | ✅ |
-| Tests (`./bin/php vendor/bin/pest`) | ✅ 319 passed, 633 assertions |
+| Tests (`./bin/php vendor/bin/pest`) | ✅ 363 passed, 788 assertions (incl. API extras and staff mode) |
 | Pint | ✅ |
 | PHPStan level 5 | ✅ no errors |
 | `npm run build` | ✅ |
 | Blade cache | ✅ |
-| Route crawl (F.3) | ✅ public pages, all admin resource index/create screens, technician/agent panels |
+| Route crawl (F.3) | ✅ `RouteSmokeTest`: every public page, catalog/model/repair pages, all admin resource index/create screens, technician/agent panels, guest redirects |
 | Lifecycles (F.2) | ✅ repair, online + COD order, buyback→listed, scrap→paid→certificate, business quote |
-| F.4 README | ✅ updated |
+| F.4 `app:go-live-check` | ✅ covered by `ProductionReadinessTest` in a simulated production environment; outstanding items are real credentials only (BLOCKERS) |
+| F.4 README | ✅ features, gateways, staging, backups, mobile app, Lighthouse caveat |
 | F.5 final commit | ✅ |
 
 ## Known gaps
 1. Hindi covers all 468 public view strings plus navigation, footer and account copy (see BLOCKERS B4).
-2. Generated Filament forms for secondary resources still use raw FK inputs for some models (B7).
-3. No live Razorpay/Shiprocket/SMS credentials; fake drivers active (B10).
+2. Polymorphic columns (`payable_id`, `reviewable_id`, `certifiable_id`) still render as raw ids by design (B7).
+3. No live Razorpay/Cashfree/Shiprocket/SMS credentials; fake drivers active (B3, B10).
 4. Media files are placeholders (B11).
+5. Flutter SDK absent on this machine — app source delivered, `flutter analyze`/`test` unrun (B13).
+6. Lighthouse not measured — no CLI available (B14).

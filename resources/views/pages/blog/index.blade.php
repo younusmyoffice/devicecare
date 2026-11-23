@@ -14,7 +14,7 @@
             @forelse ($posts as $post)
                 <a href="{{ route('blog.show', $post) }}" class="card overflow-hidden hover:border-brand-400">
                     @if ($post->image_path)
-                        <img src="{{ asset('storage/'.$post->image_path) }}" alt="{{ $post->title }}" class="aspect-video w-full object-cover">
+                        <img src="{{ asset('storage/'.$post->image_path) }}" alt="{{ $post->title }}" loading="lazy" decoding="async" width="640" height="360" class="aspect-video w-full object-cover">
                     @endif
                     <div class="p-5">
                         <p class="text-xs font-semibold uppercase tracking-wide text-brand-700">{{ $post->category?->name ?? 'Guide' }} · {{ $post->published_at?->format('d M Y') }}</p>

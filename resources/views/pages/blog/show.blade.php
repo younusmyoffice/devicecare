@@ -5,7 +5,7 @@
             <h1 class="mt-2 text-3xl font-bold">{{ $post->title }}</h1>
             <p class="mt-2 text-xs text-slate-500">{{ $post->author?->name ?? 'DeviceCare team' }} · {{ $post->published_at?->format('d M Y') }} · {{ $post->views }} views</p>
             @if ($post->image_path)
-                <img src="{{ asset('storage/'.$post->image_path) }}" alt="{{ $post->title }}" class="mt-5 w-full rounded-2xl object-cover">
+                <img src="{{ asset('storage/'.$post->image_path) }}" alt="{{ $post->title }}" loading="eager" decoding="async" width="1200" height="675" class="mt-5 w-full rounded-2xl object-cover">
             @endif
             <div class="prose prose-slate mt-6 max-w-none text-slate-700">{!! $post->body !!}</div>
 

@@ -5,10 +5,14 @@ use App\Http\Controllers\Api\V1\AuthController;
 use App\Http\Controllers\Api\V1\BuybackController;
 use App\Http\Controllers\Api\V1\CartController;
 use App\Http\Controllers\Api\V1\CatalogController;
+use App\Http\Controllers\Api\V1\DeviceController;
+use App\Http\Controllers\Api\V1\ExtrasController;
 use App\Http\Controllers\Api\V1\OrderController;
+use App\Http\Controllers\Api\V1\PaymentController;
 use App\Http\Controllers\Api\V1\ProductController;
 use App\Http\Controllers\Api\V1\RepairBookingController;
 use App\Http\Controllers\Api\V1\ScrapPickupController;
+use App\Http\Controllers\Api\V1\StaffController;
 use App\Http\Controllers\Api\V1\TrackController as ApiTrackController;
 use Illuminate\Support\Facades\Route;
 
@@ -66,5 +70,29 @@ Route::prefix('v1')->name('api.v1.')->group(function () {
         Route::get('orders', [OrderController::class, 'index'])->name('orders.index');
         Route::post('orders', [OrderController::class, 'store'])->name('orders.store');
         Route::get('orders/{code}', [OrderController::class, 'show'])->name('orders.show');
+        Route::post('orders/{code}/payments', [PaymentController::class, 'create'])->name('orders.payments.create');
+        Route::post('orders/{code}/payments/verify', [PaymentController::class, 'verify'])->name('orders.payments.verify');
+
+        Route::post('me/devices', [DeviceController::class, 'store'])->name('me.devices.store');
+        Route::delete('me/devices/{token}', [DeviceController::class, 'destroy'])->name('me.devices.destroy');
+        Route::get('me/notifications', [ExtrasController::class, 'notifications'])->name('me.notifications');
+        Route::get('me/amc', [ExtrasController::class, 'amc'])->name('me.amc');
+        Route::post('reviews', [ExtrasController::class, 'reviews'])->middleware('throttle:forms')->name('reviews.store');
+
+        // Staff mode: technicians, pickup agents and administrators only.
+        Route::prefix('staff')->name('staff.')->group(function () {
+            Route::get('jobs', [StaffController::class, 'jobs'])->name('jobs.index');
+            Route::get('jobs/{code}', [StaffController::class, 'job'])->name('jobs.show');
+            Route::patch('jobs/{code}/status', [StaffController::class, 'updateStatus'])->name('jobs.status');
+            Route::post('jobs/{code}/photos', [StaffController::class, 'uploadPhotos'])->name('jobs.photos');
+
+            Route::get('visits', [StaffController::class, 'visits'])->name('visits.index');
+            Route::post('visits/{visit}/check-in', [StaffController::class, 'checkIn'])->name('visits.check-in');
+            Route::post('visits/{visit}/complete', [StaffController::class, 'completeVisit'])->name('visits.complete');
+
+            Route::get('pickups', [StaffController::class, 'pickups'])->name('pickups.index');
+            Route::post('pickups/{code}/weigh', [StaffController::class, 'weigh'])->name('pickups.weigh');
+            Route::post('pickups/{code}/pay', [StaffController::class, 'payPickup'])->name('pickups.pay');
+        });
     });
 });

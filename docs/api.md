@@ -190,6 +190,42 @@ Accepts any code prefix. Returns `type` (`repair|order|buyback|scrap`), `status`
 | POST | `/me/addresses` | Create (`name`, `phone`, `line1`, `city_id`, `pincode`, `is_default`) |
 | DELETE | `/me/addresses/{id}` | Owner only |
 
+## Payments (auth)
+
+| Method | Path | Body | Notes |
+| --- | --- | --- | --- |
+| POST | `/orders/{code}/payments` | `gateway` (`razorpay`/`cashfree`, optional) | Creates/reuses a gateway order; returns `gateway_order_id`, `amount` (paise), `key` or `payment_session_id` |
+| POST | `/orders/{code}/payments/verify` | `gateway`, `gateway_payment_id`, `signature` (Razorpay only) | Verifies server-side, then marks the order paid. Never trust a client-side success callback |
+
+Cashfree verification fetches the payment from Cashfree and checks status `PAID` and amount ≥ order total. Fake gateway (local/testing only) auto-approves.
+
+## Devices, notifications, reviews and AMC (auth)
+
+| Method | Path | Notes |
+| --- | --- | --- |
+| POST | `/me/devices` | Register FCM/APNs token: `token`, `platform` (`android|ios|web`), `app_version` |
+| DELETE | `/me/devices/{token}` | Remove a device on logout |
+| GET | `/me/notifications` | Paginated notification log (channel, template, subject, body, sent_at) |
+| POST | `/reviews` | `product_slug`, `rating` 1–5, optional `title`/`comment`; stored unapproved for moderation |
+| GET | `/me/amc` | AMC contracts with plan, dates, devices, amount and renewal URL |
+
+## Staff mode (auth + staff role)
+
+Technicians (`technician`), pickup agents (`pickup_agent`), store managers and admins can use these endpoints. Non-staff accounts receive `403`. Technicians only see jobs assigned to them; agents only see pickups assigned to them or still unassigned.
+
+| Method | Path | Notes |
+| --- | --- | --- |
+| GET | `/staff/jobs?scope=active\|today` | Assigned repairs with customer, address snapshot, photos, timeline and `allowed_statuses` |
+| GET | `/staff/jobs/{code}` | One job (assigned technician or admin only) |
+| PATCH | `/staff/jobs/{code}/status` | `status` from `allowed_statuses`, optional `note`, `diagnosis`; validated against the repair state machine |
+| POST | `/staff/jobs/{code}/photos` | Multipart `photos[]` (jpg/png/webp, 5 MB each, max 8) stored on the public disk |
+| GET | `/staff/visits?open=1` | AMC visits assigned to the technician or unassigned |
+| POST | `/staff/visits/{id}/check-in` | Issues the customer sign-off OTP and starts the visit |
+| POST | `/staff/visits/{id}/complete` | `otp`, `checklist`, `notes`, `recommendations`, `signed_by` |
+| GET | `/staff/pickups?open=1` | Scrap pickups for the agent |
+| POST | `/staff/pickups/{code}/weigh` | `items[{id, qty, rate?}]` → final amount and weight |
+| POST | `/staff/pickups/{code}/pay` | `method` (`upi`/`bank`/`cash`), `reference`, `beneficiary{name,vpa,account,ifsc,phone}`; goes through the configured payout driver |
+
 ## Local examples
 
 ```bash

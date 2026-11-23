@@ -17,7 +17,7 @@
                     <div class="card flex gap-4 p-4">
                         <a href="{{ route('laptops.show', $item->product) }}" class="h-24 w-32 shrink-0 overflow-hidden rounded-xl bg-slate-100">
                             @if ($item->product->primaryPhoto())
-                                <img src="{{ asset('storage/'.$item->product->primaryPhoto()) }}" alt="{{ $item->product->title }}" class="h-full w-full object-cover">
+                                <img src="{{ asset('storage/'.$item->product->primaryPhoto()) }}" alt="{{ $item->product->title }}" loading="lazy" decoding="async" width="96" height="96" class="h-full w-full object-cover">
                             @else
                                 <span class="flex h-full items-center justify-center text-xs font-semibold text-brand-800">{{ $item->product->brand?->name }}</span>
                             @endif

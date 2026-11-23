@@ -20,9 +20,9 @@ The suite runs against `devicecare_test` (see `phpunit.xml`) instead of SQLite. 
 
 ## Product / scope gaps
 
-### B3 — Razorpay web checkout is complete; test keys still required
+### B3 — Payment integrations are code-complete; live keys still required
 
-The storefront uses standard Razorpay Web Checkout: `checkout.js`, server-side order creation, signature verification and a replay-safe webhook for captured, failed and refunded payments. The fake driver stays the local default. A mobile client still has to open the Razorpay SDK for `/api/v1` orders, but the web flow needs only TEST keys in `.env` (see README).
+Web uses Razorpay Checkout and Cashfree JS SDK v3 with server-side verification and replay-safe webhooks. The Flutter app opens the Razorpay SDK and the Cashfree hosted checkout, then verifies server-side (`/orders/{code}/payments/verify`). The fake driver stays the local default. Only TEST/live credentials are outstanding (see README).
 
 ### B4 — Hindi localisation is complete for the public site
 
@@ -32,9 +32,9 @@ The storefront uses standard Razorpay Web Checkout: `checkout.js`, server-side o
 
 Referral capture (`?ref=`), the account referral page, the points statement and checkout redemption (1 point = ₹1, capped at 50% of the payable amount) are live. Points are deducted inside the order transaction and recorded as a negative `RewardTransaction`.
 
-### B6 — AMC visits are administered manually
+### B6 — AMC visits are complete; only real customers/rates are needed
 
-Plans can be purchased at `/business/amc/{plan}`, contracts appear in the account area, and `amc:send-expiry-reminders` emails customers 30 days before expiry. Visit scheduling and renewal checkout remain admin-side.
+`amc:schedule-visits` builds visit calendars from plan frequency, visits are assigned to technicians, check-in issues a customer OTP, completion stores checklist/photos/notes, PDF reports are downloadable, and renewals pay through the payable checkout. Technicians can run the same flow from the mobile staff mode (`/api/v1/staff/visits/*`).
 
 ### B7 — Filament relation inputs are complete
 
@@ -59,9 +59,42 @@ Fake drivers are active locally. Add Razorpay TEST keys to exercise the real web
 
 Product, blog and brand imagery render as branded placeholders; upload real assets through Filament's media library.
 
+### B13 — Flutter SDK is not installed on this machine
+
+`mobile/` contains the complete app source (customer + staff mode), but `which flutter` finds nothing here, so `flutter pub get`, `flutter analyze` and `flutter test` could not run and no APK/IPA was produced. Build steps:
+
+```bash
+# Install Flutter 3.22+ (stable), then:
+cd mobile
+flutter pub get
+flutter analyze                 # expected clean
+flutter test                    # models + en/hi parity tests
+flutter run --dart-define=API_BASE_URL=http://10.0.2.2:8899/api/v1
+```
+
+Before store release: set the application id/bundle id, add signing configs, a real FCM `google-services.json`/APNs key (push is env-gated server-side), and confirm the Razorpay/Cashfree keys in the Laravel `.env` match the app environment.
+
+### B14 — Lighthouse scores not measured
+
+No Lighthouse CLI or headless Chrome automation is available to this build, so the P7.6 mobile ≥ 85 targets are unproven. Structural work is in place (indexes, 10-minute product cache, image lazy-loading and intrinsic dimensions). Measure with:
+
+```bash
+npx lighthouse http://127.0.0.1:8899 --preset=desktop --view
+```
+
+## Real-world items left
+
+- Live Razorpay/Cashfree keys and KYC; RazorpayX/Cashfree Payouts onboarding.
+- DLT registration for SMS sender IDs and WhatsApp Business approval.
+- Shiprocket live credentials for label generation and pickup tracking.
+- Real product/blog photography and final legal copy reviewed by a lawyer (DPDP privacy notice, grievance officer).
+- Apple Developer and Google Play accounts for app distribution, plus FCM/APNs credentials.
+- Flutter build + `flutter analyze`/`flutter test` on a machine with the SDK (B13).
+- Lighthouse run where the CLI is available (B14).
+
 ## Verification not performed
 
 - No manual browser session through checkout, wizards or Filament CRUD; automated tests cover the flows and every public/panel screen is crawled for HTTP 200.
-- No accessibility audit, performance profiling or cross-browser pass.
+- No accessibility audit, cross-browser pass or Lighthouse run.
 - Live payment, shipping and messaging providers were not exercised (no credentials).
 - F.1 was executed in place (fresh migrate/seed, build and tests) rather than from a brand-new clone.
