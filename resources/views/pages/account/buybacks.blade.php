@@ -23,7 +23,7 @@
                         @endif
                     </div>
                 @empty
-                    <p class="card-pad text-sm text-slate-600">{{ __("No buyback requests.") }} <a href="{{ route('sell.quote') }}" class="font-semibold text-brand-700">{{ __("Get a quote \u2192") }}</a></p>
+                    <p class="card-pad text-sm text-slate-600">{{ __("No buyback requests.") }} <a href="{{ route('sell.quote') }}" class="font-semibold text-brand-700">{{ __("Get a quote →") }}</a></p>
                 @endforelse
             </div>
             <div class="mt-6">{{ $requests->links() }}</div>

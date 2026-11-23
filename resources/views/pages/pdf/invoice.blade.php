@@ -14,7 +14,7 @@
     <table style="margin-top:0"><tr>
         <td style="border:none">
             <h1>TAX INVOICE</h1>
-            <p class="muted" style="margin:4px 0 0">{{ config('brand.name') }}<br>{{ config('brand.address') }}<br>GSTIN: {{ config('brand.gstin') }}</p>
+            <p class="muted" style="margin:4px 0 0">{{ brand('name') }}<br>{{ brand('address') }}<br>GSTIN: {{ brand('gstin') }}</p>
         </td>
         <td style="border:none" class="right">
             <p style="margin:0"><strong>{{ $invoice->number }}</strong></p>

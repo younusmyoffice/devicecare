@@ -16,10 +16,10 @@
             <div class="card-pad">
                 <h2 class="text-lg font-bold">{{ __("How we work") }}</h2>
                 <ul class="mt-3 space-y-2 text-sm text-slate-700">
-                    <li>{{ __("\u00b7 Upfront pricing \u2014 you approve the quote before any work begins.") }}</li>
-                    <li>{{ __("\u00b7 Certified technicians, genuine parts, written warranty.") }}</li>
-                    <li>{{ __("\u00b7 Honest grading on refurbished devices \u2014 no surprises.") }}</li>
-                    <li>{{ __("\u00b7 Data wiped to NIST 800-88 aligned standards, with certificates.") }}</li>
+                    <li>{{ __("· Upfront pricing — you approve the quote before any work begins.") }}</li>
+                    <li>{{ __("· Certified technicians, genuine parts, written warranty.") }}</li>
+                    <li>{{ __("· Honest grading on refurbished devices — no surprises.") }}</li>
+                    <li>{{ __("· Data wiped to NIST 800-88 aligned standards, with certificates.") }}</li>
                 </ul>
             </div>
         </div>

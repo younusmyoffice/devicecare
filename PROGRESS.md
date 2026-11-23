@@ -35,14 +35,14 @@ Cart with guest merge, coupons, wishlist, compare; checkout with Razorpay + COD,
 | P4.2 Razorpay web checkout | [x] | checkout.js on `/checkout/pay`, server order creation, signature verification, webhook with replay-safe paid/failed/refund handling; works with TEST keys, fake gateway in local |
 | P4.3 Edge-case test coverage 150+ | [x] | **319 tests / 633 assertions**: slot capacity, pincode, quote rejection, cancellation, COD limit, stock/unit reservation, webhook replay, coupon expiry, buyback floor, scrap rates, 219 panel authorization checks |
 | P4.4 Production safety | [x] | fixed OTP and fake gateways restricted to local/testing, production boot guard for payment/SMS/WhatsApp/shipping keys, no demo users seeded in production, `app:create-admin` command |
-| P4.5 Manual-QA crawl | [ ] | |
-| P4.6 Docs, gates, final commit | [ ] | |
+| P4.5 Manual-QA crawl | [x] | Browser QA at desktop and 390px mobile. Fixed: missing Filament assets (unstyled panels), blocked Google Fonts CSP, invalid `m-recycle` icon, literal `\u2192` escapes, config-only brand phone, raw FK columns in tables. Panels verified with searchable selects and dashboard widgets |
+| P4.6 Docs, gates, final commit | [x] | README (Razorpay testing, production checklist, server/intl note), BLOCKERS B1/B3/B7/B10 updated, all gates green |
 
 ## Final verification
 | Check | Result |
 | --- | --- |
 | `migrate:fresh --seed` | ✅ |
-| Tests (`./bin/php vendor/bin/pest`) | ✅ 68 passed, 358 assertions |
+| Tests (`./bin/php vendor/bin/pest`) | ✅ 319 passed, 633 assertions |
 | Pint | ✅ |
 | PHPStan level 5 | ✅ no errors |
 | `npm run build` | ✅ |

@@ -11,6 +11,8 @@ use Filament\Widgets\StatsOverviewWidget\Stat;
 
 class BusinessOverview extends StatsOverviewWidget
 {
+    protected static ?bool $isLazyLoaded = false;
+
     protected static ?int $sort = 1;
 
     protected function getStats(): array
@@ -40,7 +42,7 @@ class BusinessOverview extends StatsOverviewWidget
                 ->color('info'),
             Stat::make('E-waste collected', number_format($scrapWeight, 1).' kg')
                 ->description(money((int) $scrapPaid).' paid out')
-                ->descriptionIcon('heroicon-m-recycle')
+                ->descriptionIcon('heroicon-m-arrow-path')
                 ->color('success'),
         ];
     }

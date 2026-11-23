@@ -25,14 +25,16 @@ if (! function_exists('setting')) {
 if (! function_exists('brand')) {
     function brand(string $key, mixed $default = null): mixed
     {
-        return config('brand.'.$key, $default);
+        $stored = setting('brand.'.$key);
+
+        return $stored !== null && $stored !== '' ? $stored : config('brand.'.$key, $default);
     }
 }
 
 if (! function_exists('whatsapp_link')) {
     function whatsapp_link(?string $message = null): string
     {
-        $number = preg_replace('/\D+/', '', (string) config('brand.whatsapp'));
+        $number = preg_replace('/\D+/', '', (string) brand('whatsapp'));
 
         return 'https://wa.me/'.$number.($message ? '?text='.urlencode($message) : '');
     }
@@ -41,7 +43,7 @@ if (! function_exists('whatsapp_link')) {
 if (! function_exists('tel_link')) {
     function tel_link(): string
     {
-        return 'tel:'.preg_replace('/[^\d+]/', '', (string) config('brand.phone'));
+        return 'tel:'.preg_replace('/[^\d+]/', '', (string) brand('phone'));
     }
 }
 

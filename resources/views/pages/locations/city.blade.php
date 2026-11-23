@@ -49,7 +49,7 @@
                     <li class="flex justify-between py-2"><span>{{ $rate['name'] }}</span><span class="font-medium">{{ money($rate['rate']) }}/{{ $rate['unit'] }}</span></li>
                 @endforeach
             </ul>
-            <a href="{{ route('scrap.rates') }}" class="mt-3 inline-flex text-xs font-semibold text-brand-700 hover:underline">{{ __("Full rate card \u2192") }}</a>
+            <a href="{{ route('scrap.rates') }}" class="mt-3 inline-flex text-xs font-semibold text-brand-700 hover:underline">{{ __("Full rate card →") }}</a>
         </aside>
     </div>
 </x-layouts.site>

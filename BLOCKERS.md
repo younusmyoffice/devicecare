@@ -8,7 +8,7 @@ Environment constraints, deliberate gaps and follow-ups.
 
 The MacPorts PHP 8.3 on this machine has no `intl`, `iconv`, `exif`, `sqlite3` or `pdo_sqlite`. `iconv`, `intl` and `exif` were compiled into `.php-ext/` and are loaded by `bin/php`.
 
-**Impact:** Use `./bin/php` for Artisan commands. Plain `php` fails on NumberFormatter and mail encoding.
+**Impact:** Use `./bin/php` for Artisan commands. Plain `php` fails on NumberFormatter and mail encoding. `artisan serve` also spawns the raw binary, so panel pages 500 on NumberFormatter; run the built-in server through `./bin/php` (command in README) when you need the panels in a browser.
 
 ### B2 — No `pdo_sqlite`, so tests use MySQL
 
@@ -20,9 +20,9 @@ The suite runs against `devicecare_test` (see `phpunit.xml`) instead of SQLite. 
 
 ## Product / scope gaps
 
-### B3 — Razorpay checkout still needs a client
+### B3 — Razorpay web checkout is complete; test keys still required
 
-`/api/v1` (40 routes, Sanctum OTP, documented in `docs/api.md`) creates gateway orders, but a mobile client must open the Razorpay SDK and post the verified signature back to the web verification endpoint. The API never accepts unverified callbacks.
+The storefront uses standard Razorpay Web Checkout: `checkout.js`, server-side order creation, signature verification and a replay-safe webhook for captured, failed and refunded payments. The fake driver stays the local default. A mobile client still has to open the Razorpay SDK for `/api/v1` orders, but the web flow needs only TEST keys in `.env` (see README).
 
 ### B4 — Hindi localisation is complete for the public site
 
@@ -36,9 +36,10 @@ Referral capture (`?ref=`), the account referral page, the points statement and 
 
 Plans can be purchased at `/business/amc/{plan}`, contracts appear in the account area, and `amc:send-expiry-reminders` emails customers 30 days before expiry. Visit scheduling and renewal checkout remain admin-side.
 
-### B7 — Some Filament forms remain generated defaults
+### B7 — Filament relation inputs are complete
 
-Secondary resources still expose foreign keys as numeric inputs and JSON columns as textareas. Operational actions (assign, quote, status, ship, refund, weigh/pay, final offer/payout) are wired for repair jobs, orders, scrap pickups and buyback requests.
+Every foreign key in the admin, technician and agent forms is a searchable, preloaded relationship select with a readable label (codes, serial numbers, slot times), and FK tables/infolists show the related label rather than the numeric id. Polymorphic columns (`payable_id`, `reviewable_id`, `certifiable_id`, etc.) remain raw by design.
+
 
 ### B8 — Analytics go as far as operations
 
@@ -52,7 +53,7 @@ Dashboard stats and a 14-day chart, monthly reports, technician performance, scr
 
 ### B10 — No live Razorpay/Shiprocket/SMS credentials
 
-Fake drivers are active. Live checkout, webhook delivery, label generation and real SMS/WhatsApp are unverified.
+Fake drivers are active locally. Add Razorpay TEST keys to exercise the real web checkout and webhook (steps in README); live payouts, label generation and real SMS/WhatsApp still need production credentials.
 
 ### B11 — Media files absent
 

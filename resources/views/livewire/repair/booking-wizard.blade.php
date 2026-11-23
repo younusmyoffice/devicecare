@@ -8,7 +8,7 @@
             <div class="mb-6">
                 <p class="text-xs font-semibold uppercase tracking-wide text-brand-700">{{ __("Repair booking") }}</p>
                 <h1 class="mt-1 text-2xl font-bold sm:text-3xl">{{ __("Book a doorstep repair") }}</h1>
-                <p class="mt-1 text-sm text-slate-600">{{ __("Upfront estimates \u00b7 approval before repair \u00b7 90-day service warranty.") }}</p>
+                <p class="mt-1 text-sm text-slate-600">{{ __("Upfront estimates · approval before repair · 90-day service warranty.") }}</p>
             </div>
 
             <ol class="mb-6 grid grid-cols-4 gap-2 sm:grid-cols-8">
@@ -46,7 +46,7 @@
                         </button>
                     @endforeach
                 </div>
-                <button type="button" wire:click="back" class="btn-ghost btn-sm mt-4">{{ __("\u2190 Back") }}</button>
+                <button type="button" wire:click="back" class="btn-ghost btn-sm mt-4">{{ __("← Back") }}</button>
             @endif
 
             @if ($step === 3)
@@ -71,7 +71,7 @@
                 @error('modelId') <p class="error">{{ $message }}</p> @enderror
 
                 <div class="mt-5 flex items-center gap-3">
-                    <button type="button" wire:click="back" class="btn-ghost btn-sm">{{ __("\u2190 Back") }}</button>
+                    <button type="button" wire:click="back" class="btn-ghost btn-sm">{{ __("← Back") }}</button>
                     <button type="button" wire:click="confirmModel" class="btn-primary">{{ __("Continue") }}</button>
                 </div>
             @endif
@@ -107,7 +107,7 @@
                 </div>
 
                 <div class="mt-5 flex items-center gap-3">
-                    <button type="button" wire:click="back" class="btn-ghost btn-sm">{{ __("\u2190 Back") }}</button>
+                    <button type="button" wire:click="back" class="btn-ghost btn-sm">{{ __("← Back") }}</button>
                     <button type="button" wire:click="continueToMode" class="btn-primary">{{ __("Continue") }}</button>
                 </div>
             @endif
@@ -129,7 +129,7 @@
                 </div>
 
                 <div class="mt-5 flex items-center gap-3">
-                    <button type="button" wire:click="back" class="btn-ghost btn-sm">{{ __("\u2190 Back") }}</button>
+                    <button type="button" wire:click="back" class="btn-ghost btn-sm">{{ __("← Back") }}</button>
                     <button type="button" wire:click="continueToAddress" class="btn-primary">{{ __("Continue") }}</button>
                 </div>
             @endif
@@ -146,7 +146,7 @@
                         </div>
                         @error('pincode') <p class="error">{{ $message }}</p> @enderror
                         @if ($serviceable)
-                            <p class="mt-1 text-xs font-medium text-emerald-600">{{ __("\u2713 We serve this pincode") }}</p>
+                            <p class="mt-1 text-xs font-medium text-emerald-600">{{ __("✓ We serve this pincode") }}</p>
                         @endif
                     </div>
                     <div>
@@ -165,7 +165,7 @@
                 </div>
 
                 <div class="mt-5 flex items-center gap-3">
-                    <button type="button" wire:click="back" class="btn-ghost btn-sm">{{ __("\u2190 Back") }}</button>
+                    <button type="button" wire:click="back" class="btn-ghost btn-sm">{{ __("← Back") }}</button>
                     <button type="button" wire:click="continueToSlot" class="btn-primary">{{ __("Continue") }}</button>
                 </div>
             @endif
@@ -193,7 +193,7 @@
                 </div>
 
                 <div class="mt-5 flex items-center gap-3">
-                    <button type="button" wire:click="back" class="btn-ghost btn-sm">{{ __("\u2190 Back") }}</button>
+                    <button type="button" wire:click="back" class="btn-ghost btn-sm">{{ __("← Back") }}</button>
                     <button type="button" wire:click="continueToVerify" class="btn-primary">{{ __("Continue") }}</button>
                 </div>
             @endif
@@ -238,10 +238,10 @@
                 </div>
 
                 <div class="mt-5 flex items-center gap-3">
-                    <button type="button" wire:click="back" class="btn-ghost btn-sm">{{ __("\u2190 Back") }}</button>
+                    <button type="button" wire:click="back" class="btn-ghost btn-sm">{{ __("← Back") }}</button>
                     <button type="button" wire:click="book" class="btn-accent" wire:loading.attr="disabled">
                         <span wire:loading.remove>{{ __("Confirm booking") }}</span>
-                        <span wire:loading>{{ __("Booking\u2026") }}</span>
+                        <span wire:loading>{{ __("Booking…") }}</span>
                     </button>
                 </div>
             @endif

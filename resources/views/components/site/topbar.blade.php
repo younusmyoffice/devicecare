@@ -26,7 +26,7 @@
             </div>
             <a href="{{ tel_link() }}" class="hidden items-center gap-1.5 hover:text-accent-300 sm:flex">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" class="h-4 w-4" aria-hidden="true"><path d="M4 5c0-.6.4-1 1-1h3l2 5-2.5 1.5a11 11 0 0 0 5 5L14 13l5 2v3c0 .6-.4 1-1 1A15 15 0 0 1 4 5z"/></svg>
-                {{ config('brand.phone') }}
+                {{ brand('phone') }}
             </a>
             <a href="{{ whatsapp_link() }}" target="_blank" rel="noopener" class="flex items-center gap-1.5 hover:text-accent-300">
                 <svg viewBox="0 0 24 24" fill="currentColor" class="h-4 w-4" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18a8 8 0 0 1-4.1-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 1 1 12 20z"/></svg>

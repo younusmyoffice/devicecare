@@ -67,12 +67,12 @@
         <aside class="card h-fit p-5">
             <h2 class="text-sm font-semibold uppercase tracking-wide text-slate-500">{{ __("Why DeviceCare") }}</h2>
             <ul class="mt-3 space-y-2 text-sm text-slate-700">
-                <li>{{ __("\u2713 EPR-aligned recycling partners") }}</li>
-                <li>{{ __("\u2713 Serial-wise asset register and certificates") }}</li>
-                <li>{{ __("\u2713 GST invoicing and reverse pickup") }}</li>
-                <li>{{ __("\u2713 Market-linked buyback valuation") }}</li>
+                <li>{{ __("✓ EPR-aligned recycling partners") }}</li>
+                <li>{{ __("✓ Serial-wise asset register and certificates") }}</li>
+                <li>{{ __("✓ GST invoicing and reverse pickup") }}</li>
+                <li>{{ __("✓ Market-linked buyback valuation") }}</li>
             </ul>
-            <p class="mt-4 text-xs text-slate-500">{{ __("Response within one working day. For urgent requirements call") }} <a href="{{ tel_link() }}" class="font-semibold text-brand-700">{{ config('brand.phone') }}</a>.</p>
+            <p class="mt-4 text-xs text-slate-500">{{ __("Response within one working day. For urgent requirements call") }} <a href="{{ tel_link() }}" class="font-semibold text-brand-700">{{ brand('phone') }}</a>.</p>
         </aside>
     </div>
 </x-layouts.site>

@@ -23,7 +23,7 @@
                     key: @json($gatewayOrder['key']),
                     amount: @json($gatewayOrder['amount']),
                     currency: @json($gatewayOrder['currency']),
-                    name: @json(config('brand.name')),
+                    name: @json(brand('name')),
                     description: @json('Order '.$order->code),
                     order_id: @json($gatewayOrder['id']),
                     prefill: { name: @json($order->customer_name), contact: @json($order->customer_phone), email: @json($order->customer_email) },

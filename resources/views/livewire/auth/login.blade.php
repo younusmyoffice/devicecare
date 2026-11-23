@@ -18,7 +18,7 @@
 
                     <button type="button" wire:click="sendOtp" class="btn-primary mt-4 w-full" wire:loading.attr="disabled">
                         <span wire:loading.remove>{{ __("Send OTP") }}</span>
-                        <span wire:loading>{{ __("Sending\u2026") }}</span>
+                        <span wire:loading>{{ __("Sending…") }}</span>
                     </button>
                 </div>
             @else
@@ -34,7 +34,7 @@
 
                     <button type="button" wire:click="verify" class="btn-primary mt-4 w-full" wire:loading.attr="disabled">
                         <span wire:loading.remove>Verify &amp; login</span>
-                        <span wire:loading>{{ __("Verifying\u2026") }}</span>
+                        <span wire:loading>{{ __("Verifying…") }}</span>
                     </button>
 
                     <button type="button" wire:click="$set('otpSent', false)" class="btn-ghost btn-sm mt-2 w-full">{{ __("Change number") }}</button>

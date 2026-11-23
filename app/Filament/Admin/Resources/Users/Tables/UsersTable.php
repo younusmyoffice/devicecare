@@ -49,7 +49,7 @@ class UsersTable
                     ->sortable(),
                 TextColumn::make('referral_code')
                     ->searchable(),
-                TextColumn::make('referred_by_id')
+                TextColumn::make('referrer.name')->label('Referred by')
                     ->numeric()
                     ->sortable(),
                 TextColumn::make('two_factor_confirmed_at')

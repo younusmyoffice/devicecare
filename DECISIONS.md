@@ -79,3 +79,9 @@ Architecture and product decisions, with the reasoning behind them. Newest broad
 **Decision:** Product and blog imagery is optional; views render branded placeholders when no file exists.
 
 **Why:** The storefront must look finished without licensed photography, and uploading binaries is not part of the build. Real photos can be added through Filament/media library later without template changes.
+
+## D19 — Production-readiness choices
+
+**Decision:** Dashboard widgets render eagerly (`$isLazyLoaded = false`); panel tables and infolists display related labels; the built-in dev server must be started through `./bin/php` so the child process inherits `intl`; production boot refuses fake payment/SMS/WhatsApp/shipping drivers.
+
+**Why:** Filament 4's lazy schema placeholders depend on published JS that was missing locally, so eager widgets guarantee a usable dashboard; raw ids and unstyled panels were the visual breaks found in manual QA; failing fast beats silently taking live payments through a fake gateway.

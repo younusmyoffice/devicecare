@@ -54,13 +54,23 @@ cp .env.example .env
 
 # storage + assets
 ./bin/php artisan storage:link
+./bin/php artisan filament:assets
 npm run build
 
-# serve
+# serve (see note below about the built-in server and intl)
 ./bin/php artisan serve --port=8899
 ```
 
 On a machine with a normal PHP build, replace `./bin/php` and `./bin/php composer.phar` with `php` and `composer`.
+
+`artisan serve` starts the built-in PHP server with the raw `php` binary, so on this machine the panel pages lose `intl` and fail with `The "intl" PHP extension is required`. Run the built-in server through the wrapper instead (from the project root):
+
+```bash
+./bin/php -S 127.0.0.1:8899 -t public \
+  vendor/laravel/framework/src/Illuminate/Foundation/resources/server.php
+```
+
+Run `./bin/php artisan filament:assets` after every Filament upgrade; without published assets the panels render unstyled.
 
 ## Demo accounts
 
@@ -73,10 +83,58 @@ All demo users have the password `password`; the storefront signs in by OTP, whi
 | Agent | 9000000003 | `/agent` |
 | Customer | 9000000004 | storefront |
 
+## Razorpay (web checkout)
+
+Checkout supports standard Razorpay Web Checkout. The order is created server-side, the browser opens `checkout.js` on `/checkout/pay/{code}`, and the signed response is verified on the server before the order is marked paid.
+
+1. Set the gateway driver to `razorpay` and add TEST keys from the Razorpay dashboard:
+
+   ```dotenv
+   PAYMENT_DRIVER=razorpay
+   RAZORPAY_KEY=rzp_test_xxxxxxxx
+   RAZORPAY_SECRET=xxxxxxxxxxxxxxxx
+   RAZORPAY_WEBHOOK_SECRET=whsec_xxxxxxxx
+   ```
+
+2. Add the webhook in Razorpay → Settings → Webhooks pointing at `https://your-domain/webhooks/razorpay` with events `payment.captured`, `payment.failed` and `refund.processed`, using the same webhook secret.
+
+3. Test cards: `4111 1111 1111 1111`, any future expiry, CVV `123`, OTP `1234` (Razorpay test mode). UPI test handle `success@razorpay` also works.
+
+4. With `PAYMENT_DRIVER=fake` (local default), online orders are marked paid immediately so the flow can be exercised without keys. Production refuses to boot with the fake driver.
+
+Webhook handling is idempotent: replayed `payment.captured` and `refund.processed` events never double-count, and `payment.failed` records the attempt while leaving the order payable.
+
+## Production checklist
+
+```dotenv
+APP_ENV=production
+APP_DEBUG=false
+PAYMENT_DRIVER=razorpay
+RAZORPAY_KEY=...
+RAZORPAY_SECRET=...
+RAZORPAY_WEBHOOK_SECRET=...
+OTP_DRIVER=msg91
+SMS_DRIVER=msg91
+MSG91_AUTH_KEY=...
+MSG91_SENDER_ID=...
+MSG91_OTP_TEMPLATE_ID=...
+WHATSAPP_DRIVER=http
+WHATSAPP_API_TOKEN=...
+WHATSAPP_PHONE_NUMBER_ID=...
+SHIPPING_DRIVER=shiprocket
+SHIPROCKET_TOKEN=...
+```
+
+When `APP_ENV=production` the app fails fast on boot if any of those drivers or keys is missing, and the fixed OTP `123456` is disabled. The seeder creates reference data only and never demo users; create the first administrator with:
+
+```bash
+./bin/php artisan app:create-admin
+```
+
 ## Tests and quality gates
 
 ```bash
-./bin/php vendor/bin/pest     # Pest suite (62 tests) — see note below
+./bin/php vendor/bin/pest     # Pest suite (319 tests) — see note below
 php artisan test              # only on a PHP build with intl
 ./vendor/bin/pint --test      # code style
 ./vendor/bin/phpstan analyse  # Larastan level 5

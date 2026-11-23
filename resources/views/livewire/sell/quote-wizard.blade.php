@@ -21,7 +21,7 @@
                             <button type="button" wire:click="selectBrand({{ $item->id }})" class="rounded-xl border border-slate-200 px-4 py-3 text-sm font-medium hover:border-brand-600 hover:bg-brand-50">{{ $item->name }}</button>
                         @endforeach
                     </div>
-                    <button type="button" wire:click="back" class="btn-ghost btn-sm mt-4">{{ __("\u2190 Back") }}</button>
+                    <button type="button" wire:click="back" class="btn-ghost btn-sm mt-4">{{ __("← Back") }}</button>
                 @endif
 
                 @if ($step === 3)
@@ -33,7 +33,7 @@
                             </button>
                         @endforeach
                     </div>
-                    <button type="button" wire:click="back" class="btn-ghost btn-sm mt-4">{{ __("\u2190 Back") }}</button>
+                    <button type="button" wire:click="back" class="btn-ghost btn-sm mt-4">{{ __("← Back") }}</button>
                 @endif
 
                 @if ($step === 4)
@@ -56,7 +56,7 @@
                             <div>
                                 <label class="label" for="q-{{ $question->key }}">{{ $question->question }}</label>
                                 <select id="q-{{ $question->key }}" wire:model.live="answers.{{ $question->key }}" class="input">
-                                    <option value="">{{ __("Select\u2026") }}</option>
+                                    <option value="">{{ __("Select…") }}</option>
                                     @foreach ($question->options as $option)
                                         <option value="{{ $option->id }}">{{ $option->label }}</option>
                                     @endforeach
@@ -77,7 +77,7 @@
                     @endif
 
                     <div class="mt-5 flex items-center gap-3">
-                        <button type="button" wire:click="back" class="btn-ghost btn-sm">{{ __("\u2190 Back") }}</button>
+                        <button type="button" wire:click="back" class="btn-ghost btn-sm">{{ __("← Back") }}</button>
                         <button type="button" wire:click="continueToDetails" class="btn-primary">{{ __("Continue") }}</button>
                     </div>
                 @endif
@@ -131,7 +131,7 @@
                     </div>
 
                     <div class="mt-5 flex items-center gap-3">
-                        <button type="button" wire:click="back" class="btn-ghost btn-sm">{{ __("\u2190 Back") }}</button>
+                        <button type="button" wire:click="back" class="btn-ghost btn-sm">{{ __("← Back") }}</button>
                         <button type="button" wire:click="submit" class="btn-accent" wire:loading.attr="disabled">{{ __("Request free pickup") }}</button>
                     </div>
                 @endif

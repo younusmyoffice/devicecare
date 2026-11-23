@@ -2,7 +2,7 @@
     <div class="mx-auto max-w-5xl">
         <p class="text-xs font-semibold uppercase tracking-wide text-brand-700">{{ __("E-waste pickup") }}</p>
         <h1 class="mt-1 text-2xl font-bold sm:text-3xl">{{ __("Schedule a doorstep scrap pickup") }}</h1>
-        <p class="mt-2 text-sm text-slate-600">{{ __("Enter approximate quantities \u2014 our agent weighs everything on site and pays instantly by UPI or cash.") }}</p>
+        <p class="mt-2 text-sm text-slate-600">{{ __("Enter approximate quantities — our agent weighs everything on site and pays instantly by UPI or cash.") }}</p>
 
         @if ($pickupCode)
             <div class="card-pad mt-6 text-center">
@@ -94,7 +94,7 @@
                     <p class="mt-2 text-3xl font-bold text-brand-800">{{ money($estimate) }}</p>
                     <p class="mt-1 text-xs text-slate-500">{{ __("Indicative only. Final amount is based on actual weight and condition at pickup.") }}</p>
                     <button type="button" wire:click="submit" class="btn-accent mt-5 w-full" wire:loading.attr="disabled">{{ __("Confirm pickup") }}</button>
-                    <p class="mt-3 text-center text-[11px] text-slate-500">{{ __("Free pickup \u00b7 Instant payment \u00b7 Data destruction on request") }}</p>
+                    <p class="mt-3 text-center text-[11px] text-slate-500">{{ __("Free pickup · Instant payment · Data destruction on request") }}</p>
                 </aside>
             </div>
         @endif

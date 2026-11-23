@@ -18,11 +18,11 @@
             <div class="card-pad">
                 <h2 class="text-lg font-bold">{{ __("What we destroy") }}</h2>
                 <ul class="mt-3 space-y-1.5 text-sm text-slate-700">
-                    <li>{{ __("\u00b7 HDD, SSD, NVMe and hybrid drives") }}</li>
-                    <li>{{ __("\u00b7 Laptops, desktops and servers (with or without drives)") }}</li>
-                    <li>{{ __("\u00b7 Phones, tablets and POS terminals") }}</li>
-                    <li>{{ __("\u00b7 Backup tapes and USB media") }}</li>
-                    <li>{{ __("\u00b7 Photocopier and printer storage modules") }}</li>
+                    <li>{{ __("· HDD, SSD, NVMe and hybrid drives") }}</li>
+                    <li>{{ __("· Laptops, desktops and servers (with or without drives)") }}</li>
+                    <li>{{ __("· Phones, tablets and POS terminals") }}</li>
+                    <li>{{ __("· Backup tapes and USB media") }}</li>
+                    <li>{{ __("· Photocopier and printer storage modules") }}</li>
                 </ul>
             </div>
             <div class="card-pad">

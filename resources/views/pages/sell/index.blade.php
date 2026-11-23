@@ -10,9 +10,9 @@
                     <a href="{{ route('scrap.rates') }}" class="btn border border-white/30 text-white hover:bg-white/10">{{ __("See scrap rates") }}</a>
                 </div>
                 <ul class="mt-6 grid gap-2 text-xs text-white/70 sm:grid-cols-3">
-                    <li>{{ __("\u2713 Free doorstep pickup") }}</li>
-                    <li>{{ __("\u2713 Instant UPI payout") }}</li>
-                    <li>{{ __("\u2713 Data wiped securely") }}</li>
+                    <li>{{ __("✓ Free doorstep pickup") }}</li>
+                    <li>{{ __("✓ Instant UPI payout") }}</li>
+                    <li>{{ __("✓ Data wiped securely") }}</li>
                 </ul>
             </div>
             <div class="rounded-2xl bg-white/10 p-5">
@@ -44,10 +44,10 @@
             <div class="card-pad">
                 <h2 class="text-lg font-bold">{{ __("Why sell to DeviceCare?") }}</h2>
                 <ul class="mt-3 space-y-2 text-sm text-slate-700">
-                    <li>{{ __("\u2713 Higher payout than typical exchange offers \u2014 we refurbish and resell directly.") }}</li>
-                    <li>{{ __("\u2713 Transparent deductions, no last-minute haggling at the door.") }}</li>
-                    <li>{{ __("\u2713 Free pickup in Bengaluru, Hyderabad, Chennai, Pune, Mumbai and Delhi NCR.") }}</li>
-                    <li>{{ __("\u2713 Secure data wipe with an optional data-destruction certificate.") }}</li>
+                    <li>{{ __("✓ Higher payout than typical exchange offers — we refurbish and resell directly.") }}</li>
+                    <li>{{ __("✓ Transparent deductions, no last-minute haggling at the door.") }}</li>
+                    <li>{{ __("✓ Free pickup in Bengaluru, Hyderabad, Chennai, Pune, Mumbai and Delhi NCR.") }}</li>
+                    <li>{{ __("✓ Secure data wipe with an optional data-destruction certificate.") }}</li>
                 </ul>
             </div>
             <div class="card-pad">

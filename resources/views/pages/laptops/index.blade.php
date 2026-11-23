@@ -6,8 +6,8 @@
             <div class="mt-4 flex flex-wrap gap-2 text-xs">
                 <a href="{{ route('laptops.refurbished') }}" class="rounded-full bg-white px-3 py-1.5 font-medium ring-1 ring-slate-200 hover:ring-brand-500">{{ __("Refurbished") }}</a>
                 <a href="{{ route('laptops.second-hand') }}" class="rounded-full bg-white px-3 py-1.5 font-medium ring-1 ring-slate-200 hover:ring-brand-500">{{ __("Second hand") }}</a>
-                <a href="{{ route('laptops.under-price', 25000) }}" class="rounded-full bg-white px-3 py-1.5 font-medium ring-1 ring-slate-200 hover:ring-brand-500">{{ __("Under \u20b925,000") }}</a>
-                <a href="{{ route('laptops.under-price', 40000) }}" class="rounded-full bg-white px-3 py-1.5 font-medium ring-1 ring-slate-200 hover:ring-brand-500">{{ __("Under \u20b940,000") }}</a>
+                <a href="{{ route('laptops.under-price', 25000) }}" class="rounded-full bg-white px-3 py-1.5 font-medium ring-1 ring-slate-200 hover:ring-brand-500">{{ __("Under ₹25,000") }}</a>
+                <a href="{{ route('laptops.under-price', 40000) }}" class="rounded-full bg-white px-3 py-1.5 font-medium ring-1 ring-slate-200 hover:ring-brand-500">{{ __("Under ₹40,000") }}</a>
                 <a href="{{ route('compare') }}" class="rounded-full bg-white px-3 py-1.5 font-medium ring-1 ring-slate-200 hover:ring-brand-500">{{ __("Compare") }}</a>
             </div>
         </div>

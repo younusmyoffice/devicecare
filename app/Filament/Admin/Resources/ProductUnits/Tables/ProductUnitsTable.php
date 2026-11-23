@@ -22,7 +22,7 @@ class ProductUnitsTable
                     ->searchable(),
                 TextColumn::make('status')
                     ->searchable(),
-                TextColumn::make('order_id')
+                TextColumn::make('order.code')->label('Order')
                     ->numeric()
                     ->sortable(),
                 TextColumn::make('created_at')

@@ -23,7 +23,7 @@ class RepairJobsTable
                     ->searchable(),
                 TextColumn::make('user.name')
                     ->searchable(),
-                TextColumn::make('device_category_id')
+                TextColumn::make('category.name')->label('Category')
                     ->numeric()
                     ->sortable(),
                 TextColumn::make('brand.name')

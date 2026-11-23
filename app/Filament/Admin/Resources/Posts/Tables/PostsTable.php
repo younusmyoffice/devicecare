@@ -20,7 +20,7 @@ class PostsTable
                     ->searchable(),
                 TextColumn::make('title')
                     ->searchable(),
-                TextColumn::make('post_category_id')
+                TextColumn::make('category.name')->label('Category')
                     ->numeric()
                     ->sortable(),
                 TextColumn::make('author.name')

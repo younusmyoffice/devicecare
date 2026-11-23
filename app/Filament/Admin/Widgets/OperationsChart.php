@@ -10,6 +10,8 @@ use Illuminate\Support\Carbon;
 
 class OperationsChart extends ChartWidget
 {
+    protected static ?bool $isLazyLoaded = false;
+
     protected static ?int $sort = 2;
 
     protected ?string $heading = 'Last 14 days';

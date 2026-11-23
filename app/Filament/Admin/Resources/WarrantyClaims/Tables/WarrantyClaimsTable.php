@@ -16,7 +16,7 @@ class WarrantyClaimsTable
             ->columns([
                 TextColumn::make('repairJob.id')
                     ->searchable(),
-                TextColumn::make('user_id')
+                TextColumn::make('user.name')->label('User')
                     ->numeric()
                     ->sortable(),
                 TextColumn::make('status')

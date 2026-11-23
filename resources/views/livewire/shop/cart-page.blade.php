@@ -96,7 +96,7 @@
                 </div>
 
                 <a href="{{ route('checkout') }}" class="btn-accent mt-5 w-full">{{ __("Proceed to checkout") }}</a>
-                <p class="mt-3 text-center text-[11px] text-slate-500">{{ __("7-day replacement \u00b7 GST invoice \u00b7 Secure Razorpay payment") }}</p>
+                <p class="mt-3 text-center text-[11px] text-slate-500">{{ __("7-day replacement · GST invoice · Secure Razorpay payment") }}</p>
             </aside>
         </div>
     @endif

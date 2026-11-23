@@ -74,7 +74,7 @@
                     <label class="flex cursor-pointer items-start gap-3 rounded-xl border px-4 py-3 text-sm {{ $paymentMethod === 'razorpay' ? 'border-brand-600 bg-brand-50' : 'border-slate-200' }}">
                         <input type="radio" wire:model.live="paymentMethod" value="razorpay" class="mt-1 border-slate-300 text-brand-700">
                         <span>
-                            <span class="block font-semibold">{{ __("Pay online \u2014 UPI, cards, netbanking") }}</span>
+                            <span class="block font-semibold">{{ __("Pay online — UPI, cards, netbanking") }}</span>
                             <span class="block text-xs text-slate-500">{{ __("Secured by Razorpay. EMI options available on checkout.") }}</span>
                         </span>
                     </label>
@@ -110,10 +110,10 @@
 
             <button type="button" wire:click="placeOrder" class="btn-accent mt-5 w-full" wire:loading.attr="disabled">
                 <span wire:loading.remove>{{ __("Place order") }}</span>
-                <span wire:loading>{{ __("Placing order\u2026") }}</span>
+                <span wire:loading>{{ __("Placing order…") }}</span>
             </button>
 
-            <p class="mt-3 text-center text-[11px] text-slate-500">{{ __("GST invoice \u00b7 7-day replacement \u00b7 6-month warranty") }}</p>
+            <p class="mt-3 text-center text-[11px] text-slate-500">{{ __("GST invoice · 7-day replacement · 6-month warranty") }}</p>
         </aside>
     </div>
 </div>

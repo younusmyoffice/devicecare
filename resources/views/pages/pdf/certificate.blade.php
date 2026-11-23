@@ -11,10 +11,10 @@
 </style></head>
 <body><div class="border">
     <h1>{{ $certificate->type->value === 'recycling' ? 'Certificate of Recycling' : 'Certificate of Data Destruction' }}</h1>
-    <h2>{{ config('brand.name') }} · {{ config('brand.address') }}</h2>
+    <h2>{{ brand('name') }} · {{ brand('address') }}</h2>
 
     <p>Certificate number <strong>{{ $certificate->number }}</strong>, issued on {{ $certificate->issued_at?->format('d M Y') }}.</p>
-    <p>This certifies that the equipment listed below was collected, processed and handled by {{ config('brand.name') }} and its authorised recycling partners in accordance with applicable e-waste rules. Data-bearing storage media were sanitised or physically destroyed using NIST 800-88 aligned methods.</p>
+    <p>This certifies that the equipment listed below was collected, processed and handled by {{ brand('name') }} and its authorised recycling partners in accordance with applicable e-waste rules. Data-bearing storage media were sanitised or physically destroyed using NIST 800-88 aligned methods.</p>
 
     <table>
         <tr><td><strong>Issued to</strong></td><td>{{ $certifiable->customer_name ?? $certifiable->contact_name ?? 'Customer' }}</td></tr>
@@ -25,5 +25,5 @@
     </table>
 
     <p style="margin-top:28px">Verify this certificate at {{ $certificate->verifyUrl() }}.</p>
-    <p style="margin-top:36px">Authorised signatory<br><strong>{{ config('brand.name') }}</strong></p>
+    <p style="margin-top:36px">Authorised signatory<br><strong>{{ brand('name') }}</strong></p>
 </div></body></html>

@@ -5,12 +5,12 @@
 <footer class="mt-10 bg-slate-900 text-slate-300">
     <div class="container-page grid gap-8 py-12 sm:grid-cols-2 lg:grid-cols-4">
         <div>
-            <img src="{{ asset('images/logo.svg') }}" alt="{{ config('brand.name') }}" class="mb-4 h-9 w-auto brightness-0 invert" width="180" height="36">
+            <img src="{{ asset('images/logo.svg') }}" alt="{{ brand('name') }}" class="mb-4 h-9 w-auto brightness-0 invert" width="180" height="36">
             <p class="text-sm leading-relaxed text-slate-400">
                 {{ __('Doorstep laptop, MacBook, mobile and tablet repair. Refurbished laptops with warranty, instant buyback and authorised e-waste recycling across India.') }}
             </p>
-            <p class="mt-4 text-sm text-slate-400">GSTIN: {{ config('brand.gstin') }}</p>
-            <p class="text-sm text-slate-400">{{ config('brand.address') }}</p>
+            <p class="mt-4 text-sm text-slate-400">GSTIN: {{ brand('gstin') }}</p>
+            <p class="text-sm text-slate-400">{{ brand('address') }}</p>
         </div>
         <div>
             <h3 class="mb-3 text-sm font-semibold uppercase tracking-wide text-white">{{ __('Services') }}</h3>
@@ -50,15 +50,15 @@
             </ul>
             <div class="mt-6 rounded-xl bg-slate-800 p-4">
                 <p class="text-sm font-semibold text-white">{{ __('Need help now?') }}</p>
-                <a href="{{ tel_link() }}" class="mt-1 block text-lg font-bold text-accent-400">{{ config('brand.phone') }}</a>
-                <a href="mailto:{{ config('brand.email') }}" class="text-sm text-slate-400 hover:text-white">{{ config('brand.email') }}</a>
+                <a href="{{ tel_link() }}" class="mt-1 block text-lg font-bold text-accent-400">{{ brand('phone') }}</a>
+                <a href="mailto:{{ brand('email') }}" class="text-sm text-slate-400 hover:text-white">{{ brand('email') }}</a>
             </div>
         </div>
     </div>
     <div class="border-t border-slate-800">
         <div class="container-page flex flex-col items-center justify-between gap-2 py-5 text-xs text-slate-500 sm:flex-row">
-            <p>© {{ date('Y') }} {{ config('brand.name') }}. All rights reserved.</p>
-            <p>{{ __("Payments secured by Razorpay \u00b7 UPI \u00b7 Cards \u00b7 Netbanking \u00b7 COD") }}</p>
+            <p>© {{ date('Y') }} {{ brand('name') }}. All rights reserved.</p>
+            <p>{{ __("Payments secured by Razorpay · UPI · Cards · Netbanking · COD") }}</p>
         </div>
     </div>
 </footer>

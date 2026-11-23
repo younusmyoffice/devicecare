@@ -22,7 +22,7 @@
                         <span class="text-xs font-semibold text-brand-700">{{ $job->status->label() }}</span>
                     </a>
                 @empty
-                    <p class="card-pad mt-2 text-sm text-slate-600">{{ __("No active repairs.") }} <a href="{{ route('repair.book') }}" class="font-semibold text-brand-700">{{ __("Book one \u2192") }}</a></p>
+                    <p class="card-pad mt-2 text-sm text-slate-600">{{ __("No active repairs.") }} <a href="{{ route('repair.book') }}" class="font-semibold text-brand-700">{{ __("Book one →") }}</a></p>
                 @endforelse
             </section>
 
@@ -34,7 +34,7 @@
                         <span class="font-medium">{{ money($order->total) }}</span>
                     </a>
                 @empty
-                    <p class="card-pad mt-2 text-sm text-slate-600">{{ __("No orders yet.") }} <a href="{{ route('laptops.index') }}" class="font-semibold text-brand-700">{{ __("Shop laptops \u2192") }}</a></p>
+                    <p class="card-pad mt-2 text-sm text-slate-600">{{ __("No orders yet.") }} <a href="{{ route('laptops.index') }}" class="font-semibold text-brand-700">{{ __("Shop laptops →") }}</a></p>
                 @endforelse
             </section>
         </div>

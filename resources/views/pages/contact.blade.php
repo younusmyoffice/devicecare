@@ -2,13 +2,13 @@
     <div class="container-page grid gap-8 py-10 lg:grid-cols-2">
         <div>
             <h1 class="text-3xl font-bold">{{ __("Talk to us") }}</h1>
-            <p class="mt-2 text-sm text-slate-600">{{ __("Repair questions, buyback offers, business disposal \u2014 our team replies within one working day.") }}</p>
+            <p class="mt-2 text-sm text-slate-600">{{ __("Repair questions, buyback offers, business disposal — our team replies within one working day.") }}</p>
 
             <div class="mt-6 space-y-2 text-sm">
-                <p><a href="{{ tel_link() }}" class="font-semibold text-brand-700">{{ config('brand.phone') }}</a> <span class="text-slate-500">{{ __("\u00b7 Mon\u2013Sat, 9am\u20138pm") }}</span></p>
-                <p><a href="mailto:{{ config('brand.email') }}" class="font-semibold text-brand-700">{{ config('brand.email') }}</a></p>
-                <p class="text-slate-600">{{ config('brand.address') }}</p>
-                <p><a href="{{ whatsapp_link('Hi DeviceCare, I need help.') }}" class="inline-flex font-semibold text-emerald-600" target="_blank" rel="noopener">{{ __("Chat on WhatsApp \u2192") }}</a></p>
+                <p><a href="{{ tel_link() }}" class="font-semibold text-brand-700">{{ brand('phone') }}</a> <span class="text-slate-500">{{ __("· Mon–Sat, 9am–8pm") }}</span></p>
+                <p><a href="mailto:{{ brand('email') }}" class="font-semibold text-brand-700">{{ brand('email') }}</a></p>
+                <p class="text-slate-600">{{ brand('address') }}</p>
+                <p><a href="{{ whatsapp_link('Hi DeviceCare, I need help.') }}" class="inline-flex font-semibold text-emerald-600" target="_blank" rel="noopener">{{ __("Chat on WhatsApp →") }}</a></p>
             </div>
 
             <div class="card-pad mt-6">

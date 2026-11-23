@@ -18,7 +18,7 @@
                         </div>
                     </div>
                 @empty
-                    <p class="card-pad text-sm text-slate-600">{{ __("No pickups booked.") }} <a href="{{ route('ewaste.schedule') }}" class="font-semibold text-brand-700">{{ __("Schedule one \u2192") }}</a></p>
+                    <p class="card-pad text-sm text-slate-600">{{ __("No pickups booked.") }} <a href="{{ route('ewaste.schedule') }}" class="font-semibold text-brand-700">{{ __("Schedule one →") }}</a></p>
                 @endforelse
             </div>
             <div class="mt-6">{{ $pickups->links() }}</div>

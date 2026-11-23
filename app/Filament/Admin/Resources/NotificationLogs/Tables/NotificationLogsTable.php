@@ -14,7 +14,7 @@ class NotificationLogsTable
     {
         return $table
             ->columns([
-                TextColumn::make('user_id')
+                TextColumn::make('user.name')->label('User')
                     ->numeric()
                     ->sortable(),
                 TextColumn::make('channel')

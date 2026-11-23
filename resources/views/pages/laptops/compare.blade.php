@@ -3,7 +3,7 @@
         <h1 class="text-2xl font-bold">{{ __("Compare laptops") }}</h1>
         @if ($products->isEmpty())
             <div class="card-pad mt-4 text-sm text-slate-600">Add up to 3 laptops from any product page to compare them here.
-                <a href="{{ route('laptops.index') }}" class="ml-2 font-semibold text-brand-700 hover:underline">{{ __("Browse laptops \u2192") }}</a>
+                <a href="{{ route('laptops.index') }}" class="ml-2 font-semibold text-brand-700 hover:underline">{{ __("Browse laptops →") }}</a>
             </div>
         @else
             <div class="card mt-4 overflow-x-auto">

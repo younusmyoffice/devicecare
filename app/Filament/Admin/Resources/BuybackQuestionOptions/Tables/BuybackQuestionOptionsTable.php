@@ -14,7 +14,7 @@ class BuybackQuestionOptionsTable
     {
         return $table
             ->columns([
-                TextColumn::make('buyback_question_id')
+                TextColumn::make('question.question')->label('Question')
                     ->numeric()
                     ->sortable(),
                 TextColumn::make('label')

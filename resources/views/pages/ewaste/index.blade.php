@@ -17,7 +17,7 @@
                 <a href="{{ $link }}" class="card p-5 hover:border-brand-500">
                     <h2 class="text-base font-semibold">{{ $title }}</h2>
                     <p class="mt-1 text-sm text-slate-600">{{ $copy }}</p>
-                    <span class="mt-3 inline-flex text-xs font-semibold text-brand-700">{{ __("Learn more \u2192") }}</span>
+                    <span class="mt-3 inline-flex text-xs font-semibold text-brand-700">{{ __("Learn more →") }}</span>
                 </a>
             @endforeach
         </div>
@@ -37,7 +37,7 @@
                     </tbody>
                 </table>
             </div>
-            <a href="{{ route('scrap.rates') }}" class="mt-3 inline-flex text-sm font-semibold text-brand-700 hover:underline">{{ __("Full rate card \u2192") }}</a>
+            <a href="{{ route('scrap.rates') }}" class="mt-3 inline-flex text-sm font-semibold text-brand-700 hover:underline">{{ __("Full rate card →") }}</a>
         </div>
     </section>
 </x-layouts.site>

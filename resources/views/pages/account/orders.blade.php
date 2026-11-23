@@ -16,7 +16,7 @@
                         </div>
                     </a>
                 @empty
-                    <p class="card-pad text-sm text-slate-600">{{ __("No orders yet.") }} <a href="{{ route('laptops.index') }}" class="font-semibold text-brand-700">{{ __("Shop laptops \u2192") }}</a></p>
+                    <p class="card-pad text-sm text-slate-600">{{ __("No orders yet.") }} <a href="{{ route('laptops.index') }}" class="font-semibold text-brand-700">{{ __("Shop laptops →") }}</a></p>
                 @endforelse
             </div>
             <div class="mt-6">{{ $orders->links() }}</div>

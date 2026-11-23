@@ -18,7 +18,7 @@ class AmcContractsTable
                     ->searchable(),
                 TextColumn::make('user.name')
                     ->searchable(),
-                TextColumn::make('amc_plan_id')
+                TextColumn::make('plan.name')->label('Plan')
                     ->numeric()
                     ->sortable(),
                 TextColumn::make('company_name')

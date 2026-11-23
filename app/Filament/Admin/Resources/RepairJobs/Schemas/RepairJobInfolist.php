@@ -16,7 +16,7 @@ class RepairJobInfolist
                 TextEntry::make('user.name')
                     ->label('User')
                     ->placeholder('-'),
-                TextEntry::make('device_category_id')
+                TextEntry::make('category.name')->label('Category')
                     ->numeric()
                     ->placeholder('-'),
                 TextEntry::make('brand.name')

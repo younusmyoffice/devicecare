@@ -36,7 +36,7 @@
                             </li>
                         @endforeach
                     </ul>
-                    <a href="{{ route('scrap.rates') }}" class="mt-4 inline-flex text-xs font-semibold text-accent-300 hover:underline">{{ __("See full rate card \u2192") }}</a>
+                    <a href="{{ route('scrap.rates') }}" class="mt-4 inline-flex text-xs font-semibold text-accent-300 hover:underline">{{ __("See full rate card →") }}</a>
                 </div>
             </div>
         </div>
@@ -66,7 +66,7 @@
             <div class="flex flex-wrap items-end justify-between gap-3">
                 <div>
                     <h2 class="text-2xl font-bold">{{ __("Repair what you own") }}</h2>
-                    <p class="mt-1 text-sm text-slate-600">{{ __("Pick your device \u2014 transparent pricing for every model.") }}</p>
+                    <p class="mt-1 text-sm text-slate-600">{{ __("Pick your device — transparent pricing for every model.") }}</p>
                 </div>
                 <a href="{{ route('repair.index') }}" class="btn-outline btn-sm">{{ __("All services") }}</a>
             </div>
@@ -109,9 +109,9 @@
                 <h2 class="text-2xl font-bold">{{ __("Get paid to upgrade") }}</h2>
                 <p class="mt-2 text-sm text-white/75">Answer a few questions and get an instant estimate for your laptop, MacBook, phone or tablet. Free pickup, on-the-spot payment, and the device is either refurbished or recycled responsibly.</p>
                 <ul class="mt-4 space-y-2 text-sm text-white/85">
-                    <li>{{ __("\u2713 Instant online estimate, no haggling") }}</li>
+                    <li>{{ __("✓ Instant online estimate, no haggling") }}</li>
                     <li>✓ Free doorstep pickup in {{ $stats['cities'] }} cities</li>
-                    <li>{{ __("\u2713 UPI or bank transfer before the agent leaves") }}</li>
+                    <li>{{ __("✓ UPI or bank transfer before the agent leaves") }}</li>
                 </ul>
                 <div class="mt-6 flex flex-wrap gap-3">
                     <a href="{{ route('sell.quote') }}" class="btn-accent">{{ __("Get my estimate") }}</a>
@@ -187,14 +187,14 @@
                     </details>
                 @endforeach
             </div>
-            <a href="{{ route('faq') }}" class="mt-4 inline-flex text-sm font-semibold text-brand-700 hover:underline">{{ __("All FAQs \u2192") }}</a>
+            <a href="{{ route('faq') }}" class="mt-4 inline-flex text-sm font-semibold text-brand-700 hover:underline">{{ __("All FAQs →") }}</a>
         </section>
     @endif
 
     <section class="container-page pb-16">
         <div class="rounded-3xl bg-accent-50 px-6 py-10 text-center">
             <h2 class="text-2xl font-bold">{{ __("Need a hand deciding?") }}</h2>
-            <p class="mx-auto mt-2 max-w-xl text-sm text-slate-700">{{ __("Tell us the device and the problem. We'll suggest the most economical option \u2014 repair, buyback or recycle.") }}</p>
+            <p class="mx-auto mt-2 max-w-xl text-sm text-slate-700">{{ __("Tell us the device and the problem. We'll suggest the most economical option — repair, buyback or recycle.") }}</p>
             <div class="mt-5 flex flex-wrap justify-center gap-3">
                 <a href="{{ route('contact') }}" class="btn-primary">{{ __("Talk to us") }}</a>
                 <a href="{{ route('track.form') }}" class="btn-outline">{{ __("Track a booking") }}</a>

@@ -20,9 +20,9 @@
                 <p class="mt-1 text-sm text-slate-600">{{ __("Tell us what you have, pick a slot, and an agent will weigh and pay on the spot.") }}</p>
                 <a href="{{ route('ewaste.schedule') }}" class="btn-accent mt-4 w-full">{{ __("Schedule pickup") }}</a>
                 <ul class="mt-4 space-y-1 text-xs text-slate-500">
-                    <li>{{ __("\u00b7 Free doorstep pickup") }}</li>
-                    <li>{{ __("\u00b7 Instant UPI \/ cash payment") }}</li>
-                    <li>{{ __("\u00b7 Certificate for data-bearing devices") }}</li>
+                    <li>{{ __("· Free doorstep pickup") }}</li>
+                    <li>{{ __("· Instant UPI \/ cash payment") }}</li>
+                    <li>{{ __("· Certificate for data-bearing devices") }}</li>
                 </ul>
             </aside>
         </div>

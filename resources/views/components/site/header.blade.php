@@ -7,8 +7,8 @@
 @endphp
 <header class="sticky top-0 z-30 border-b border-slate-200 bg-white/95 backdrop-blur" x-data="{ mobile: false }">
     <div class="container-page flex items-center justify-between gap-4 py-3">
-        <a href="{{ route('home') }}" class="flex shrink-0 items-center gap-2" aria-label="{{ config('brand.name') }} home">
-            <img src="{{ asset('images/logo.svg') }}" alt="{{ config('brand.name') }}" class="h-9 w-auto" width="180" height="36">
+        <a href="{{ route('home') }}" class="flex shrink-0 items-center gap-2" aria-label="{{ brand('name') }} home">
+            <img src="{{ asset('images/logo.svg') }}" alt="{{ brand('name') }}" class="h-9 w-auto" width="180" height="36">
         </a>
 
         <nav class="hidden items-center gap-1 lg:flex" aria-label="Main">

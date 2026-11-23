@@ -16,7 +16,7 @@
                         </div>
                     </a>
                 @empty
-                    <p class="card-pad text-sm text-slate-600">{{ __("No repairs yet.") }} <a href="{{ route('repair.book') }}" class="font-semibold text-brand-700">{{ __("Book a repair \u2192") }}</a></p>
+                    <p class="card-pad text-sm text-slate-600">{{ __("No repairs yet.") }} <a href="{{ route('repair.book') }}" class="font-semibold text-brand-700">{{ __("Book a repair →") }}</a></p>
                 @endforelse
             </div>
             <div class="mt-6">{{ $jobs->links() }}</div>
