@@ -6,11 +6,10 @@ use App\Enums\PayoutStatus;
 use App\Models\Payout;
 use App\Services\Payouts\PayoutService;
 use Filament\Actions\Action;
+use Filament\Actions\Action;
 use Filament\Actions\BulkActionGroup;
 use Filament\Actions\DeleteBulkAction;
 use Filament\Actions\EditAction;
-use Filament\Actions\ExportAction;
-use Filament\Actions\Exports\Enums\ExportFormat;
 use Filament\Notifications\Notification;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Filters\SelectFilter;
@@ -35,11 +34,11 @@ class PayoutsTable
             ])
             ->persistFiltersInSession()
             ->headerActions([
-                ExportAction::make()
-                    ->label('Export payouts')
-                    ->formats([ExportFormat::Csv, ExportFormat::Xlsx])
-                    ->columns(['reference' => 'Reference', 'status' => 'Status', 'gateway' => 'Gateway', 'amount' => 'Amount (paise)', 'beneficiary_name' => 'Beneficiary', 'paid_at' => 'Paid at'])
-                    ->fileName('payouts-'.now()->format('Ymd-His')),
+                Action::make('exportCsv')
+                    ->label('Export CSV')
+                    ->icon('heroicon-o-arrow-down-tray')
+                    ->url(url('/admin/bulk/payouts/export.csv'))
+                    ->openUrlInNewTab(),
             ])
             ->filters([
                 SelectFilter::make('status')->options(collect(PayoutStatus::cases())->mapWithKeys(fn ($s) => [$s->value => $s->label()])->all()),

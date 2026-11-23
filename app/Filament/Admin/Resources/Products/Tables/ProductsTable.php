@@ -2,11 +2,10 @@
 
 namespace App\Filament\Admin\Resources\Products\Tables;
 
+use Filament\Actions\Action;
 use Filament\Actions\BulkActionGroup;
 use Filament\Actions\DeleteBulkAction;
 use Filament\Actions\EditAction;
-use Filament\Actions\ExportAction;
-use Filament\Actions\Exports\Enums\ExportFormat;
 use Filament\Actions\ForceDeleteBulkAction;
 use Filament\Actions\RestoreBulkAction;
 use Filament\Tables\Columns\IconColumn;
@@ -95,11 +94,11 @@ class ProductsTable
             ])
             ->persistFiltersInSession()
             ->headerActions([
-                ExportAction::make()
-                    ->label('Export products')
-                    ->formats([ExportFormat::Csv, ExportFormat::Xlsx])
-                    ->columns(['sku' => 'SKU', 'title' => 'Title', 'price' => 'Price (paise)', 'stock_qty' => 'Stock', 'condition_type' => 'Condition', 'grade' => 'Grade', 'is_active' => 'Active'])
-                    ->fileName('products-'.now()->format('Ymd-His')),
+                Action::make('exportCsv')
+                    ->label('Export CSV')
+                    ->icon('heroicon-o-arrow-down-tray')
+                    ->url(url('/admin/bulk/products/export.csv'))
+                    ->openUrlInNewTab(),
             ])
             ->filters([
                 TrashedFilter::make(),

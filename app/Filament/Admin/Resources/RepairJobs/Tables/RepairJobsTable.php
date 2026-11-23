@@ -3,11 +3,10 @@
 namespace App\Filament\Admin\Resources\RepairJobs\Tables;
 
 use App\Filament\Admin\Actions\RepairActions;
+use Filament\Actions\Action;
 use Filament\Actions\BulkActionGroup;
 use Filament\Actions\DeleteBulkAction;
 use Filament\Actions\EditAction;
-use Filament\Actions\ExportAction;
-use Filament\Actions\Exports\Enums\ExportFormat;
 use Filament\Actions\ForceDeleteBulkAction;
 use Filament\Actions\RestoreBulkAction;
 use Filament\Actions\ViewAction;
@@ -113,11 +112,11 @@ class RepairJobsTable
             ])
             ->persistFiltersInSession()
             ->headerActions([
-                ExportAction::make()
-                    ->label('Export repairs')
-                    ->formats([ExportFormat::Csv, ExportFormat::Xlsx])
-                    ->columns(['code' => 'Repair', 'status' => 'Status', 'payment_status' => 'Payment', 'total' => 'Total (paise)', 'technician.name' => 'Technician', 'created_at' => 'Booked at'])
-                    ->fileName('repairs-'.now()->format('Ymd-His')),
+                Action::make('exportCsv')
+                    ->label('Export CSV')
+                    ->icon('heroicon-o-arrow-down-tray')
+                    ->url(url('/admin/bulk/repairs/export.csv'))
+                    ->openUrlInNewTab(),
             ])
             ->filters([
                 TrashedFilter::make(),
