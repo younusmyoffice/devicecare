@@ -26,7 +26,7 @@
                 </dl>
             </div>
             <div class="relative">
-                <div class="rounded-3xl bg-white/10 p-6 backdrop-blur">
+                <div class="rounded-3xl bg-white/15 p-6">
                     <p class="text-sm font-semibold text-accent-300">{{ __("Today's scrap rates") }}</p>
                     <ul class="mt-3 divide-y divide-white/10">
                         @foreach ($rates as $rate)

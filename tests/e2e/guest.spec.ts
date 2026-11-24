@@ -35,7 +35,7 @@ test.describe('Guest storefront', () => {
         for (const [label, path] of links) {
             await page.goto('/');
             await openMenu(page);
-            await page.getByRole('link', { name: label, exact: true }).first().click();
+            await page.locator(`header a[href$="${path}"]:visible, nav a[href$="${path}"]:visible`).first().click();
             await expect(page).toHaveURL(new RegExp(path.replace('/', '\\/')));
             await expect(page.locator('h1').first()).toBeVisible();
             await shot(page, testInfo, `02-menu-${path.replaceAll('/', '-')}`);

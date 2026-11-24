@@ -28,11 +28,11 @@ export async function loginCustomer(page: Page, phone = CUSTOMER_PHONE) {
 /** Filament panel login (email + password) for admin, technician or agent. */
 export async function loginStaff(page: Page, who: keyof typeof STAFF, panel: 'admin' | 'technician' | 'agent') {
     await page.goto(`/${panel}/login`);
-    await page.locator('#data\\.email').fill(STAFF[who].email);
-    await page.locator('#data\\.password').fill(STAFF[who].password);
+    await page.getByRole('textbox', { name: /Email address/ }).fill(STAFF[who].email);
+    await page.getByRole('textbox', { name: /^Password/ }).fill(STAFF[who].password);
     await page.getByRole('button', { name: /sign in/i }).click();
+    await page.waitForURL((url) => !url.pathname.endsWith(`/${panel}/login`), { timeout: 30_000 });
     await page.waitForLoadState('networkidle');
-    await expect(page).not.toHaveURL(new RegExp(`/${panel}/login`));
 }
 
 /** Opens the mobile navigation drawer when the desktop nav is hidden. */

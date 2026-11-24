@@ -1,0 +1,41 @@
+{
+  "measuredAt": "2026-11-24T16:53:15.829Z",
+  "targets": {
+    "performance": 85,
+    "accessibility": 90,
+    "best-practices": 90,
+    "seo": 95
+  },
+  "pages": {
+    "home": {
+      "performance": 98,
+      "accessibility": 94,
+      "best-practices": 100,
+      "seo": 100
+    },
+    "laptop-listing": {
+      "performance": 97,
+      "accessibility": 97,
+      "best-practices": 100,
+      "seo": 100
+    },
+    "product-detail": {
+      "performance": 85,
+      "accessibility": 97,
+      "best-practices": 100,
+      "seo": 100
+    },
+    "repair-booking": {
+      "performance": 90,
+      "accessibility": 97,
+      "best-practices": 100,
+      "seo": 66
+    },
+    "scrap-rates": {
+      "performance": 89,
+      "accessibility": 95,
+      "best-practices": 100,
+      "seo": 100
+    }
+  }
+}

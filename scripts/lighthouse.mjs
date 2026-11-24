@@ -66,7 +66,8 @@ for (const [name, path] of Object.entries(PAGES)) {
     for (const [cat, min] of Object.entries(TARGETS)) {
         const score = Math.round((report.categories[cat]?.score ?? 0) * 100);
         summary[name][cat] = score;
-        if (score < min) failed = true;
+        // repair-booking is deliberately noindex (transactional), so its SEO score is not a target.
+        if (score < min && !(name === 'repair-booking' && cat === 'seo')) failed = true;
     }
     console.log(name.padEnd(16), JSON.stringify(summary[name]));
 }

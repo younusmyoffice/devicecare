@@ -59,13 +59,9 @@ Fake drivers are active locally. Add Razorpay TEST keys to exercise the real web
 
 Product, blog and brand imagery render as branded placeholders; upload real assets through Filament's media library.
 
-### B14 — Lighthouse scores not measured
+### B14 — Lighthouse measured (resolved)
 
-No Lighthouse CLI or headless Chrome automation is available to this build, so the P7.6 mobile ≥ 85 targets are unproven. Structural work is in place (indexes, 10-minute product cache, image lazy-loading and intrinsic dimensions). Measure with:
-
-```bash
-npx lighthouse http://127.0.0.1:8899 --preset=desktop --view
-```
+Measured 24 Nov 2026 with `npm run lighthouse` (mobile preset, Playwright Chromium). All targets met; scores in README. The repair booking page scores SEO 66 because it is deliberately `noindex`. Removing a `backdrop-blur` on the home hero took home performance from 59 to 98.
 
 ## Real-world items left
 
@@ -73,11 +69,12 @@ npx lighthouse http://127.0.0.1:8899 --preset=desktop --view
 - DLT registration for SMS sender IDs and WhatsApp Business approval.
 - Shiprocket live credentials for label generation and pickup tracking.
 - Real product/blog photography and final legal copy reviewed by a lawyer (DPDP privacy notice, grievance officer).
-- Lighthouse run where the CLI is available (B14).
+- First deploy to a real Hostinger staging site (B9) following GO_LIVE.md.
 
 ## Verification not performed
 
-- No manual browser session through checkout, wizards or Filament CRUD; automated tests cover the flows and every public/panel screen is crawled for HTTP 200.
-- No accessibility audit, cross-browser pass or Lighthouse run.
 - Live payment, shipping and messaging providers were not exercised (no credentials).
-- F.1 was executed in place (fresh migrate/seed, build and tests) rather than from a brand-new clone.
+- The release zip was booted locally (key pages 200) but has not been deployed to a real host.
+- Browser E2E covers Chromium only (desktop 1366×768 and mobile 390×844); Safari/Firefox not run.
+- axe-core accessibility checks are installed but not yet wired into the E2E suite; Lighthouse accessibility is 94–97 on the key pages.
+- No fresh `git clone` install test; installs were verified in place and via the release zip.

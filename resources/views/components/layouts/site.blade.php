@@ -54,6 +54,25 @@
     @livewireStyles
     @stack('head')
 
+    @php
+        $businessSchema = array_filter([
+            '@context' => 'https://schema.org',
+            '@type' => 'LocalBusiness',
+            '@id' => url('/').'#business',
+            'name' => $brand,
+            'url' => url('/'),
+            'logo' => asset('icons/icon-512.png'),
+            'telephone' => brand('phone'),
+            'email' => brand('email'),
+            'priceRange' => '₹₹',
+            'address' => array_filter([
+                '@type' => 'PostalAddress',
+                'streetAddress' => brand('address'),
+                'addressCountry' => 'IN',
+            ]),
+        ]);
+    @endphp
+    <script type="application/ld+json">{!! json_encode($businessSchema, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) !!}</script>
     @if ($schema)
         <script type="application/ld+json">{!! json_encode($schema, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) !!}</script>
     @endif

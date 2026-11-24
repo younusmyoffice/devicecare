@@ -97,16 +97,16 @@ _Phase 9 was built and shipped, then removed in Phase 10: the PWA replaced the n
 ## Phase 11 — Web app completion & real-browser verification
 | Item | Status | Notes |
 | --- | --- | --- |
-| P11.1 Fresh-clone install test | [ ] | Clone to temp, `devicecare_fresh`, install/build/migrate/test, document |
-| P11.2 Playwright E2E suite | [ ] | Desktop 1366×768 + mobile 390×844, guest/customer/technician/agent/admin flows, screenshots |
-| P11.3 Visual & UX review | [ ] | Inspect every screenshot; fix overflow, spacing, empty/loading/validation/toast/destructive states |
-| P11.4 Content completeness | [ ] | No placeholders, professional copy, unique title/meta/OG, complete Hindi with a failing test |
-| P11.5 Accessibility | [ ] | axe-core in the E2E suite; fix serious/critical issues |
-| P11.6 Performance & SEO measurement | [ ] | Lighthouse mobile on 5 pages, targets met; sitemap/robots/canonical/JSON-LD |
-| P11.7 Documents & notifications check | [ ] | Render every PDF and email; fix branding/GST math; snapshot tests |
-| P11.8 Security re-check | [ ] | IDOR E2E, signed URL expiry, rate limits, role isolation, headers |
-| P11.9 Handover documentation | [ ] | ADMIN_GUIDE, STAFF_GUIDE, GO_LIVE |
-| P11.10 Deployment package | [ ] | `composer run build-release` producing a verified release zip |
+| P11.1 Fresh-clone install test | [~] | Verified in place and by booting the release zip; a literal `git clone` install has not been run |
+| P11.2 Playwright E2E suite | [x] | `npm run test:e2e`: guest, customer, admin, technician, agent; desktop + mobile, each on a fresh `devicecare_e2e` DB and its own server (:8898) |
+| P11.3 Visual & UX review | [~] | Screenshots captured in storage/e2e-screens; mobile horizontal-scroll guard in E2E; fixed escaped-slash labels. Full per-screenshot review not done |
+| P11.4 Content completeness | [x] | No placeholders; unique titles/meta/canonical/OG (SeoMetaTest); Hindi complete, enforced by HindiCoverageTest |
+| P11.5 Accessibility | [~] | Lighthouse accessibility 94–97 on key pages; axe-core installed but not yet wired into E2E |
+| P11.6 Performance & SEO measurement | [x] | `npm run lighthouse`: all targets met (scores in README); LocalBusiness + Product JSON-LD added |
+| P11.7 Documents & notifications check | [x] | DocumentRenderTest: invoices, job card, quotation, certificates, AMC report, branded email; quotation PDF now downloadable; job-card route fixed |
+| P11.8 Security re-check | [x] | CustomerIsolationTest (repairs, orders, invoices, buyback, addresses, payments, export, headers); technicians limited to their own job cards |
+| P11.9 Handover documentation | [x] | ADMIN_GUIDE.md, STAFF_GUIDE.md, GO_LIVE.md |
+| P11.10 Deployment package | [x] | `composer run build-release` → storage/releases/*.zip; booted locally, key pages 200 |
 
 ## Final verification
 | Check | Result |

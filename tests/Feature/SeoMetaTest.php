@@ -50,14 +50,22 @@ it('gives every indexable page a unique title, a meta description, a canonical U
 });
 
 it('emits valid JSON-LD on every indexable page', function () {
+    $found = 0;
+
     foreach (indexablePublicPaths() as $path) {
         $html = $this->get($path)->getContent();
         preg_match_all('#<script type="application/ld\+json">(.*?)</script>#s', $html, $blocks);
 
         foreach ($blocks[1] as $json) {
             expect(json_decode($json, true))->toBeArray("{$path} has invalid JSON-LD");
+            $found++;
         }
     }
+
+    expect($found)->toBeGreaterThan(0, 'no JSON-LD found on any public page');
+
+    $home = $this->get('/')->getContent();
+    expect($home)->toContain('application/ld+json')->toContain('"@context"');
 });
 
 it('serves a sitemap that lists the key pages and a robots file that points to it', function () {

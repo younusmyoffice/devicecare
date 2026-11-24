@@ -76,12 +76,14 @@ Run `./bin/php artisan filament:assets` after every Filament upgrade; without pu
 
 All demo users have the password `password`; the storefront signs in by OTP, which is `123456` in local mode.
 
-| Role | Phone | Panel |
-| --- | --- | --- |
-| Admin | 9000000001 | `/admin` |
-| Technician | 9000000002 | `/technician` |
-| Agent | 9000000003 | `/agent` |
-| Customer | 9000000004 | storefront |
+| Role | Panel sign-in (email / `password`) | Phone (storefront OTP) | Panel |
+| --- | --- | --- | --- |
+| Admin | admin@devicecare.in | 9000000001 | `/admin` |
+| Technician | technician@devicecare.in | 9000000002 | `/technician` |
+| Agent | agent@devicecare.in | 9000000003 | `/agent` |
+| Customer | — | 9000000004 | storefront |
+
+Demo users are created only outside production.
 
 ## Razorpay (web checkout)
 
@@ -168,7 +170,10 @@ RAZORPAYX_ACCOUNT_NUMBER=
 ## Tests and quality gates
 
 ```bash
-./bin/php vendor/bin/pest     # Pest suite (363 tests) — see note below
+./bin/php -d memory_limit=1G vendor/bin/pest   # Pest suite (393 tests) — see note below
+npm run test:e2e              # Playwright browser suite, desktop + mobile (own server on :8898, own DB devicecare_e2e)
+npm run lighthouse            # Lighthouse mobile audit of 5 key pages → storage/lighthouse/
+composer run build-release    # upload-ready zip → storage/releases/
 php artisan test              # only on a PHP build with intl
 ./vendor/bin/pint --test      # code style
 ./vendor/bin/phpstan analyse  # Larastan level 5
@@ -177,7 +182,17 @@ npm run build                 # Vite production build
 
 Tests run against a dedicated MySQL schema, `devicecare_test` (see `BLOCKERS.md` for why SQLite is not used here). Locally, run Pest through `./bin/php`: `artisan test` re-spawns PHP without the wrapper's intl extension, which Filament needs.
 
-**Lighthouse was not measured.** This machine has no Lighthouse CLI or headless-Chrome automation available to the build, so no home/listing/product/repair-book score is claimed. The performance work that did land is structural: all hot-path indexes are in the schema, product detail is cached for 10 minutes, and storefront images carry `loading`, `decoding` and intrinsic dimensions. Run `npx lighthouse http://127.0.0.1:8899 --preset=desktop` against a seeded local server to record the mobile ≥ 85 targets.
+**Lighthouse (mobile preset, local, measured 24 Nov 2026)** — `npm run lighthouse`, reports in `storage/lighthouse/`. Targets: Performance ≥ 85, Accessibility ≥ 90, Best Practices ≥ 90, SEO ≥ 95.
+
+| Page | Performance | Accessibility | Best practices | SEO |
+| --- | --- | --- | --- | --- |
+| Home | 98 | 94 | 100 | 100 |
+| Laptop listing | 97 | 97 | 100 | 100 |
+| Product detail | 85 | 97 | 100 | 100 |
+| Repair booking | 90 | 97 | 100 | 66 (noindex by design) |
+| Scrap rates | 89 | 95 | 100 | 100 |
+
+Scores are from the PHP built-in server on this machine; production with OPcache and Cloudflare will be faster.
 
 ## Project layout
 
@@ -244,6 +259,10 @@ Production files live in `deploy/`:
 Health check: `/up`. Scheduled jobs: `orders:expire-pending`, `amc:send-expiry-reminders`, `backup:run`, `sitemap:generate` (see `routes/console.php`).
 
 ## Documentation
+
+- `ADMIN_GUIDE.md` — owner/office guide to the admin panel.
+- `STAFF_GUIDE.md` — technician and pickup agent daily workflow.
+- `GO_LIVE.md` — Hostinger staging → production checklist.
 
 - `PROGRESS.md` — milestone-by-milestone status.
 - `DECISIONS.md` — architecture and product decisions with rationale.

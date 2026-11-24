@@ -1,4 +1,19 @@
-<x-layouts.site :title="$product->title" :description="$product->seo_description ?? Str::limit($product->description, 155)">
+<x-layouts.site :title="$product->title" :description="$product->seo_description ?? Str::limit($product->description, 155)" :schema="[
+    '@context' => 'https://schema.org',
+    '@type' => 'Product',
+    'name' => $product->title,
+    'sku' => $product->sku,
+    'brand' => ['@type' => 'Brand', 'name' => $product->brand?->name],
+    'description' => Str::limit(strip_tags((string) $product->description), 300),
+    'itemCondition' => 'https://schema.org/RefurbishedCondition',
+    'offers' => [
+        '@type' => 'Offer',
+        'priceCurrency' => 'INR',
+        'price' => number_format($product->price / 100, 2, '.', ''),
+        'availability' => $product->stock_qty > 0 ? 'https://schema.org/InStock' : 'https://schema.org/OutOfStock',
+        'url' => url()->current(),
+    ],
+]">
     <div class="container-page py-8">
         <nav class="text-xs text-slate-500"><a href="{{ route('laptops.index') }}" class="hover:underline">{{ __("Laptops") }}</a> / <a href="{{ route('laptops.brand', $product->brand) }}" class="hover:underline">{{ $product->brand?->name }}</a> / <span>{{ $product->title }}</span></nav>
 
