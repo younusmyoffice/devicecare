@@ -28,6 +28,8 @@ return [
     'otp' => [
         'driver' => env('OTP_DRIVER', 'log'),
         'test_code' => env('OTP_TEST_CODE', '123456'),
+        // Staging only, and only when basic auth is on; ignored in production.
+        'staging_fixed_code' => (bool) env('OTP_STAGING_FIXED_CODE', false),
     ],
 
     'sms' => [

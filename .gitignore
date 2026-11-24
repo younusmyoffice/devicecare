@@ -41,3 +41,4 @@ Thumbs.db
 /storage/e2e-report
 /storage/lighthouse/*.html
 /test-results
+/deploy/staging-secrets

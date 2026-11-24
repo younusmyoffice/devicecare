@@ -103,10 +103,17 @@ class OtpService
 
     /**
      * The fixed 123456 code is only available on a developer machine and in
-     * the automated suite. Production and staging always send a random code.
+     * the automated suite. A password-protected staging site may opt in with
+     * OTP_STAGING_FIXED_CODE=true; production always sends a random code.
      */
     protected function isTestMode(): bool
     {
-        return app()->environment('local') || app()->runningUnitTests();
+        if (app()->environment('local') || app()->runningUnitTests()) {
+            return true;
+        }
+
+        return app()->environment('staging')
+            && (bool) config('services.otp.staging_fixed_code', false)
+            && (bool) config('app.staging_basic_auth', false);
     }
 }
