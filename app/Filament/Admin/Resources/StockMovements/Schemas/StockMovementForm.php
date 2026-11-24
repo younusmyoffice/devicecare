@@ -26,7 +26,7 @@ class StockMovementForm
                     ->required()
                     ->numeric()
                     ->default(0)
-                    ->prefix('$'),
+                    ->prefix('₹'),
                 TextInput::make('reference_type')
                     ->default(null),
                 TextInput::make('reference_id')

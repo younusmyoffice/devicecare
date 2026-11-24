@@ -48,7 +48,7 @@
         </div>
 
         <div class="mt-6 rounded-2xl bg-slate-50 p-4 text-center text-xs text-slate-500">
-            Staff? Sign in at <a href="/admin" class="link">{{ __("\/admin") }}</a>, <a href="/technician" class="link">{{ __("\/technician") }}</a> {{ __("or") }} <a href="/agent" class="link">{{ __("\/agent") }}</a>.
+            Staff? Sign in at <a href="/admin" class="link">{{ __("/admin") }}</a>, <a href="/technician" class="link">{{ __("/technician") }}</a> {{ __("or") }} <a href="/agent" class="link">{{ __("/agent") }}</a>.
         </div>
     </div>
 </div>

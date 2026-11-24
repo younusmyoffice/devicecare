@@ -91,7 +91,17 @@
 
     <div>
         <div class="mb-4 flex flex-wrap items-center justify-between gap-3">
-            <p class="text-sm text-slate-600"><strong class="text-slate-900">{{ $products->total() }}</strong> {{ __("laptops available") }}</p>
+            <div class="flex w-full flex-col gap-2 sm:w-auto sm:flex-row sm:items-center">
+                <label for="f-q" class="sr-only">{{ __('Search laptops') }}</label>
+                <input
+                    id="f-q"
+                    type="search"
+                    wire:model.live.debounce.400ms="q"
+                    placeholder="{{ __('Search by model, CPU, RAM…') }}"
+                    class="input w-full sm:w-64"
+                >
+                <p class="text-sm text-slate-600"><strong class="text-slate-900">{{ $products->total() }}</strong> {{ __("laptops available") }}</p>
+            </div>
             <div class="flex items-center gap-2">
                 <label for="f-sort" class="text-xs text-slate-500">{{ __("Sort by") }}</label>
                 <select id="f-sort" wire:model.live="sort" class="rounded-lg border border-slate-300 px-3 py-2 text-sm">

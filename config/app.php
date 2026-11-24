@@ -32,6 +32,7 @@ return [
     'staging_basic_auth' => env('APP_STAGING_BASIC_AUTH', false),
     'staging_basic_auth_user' => env('APP_STAGING_BASIC_AUTH_USER', 'devicecare'),
     'staging_basic_auth_password' => env('APP_STAGING_BASIC_AUTH_PASSWORD', ''),
+    'e2e_mode' => (bool) env('E2E_MODE', false),
 
     /*
     |--------------------------------------------------------------------------

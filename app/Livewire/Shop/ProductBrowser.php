@@ -15,6 +15,9 @@ class ProductBrowser extends Component
     use WithPagination;
 
     #[Url]
+    public string $q = '';
+
+    #[Url]
     public string $brand = '';
 
     #[Url]
@@ -51,7 +54,7 @@ class ProductBrowser extends Component
 
     public function clearFilters(): void
     {
-        $this->reset(['brand', 'condition', 'grade', 'ram', 'storage', 'cpu', 'usage', 'maxPrice', 'inStock']);
+        $this->reset(['q', 'brand', 'condition', 'grade', 'ram', 'storage', 'cpu', 'usage', 'maxPrice', 'inStock']);
         $this->sort = 'recommended';
         $this->resetPage();
     }
@@ -60,6 +63,17 @@ class ProductBrowser extends Component
     {
         $query = Product::query()->active()->with('brand');
 
+        if (trim($this->q) !== '') {
+            $term = '%'.trim($this->q).'%';
+            $query->where(function ($inner) use ($term) {
+                $inner->where('title', 'like', $term)
+                    ->orWhere('sku', 'like', $term)
+                    ->orWhere('cpu', 'like', $term)
+                    ->orWhere('ram', 'like', $term)
+                    ->orWhere('storage', 'like', $term)
+                    ->orWhereHas('brand', fn ($brand) => $brand->where('name', 'like', $term));
+            });
+        }
         if ($this->brand) {
             $query->whereHas('brand', fn ($q) => $q->where('slug', $this->brand));
         }

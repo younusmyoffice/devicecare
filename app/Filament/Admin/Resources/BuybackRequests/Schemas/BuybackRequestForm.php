@@ -39,11 +39,11 @@ class BuybackRequestForm
                     ->required()
                     ->numeric()
                     ->default(0)
-                    ->prefix('$'),
+                    ->prefix('₹'),
                 TextInput::make('final_price')
                     ->numeric()
                     ->default(null)
-                    ->prefix('$'),
+                    ->prefix('₹'),
                 Select::make('agent_id')
                     ->relationship('agent', 'name')
                     ->searchable()

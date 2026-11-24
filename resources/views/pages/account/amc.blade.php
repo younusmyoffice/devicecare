@@ -17,7 +17,7 @@
                         </div>
                         <div class="mt-3 grid gap-2 text-xs text-slate-600 sm:grid-cols-3">
                             <p><span class="text-slate-400">{{ __("Started") }}</span><br>{{ $contract->start_date?->format('d M Y') }}</p>
-                            <p><span class="text-slate-400">{{ __("Renews \/ expires") }}</span><br>{{ $contract->end_date?->format('d M Y') }}</p>
+                            <p><span class="text-slate-400">{{ __("Renews / expires") }}</span><br>{{ $contract->end_date?->format('d M Y') }}</p>
                             <p><span class="text-slate-400">{{ __("Contract value") }}</span><br>₹{{ number_format($contract->amount / 100) }}</p>
                         </div>
                         @if ($contract->status === \App\Enums\AmcStatus::Draft && $contract->amount > 0)

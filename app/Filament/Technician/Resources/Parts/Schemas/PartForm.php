@@ -36,12 +36,12 @@ class PartForm
                     ->required()
                     ->numeric()
                     ->default(0)
-                    ->prefix('$'),
+                    ->prefix('₹'),
                 TextInput::make('price')
                     ->required()
                     ->numeric()
                     ->default(0)
-                    ->prefix('$'),
+                    ->prefix('₹'),
                 Select::make('supplier_id')
                     ->relationship('supplier', 'name')
                     ->searchable()

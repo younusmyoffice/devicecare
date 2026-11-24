@@ -1,0 +1,93 @@
+# DeviceCare — Admin Guide
+
+This guide is for the owner and the office team. Everything below happens in the admin panel at **`/admin`** (sign in with email + password).
+
+The left menu is grouped as: **Repairs & Service · Shop · Buyback & Scrap · Customers & Growth · Finance · Locations · Content · Reports · Settings**.
+
+---
+
+## 1. First-time setup (do this once, in this order)
+
+| Step | Where | What to do |
+|---|---|---|
+| 1 | Settings → **Branding** | Business name, logo, favicon, share image, brand colours, address, GSTIN, phone, WhatsApp number, support email, social links, store locations and opening hours. These appear on the website, invoices, certificates and emails. |
+| 2 | Settings → **Payments & payouts** | Turn on Razorpay and/or Cashfree, set the COD limit, choose the payout method (Manual / Cashfree / RazorpayX). API keys go in the server `.env` file, not here. |
+| 3 | Locations → **Cities, Areas, Pincodes** | Add every pincode you serve and tick which services work there (doorstep repair, pickup & drop, scrap pickup, buyback, delivery). |
+| 4 | Locations → **Time slots** | Slots per city and service with a capacity (how many bookings fit in each slot). |
+| 5 | Settings → **Bulk data** | Import your real price lists (see section 2). |
+| 6 | Content → **Pages** | Check the policy pages (Terms, Privacy, Refund, Warranty, Shipping, Cancellation, E-waste, Buyback T&C). Have a lawyer review them. |
+| 7 | Customers & Growth → **Users** | Create staff accounts and give each one a role (admin, store manager, technician, pickup agent). Staff can be limited to their cities. |
+
+---
+
+## 2. Bulk import and export (prices, rates, pincodes, products)
+
+**Settings → Bulk data**
+
+1. Choose the data type (for example *Service prices* or *Scrap rates*).
+2. Click **Download template** to get a CSV with the right columns.
+3. Fill it in Excel or Google Sheets and save it as CSV or XLSX.
+4. Upload it with **Dry run** ticked first. You get a row-by-row report of what would change and any errors.
+5. Fix any errors, then upload again without dry run.
+
+Supported types: brands, device models, services, service prices, buyback base prices and deductions, scrap items and city rates, cities, areas and pincodes, time slots, products, inventory units, spare parts.
+
+Each list page also has an **Export CSV** button. Orders, repairs, pickups, payouts and the GST report can all be exported.
+
+**Product photos in bulk:** Settings → **Bulk media**. Upload a zip of images named by product SKU (for example `DC-LAP-0012-1.jpg`, `DC-LAP-0012-2.jpg`). They are attached to the matching products and converted to WebP automatically.
+
+---
+
+## 3. Daily work
+
+### Repairs (Repairs & Service → Repair jobs)
+1. New bookings arrive with status **Booked**. Open one and use **Assign technician**.
+2. The technician diagnoses the device and sends a quote from their panel, or you can send it from here. The customer gets a WhatsApp/SMS link to **approve or reject** it. No work starts until it is approved.
+3. Follow the status: In progress → Quality check → Ready. When it reaches **Ready**, the customer receives a delivery code, and the technician enters that code on handover.
+4. Download the **job card** or **invoice** from the job page.
+5. Warranty claims are under **Warranty claims** and are linked to the original job.
+
+### Shop orders (Shop → Orders)
+- **Confirm → Packed → Shipped** (add courier and tracking number) **→ Delivered**.
+- Returns: open the order and use **Approve return**, then **Refund**. The refund goes back through the gateway that took the payment. COD refunds are recorded as manual.
+- A GST invoice is created automatically and can be downloaded from the order.
+
+### Adding a laptop for sale
+- **From a buyback or purchase:** Buyback & Scrap → **Inventory units**. Move the unit through Testing → Refurbishing → QC, then click **List for sale**. That creates or attaches the product, and profit per unit is tracked.
+- **Directly:** Shop → **Products → New**. Fill in the specs, grade, battery health, warranty and price, and upload real photos.
+
+### Buyback (Buyback & Scrap → Buyback requests)
+Assign a pickup agent. The agent inspects the device, sets the final offer, and pays the customer when they accept. The device then appears in Inventory units.
+
+### Scrap pickups (Buyback & Scrap → Scrap pickups)
+Assign an agent. The agent weighs each item on site, the amount is calculated from that city's current rate, and the agent records the payout. Update rates under **Scrap rates**: give each new rate an *effective from* date and keep the old rates for history.
+
+### Business e-waste and certificates
+- **Business quotes:** price the quote and send it. The customer can accept and pay online.
+- After processing, issue a **Certificate** (recycling or data destruction). Anyone can verify it at `/verify/{number}` or by scanning its QR code.
+
+### AMC contracts (Repairs & Service → AMC contracts)
+Create the contract from a plan. Visits are scheduled automatically from the contract's visit frequency and assigned to technicians. Expiry reminders go out 30 days before the end date.
+
+### Payouts (Finance → Payouts)
+All money paid out to customers for buyback and scrap is listed here. Failed online payouts can be retried, or marked as paid manually.
+
+### Partners (Customers & Growth → Partner applications)
+Review technician and agent applications from `/become-a-partner`. **Approve** creates their staff login.
+
+---
+
+## 4. Content and marketing
+- **Content:** pages, blog posts, FAQs, testimonials, banners.
+- **Reviews:** approve customer reviews before they appear on the site.
+- **Coupons:** set a code, percentage or flat amount, minimum order, usage limit and dates.
+- **Notification templates:** edit WhatsApp/SMS/email wording, with a live preview. WhatsApp and SMS template text must match what Meta and DLT approved.
+
+## 5. Reports
+**Reports** shows revenue, repairs by type and technician, orders, buyback margin, scrap kg collected, technician performance, and a GST report you can export as CSV.
+
+## 6. Good habits
+- Update scrap rates and buyback base prices every month.
+- Ask every customer for a Google review. The system sends a review request when a job finishes.
+- Never share admin logins. Give each staff member their own account and role.
+- Check **Finance → Payments** against your Razorpay/Cashfree dashboard once a week.

@@ -18,34 +18,60 @@ use Illuminate\View\View;
 
 class ShopController extends Controller
 {
-    public function index(Request $request): View
+    /**
+     * @param  array{title?: string, heading?: string, description?: string}  $seo
+     */
+    public function index(Request $request, array $seo = []): View
     {
         return view('pages.laptops.index', [
             'brands' => Brand::active()->whereHas('products', fn ($q) => $q->where('is_active', true))->get(),
             'presetCondition' => $request->query('condition'),
             'presetBrand' => $request->query('brand'),
             'presetMaxPrice' => $request->query('max_price'),
+            'seo' => $seo + [
+                'title' => 'Buy refurbished & second-hand laptops',
+                'heading' => 'Refurbished & second-hand laptops',
+                'description' => 'Tested refurbished laptops with 6-month warranty, GST invoice and free delivery. Filter by brand, budget and condition.',
+            ],
         ]);
     }
 
     public function refurbished(): View
     {
-        return $this->index(request()->merge(['condition' => 'refurbished']));
+        return $this->index(request()->merge(['condition' => 'refurbished']), [
+            'title' => 'Refurbished laptops with warranty',
+            'heading' => 'Refurbished laptops',
+            'description' => 'Certified refurbished laptops from Dell, HP, Lenovo and Apple — 40-point tested, graded A+ to B, with 6-month warranty and GST invoice.',
+        ]);
     }
 
     public function secondHand(): View
     {
-        return $this->index(request()->merge(['condition' => 'second_hand']));
+        return $this->index(request()->merge(['condition' => 'second_hand']), [
+            'title' => 'Second-hand laptops at the best price',
+            'heading' => 'Second-hand laptops',
+            'description' => 'Budget second-hand laptops checked by our technicians, with honest condition notes, battery health and warranty.',
+        ]);
     }
 
     public function brand(Brand $brand): View
     {
-        return $this->index(request()->merge(['brand' => $brand->slug]));
+        return $this->index(request()->merge(['brand' => $brand->slug]), [
+            'title' => "Refurbished {$brand->name} laptops",
+            'heading' => "{$brand->name} laptops",
+            'description' => "Refurbished and second-hand {$brand->name} laptops, tested and graded, with warranty, GST invoice and free delivery.",
+        ]);
     }
 
     public function underPrice(string $price): View
     {
-        return $this->index(request()->merge(['max_price' => (int) $price]));
+        $label = '₹'.number_format((int) $price);
+
+        return $this->index(request()->merge(['max_price' => (int) $price]), [
+            'title' => "Laptops under {$label}",
+            'heading' => "Laptops under {$label}",
+            'description' => "Refurbished and second-hand laptops under {$label}: tested, graded and covered by warranty. Great for students and office work.",
+        ]);
     }
 
     public function show(Product $product): View

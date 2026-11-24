@@ -36,9 +36,15 @@ class AppServiceProvider extends ServiceProvider
             $this->guardProductionServices();
         }
 
+        // The browser E2E suite signs several personas in within a minute from
+        // one IP; E2E_MODE only ever arrives from the Playwright dev server.
+        $isLocal = $this->app->environment('local', 'testing');
+        $otpPerPhone = ($isLocal || config('app.e2e_mode')) ? 30 : 3;
+        $otpPerIp = ($isLocal || config('app.e2e_mode')) ? 120 : 10;
+
         RateLimiter::for('otp', fn (Request $request) => [
-            Limit::perMinute(3)->by($request->input('phone', $request->ip())),
-            Limit::perMinute(10)->by($request->ip()),
+            Limit::perMinute($otpPerPhone)->by($request->input('phone', $request->ip())),
+            Limit::perMinute($otpPerIp)->by($request->ip()),
         ]);
 
         RateLimiter::for('forms', fn (Request $request) => Limit::perMinute(10)->by($request->ip()));

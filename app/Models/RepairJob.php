@@ -42,6 +42,8 @@ use Illuminate\Support\Carbon;
  * @property Carbon $rejected_at
  * @property Carbon $assigned_at
  * @property Carbon $completed_at
+ * @property string|null $delivery_otp
+ * @property Carbon|null $delivery_otp_expires_at
  * @property int $quote_amount
  * @property int $inspection_fee
  * @property int $services_total
@@ -60,7 +62,7 @@ class RepairJob extends Model
         'technician_id', 'status', 'diagnosis', 'quote_amount', 'quote_sent_at', 'approved_at',
         'rejected_at', 'inspection_fee', 'services_total', 'parts_total', 'total', 'payment_status',
         'payment_method', 'amount_paid', 'warranty_days', 'warranty_until', 'rating', 'rating_comment',
-        'approval_token', 'notes', 'photos', 'cancelled_reason', 'assigned_at', 'completed_at',
+        'approval_token', 'delivery_otp', 'delivery_otp_expires_at', 'notes', 'photos', 'cancelled_reason', 'assigned_at', 'completed_at',
     ];
 
     protected function casts(): array
@@ -79,6 +81,7 @@ class RepairJob extends Model
             'rejected_at' => 'datetime',
             'assigned_at' => 'datetime',
             'completed_at' => 'datetime',
+            'delivery_otp_expires_at' => 'datetime',
             'quote_amount' => 'integer',
             'inspection_fee' => 'integer',
             'services_total' => 'integer',

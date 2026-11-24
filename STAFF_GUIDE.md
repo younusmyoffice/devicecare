@@ -1,0 +1,57 @@
+# DeviceCare — Staff Guide (Technicians & Pickup Agents)
+
+You only see the jobs assigned to you. Sign in with the email and password the office gave you.
+
+| You are | Open |
+|---|---|
+| Technician | `https://your-domain/technician` |
+| Pickup agent | `https://your-domain/agent` |
+
+## Install it on your phone (one time)
+- **Android (Chrome):** open your panel link, tap **⋮ → Install app** (or **Add to Home screen**).
+- **iPhone (Safari):** open your panel link, tap **Share → Add to Home Screen**.
+
+It opens like an app. Panel data is never stored offline, so you need mobile data or Wi-Fi.
+
+---
+
+## Technician — daily workflow
+1. Open **Repair jobs**. Today's jobs are at the top. Tap **Map** to navigate to the customer.
+2. When you leave: set the status to **On the way** (doorstep) or **Picked up** (pickup & drop).
+3. Take **before photos** of the device and note the accessories you received.
+4. **Diagnose**: write what is wrong, add the parts needed and your price, and tap **Send quote**. The customer approves it from their phone. **Never start work before the job shows "Approved".**
+5. Set **In progress**, then **Quality check**. Take **after photos**.
+6. Set **Ready**. The customer receives a 6-digit **delivery code**.
+7. On handover, ask the customer for the code and enter it to mark the job **Delivered**.
+8. If you collected cash or UPI, record it in **Payment collected** with the exact amount.
+
+Parts you use are deducted from stock automatically. If a part is missing, set the job **On hold** and add a note.
+
+### AMC visits (office contracts)
+Open **AMC visits**, then **Check in** on arrival, complete the checklist and notes, add photos, and **Check out**. The customer confirms the visit with an OTP.
+
+---
+
+## Pickup agent — daily workflow
+
+### Buyback (customer selling a device)
+1. Open **Buyback requests** and go to the address.
+2. Check the device with the on-screen checklist (powers on, screen, body, battery, keyboard, charger, bill).
+3. Photograph the device. Capture the serial number or IMEI and the customer's ID proof.
+4. The app calculates the **final offer**. Show it to the customer.
+5. **Accepted:** pay the customer (UPI, cash or bank), record it, and get the customer OTP. **Rejected:** mark it rejected and add a note.
+
+### Scrap pickup
+1. Open **Scrap pickups** and go to the address.
+2. Weigh or count each item and enter the actual quantity. The amount is calculated from today's city rate.
+3. Pay the customer and record the payout. The customer receives a digital receipt.
+4. Get the customer OTP to confirm, and take a photo of the collected items.
+
+---
+
+## Rules
+- Always be polite, wear your ID, and arrive within the booked slot. Call the customer if you are late.
+- Never buy a device without ID proof and the serial number or IMEI.
+- Every rupee you collect or pay must be recorded in the panel the same day.
+- Customer data on devices is private. Never open personal files.
+- Problems? Call or WhatsApp the office number shown in your panel.

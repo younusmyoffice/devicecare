@@ -1,6 +1,6 @@
 <x-layouts.site title="Certified data destruction" description="Certified hard drive and SSD data destruction with serial-wise certificates for businesses.">
     <div class="container-page py-10">
-        <nav class="text-xs text-slate-500"><a href="{{ route('ewaste.index') }}" class="hover:underline">{{ __("E-waste") }}</a> {{ __("\/ Data destruction") }}</nav>
+        <nav class="text-xs text-slate-500"><a href="{{ route('ewaste.index') }}" class="hover:underline">{{ __("E-waste") }}</a> {{ __("/ Data destruction") }}</nav>
         <h1 class="mt-2 text-3xl font-bold">{{ __("Certified data destruction") }}</h1>
         <p class="mt-2 max-w-2xl text-sm text-slate-600">Every device we collect is wiped using NIST 800-88 aligned methods. Businesses receive a serial-wise certificate that can be attached to audits and client security questionnaires.</p>
 

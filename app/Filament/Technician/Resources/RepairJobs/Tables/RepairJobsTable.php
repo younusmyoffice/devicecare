@@ -2,6 +2,7 @@
 
 namespace App\Filament\Technician\Resources\RepairJobs\Tables;
 
+use App\Filament\Admin\Actions\RepairActions;
 use Filament\Actions\BulkActionGroup;
 use Filament\Actions\DeleteBulkAction;
 use Filament\Actions\EditAction;
@@ -111,6 +112,7 @@ class RepairJobsTable
                 TrashedFilter::make(),
             ])
             ->recordActions([
+                ...RepairActions::make(),
                 EditAction::make(),
             ])
             ->toolbarActions([

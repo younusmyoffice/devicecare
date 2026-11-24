@@ -125,7 +125,7 @@
                             </select>
                         </div>
                         <div>
-                            <label class="label" for="s-imei">{{ __("Serial \/ IMEI (optional)") }}</label>
+                            <label class="label" for="s-imei">{{ __("Serial / IMEI (optional)") }}</label>
                             <input id="s-imei" type="text" wire:model="imei" class="input">
                         </div>
                     </div>

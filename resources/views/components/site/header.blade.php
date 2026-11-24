@@ -21,6 +21,17 @@
         </nav>
 
         <div class="flex items-center gap-2">
+            <form method="GET" action="{{ route('laptops.index') }}" role="search" class="hidden xl:block">
+                <label for="header-search" class="sr-only">{{ __('Search laptops') }}</label>
+                <input
+                    id="header-search"
+                    type="search"
+                    name="q"
+                    value="{{ request()->routeIs('laptops.index') ? request('q') : '' }}"
+                    placeholder="{{ __('Search laptops') }}"
+                    class="w-44 rounded-lg border border-slate-300 px-3 py-1.5 text-sm focus:border-brand-500 focus:outline-none"
+                >
+            </form>
             <a href="{{ route('track.form') }}" class="hidden rounded-lg px-3 py-2 text-sm font-medium text-slate-600 hover:text-brand-700 sm:block">{{ __('Track') }}</a>
             <a href="{{ route('cart.index') }}" class="relative rounded-lg p-2 text-slate-700 hover:bg-slate-100" aria-label="Cart">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" class="h-6 w-6" aria-hidden="true"><path d="M3 4h2l2.4 11.2a2 2 0 0 0 2 1.6h7.8a2 2 0 0 0 2-1.6L21 8H6"/><circle cx="10" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/></svg>
@@ -49,6 +60,10 @@
             <a href="{{ route('business') }}" class="rounded-lg px-3 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50">{{ __('Business / AMC') }}</a>
             <a href="{{ route('track.form') }}" class="rounded-lg px-3 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50">{{ __('Track order') }}</a>
             <a href="{{ route('blog.index') }}" class="rounded-lg px-3 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50">{{ __('Blog') }}</a>
+            <form method="GET" action="{{ route('laptops.index') }}" role="search" class="mt-2">
+                <label for="mobile-search" class="sr-only">{{ __('Search laptops') }}</label>
+                <input id="mobile-search" type="search" name="q" placeholder="{{ __('Search laptops') }}" class="input">
+            </form>
             <div class="mt-2 grid grid-cols-2 gap-2">
                 <a href="{{ route('repair.book') }}" class="btn-primary">{{ __('Book repair') }}</a>
                 @auth

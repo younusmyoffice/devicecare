@@ -7,6 +7,7 @@ use App\Models\RepairJob;
 use App\Models\User;
 use App\Services\RepairService;
 use Filament\Actions\Action;
+use Filament\Forms\Components\FileUpload;
 use Filament\Forms\Components\Select;
 use Filament\Forms\Components\Textarea;
 use Filament\Forms\Components\TextInput;
@@ -87,6 +88,62 @@ class RepairActions
                         Notification::make()->success()->title('Repair status updated')->send();
                     } catch (ValidationException $exception) {
                         Notification::make()->danger()->title('Status not changed')->body(collect($exception->errors())->flatten()->first())->send();
+                    }
+                }),
+
+            Action::make('uploadPhotos')
+                ->label('Photos')
+                ->icon('heroicon-o-camera')
+                ->color('gray')
+                ->schema([
+                    FileUpload::make('photos')
+                        ->label('Before / after photos')
+                        ->image()
+                        ->multiple()
+                        ->maxFiles(8)
+                        ->maxSize(5120)
+                        ->disk('public')
+                        ->directory(fn (RepairJob $record) => 'repairs/'.$record->code)
+                        ->required(),
+                ])
+                ->action(function (RepairJob $record, array $data): void {
+                    $record->update([
+                        'photos' => array_values(array_merge($record->photos ?? [], $data['photos'] ?? [])),
+                    ]);
+
+                    Notification::make()->success()->title('Photos attached')->send();
+                }),
+
+            Action::make('sendDeliveryCode')
+                ->label('Send delivery code')
+                ->icon('heroicon-o-device-phone-mobile')
+                ->color('info')
+                ->requiresConfirmation()
+                ->modalDescription('Sends a fresh 6-digit hand-over code to the customer.')
+                ->visible(fn (RepairJob $record) => $record->status === RepairStatus::Ready)
+                ->action(function (RepairJob $record): void {
+                    app(RepairService::class)->issueDeliveryOtp($record);
+                    Notification::make()->success()->title('Delivery code sent')->send();
+                }),
+
+            Action::make('deliver')
+                ->label('Deliver')
+                ->icon('heroicon-o-check-badge')
+                ->color('success')
+                ->visible(fn (RepairJob $record) => $record->status->canTransitionTo(RepairStatus::Delivered))
+                ->schema([
+                    TextInput::make('otp')
+                        ->label('Customer hand-over code')
+                        ->required()
+                        ->length(6)
+                        ->helperText('Ask the customer for the 6-digit code sent when the device was marked ready.'),
+                ])
+                ->action(function (RepairJob $record, array $data): void {
+                    try {
+                        app(RepairService::class)->deliver($record, (string) $data['otp'], auth()->user());
+                        Notification::make()->success()->title('Device delivered')->send();
+                    } catch (ValidationException $exception) {
+                        Notification::make()->danger()->title('Could not complete delivery')->body(collect($exception->errors())->flatten()->first())->send();
                     }
                 }),
 

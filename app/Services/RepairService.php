@@ -135,6 +135,51 @@ class RepairService
         return $this->transition($job, RepairStatus::Rejected, $job->user, $reason ?? 'Quote rejected by customer');
     }
 
+    /**
+     * Issue the hand-over code the customer reads out when the device is
+     * delivered. Stored for 30 minutes and sent over SMS/WhatsApp.
+     */
+    public function issueDeliveryOtp(RepairJob $job): string
+    {
+        $code = (string) random_int(100000, 999999);
+
+        $job->update([
+            'delivery_otp' => $code,
+            'delivery_otp_expires_at' => now()->addMinutes(30),
+        ]);
+
+        $phone = $job->user?->phone ?? data_get($job->address_snapshot, 'phone');
+
+        app(NotificationService::class)->send('repair_delivery_otp', $job->user, [
+            'name' => $job->user?->name ?? data_get($job->address_snapshot, 'name', 'there'),
+            'code' => $code,
+            'repair_code' => $job->code,
+            'minutes' => 30,
+        ], $phone);
+
+        return $code;
+    }
+
+    public function verifyDeliveryOtp(RepairJob $job, string $code): bool
+    {
+        return $job->delivery_otp !== null
+            && hash_equals($job->delivery_otp, trim($code))
+            && $job->delivery_otp_expires_at !== null
+            && $job->delivery_otp_expires_at->isFuture();
+    }
+
+    /** Marks the job delivered once the customer's hand-over code matches. */
+    public function deliver(RepairJob $job, string $code, ?User $actor = null): RepairJob
+    {
+        if (! $this->verifyDeliveryOtp($job, $code)) {
+            throw ValidationException::withMessages([
+                'otp' => 'That delivery code is incorrect or has expired. Send a new code and try again.',
+            ]);
+        }
+
+        return $this->transition($job, RepairStatus::Delivered, $actor, 'Delivered with customer sign-off code');
+    }
+
     public function recordPayment(RepairJob $job, PaymentMethod $method, int $amountPaise, ?User $actor = null): RepairJob
     {
         return DB::transaction(function () use ($job, $method, $amountPaise, $actor) {
@@ -185,6 +230,10 @@ class RepairService
         });
 
         event(new RepairStatusChanged($job->fresh(), $from, $next, $actor, $note));
+
+        if ($next === RepairStatus::Ready && $job->delivery_otp === null) {
+            $this->issueDeliveryOtp($job->fresh());
+        }
 
         return $job->fresh();
     }

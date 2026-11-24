@@ -56,7 +56,9 @@ Route::post('/city', function (Request $request) {
 Route::prefix('repair')->name('repair.')->group(function () {
     Route::get('/', [RepairController::class, 'index'])->name('index');
     Route::get('/book', [RepairController::class, 'book'])->name('book');
+    Route::get('/job-card/{job:code}', [RepairController::class, 'jobCard'])->middleware('auth')->name('jobcard');
     Route::get('/quote/{job:code}/{token}', [RepairController::class, 'quote'])->name('quote.show');
+    Route::get('/quote/{job:code}/{token}/pdf', [RepairController::class, 'quotePdf'])->name('quote.pdf');
     Route::post('/quote/{job:code}/{token}/approve', [RepairController::class, 'approveQuote'])->name('quote.approve');
     Route::post('/quote/{job:code}/{token}/reject', [RepairController::class, 'rejectQuote'])->name('quote.reject');
     Route::get('/{category}', [RepairController::class, 'category'])->name('category');
@@ -162,7 +164,7 @@ Route::prefix('account')->name('account.')->middleware('auth')->group(function (
     Route::get('/wishlist', [AccountController::class, 'wishlist'])->name('wishlist');
     Route::get('/profile', [AccountController::class, 'profile'])->name('profile');
     Route::get('/data-export', [AccountController::class, 'exportData'])->name('data.export');
-    Route::post('/delete-request', [AccountController::class, 'requestDeletion'])->name('account.delete-request');
+    Route::post('/delete-request', [AccountController::class, 'requestDeletion'])->name('delete-request');
     Route::post('/profile', [AccountController::class, 'updateProfile'])->name('profile.update');
 });
 
@@ -218,8 +220,6 @@ Route::middleware(['auth', 'role:super_admin|admin'])->prefix('admin/bulk/{type}
 Route::get('/admin/reports/gst.csv', [ReportController::class, 'gstCsv'])
     ->middleware(['auth', 'role:super_admin|admin'])
     ->name('admin.reports.gst');
-
-Route::get('/repair/job-card/{job:code}', [RepairController::class, 'jobCard'])->middleware('auth')->name('repair.jobcard');
 
 Route::get('/business/amc/{plan:slug}', [AmcController::class, 'show'])->name('business.amc');
 Route::post('/business/amc/{plan:slug}', [AmcController::class, 'store'])->middleware(['auth', 'throttle:forms'])->name('business.amc.store');

@@ -79,7 +79,7 @@
                             <label class="label" for="p-type">{{ __("Pickup type") }}</label>
                             <select id="p-type" wire:model="type" class="input">
                                 <option value="household">{{ __("Household") }}</option>
-                                <option value="business">{{ __("Business \/ office") }}</option>
+                                <option value="business">{{ __("Business / office") }}</option>
                             </select>
                         </div>
                         <div class="sm:col-span-2">

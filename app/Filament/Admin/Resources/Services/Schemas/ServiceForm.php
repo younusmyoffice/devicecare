@@ -34,7 +34,7 @@ class ServiceForm
                     ->required()
                     ->numeric()
                     ->default(0)
-                    ->prefix('$'),
+                    ->prefix('₹'),
                 Toggle::make('is_active')
                     ->required(),
                 TextInput::make('sort_order')

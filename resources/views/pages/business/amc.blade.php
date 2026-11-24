@@ -50,7 +50,7 @@
 
         <aside class="card-pad h-fit">
             <p class="text-sm font-semibold text-slate-500">{{ __("Plan summary") }}</p>
-            <p class="mt-2 text-2xl font-bold text-brand-700">{{ money($plan->price_per_device) }}<span class="text-sm font-medium text-slate-500"> {{ __("\/ device") }}</span></p>
+            <p class="mt-2 text-2xl font-bold text-brand-700">{{ money($plan->price_per_device) }}<span class="text-sm font-medium text-slate-500"> {{ __("/ device") }}</span></p>
             <p class="text-sm text-slate-600">{{ $plan->duration_months }} months · min {{ max(1, $plan->min_devices) }} devices</p>
             @if ($plan->features)
                 <ul class="mt-4 grid gap-2 text-sm text-slate-700">

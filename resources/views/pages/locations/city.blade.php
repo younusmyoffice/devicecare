@@ -27,7 +27,7 @@
                     @foreach ($categories as $category)
                         <a href="{{ route('repair.category', $category) }}" class="rounded-xl bg-slate-50 px-4 py-3 text-sm font-medium hover:bg-brand-50 hover:text-brand-800">{{ $category->name }} repair</a>
                     @endforeach
-                    <a href="{{ route('sell.index') }}" class="rounded-xl bg-slate-50 px-4 py-3 text-sm font-medium hover:bg-brand-50 hover:text-brand-800">{{ __("Sell \/ buyback") }}</a>
+                    <a href="{{ route('sell.index') }}" class="rounded-xl bg-slate-50 px-4 py-3 text-sm font-medium hover:bg-brand-50 hover:text-brand-800">{{ __("Sell / buyback") }}</a>
                     <a href="{{ route('ewaste.index') }}" class="rounded-xl bg-slate-50 px-4 py-3 text-sm font-medium hover:bg-brand-50 hover:text-brand-800">{{ __("E-waste pickup") }}</a>
                 </div>
             </div>

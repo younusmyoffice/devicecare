@@ -73,12 +73,24 @@ class DatabaseSeeder extends Seeder
                     'created_at' => now(), 'updated_at' => now(),
                 ]);
 
-                DB::table('pincodes')->insert([
-                    'city_id' => $cityId, 'pincode' => (string) ((int) $pincode + $j),
-                    'repair_doorstep' => true, 'pickup_drop' => true, 'scrap_pickup' => true,
-                    'buyback' => true, 'delivery' => true, 'is_active' => true,
-                    'created_at' => now(), 'updated_at' => now(),
-                ]);
+            }
+
+            $servicePincodes = collect(range(0, 7))->map(fn (int $j) => (string) ((int) $pincode + $j));
+
+            if ($slug === 'bengaluru') {
+                // Addresses used by the demo customer and sample jobs must be serviceable.
+                $servicePincodes = $servicePincodes->merge(['560025', '560038']);
+            }
+
+            foreach ($servicePincodes as $code) {
+                DB::table('pincodes')->updateOrInsert(
+                    ['city_id' => $cityId, 'pincode' => $code],
+                    [
+                        'repair_doorstep' => true, 'pickup_drop' => true, 'scrap_pickup' => true,
+                        'buyback' => true, 'delivery' => true, 'is_active' => true,
+                        'created_at' => now(), 'updated_at' => now(),
+                    ]
+                );
             }
 
             foreach ($slots as $slot) {
@@ -648,6 +660,64 @@ class DatabaseSeeder extends Seeder
             ['repair_job_id' => $jobId, 'status' => RepairStatus::TechnicianAssigned->value, 'note' => 'Ravi assigned', 'changed_by' => null, 'created_at' => now()->subHours(4), 'updated_at' => now()->subHours(4)],
         ]);
 
+        // Demo jobs in the two statuses the field team works from most: a quote
+        // waiting on the customer and a finished device waiting for hand-over.
+        $quoteJobId = DB::table('repair_jobs')->insertGetId([
+            'code' => CodeGenerator::next('RPR'),
+            'user_id' => $customer->id,
+            'device_category_id' => $laptop->id,
+            'brand_id' => $dell->id,
+            'device_model_id' => $latitude->id,
+            'device_details' => json_encode(['device' => 'Dell Latitude 5420', 'issue' => 'Battery drains within an hour']),
+            'service_mode' => ServiceMode::Doorstep->value,
+            'pincode' => '560038',
+            'slot_date' => now()->addDay()->toDateString(),
+            'time_slot_id' => $slotId,
+            'technician_id' => $technician?->id,
+            'status' => RepairStatus::QuoteSent->value,
+            'diagnosis' => 'Battery health at 61%. Replacement recommended.',
+            'quote_amount' => 380000, 'quote_sent_at' => now()->subHours(2),
+            'inspection_fee' => 0, 'services_total' => 380000, 'parts_total' => 0, 'total' => 380000,
+            'payment_status' => PaymentStatus::Pending->value,
+            'warranty_days' => 90,
+            'approval_token' => Str::random(40),
+            'created_at' => now()->subDays(2), 'updated_at' => now(),
+        ]);
+
+        DB::table('repair_status_logs')->insert([
+            ['repair_job_id' => $quoteJobId, 'status' => RepairStatus::TechnicianAssigned->value, 'note' => 'Ravi assigned', 'changed_by' => null, 'created_at' => now()->subDay(), 'updated_at' => now()->subDay()],
+            ['repair_job_id' => $quoteJobId, 'status' => RepairStatus::QuoteSent->value, 'note' => 'Quote sent for approval', 'changed_by' => null, 'created_at' => now()->subHours(2), 'updated_at' => now()->subHours(2)],
+        ]);
+
+        $readyJobId = DB::table('repair_jobs')->insertGetId([
+            'code' => CodeGenerator::next('RPR'),
+            'user_id' => $customer->id,
+            'device_category_id' => $laptop->id,
+            'brand_id' => $dell->id,
+            'device_model_id' => $latitude->id,
+            'device_details' => json_encode(['device' => 'Dell Latitude 5420', 'issue' => 'Keyboard replacement']),
+            'service_mode' => ServiceMode::PickupDrop->value,
+            'pincode' => '560038',
+            'slot_date' => now()->toDateString(),
+            'time_slot_id' => $slotId,
+            'technician_id' => $technician?->id,
+            'status' => RepairStatus::Ready->value,
+            'diagnosis' => 'Keyboard replaced and tested.',
+            'quote_amount' => 420000, 'quote_sent_at' => now()->subDays(2), 'approved_at' => now()->subDays(2),
+            'inspection_fee' => 0, 'services_total' => 420000, 'parts_total' => 0, 'total' => 420000,
+            'payment_status' => PaymentStatus::Pending->value,
+            'warranty_days' => 90,
+            'approval_token' => Str::random(40),
+            'delivery_otp' => '654321',
+            'delivery_otp_expires_at' => now()->addMinutes(30),
+            'created_at' => now()->subDays(4), 'updated_at' => now(),
+        ]);
+
+        DB::table('repair_status_logs')->insert([
+            ['repair_job_id' => $readyJobId, 'status' => RepairStatus::Approved->value, 'note' => 'Quote approved', 'changed_by' => null, 'created_at' => now()->subDays(3), 'updated_at' => now()->subDays(3)],
+            ['repair_job_id' => $readyJobId, 'status' => RepairStatus::Ready->value, 'note' => 'Ready for hand-over', 'changed_by' => null, 'created_at' => now()->subHour(), 'updated_at' => now()->subHour()],
+        ]);
+
         $product = DB::table('products')->where('slug', 'hp-elitebook-840-g8')->first();
 
         if ($product) {
@@ -739,6 +809,7 @@ class DatabaseSeeder extends Seeder
             ['business_quote_received', 'mail', 'Business enquiry {{code}}', 'New enquiry from {{company}} ({{name}}).'],
             ['amc_purchased', 'mail', 'Your AMC {{code}} is active', 'Hi {{name}}, {{plan}} is active for {{company}} until {{end_date}}. Contract value {{amount}}.'],
             ['amc_expiring', 'mail', 'AMC {{code}} expires soon', 'Hi {{name}}, {{plan}} for {{company}} expires on {{end_date}}. Renew to keep priority support.'],
+            ['repair_delivery_otp', 'sms', 'Your DeviceCare delivery code', 'Hi {{name}}, your device for {{repair_code}} is ready. Share code {{code}} with the technician at hand-over. Valid {{minutes}} minutes.'],
         ];
 
         foreach ($templates as [$key, $channel, $subject, $body]) {

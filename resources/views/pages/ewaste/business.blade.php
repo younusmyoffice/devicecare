@@ -57,7 +57,7 @@
                     <div><label class="label" for="b-items">{{ __("Items") }}</label><input id="b-items" name="items" class="input" placeholder="e.g. 40 laptops, 12 monitors" value="{{ old('items') }}"></div>
                     <div><label class="label" for="b-qty">{{ __("Quantity") }}</label><input id="b-qty" name="quantity" class="input" placeholder="e.g. ~250 kg" value="{{ old('quantity') }}"></div>
                     <div class="sm:col-span-2"><label class="label" for="b-notes">{{ __("Notes") }}</label><textarea id="b-notes" name="notes" rows="3" class="input">{{ old('notes') }}</textarea></div>
-                    <div class="sm:col-span-2"><label class="label" for="b-att">{{ __("Asset list (PDF\/Excel, optional)") }}</label><input id="b-att" type="file" name="attachment" class="input py-2"></div>
+                    <div class="sm:col-span-2"><label class="label" for="b-att">{{ __("Asset list (PDF/Excel, optional)") }}</label><input id="b-att" type="file" name="attachment" class="input py-2"></div>
                     <label class="flex items-center gap-2 text-sm sm:col-span-2"><input type="checkbox" name="data_destruction" value="1" class="rounded border-slate-300 text-brand-700"> {{ __("I need data-destruction certificates") }}</label>
                 </div>
                 <button class="btn-primary mt-4">{{ __("Request quote") }}</button>

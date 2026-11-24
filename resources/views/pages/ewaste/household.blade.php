@@ -1,6 +1,6 @@
 <x-layouts.site title="Household e-waste pickup" description="Book a free household e-waste pickup. Paid by weight, instant UPI payment.">
     <div class="container-page py-8">
-        <nav class="text-xs text-slate-500"><a href="{{ route('ewaste.index') }}" class="hover:underline">{{ __("E-waste") }}</a> {{ __("\/ Household") }}</nav>
+        <nav class="text-xs text-slate-500"><a href="{{ route('ewaste.index') }}" class="hover:underline">{{ __("E-waste") }}</a> {{ __("/ Household") }}</nav>
         <h1 class="mt-2 text-3xl font-bold">{{ __("Household e-waste pickup") }}</h1>
         <p class="mt-2 max-w-2xl text-sm text-slate-600">We collect laptops, phones, batteries, wires, monitors and small appliances from your home. Paid by weight at the rate below.</p>
 
@@ -21,7 +21,7 @@
                 <a href="{{ route('ewaste.schedule') }}" class="btn-accent mt-4 w-full">{{ __("Schedule pickup") }}</a>
                 <ul class="mt-4 space-y-1 text-xs text-slate-500">
                     <li>{{ __("· Free doorstep pickup") }}</li>
-                    <li>{{ __("· Instant UPI \/ cash payment") }}</li>
+                    <li>{{ __("· Instant UPI / cash payment") }}</li>
                     <li>{{ __("· Certificate for data-bearing devices") }}</li>
                 </ul>
             </aside>

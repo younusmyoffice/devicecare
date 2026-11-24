@@ -14,7 +14,12 @@
                         <p class="text-sm font-semibold">{{ $job->device_details['device'] ?? 'Device' }}</p>
                         <p class="text-xs text-slate-500">Status: {{ $job->status->label() }}</p>
                     </div>
-                    <p class="text-2xl font-bold">{{ money($job->quote_amount) }}</p>
+                    <div class="text-right">
+                        <p class="text-2xl font-bold">{{ money($job->quote_amount) }}</p>
+                        @if ($job->quote_amount !== null)
+                            <a href="{{ route('repair.quote.pdf', [$job->code, $job->approval_token]) }}" class="text-xs font-semibold text-teal-700 underline">{{ __('Download quotation PDF') }}</a>
+                        @endif
+                    </div>
                 </div>
 
                 @if ($job->diagnosis)

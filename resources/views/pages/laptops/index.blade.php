@@ -1,7 +1,7 @@
-<x-layouts.site title="Buy refurbished & second-hand laptops" description="Tested refurbished laptops with 6-month warranty, GST invoice and free delivery. Filter by brand, budget and condition.">
+<x-layouts.site :title="$seo['title']" :description="$seo['description']">
     <section class="border-b border-slate-200 bg-slate-50 py-8">
         <div class="container-page">
-            <h1 class="text-3xl font-bold">Refurbished & second-hand laptops</h1>
+            <h1 class="text-3xl font-bold">{{ $seo['heading'] }}</h1>
             <p class="mt-2 max-w-2xl text-sm text-slate-600">Every laptop is cleaned, tested on 40+ checkpoints and graded honestly. 6-month warranty, GST invoice and 7-day replacement.</p>
             <div class="mt-4 flex flex-wrap gap-2 text-xs">
                 <a href="{{ route('laptops.refurbished') }}" class="rounded-full bg-white px-3 py-1.5 font-medium ring-1 ring-slate-200 hover:ring-brand-500">{{ __("Refurbished") }}</a>

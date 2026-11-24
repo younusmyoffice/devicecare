@@ -45,12 +45,12 @@ class InventoryUnitForm
                     ->required()
                     ->numeric()
                     ->default(0)
-                    ->prefix('$'),
+                    ->prefix('₹'),
                 TextInput::make('refurb_cost')
                     ->required()
                     ->numeric()
                     ->default(0)
-                    ->prefix('$'),
+                    ->prefix('₹'),
                 Select::make('stage')
                     ->options(InventoryStage::class)
                     ->default('acquired')
@@ -63,7 +63,7 @@ class InventoryUnitForm
                 TextInput::make('sold_price')
                     ->numeric()
                     ->default(null)
-                    ->prefix('$'),
+                    ->prefix('₹'),
                 Textarea::make('notes')
                     ->default(null)
                     ->columnSpanFull(),

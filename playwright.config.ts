@@ -1,0 +1,48 @@
+import { defineConfig, devices } from '@playwright/test';
+
+const PORT = Number(process.env.E2E_PORT ?? 8898);
+const baseURL = `http://127.0.0.1:${PORT}`;
+
+export default defineConfig({
+    testDir: './tests/e2e',
+    timeout: 90_000,
+    expect: { timeout: 12_000 },
+    fullyParallel: false,
+    workers: 1,
+    retries: process.env.CI ? 1 : 0,
+    reporter: [
+        ['list'],
+        ['html', { outputFolder: 'storage/e2e-report', open: 'never' }],
+    ],
+    use: {
+        baseURL,
+        trace: 'retain-on-failure',
+        screenshot: 'only-on-failure',
+        video: 'off',
+        actionTimeout: 15_000,
+    },
+    projects: [
+        {
+            name: 'desktop',
+            use: { ...devices['Desktop Chrome'], viewport: { width: 1366, height: 768 } },
+        },
+        {
+            name: 'mobile',
+            use: { ...devices['Desktop Chrome'], viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true },
+        },
+    ],
+    webServer: {
+        command: `bash -c 'cd public && ../bin/php -d display_errors=0 -d error_reporting=0 -S 127.0.0.1:${PORT} -t . ../vendor/laravel/framework/src/Illuminate/Foundation/resources/server.php'`,
+        url: `${baseURL}/up`,
+        reuseExistingServer: false,
+        timeout: 120_000,
+        env: {
+            APP_ENV: 'local',
+            APP_DEBUG: 'true',
+            DB_DATABASE: 'devicecare_e2e',
+            API_ENABLED: 'false',
+            E2E_MODE: '1',
+            OTP_SEND_LIMIT: '50',
+        },
+    },
+});

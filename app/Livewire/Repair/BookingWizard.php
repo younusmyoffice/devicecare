@@ -206,7 +206,7 @@ class BookingWizard extends Component
 
         $key = 'otp-send:'.$otp->normalise($this->phone);
 
-        if (RateLimiter::tooManyAttempts($key, 3)) {
+        if (RateLimiter::tooManyAttempts($key, (int) config('brand.otp_send_limit', 3))) {
             $this->addError('phone', 'Too many OTP requests. Try again in a few minutes.');
 
             return;

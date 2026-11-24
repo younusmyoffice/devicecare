@@ -15,6 +15,8 @@ return [
     'cod_max_amount' => (int) env('COD_MAX_AMOUNT', 3000000),
     'gst_rate' => 18,
     'inspection_fee' => 29900,
+    // OTP sends allowed per phone number per run; the E2E suite raises this.
+    'otp_send_limit' => (int) env('OTP_SEND_LIMIT', 3),
     'free_shipping_above' => 0,
     'shipping_fee' => 0,
     'currency' => 'INR',

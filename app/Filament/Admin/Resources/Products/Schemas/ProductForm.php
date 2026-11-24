@@ -78,7 +78,7 @@ class ProductForm
                 TextInput::make('price')
                     ->required()
                     ->numeric()
-                    ->prefix('$'),
+                    ->prefix('₹'),
                 TextInput::make('mrp')
                     ->numeric()
                     ->default(null),

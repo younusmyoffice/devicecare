@@ -30,11 +30,11 @@ class ServicePriceForm
                 TextInput::make('min_price')
                     ->required()
                     ->numeric()
-                    ->prefix('$'),
+                    ->prefix('₹'),
                 TextInput::make('max_price')
                     ->required()
                     ->numeric()
-                    ->prefix('$'),
+                    ->prefix('₹'),
             ]);
     }
 }

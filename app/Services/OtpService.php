@@ -22,7 +22,7 @@ class OtpService
         $phone = $this->normalise($phone);
 
         $key = 'otp-send:'.$phone;
-        if (RateLimiter::tooManyAttempts($key, 3)) {
+        if (RateLimiter::tooManyAttempts($key, (int) config('brand.otp_send_limit', 3))) {
             throw ValidationException::withMessages([
                 'phone' => 'Too many OTP requests. Please try again in '.RateLimiter::availableIn($key).' seconds.',
             ]);

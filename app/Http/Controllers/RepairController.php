@@ -116,7 +116,11 @@ class RepairController extends Controller
     {
         $user = auth()->user();
 
-        abort_unless($user && ($user->id === $job->user_id || $user->hasAnyRole(['super_admin', 'admin', 'store_manager', 'technician'])), 403);
+        abort_unless($user && (
+            $user->id === $job->user_id
+            || $user->hasAnyRole(['super_admin', 'admin', 'store_manager'])
+            || ($user->hasRole('technician') && $job->technician_id === $user->id)
+        ), 403);
 
         $job->load('services', 'parts', 'technician', 'user', 'brand', 'deviceModel');
 
@@ -124,5 +128,17 @@ class RepairController extends Controller
             ->setPaper('a4');
 
         return $pdf->download("job-card-{$job->code}.pdf");
+    }
+
+    public function quotePdf(RepairJob $job, string $token): Response
+    {
+        abort_unless(hash_equals((string) $job->approval_token, $token), 403);
+        abort_if($job->quote_amount === null, 404);
+
+        $job->load('services', 'parts', 'user', 'brand', 'deviceModel');
+
+        return Pdf::loadView('pages.pdf.quotation', ['job' => $job])
+            ->setPaper('a4')
+            ->download("quotation-{$job->code}.pdf");
     }
 }

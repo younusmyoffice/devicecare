@@ -24,12 +24,12 @@ class BuybackBasePriceForm
                 TextInput::make('base_price')
                     ->required()
                     ->numeric()
-                    ->prefix('$'),
+                    ->prefix('₹'),
                 TextInput::make('floor_price')
                     ->required()
                     ->numeric()
                     ->default(0)
-                    ->prefix('$'),
+                    ->prefix('₹'),
                 Toggle::make('is_active')
                     ->required(),
             ]);
