@@ -9,6 +9,7 @@ use App\Services\CartService;
 use App\Services\OrderService;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Gate;
 use Illuminate\Validation\ValidationException;
 
 class OrderController extends Controller
@@ -84,7 +85,7 @@ class OrderController extends Controller
     {
         $order = Order::where('code', strtoupper($code))->with('items')->firstOrFail();
 
-        abort_unless($order->user_id === $request->user()->id, 403);
+        Gate::authorize('own', $order);
 
         return new OrderResource($order);
     }

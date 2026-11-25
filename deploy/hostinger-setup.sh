@@ -34,7 +34,14 @@ touch storage/.setup_running
         "$PHP" artisan package:discover 2>&1 | tail -n 3
     fi
 
-    "$PHP" artisan migrate --force --seed 2>&1 | tail -n 15
+    "$PHP" artisan migrate --force 2>&1 | tail -n 15
+    # Seed only a brand-new database; a redeploy must never re-seed live data.
+    USERS="$("$PHP" artisan tinker --execute 'echo \App\Models\User::count();' 2>/dev/null | tail -n 1)"
+    if [ "$USERS" = "0" ]; then
+        "$PHP" artisan db:seed --force 2>&1 | tail -n 5
+    else
+        echo "seed skipped: database already has $USERS users"
+    fi
     ln -sfn ../storage/app/public public/storage
     "$PHP" artisan optimize 2>&1 | tail -n 8
     "$PHP" artisan app:go-live-check 2>&1 | tail -n 40

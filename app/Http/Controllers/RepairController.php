@@ -14,6 +14,7 @@ use App\Services\RepairService;
 use Barryvdh\DomPDF\Facade\Pdf;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Gate;
 use Illuminate\View\View;
 use Symfony\Component\HttpFoundation\Response;
 
@@ -114,13 +115,7 @@ class RepairController extends Controller
 
     public function jobCard(RepairJob $job): Response
     {
-        $user = auth()->user();
-
-        abort_unless($user && (
-            $user->id === $job->user_id
-            || $user->hasAnyRole(['super_admin', 'admin', 'store_manager'])
-            || ($user->hasRole('technician') && $job->technician_id === $user->id)
-        ), 403);
+        Gate::authorize('downloadJobCard', $job);
 
         $job->load('services', 'parts', 'technician', 'user', 'brand', 'deviceModel');
 

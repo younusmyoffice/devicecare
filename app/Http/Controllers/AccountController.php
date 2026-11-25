@@ -23,6 +23,7 @@ use App\Services\InvoiceService;
 use App\Services\OrderService;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Gate;
 use Illuminate\View\View;
 use Symfony\Component\HttpFoundation\Response;
 
@@ -57,7 +58,7 @@ class AccountController extends Controller
 
     public function repair(RepairJob $job): View
     {
-        abort_unless($job->user_id === auth()->id(), 403);
+        Gate::authorize('own', $job);
 
         return view('pages.account.repair-show', [
             'job' => $job->load('services', 'parts', 'statusLogs', 'technician', 'address', 'warrantyClaims'),
@@ -66,7 +67,7 @@ class AccountController extends Controller
 
     public function rateRepair(Request $request, RepairJob $job): RedirectResponse
     {
-        abort_unless($job->user_id === auth()->id(), 403);
+        Gate::authorize('own', $job);
 
         $data = $request->validate([
             'rating' => ['required', 'integer', 'min:1', 'max:5'],
@@ -88,7 +89,7 @@ class AccountController extends Controller
 
     public function warrantyClaim(Request $request, RepairJob $job): RedirectResponse
     {
-        abort_unless($job->user_id === auth()->id(), 403);
+        Gate::authorize('own', $job);
 
         abort_unless($job->underWarranty(), 422, 'This repair is no longer under warranty.');
 
@@ -113,14 +114,14 @@ class AccountController extends Controller
 
     public function order(Order $order): View
     {
-        abort_unless($order->user_id === auth()->id(), 403);
+        Gate::authorize('own', $order);
 
         return view('pages.account.order-show', ['order' => $order->load('items')]);
     }
 
     public function requestReturn(Order $order, OrderService $orders): RedirectResponse
     {
-        abort_unless($order->user_id === auth()->id(), 403);
+        Gate::authorize('own', $order);
 
         if ($order->status !== OrderStatus::Delivered) {
             return back()->with('error', 'A return can only be requested after delivery.');
@@ -133,7 +134,7 @@ class AccountController extends Controller
 
     public function orderInvoice(Order $order, InvoiceService $invoices): Response
     {
-        abort_unless($order->user_id === auth()->id(), 403);
+        Gate::authorize('own', $order);
 
         $invoice = $invoices->forOrder($order);
 
@@ -149,7 +150,7 @@ class AccountController extends Controller
 
     public function acceptBuyback(BuybackRequest $request, BuybackService $buybacks): RedirectResponse
     {
-        abort_unless($request->user_id === auth()->id(), 403);
+        Gate::authorize('own', $request);
 
         if ($request->status !== BuybackStatus::OfferFinal) {
             return back()->with('error', 'There is no open offer for this request.');
@@ -162,7 +163,7 @@ class AccountController extends Controller
 
     public function rejectBuyback(BuybackRequest $request, BuybackService $buybacks): RedirectResponse
     {
-        abort_unless($request->user_id === auth()->id(), 403);
+        Gate::authorize('own', $request);
 
         if ($request->status !== BuybackStatus::OfferFinal) {
             return back()->with('error', 'There is no open offer for this request.');
@@ -231,7 +232,7 @@ class AccountController extends Controller
 
     public function deleteAddress(Address $address): RedirectResponse
     {
-        abort_unless($address->user_id === auth()->id(), 403);
+        Gate::authorize('own', $address);
 
         $address->delete();
 

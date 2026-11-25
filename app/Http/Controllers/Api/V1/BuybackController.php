@@ -10,6 +10,7 @@ use App\Services\BuybackPricingService;
 use App\Services\BuybackService;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Gate;
 
 class BuybackController extends Controller
 {
@@ -112,7 +113,7 @@ class BuybackController extends Controller
     {
         $buybackRequest = BuybackRequest::where('code', strtoupper($code))->with('deviceModel')->firstOrFail();
 
-        abort_unless($buybackRequest->user_id === $request->user()->id, 403);
+        Gate::authorize('own', $buybackRequest);
 
         return new BuybackRequestResource($buybackRequest);
     }
@@ -121,7 +122,7 @@ class BuybackController extends Controller
     {
         $buybackRequest = BuybackRequest::where('code', strtoupper($code))->firstOrFail();
 
-        abort_unless($buybackRequest->user_id === $request->user()->id, 403);
+        Gate::authorize('own', $buybackRequest);
 
         return new BuybackRequestResource($buyback->acceptOffer($buybackRequest)->load('deviceModel'));
     }

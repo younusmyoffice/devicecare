@@ -11,6 +11,7 @@ use App\Services\NotificationService;
 use App\Support\CodeGenerator;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Gate;
 use Illuminate\View\View;
 use Symfony\Component\HttpFoundation\Response;
 
@@ -84,7 +85,7 @@ class AmcController extends Controller
 
     public function renew(AmcContract $contract, AmcService $amc): RedirectResponse
     {
-        abort_unless($contract->user_id === auth()->id(), 403);
+        Gate::authorize('own', $contract);
 
         $renewal = $amc->renew($contract);
 

@@ -8,6 +8,7 @@ use App\Services\OrderService;
 use App\Services\Payments\PaymentManager;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Gate;
 use Illuminate\Validation\ValidationException;
 
 class PaymentController extends Controller
@@ -85,7 +86,7 @@ class PaymentController extends Controller
     {
         $order = Order::where('code', strtoupper($code))->firstOrFail();
 
-        abort_unless($order->user_id === $request->user()->id, 403);
+        Gate::authorize('own', $order);
 
         return $order;
     }

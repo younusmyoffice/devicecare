@@ -14,6 +14,7 @@ use App\Services\Payments\PaymentManager;
 use App\Services\ServiceabilityService;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Gate;
 use Illuminate\View\View;
 
 class ShopController extends Controller
@@ -91,7 +92,7 @@ class ShopController extends Controller
 
     public function thankYou(Order $order): View
     {
-        abort_unless($order->user_id === auth()->id(), 403);
+        Gate::authorize('own', $order);
 
         $order->load('items');
 
@@ -109,7 +110,7 @@ class ShopController extends Controller
 
     public function pay(Order $order, PaymentManager $gateways): View|RedirectResponse
     {
-        abort_unless($order->user_id === auth()->id(), 403);
+        Gate::authorize('own', $order);
 
         if ($order->payment_status === PaymentStatus::Paid) {
             return redirect()->route('orders.thank-you', $order->code);
@@ -139,7 +140,7 @@ class ShopController extends Controller
 
     public function verifyPayment(Request $request, Order $order, PaymentManager $gateways, OrderService $orders): RedirectResponse
     {
-        abort_unless($order->user_id === auth()->id(), 403);
+        Gate::authorize('own', $order);
 
         $gateway = $gateways->gateway($order->payment_gateway ?: $gateways->default());
 

@@ -7,6 +7,7 @@ use App\Http\Resources\UserResource;
 use App\Models\Address;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Gate;
 
 class AccountController extends Controller
 {
@@ -117,7 +118,7 @@ class AccountController extends Controller
 
     public function destroyAddress(Request $request, Address $address): JsonResponse
     {
-        abort_unless($address->user_id === $request->user()->id, 403);
+        Gate::authorize('own', $address);
 
         $address->delete();
 

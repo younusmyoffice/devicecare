@@ -8,6 +8,7 @@ use App\Models\ScrapPickup;
 use App\Services\ScrapService;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Gate;
 
 class ScrapPickupController extends Controller
 {
@@ -67,7 +68,7 @@ class ScrapPickupController extends Controller
     {
         $pickup = ScrapPickup::where('code', strtoupper($code))->with('items.scrapItem')->firstOrFail();
 
-        abort_unless($pickup->user_id === $request->user()->id, 403);
+        Gate::authorize('own', $pickup);
 
         return new ScrapPickupResource($pickup);
     }
