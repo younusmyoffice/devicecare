@@ -1,6 +1,7 @@
 <?php
 
 use App\Models\Address;
+use App\Models\AmcContract;
 use App\Models\BuybackRequest;
 use App\Models\Order;
 use App\Models\RepairJob;
@@ -35,7 +36,7 @@ it('registers a policy for every customer-owned model', function () {
         ->and(Gate::getPolicyFor(BuybackRequest::class))->toBeInstanceOf(BuybackRequestPolicy::class)
         ->and(Gate::getPolicyFor(ScrapPickup::class))->toBeInstanceOf(ScrapPickupPolicy::class)
         ->and(Gate::getPolicyFor(Address::class))->toBeInstanceOf(AddressPolicy::class)
-        ->and(Gate::getPolicyFor(\App\Models\AmcContract::class))->toBeInstanceOf(AmcContractPolicy::class);
+        ->and(Gate::getPolicyFor(AmcContract::class))->toBeInstanceOf(AmcContractPolicy::class);
 });
 
 it('lets the owner view and act, office staff view only, and strangers nothing', function () {
