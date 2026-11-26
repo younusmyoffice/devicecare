@@ -1,9 +1,19 @@
 #!/bin/bash
 # Local PHP wrapper: loads extensions compiled for this machine (intl, iconv, exif, sqlite).
+# Extensions are loaded from an ini scan directory so that child processes started by
+# PHP (phpunit under `artisan test`, queue workers in tests) inherit them too.
 DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 EXT="$DIR/.php-ext"
+PHP_BIN="${DEVICECARE_PHP_BIN:-/opt/local/bin/php83}"
+
+if [ -d "$EXT/scan" ]; then
+  DEFAULT_SCAN="$("$PHP_BIN" -r 'echo PHP_CONFIG_FILE_SCAN_DIR;')"
+  export PHP_INI_SCAN_DIR="$EXT/scan${DEFAULT_SCAN:+:$DEFAULT_SCAN}"
+  exec "$PHP_BIN" "$@"
+fi
+
 ARGS=()
 for so in iconv intl exif sqlite3 pdo_sqlite; do
   [ -f "$EXT/$so.so" ] && ARGS+=("-d" "extension=$EXT/$so.so")
 done
-exec /opt/local/bin/php83 "${ARGS[@]}" "$@"
+exec "$PHP_BIN" "${ARGS[@]}" "$@"

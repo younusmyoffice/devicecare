@@ -35,6 +35,44 @@ Money is stored **only** as integer paise. Formatting uses `App\Support\Money` (
 - Node 20+ and npm
 - Composer 2
 
+## Install from scratch
+
+These are the exact steps a fresh clone needs on a normal PHP 8.3 machine (no pre-built `vendor/`, `node_modules/` or `.env`):
+
+```bash
+# 1. Code
+git clone <repo-url> devicecare && cd devicecare
+
+# 2. PHP dependencies
+composer install --no-interaction --prefer-dist
+
+# 3. Environment
+cp .env.example .env
+php artisan key:generate
+
+# 4. Database (MySQL 8 / MariaDB 10.6+)
+mysql -u root -e "CREATE DATABASE devicecare CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci"
+# point DB_DATABASE/DB_USERNAME/DB_PASSWORD in .env at it
+
+# 5. Schema + reference data + demo data (demo data is skipped in production)
+php artisan migrate --seed
+
+# 6. Public storage + front-end build
+php artisan storage:link
+npm ci
+npm run build
+
+# 7. Verify
+php artisan app:go-live-check --allow-demo   # staging/demo installs
+php artisan test
+```
+
+Notes:
+- `API_ENABLED=false` by default; set it to `true` only if an external client needs `/api/v1`.
+- The seeder creates reference data (cities, catalogue, pages, settings) in every environment, and demo users/jobs only when `APP_ENV` is not `production`.
+- The front end needs the Vite build in `public/build`; a missing build shows an unstyled site.
+- On the Mac development machine in this repo, replace `php`/`composer` with `./bin/php` and `./bin/php composer.phar` (see the next section).
+
 ## Local setup (this machine)
 
 PHP on this Mac is installed through MacPorts and lacks `intl`, `iconv`, `exif` and `pdo_sqlite`. Those extensions were compiled into `.php-ext/` and are loaded by the `bin/php` wrapper. **Use `./bin/php` for every PHP, Composer and Artisan command here.**
@@ -131,7 +169,10 @@ When `APP_ENV=production` the app fails fast on boot if any of those drivers or 
 
 ```bash
 ./bin/php artisan app:create-admin
+./bin/php artisan app:go-live-check
 ```
+
+`app:go-live-check` fails on demo accounts, fake/log drivers, `APP_DEBUG`, missing mail configuration, a missing sitemap, a stale scheduler heartbeat and no recent backup. On a staging copy seeded with demo data, remove it with `./bin/php artisan app:purge-demo-data --force` (keeps the catalogue and settings).
 
 ## Cashfree payments and payouts
 
@@ -170,8 +211,10 @@ RAZORPAYX_ACCOUNT_NUMBER=
 ## Tests and quality gates
 
 ```bash
-./bin/php -d memory_limit=1G vendor/bin/pest   # Pest suite (393 tests) — see note below
+./bin/php -d memory_limit=1G vendor/bin/pest   # Pest suite (408 tests) — see note below
 npm run test:e2e              # Playwright browser suite, desktop + mobile (own server on :8898, own DB devicecare_e2e)
+npm run test:e2e:desktop      # one viewport only
+npm run test:e2e:mobile       # one viewport only
 npm run lighthouse            # Lighthouse mobile audit of 5 key pages → storage/lighthouse/
 composer run build-release    # upload-ready zip → storage/releases/
 php artisan test              # only on a PHP build with intl
@@ -180,17 +223,19 @@ php artisan test              # only on a PHP build with intl
 npm run build                 # Vite production build
 ```
 
+The Playwright suite includes `a11y.spec.ts` (axe-core; fails on serious/critical WCAG violations across the storefront, account and checkout pages) and `screenshots.spec.ts` (full-page captures of every public page and each panel dashboard at 375, 768 and 1440 px in `storage/screenshots/`, with a horizontal-overflow assertion).
+
 Tests run against a dedicated MySQL schema, `devicecare_test` (see `BLOCKERS.md` for why SQLite is not used here). Locally, run Pest through `./bin/php`: `artisan test` re-spawns PHP without the wrapper's intl extension, which Filament needs.
 
-**Lighthouse (mobile preset, local, measured 24 Nov 2026)** — `npm run lighthouse`, reports in `storage/lighthouse/`. Targets: Performance ≥ 85, Accessibility ≥ 90, Best Practices ≥ 90, SEO ≥ 95.
+**Lighthouse (mobile preset, local, measured 26 Nov 2026)** — `npm run lighthouse`, reports in `storage/lighthouse/`. Targets: Performance ≥ 85, Accessibility ≥ 90, Best Practices ≥ 90, SEO ≥ 95.
 
 | Page | Performance | Accessibility | Best practices | SEO |
 | --- | --- | --- | --- | --- |
-| Home | 98 | 94 | 100 | 100 |
-| Laptop listing | 97 | 97 | 100 | 100 |
-| Product detail | 85 | 97 | 100 | 100 |
-| Repair booking | 90 | 97 | 100 | 66 (noindex by design) |
-| Scrap rates | 89 | 95 | 100 | 100 |
+| Home | 98 | 100 | 100 | 100 |
+| Laptop listing | 99 | 100 | 100 | 100 |
+| Product detail | 85 | 100 | 100 | 100 |
+| Repair booking | 89 | 100 | 100 | 66 (noindex by design) |
+| Scrap rates | 89 | 99 | 100 | 100 |
 
 Scores are from the PHP built-in server on this machine; production with OPcache and Cloudflare will be faster.
 

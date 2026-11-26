@@ -43,7 +43,7 @@
 
             <p class="mt-5 text-center text-xs text-slate-500">
                 By continuing you agree to our <a href="{{ route('pages.show', 'terms') }}" class="link">{{ __("Terms") }}</a> and
-                <a href="{{ route('pages.show', 'privacy') }}" class="link">{{ __("Privacy Policy") }}</a>.
+                <a href="{{ route('pages.show', 'privacy-policy') }}" class="link">{{ __("Privacy Policy") }}</a>.
             </p>
         </div>
 

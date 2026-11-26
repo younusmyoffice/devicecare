@@ -146,7 +146,7 @@
                         </div>
                         @error('pincode') <p class="error">{{ $message }}</p> @enderror
                         @if ($serviceable)
-                            <p class="mt-1 text-xs font-medium text-emerald-600">{{ __("✓ We serve this pincode") }}</p>
+                            <p class="mt-1 text-xs font-medium text-emerald-700">{{ __("✓ We serve this pincode") }}</p>
                         @endif
                     </div>
                     <div>

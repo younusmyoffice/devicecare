@@ -25,6 +25,16 @@ export async function loginCustomer(page: Page, phone = CUSTOMER_PHONE) {
     await expect(page).not.toHaveURL(/\/login/);
 }
 
+/** Empties the signed-in customer's cart so specs do not inherit each other's items. */
+export async function clearCart(page: Page) {
+    await page.goto('/cart');
+    const remove = page.getByRole('button', { name: 'Remove' });
+    for (let i = 0; i < 10 && (await remove.count()) > 0; i++) {
+        await remove.first().click();
+        await page.waitForLoadState('networkidle');
+    }
+}
+
 /** Filament panel login (email + password) for admin, technician or agent. */
 export async function loginStaff(page: Page, who: keyof typeof STAFF, panel: 'admin' | 'technician' | 'agent') {
     await page.goto(`/${panel}/login`);

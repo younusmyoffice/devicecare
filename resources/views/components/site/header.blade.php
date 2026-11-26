@@ -33,10 +33,11 @@
                 >
             </form>
             <a href="{{ route('track.form') }}" class="hidden rounded-lg px-3 py-2 text-sm font-medium text-slate-600 hover:text-brand-700 sm:block">{{ __('Track') }}</a>
-            <a href="{{ route('cart.index') }}" class="relative rounded-lg p-2 text-slate-700 hover:bg-slate-100" aria-label="Cart">
+            <a href="{{ route('cart.index') }}" class="relative rounded-lg p-2 text-slate-700 hover:bg-slate-100">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" class="h-6 w-6" aria-hidden="true"><path d="M3 4h2l2.4 11.2a2 2 0 0 0 2 1.6h7.8a2 2 0 0 0 2-1.6L21 8H6"/><circle cx="10" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/></svg>
+                <span class="sr-only">{{ __('Cart') }}</span>
                 @if ($cartCount)
-                    <span class="absolute -right-0.5 -top-0.5 flex h-5 min-w-5 items-center justify-center rounded-full bg-accent-500 px-1 text-[10px] font-bold text-slate-900">{{ $cartCount }}</span>
+                    <span aria-hidden="true" class="absolute -right-0.5 -top-0.5 flex h-5 min-w-5 items-center justify-center rounded-full bg-accent-500 px-1 text-[10px] font-bold text-slate-900">{{ $cartCount }}</span>
                 @endif
             </a>
             @auth

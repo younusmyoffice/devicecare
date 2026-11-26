@@ -29,6 +29,9 @@ class PageForm
                     ->default(null),
                 Toggle::make('is_published')
                     ->required(),
+                Toggle::make('needs_legal_review')
+                    ->label('Draft — requires legal review')
+                    ->helperText('Shown in the admin panel only; never on the public page.'),
             ]);
     }
 }

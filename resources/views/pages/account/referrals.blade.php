@@ -45,7 +45,7 @@
                                     {{ $transaction->reason }}
                                     <span class="block text-xs text-slate-400">{{ $transaction->created_at?->format('d M Y') }}</span>
                                 </span>
-                                <span class="font-semibold {{ $transaction->points >= 0 ? 'text-emerald-600' : 'text-rose-600' }}">{{ $transaction->points >= 0 ? '+' : '' }}{{ $transaction->points }}</span>
+                                <span class="font-semibold {{ $transaction->points >= 0 ? 'text-emerald-700' : 'text-rose-700' }}">{{ $transaction->points >= 0 ? '+' : '' }}{{ $transaction->points }}</span>
                             </li>
                         @empty
                             <li class="text-sm text-slate-500">No points yet. Points appear after a completed service.</li>

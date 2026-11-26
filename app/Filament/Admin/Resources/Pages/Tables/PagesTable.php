@@ -25,6 +25,9 @@ class PagesTable
                     ->searchable(),
                 IconColumn::make('is_published')
                     ->boolean(),
+                IconColumn::make('needs_legal_review')
+                    ->label('Legal review')
+                    ->boolean(),
                 TextColumn::make('created_at')
                     ->dateTime()
                     ->sortable()

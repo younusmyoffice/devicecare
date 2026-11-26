@@ -90,7 +90,15 @@ On shared hosting the scheduler also runs `queue:work --stop-when-empty` every m
 ```bash
 php artisan app:go-live-check
 ```
-Every line must show **PASS**. Then:
+Every line must show **PASS**. If the staging copy was seeded with demo data, run the guarded purge before launch:
+```bash
+php artisan app:purge-demo-data --force
+```
+It removes demo users, orders, repairs, buybacks, scrap pickups and demo leads, but keeps the catalogue, pages and settings. Refuses to run without `--force`.
+
+`app:go-live-check` fails on: demo users, fake/log drivers, `APP_DEBUG`, missing mail configuration, a missing sitemap, a scheduler heartbeat older than 5 minutes and no backup in the last 48 hours.
+
+Then:
 - [ ] Remove any demo or test data, and change any temporary passwords
 - [ ] Enter real prices, scrap rates, pincodes, slots, products and photos (Admin → Bulk data)
 - [ ] Place **one real ₹1 test order** with the live gateway and refund it

@@ -50,8 +50,8 @@
                 <div class="mt-2 flex items-baseline gap-3">
                     <span class="text-3xl font-extrabold">{{ money($product->price) }}</span>
                     @if ($product->mrp > $product->price)
-                        <span class="text-sm text-slate-400 line-through">{{ money($product->mrp) }}</span>
-                        <span class="text-sm font-semibold text-emerald-600">{{ $product->discountPercent() }}% off</span>
+                        <span class="text-sm text-slate-500 line-through">{{ money($product->mrp) }}</span>
+                        <span class="text-sm font-semibold text-emerald-700">{{ $product->discountPercent() }}% off</span>
                     @endif
                 </div>
                 <p class="mt-1 text-xs text-slate-500">Inclusive of GST · {{ $deliveryEstimate['estimate'] ?? 'Delivery in 2–4 days' }}</p>

@@ -65,6 +65,8 @@ Measured 24 Nov 2026 with `npm run lighthouse` (mobile preset, Playwright Chromi
 
 ## Real-world items left
 
+- **Staging deploy (B15):** the staging site `https://digiscrap.mytechpark.com` (Hostinger shared hosting, no SSH) cannot be reached or changed from this development machine; the cron entry, heartbeat and sitemap checks still have to be run there. Use `deploy/hostinger-setup.sh` and GO_LIVE.md.
+- **Legal review (B16):** the seeded policy pages are professional drafts, flagged **Draft — requires legal review** in Admin → Pages (admin-only). A lawyer must review DPDP privacy wording, grievance officer details and e-waste compliance before launch; then clear the flag.
 - Live Razorpay/Cashfree keys and KYC; RazorpayX/Cashfree Payouts onboarding.
 - DLT registration for SMS sender IDs and WhatsApp Business approval.
 - Shiprocket live credentials for label generation and pickup tracking.
@@ -76,5 +78,5 @@ Measured 24 Nov 2026 with `npm run lighthouse` (mobile preset, Playwright Chromi
 - Live payment, shipping and messaging providers were not exercised (no credentials).
 - The release zip was booted locally (key pages 200) but has not been deployed to a real host.
 - Browser E2E covers Chromium only (desktop 1366×768 and mobile 390×844); Safari/Firefox not run.
-- axe-core accessibility checks are installed but not yet wired into the E2E suite; Lighthouse accessibility is 94–97 on the key pages.
+- axe-core is now wired into the E2E suite (`tests/e2e/a11y.spec.ts`) and green on desktop and mobile; Lighthouse accessibility is 94–97 on the key pages.
 - No fresh `git clone` install test; installs were verified in place and via the release zip.

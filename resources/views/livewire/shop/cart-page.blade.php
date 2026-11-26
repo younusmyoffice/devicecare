@@ -28,7 +28,7 @@
                                     <a href="{{ route('laptops.show', $item->product) }}" class="text-sm font-semibold text-slate-900 hover:text-brand-700">{{ $item->product->title }}</a>
                                     <p class="mt-1 text-xs text-slate-500">{{ $item->product->cpu }} · {{ $item->product->ram }} · {{ $item->product->storage }}</p>
                                 </div>
-                                <button type="button" wire:click="remove({{ $item->id }})" class="text-xs text-slate-400 hover:text-rose-600">{{ __("Remove") }}</button>
+                                <button type="button" wire:click="remove({{ $item->id }})" class="text-xs text-slate-500 hover:text-rose-600">{{ __("Remove") }}</button>
                             </div>
 
                             <div class="mt-auto flex items-center justify-between pt-3">

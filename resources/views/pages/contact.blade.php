@@ -8,7 +8,7 @@
                 <p><a href="{{ tel_link() }}" class="font-semibold text-brand-700">{{ brand('phone') }}</a> <span class="text-slate-500">{{ __("· Mon–Sat, 9am–8pm") }}</span></p>
                 <p><a href="mailto:{{ brand('email') }}" class="font-semibold text-brand-700">{{ brand('email') }}</a></p>
                 <p class="text-slate-600">{{ brand('address') }}</p>
-                <p><a href="{{ whatsapp_link('Hi DeviceCare, I need help.') }}" class="inline-flex font-semibold text-emerald-600" target="_blank" rel="noopener">{{ __("Chat on WhatsApp →") }}</a></p>
+                <p><a href="{{ whatsapp_link('Hi DeviceCare, I need help.') }}" class="inline-flex font-semibold text-emerald-700" target="_blank" rel="noopener">{{ __("Chat on WhatsApp →") }}</a></p>
             </div>
 
             <div class="card-pad mt-6">

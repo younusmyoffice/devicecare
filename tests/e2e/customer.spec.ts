@@ -1,6 +1,6 @@
 import { test, expect } from '@playwright/test';
 import path from 'node:path';
-import { expectNoHorizontalScroll, loginCustomer, shot } from './helpers';
+import { clearCart, expectNoHorizontalScroll, loginCustomer, shot } from './helpers';
 
 test.describe('Customer journeys', () => {
     test('OTP login opens the account dashboard and every account page', async ({ page }, testInfo) => {
@@ -100,6 +100,7 @@ test.describe('Customer journeys', () => {
 
     test('shop: filter, sort, wishlist, compare, coupon, COD checkout and invoice', async ({ page }, testInfo) => {
         await loginCustomer(page);
+        await clearCart(page);
 
         await page.goto('/laptops');
         await page.locator('#f-brand').selectOption('acer');

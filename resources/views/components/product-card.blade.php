@@ -30,7 +30,7 @@
             <div class="flex items-baseline gap-2">
                 <span class="text-lg font-bold text-slate-900">{{ money($product->price) }}</span>
                 @if ($product->mrp)
-                    <span class="text-xs text-slate-400 line-through">{{ money($product->mrp) }}</span>
+                    <span class="text-xs text-slate-500 line-through">{{ money($product->mrp) }}</span>
                 @endif
             </div>
             <p class="mt-1 text-[11px] text-slate-500">{{ $product->warranty_months }}-month warranty · Battery {{ $product->battery_health ?? '—' }}%</p>

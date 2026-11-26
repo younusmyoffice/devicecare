@@ -36,6 +36,7 @@ class GoLiveCheck extends Command
         $this->checkMail();
         $this->checkGateways();
         $this->checkMessaging();
+        $this->checkFakeDrivers();
         $this->checkDemoData();
         $this->checkDefaultPasswords();
         $this->checkBackups();
@@ -135,6 +136,29 @@ class GoLiveCheck extends Command
         $this->check('Shiprocket token', filled(config('services.shiprocket.token')), 'SHIPROCKET_TOKEN');
     }
 
+    protected function checkFakeDrivers(): void
+    {
+        $drivers = [
+            'OTP' => config('services.otp.driver'),
+            'SMS' => config('services.sms.driver'),
+            'WhatsApp' => config('services.whatsapp.driver'),
+            'Shipping' => config('services.shiprocket.driver'),
+            'Payment' => config('services.razorpay.driver'),
+            'Payout' => config('payments.payouts.driver'),
+        ];
+
+        $fake = collect($drivers)
+            ->filter(fn ($driver) => in_array($driver, ['fake', 'log', null, ''], true))
+            ->keys()
+            ->all();
+
+        $this->check(
+            'No fake or log drivers active',
+            $fake === [],
+            $fake === [] ? implode(', ', array_filter($drivers)) : 'Still fake/log: '.implode(', ', $fake),
+        );
+    }
+
     protected function checkDemoData(): void
     {
         if ($this->option('allow-demo')) {
@@ -159,6 +183,18 @@ class GoLiveCheck extends Command
         $disks = config('backup.backup.destination.disks', []);
         $this->check('Backup destination configured', $disks !== [], implode(', ', $disks));
         $this->check('Backup schedule registered', true, 'backup:run --only-db daily at 02:00');
+
+        $latest = collect(glob(storage_path('app/**/*.zip')) ?: [])
+            ->merge(glob(storage_path('app/**/*.sql')) ?: [])
+            ->map(fn (string $file) => filemtime($file))
+            ->max();
+
+        $fresh = $latest !== null && (time() - $latest) <= 48 * 3600;
+        $this->check(
+            'A backup exists from the last 48 hours',
+            $fresh,
+            $latest ? 'Latest: '.date('Y-m-d H:i', $latest) : 'No backup found — run backup:run --only-db',
+        );
     }
 
     protected function checkSitemap(): void

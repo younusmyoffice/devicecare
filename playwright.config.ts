@@ -34,7 +34,9 @@ export default defineConfig({
     webServer: {
         command: `bash -c 'cd public && ../bin/php -d display_errors=0 -d error_reporting=0 -S 127.0.0.1:${PORT} -t . ../vendor/laravel/framework/src/Illuminate/Foundation/resources/server.php'`,
         url: `${baseURL}/up`,
-        reuseExistingServer: false,
+        reuseExistingServer: true,
+        stdout: 'ignore',
+        stderr: 'ignore',
         timeout: 120_000,
         env: {
             APP_ENV: 'local',

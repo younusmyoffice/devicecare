@@ -6,11 +6,11 @@ use Illuminate\Database\Eloquent\Model;
 
 class Page extends Model
 {
-    protected $fillable = ['slug', 'title', 'excerpt', 'body', 'meta_title', 'meta_description', 'is_published'];
+    protected $fillable = ['slug', 'title', 'excerpt', 'body', 'meta_title', 'meta_description', 'is_published', 'needs_legal_review'];
 
     protected function casts(): array
     {
-        return ['is_published' => 'boolean'];
+        return ['is_published' => 'boolean', 'needs_legal_review' => 'boolean'];
     }
 
     public function getRouteKeyName(): string

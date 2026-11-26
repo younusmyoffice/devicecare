@@ -13,7 +13,7 @@
                         </div>
                         <p class="mt-1 text-xs text-slate-600">{{ $address->line1 }}{{ $address->line2 ? ', '.$address->line2 : '' }}</p>
                         <p class="text-xs text-slate-600">{{ $address->city?->name }} — {{ $address->pincode }} · {{ $address->phone }}</p>
-                        <form method="POST" action="{{ route('account.addresses.delete', $address) }}" class="mt-2">@csrf<button class="text-xs text-slate-400 hover:text-rose-600">{{ __("Remove") }}</button></form>
+                        <form method="POST" action="{{ route('account.addresses.delete', $address) }}" class="mt-2">@csrf<button class="text-xs text-slate-500 hover:text-rose-600">{{ __("Remove") }}</button></form>
                     </div>
                 @endforeach
             </div>

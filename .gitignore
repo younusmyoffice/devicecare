@@ -38,6 +38,7 @@ Thumbs.db
 /storage/logs/*
 /storage/releases
 /storage/e2e-screens
+/storage/screenshots
 /storage/e2e-report
 /storage/lighthouse/*.html
 /test-results

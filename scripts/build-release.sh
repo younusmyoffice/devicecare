@@ -49,6 +49,7 @@ echo "==> Production PHP dependencies"
 ( cd "$STAGE" && $COMPOSER install --no-dev --prefer-dist --no-interaction --optimize-autoloader --no-scripts --quiet )
 ( cd "$STAGE" && "$PHP_ABS" artisan package:discover --ansi >/dev/null 2>&1 || true )
 rm -f "$STAGE"/bootstrap/cache/*.php
+rm -f "$STAGE"/storage/logs/*.log
 
 echo "==> Zipping"
 ZIP="$OUT_DIR/${NAME}.zip"

@@ -99,28 +99,29 @@ _Phase 9 was built and shipped, then removed in Phase 10: the PWA replaced the n
 | --- | --- | --- |
 | P11.1 Fresh-clone install test | [~] | Verified in place and by booting the release zip; a literal `git clone` install has not been run |
 | P11.2 Playwright E2E suite | [x] | `npm run test:e2e`: guest, customer, admin, technician, agent; desktop + mobile, each on a fresh `devicecare_e2e` DB and its own server (:8898) |
-| P11.3 Visual & UX review | [~] | Screenshots captured in storage/e2e-screens; mobile horizontal-scroll guard in E2E; fixed escaped-slash labels. Full per-screenshot review not done |
+| P11.3 Visual & UX review | [~] | 22 pages × 375/768/1440 captured in storage/screenshots with automated horizontal-overflow assertions; fixed dark-hero heading colour and low-contrast text. Full human review of every image not done |
 | P11.4 Content completeness | [x] | No placeholders; unique titles/meta/canonical/OG (SeoMetaTest); Hindi complete, enforced by HindiCoverageTest |
-| P11.5 Accessibility | [~] | Lighthouse accessibility 94–97 on key pages; axe-core installed but not yet wired into E2E |
+| P11.5 Accessibility | [x] | `tests/e2e/a11y.spec.ts` wires axe-core and fails serious/critical violations; 29 checks per viewport green (storefront, account, checkout, legal, skip-link) |
 | P11.6 Performance & SEO measurement | [x] | `npm run lighthouse`: all targets met (scores in README); LocalBusiness + Product JSON-LD added |
 | P11.7 Documents & notifications check | [x] | DocumentRenderTest: invoices, job card, quotation, certificates, AMC report, branded email; quotation PDF now downloadable; job-card route fixed |
 | P11.8 Security re-check | [x] | CustomerIsolationTest (repairs, orders, invoices, buyback, addresses, payments, export, headers); technicians limited to their own job cards |
 | P11.9 Handover documentation | [x] | ADMIN_GUIDE.md, STAFF_GUIDE.md, GO_LIVE.md |
-| P11.10 Deployment package | [x] | `composer run build-release` → storage/releases/*.zip; booted locally, key pages 200 |
+| P11.10 Deployment package | [x] | `composer run build-release` → storage/releases/devicecare-*.zip (31 MB). Unzipped clean and booted on a fresh database: `migrate --seed`, 351 routes, 15 key pages 200, hashed CSS served, no fatal errors; key never ships. Fixed while booting it: `.env.production.example` quoted values containing spaces (the file previously failed to parse), build no longer ships a `storage/logs/*.log`, and the footer/login policy links now point at real slugs (`privacy-policy`, `refund-policy`, `warranty`) |
 
 ## Final verification
 | Check | Result |
 | --- | --- |
 | `migrate:fresh --seed` | ✅ |
-| Tests (`./bin/php vendor/bin/pest`) | ✅ 363 passed, 788 assertions (incl. API extras and staff mode) |
+| Tests (`./bin/php vendor/bin/pest`) | ✅ 408 passed, 1154 assertions (incl. API, staff mode, a11y-supporting UI fixes, purge and rate limits) |
 | Pint | ✅ |
 | PHPStan level 5 | ✅ no errors |
 | `npm run build` | ✅ |
+| Internal link crawl | ✅ 72 unique links from 20 pages, 0 non-2xx |
 | Blade cache | ✅ |
 | Route crawl (F.3) | ✅ `RouteSmokeTest`: every public page, catalog/model/repair pages, all admin resource index/create screens, technician/agent panels, guest redirects |
 | Lifecycles (F.2) | ✅ repair, online + COD order, buyback→listed, scrap→paid→certificate, business quote |
 | F.4 `app:go-live-check` | ✅ covered by `ProductionReadinessTest` in a simulated production environment; outstanding items are real credentials only (BLOCKERS) |
-| F.4 README | ✅ features, gateways, staging, backups, mobile app, Lighthouse caveat |
+| F.4 README | ✅ features, gateways, staging, backups, PWA, Lighthouse scores, install-from-scratch |
 | F.5 final commit | ✅ |
 
 ## Known gaps
@@ -128,5 +129,5 @@ _Phase 9 was built and shipped, then removed in Phase 10: the PWA replaced the n
 2. Polymorphic columns (`payable_id`, `reviewable_id`, `certifiable_id`) still render as raw ids by design (B7).
 3. No live Razorpay/Cashfree/Shiprocket/SMS credentials; fake drivers active (B3, B10).
 4. Media files are placeholders (B11).
-5. Flutter SDK absent on this machine — app source delivered, `flutter analyze`/`test` unrun (B13).
+5. Staging site and legal sign-off are human-only items (B15, B16).
 6. Lighthouse not measured — no CLI available (B14).

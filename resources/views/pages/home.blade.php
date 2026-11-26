@@ -32,7 +32,7 @@
                         @foreach ($rates as $rate)
                             <li class="flex items-center justify-between py-2 text-sm">
                                 <span class="text-white/85">{{ $rate['name'] }}</span>
-                                <span class="font-semibold">{{ money($rate['rate']) }} <span class="text-xs font-normal text-white/50">/{{ $rate['unit'] }}</span></span>
+                                <span class="font-semibold">{{ money($rate['rate']) }} <span class="text-xs font-normal text-white/90">/{{ $rate['unit'] }}</span></span>
                             </li>
                         @endforeach
                     </ul>
@@ -129,7 +129,7 @@
                     ] as [$title, $copy])
                         <div class="rounded-xl bg-white/5 p-3">
                             <p class="text-sm font-semibold">{{ $title }}</p>
-                            <p class="mt-1 text-xs text-white/70">{{ $copy }}</p>
+                            <p class="mt-1 text-xs text-white/90">{{ $copy }}</p>
                         </div>
                     @endforeach
                 </div>
@@ -143,7 +143,7 @@
             <div class="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
                 @foreach ($testimonials as $testimonial)
                     <figure class="card p-5">
-                        <div class="flex text-accent-500" aria-label="{{ $testimonial->rating }} out of 5">
+                        <div class="flex text-accent-500" role="img" aria-label="{{ $testimonial->rating }} out of 5">
                             @for ($i = 1; $i <= 5; $i++)
                                 <svg viewBox="0 0 20 20" fill="currentColor" class="h-4 w-4 {{ $i <= $testimonial->rating ? '' : 'text-slate-200' }}"><path d="M10 1.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8L1.5 7.7l5.9-.9z"/></svg>
                             @endfor

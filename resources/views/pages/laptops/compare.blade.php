@@ -13,7 +13,7 @@
                             @foreach ($products as $product)
                                 <td class="px-4 py-3">
                                     <a href="{{ route('laptops.show', $product) }}" class="font-semibold text-brand-700 hover:underline">{{ $product->title }}</a>
-                                    <form method="POST" action="{{ route('compare.toggle', $product) }}" class="mt-1">@csrf<button class="text-[11px] text-slate-400 hover:text-rose-600">{{ __("Remove") }}</button></form>
+                                    <form method="POST" action="{{ route('compare.toggle', $product) }}" class="mt-1">@csrf<button class="text-[11px] text-slate-500 hover:text-rose-600">{{ __("Remove") }}</button></form>
                                 </td>
                             @endforeach
                         </tr>

@@ -19,7 +19,7 @@
                 <p class="text-sm font-semibold">{{ __("What can you sell?") }}</p>
                 <div class="mt-3 grid grid-cols-2 gap-2 text-sm">
                     @foreach ($categories as $category)
-                        <a href="{{ route('sell.quote') }}" class="rounded-xl bg-white/5 px-3 py-2 hover:bg-white/10">{{ $category->name }} <span class="text-[10px] text-white/50">{{ $category->models_count }} models</span></a>
+                        <a href="{{ route('sell.quote') }}" class="rounded-xl bg-white/5 px-3 py-2 hover:bg-white/10">{{ $category->name }} <span class="text-[10px] text-white/90">{{ $category->models_count }} models</span></a>
                     @endforeach
                 </div>
             </div>

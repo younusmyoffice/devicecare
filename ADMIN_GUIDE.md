@@ -91,3 +91,17 @@ Review technician and agent applications from `/become-a-partner`. **Approve** c
 - Ask every customer for a Google review. The system sends a review request when a job finishes.
 - Never share admin logins. Give each staff member their own account and role.
 - Check **Finance → Payments** against your Razorpay/Cashfree dashboard once a week.
+
+## 7. Content checklist before launch
+Replace every seeded placeholder before the site goes public:
+
+- [ ] **Branding settings:** business name, logo, favicon, OG image, colours, GSTIN, address, phone, WhatsApp number, support/grievance emails, social links and store map/hours.
+- [ ] **Catalogue:** every category, brand, model, service and model-wise price you actually offer; remove models you do not service.
+- [ ] **Products:** real photos for every refurbished laptop, correct grade, battery health, warranty and serial-tracked stock.
+- [ ] **Scrap rates:** this month's rate for every item and city, with an effective date.
+- [ ] **Buyback prices:** base price and floor price for every model/variant you buy.
+- [ ] **Locations:** only the cities/areas/pincodes you actually serve; time slots and daily capacity.
+- [ ] **Content pages:** About, FAQ, testimonials, blog posts and every policy page.
+- [ ] **Legal pages:** the seeded policies are marked **Draft — requires legal review** in Admin → Pages (admin-only flag, never shown publicly). Have a lawyer review and edit them, then switch the flag off.
+- [ ] **Notification templates:** approved DLT/WhatsApp wording.
+- [ ] **Remove demo data:** `php artisan app:purge-demo-data --force` on any seeded staging copy.

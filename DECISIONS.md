@@ -109,3 +109,9 @@ Architecture and product decisions, with the reasoning behind them. Newest broad
 **Decision:** The native Flutter app was deleted in Phase 10. The site itself installs as a PWA (Android install prompt, iOS Add to Home Screen, desktop) with a public-shell-only service worker; the technician and agent panels get their own manifests, `start_url` and a network-only service worker so installability never costs panel privacy. `/api/v1` stays in the codebase but is gated by `api.enabled` (`API_ENABLED`, default `false`) and returns `404` while off.
 
 **Why:** One deployable, one design system and instant updates beat maintaining a Flutter release pipeline for a small field team, and the repair/shop/buyback flows already work well in a mobile browser. The API is still useful for integrations and future clients, but an unused public surface is attack surface, so it is off unless explicitly enabled. The 404 (not 403) keeps a disabled API indistinguishable from a missing route.
+
+## D24 — Accessible headings and contrast
+
+**Decision:** Removed the global `text-slate-900` from the `h1–h4` base rule so headings inherit their section's colour (white on dark heroes, slate-800 in body copy), and replaced low-contrast utilities used on tinted/dark surfaces (`text-white/50`, `text-slate-400` on white) with AA-passing equivalents. The cart link now exposes a visually-hidden label and hides its count badge from the accessibility tree.
+
+**Why:** The base rule forced dark headings on branded hero sections, which was both a real visual bug and the source of every `color-contrast`/`aria-prohibited-attr` failure axe-core found. Wiring axe into `tests/e2e/a11y.spec.ts` makes regressions fail the suite in both viewports.
