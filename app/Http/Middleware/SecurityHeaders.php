@@ -27,15 +27,18 @@ class SecurityHeaders
 
         // Filament, Livewire and Alpine rely on inline scripts and styles; the policy keeps
         // network access constrained while avoiding the 500s a strict nonce policy would cause.
+        // Cashfree's JS SDK loads from sdk.cashfree.com and talks to its sandbox/production hosts.
+        $cashfree = 'https://sdk.cashfree.com https://sandbox.cashfree.com https://api.cashfree.com';
+
         $response->headers->set('Content-Security-Policy', implode('; ', [
             "default-src 'self'",
-            "script-src 'self' 'unsafe-inline' 'unsafe-eval' https://checkout.razorpay.com https://cdn.jsdelivr.net",
+            "script-src 'self' 'unsafe-inline' 'unsafe-eval' https://checkout.razorpay.com https://cdn.jsdelivr.net {$cashfree}",
             "style-src 'self' 'unsafe-inline' https://fonts.bunny.net",
             "font-src 'self' data: https://fonts.bunny.net",
             "img-src 'self' data: blob: https:",
-            "connect-src 'self' https://api.razorpay.com https://lumberjack.razorpay.com",
-            "frame-src 'self' https://api.razorpay.com https://checkout.razorpay.com",
-            "form-action 'self' https://api.razorpay.com",
+            "connect-src 'self' https://api.razorpay.com https://lumberjack.razorpay.com {$cashfree}",
+            "frame-src 'self' https://api.razorpay.com https://checkout.razorpay.com {$cashfree}",
+            "form-action 'self' https://api.razorpay.com {$cashfree}",
             "base-uri 'self'",
             "object-src 'none'",
         ]));
