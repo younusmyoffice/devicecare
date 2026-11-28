@@ -2,7 +2,7 @@
 
 Date: 28 November 2026
 Scope: `END_TO_END_COMPLETION_PROMPT.md` sections 1–8
-Base commit: `2685ba8` · Completion commits: `97f26aa`, `6c8def3`
+Base commit: `2685ba8` · Completion commits: `97f26aa`, `6c8def3`, `19e04e6`
 
 ---
 
@@ -23,7 +23,7 @@ AMC lifecycles, each with a state per status (B18 resolved).
 | Assets | `npm run build` | ✅ Vite, 91.2 kB CSS / 59.2 kB JS |
 | Browser E2E | `npm run test:e2e` | ✅ **62 passed** desktop, **60 passed + 2 skipped** mobile |
 | Lighthouse | `npm run lighthouse` | ✅ medians 100 / 99 / 100 / 99 / 100 performance, all pages ≥99 accessibility |
-| Release package | `composer run build-release` | ✅ `devicecare-6c8def3.zip` (31 MB), boots on a clean folder with a fresh database |
+| Release package | `composer run build-release` | ✅ `devicecare-19e04e6.zip` (31 MB), boots on a clean folder with a fresh database |
 
 Verified with `Model::preventLazyLoading()` enabled outside production, so the suite
 also fails on new N+1 queries.
