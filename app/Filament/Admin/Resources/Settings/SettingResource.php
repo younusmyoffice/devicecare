@@ -7,15 +7,15 @@ use App\Filament\Admin\Resources\Settings\Pages\EditSetting;
 use App\Filament\Admin\Resources\Settings\Pages\ListSettings;
 use App\Filament\Admin\Resources\Settings\Schemas\SettingForm;
 use App\Filament\Admin\Resources\Settings\Tables\SettingsTable;
+use App\Filament\Resources\PermissionAwareResource;
 use App\Models\Setting;
 use BackedEnum;
-use Filament\Resources\Resource;
 use Filament\Schemas\Schema;
 use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Table;
 use UnitEnum;
 
-class SettingResource extends Resource
+class SettingResource extends PermissionAwareResource
 {
     protected static ?string $model = Setting::class;
 

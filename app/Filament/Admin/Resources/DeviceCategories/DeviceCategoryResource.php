@@ -7,15 +7,15 @@ use App\Filament\Admin\Resources\DeviceCategories\Pages\EditDeviceCategory;
 use App\Filament\Admin\Resources\DeviceCategories\Pages\ListDeviceCategories;
 use App\Filament\Admin\Resources\DeviceCategories\Schemas\DeviceCategoryForm;
 use App\Filament\Admin\Resources\DeviceCategories\Tables\DeviceCategoriesTable;
+use App\Filament\Resources\PermissionAwareResource;
 use App\Models\DeviceCategory;
 use BackedEnum;
-use Filament\Resources\Resource;
 use Filament\Schemas\Schema;
 use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Table;
 use UnitEnum;
 
-class DeviceCategoryResource extends Resource
+class DeviceCategoryResource extends PermissionAwareResource
 {
     protected static ?string $model = DeviceCategory::class;
 

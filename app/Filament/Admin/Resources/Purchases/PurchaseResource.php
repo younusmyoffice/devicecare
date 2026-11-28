@@ -7,15 +7,15 @@ use App\Filament\Admin\Resources\Purchases\Pages\EditPurchase;
 use App\Filament\Admin\Resources\Purchases\Pages\ListPurchases;
 use App\Filament\Admin\Resources\Purchases\Schemas\PurchaseForm;
 use App\Filament\Admin\Resources\Purchases\Tables\PurchasesTable;
+use App\Filament\Resources\PermissionAwareResource;
 use App\Models\Purchase;
 use BackedEnum;
-use Filament\Resources\Resource;
 use Filament\Schemas\Schema;
 use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Table;
 use UnitEnum;
 
-class PurchaseResource extends Resource
+class PurchaseResource extends PermissionAwareResource
 {
     protected static ?string $model = Purchase::class;
 

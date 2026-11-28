@@ -77,6 +77,25 @@ Review technician and agent applications from `/become-a-partner`. **Approve** c
 
 ---
 
+## 3A. Roles and what each role can open
+
+Every admin screen now checks a permission, not just "is signed in". **Customers & Growth → Users** and the roles selector are visible only to the **super admin** (the owner account, `admin@devicecare.in` in the demo data). Everything else follows this table:
+
+| Permission | Opens | super_admin | admin | store_manager | technician | pickup_agent |
+| --- | --- | --- | --- | --- | --- | --- |
+| `users.manage` | Users, roles | ✅ | — | — | — | — |
+| `settings.manage` | Settings, branding, payments, notification templates/logs | ✅ | ✅ | — | — | — |
+| `finance.manage` | Payouts, reward transactions | ✅ | ✅ | — | — | — |
+| `content.manage` | Pages, blog, FAQs, banners, testimonials, coupons, reviews, enquiries, contact messages, newsletter, partner applications | ✅ | ✅ | — | — | — |
+| `catalog.manage` | Brands, device categories/models, services and prices, cities/areas/pincodes, time slots, products, inventory, parts, suppliers, purchases, scrap items/rates, buyback pricing, AMC plans, bulk data/media | ✅ | ✅ | ✅ | — | — |
+| `repair.view` | Repair jobs, warranty claims, AMC contracts, parts | ✅ | ✅ | ✅ | technician panel only | — |
+| `order.view` | Orders, invoices, payments | ✅ | ✅ | ✅ | — | — |
+| `buyback.view` | Buyback requests | ✅ | ✅ | ✅ | — | agent panel only |
+| `scrap.view` | Scrap pickups, business quotes, certificates | ✅ | ✅ | ✅ | — | agent panel only |
+| `reports.view` | Business reports and dashboard widgets | ✅ | ✅ | ✅ | — | — |
+
+The super admin can never be locked out: the account bypasses the permission checks, the last super admin cannot be deleted or have the role removed, and every panel action is written to the audit log (Admin → Settings → Notification logs shows messages; the audit trail lives in the `activity_log` table and is visible to developers).
+
 ## 4. Content and marketing
 - **Content:** pages, blog posts, FAQs, testimonials, banners.
 - **Reviews:** approve customer reviews before they appear on the site.

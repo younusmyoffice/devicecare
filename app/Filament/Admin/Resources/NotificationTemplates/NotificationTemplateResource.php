@@ -7,15 +7,15 @@ use App\Filament\Admin\Resources\NotificationTemplates\Pages\EditNotificationTem
 use App\Filament\Admin\Resources\NotificationTemplates\Pages\ListNotificationTemplates;
 use App\Filament\Admin\Resources\NotificationTemplates\Schemas\NotificationTemplateForm;
 use App\Filament\Admin\Resources\NotificationTemplates\Tables\NotificationTemplatesTable;
+use App\Filament\Resources\PermissionAwareResource;
 use App\Models\NotificationTemplate;
 use BackedEnum;
-use Filament\Resources\Resource;
 use Filament\Schemas\Schema;
 use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Table;
 use UnitEnum;
 
-class NotificationTemplateResource extends Resource
+class NotificationTemplateResource extends PermissionAwareResource
 {
     protected static ?string $model = NotificationTemplate::class;
 

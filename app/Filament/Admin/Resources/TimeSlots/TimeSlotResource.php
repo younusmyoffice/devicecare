@@ -7,15 +7,15 @@ use App\Filament\Admin\Resources\TimeSlots\Pages\EditTimeSlot;
 use App\Filament\Admin\Resources\TimeSlots\Pages\ListTimeSlots;
 use App\Filament\Admin\Resources\TimeSlots\Schemas\TimeSlotForm;
 use App\Filament\Admin\Resources\TimeSlots\Tables\TimeSlotsTable;
+use App\Filament\Resources\PermissionAwareResource;
 use App\Models\TimeSlot;
 use BackedEnum;
-use Filament\Resources\Resource;
 use Filament\Schemas\Schema;
 use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Table;
 use UnitEnum;
 
-class TimeSlotResource extends Resource
+class TimeSlotResource extends PermissionAwareResource
 {
     protected static ?string $model = TimeSlot::class;
 

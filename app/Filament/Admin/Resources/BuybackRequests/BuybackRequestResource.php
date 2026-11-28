@@ -7,17 +7,17 @@ use App\Filament\Admin\Resources\BuybackRequests\Pages\EditBuybackRequest;
 use App\Filament\Admin\Resources\BuybackRequests\Pages\ListBuybackRequests;
 use App\Filament\Admin\Resources\BuybackRequests\Schemas\BuybackRequestForm;
 use App\Filament\Admin\Resources\BuybackRequests\Tables\BuybackRequestsTable;
+use App\Filament\Resources\PermissionAwareResource;
 use App\Models\BuybackRequest;
 use App\Models\Pincode;
 use BackedEnum;
-use Filament\Resources\Resource;
 use Filament\Schemas\Schema;
 use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Table;
 use Illuminate\Database\Eloquent\Builder;
 use UnitEnum;
 
-class BuybackRequestResource extends Resource
+class BuybackRequestResource extends PermissionAwareResource
 {
     protected static ?string $model = BuybackRequest::class;
 

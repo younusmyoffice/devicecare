@@ -7,15 +7,15 @@ use App\Filament\Admin\Resources\RewardTransactions\Pages\EditRewardTransaction;
 use App\Filament\Admin\Resources\RewardTransactions\Pages\ListRewardTransactions;
 use App\Filament\Admin\Resources\RewardTransactions\Schemas\RewardTransactionForm;
 use App\Filament\Admin\Resources\RewardTransactions\Tables\RewardTransactionsTable;
+use App\Filament\Resources\PermissionAwareResource;
 use App\Models\RewardTransaction;
 use BackedEnum;
-use Filament\Resources\Resource;
 use Filament\Schemas\Schema;
 use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Table;
 use UnitEnum;
 
-class RewardTransactionResource extends Resource
+class RewardTransactionResource extends PermissionAwareResource
 {
     protected static ?string $model = RewardTransaction::class;
 

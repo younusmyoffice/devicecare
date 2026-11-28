@@ -7,15 +7,15 @@ use App\Filament\Admin\Resources\ContactMessages\Pages\EditContactMessage;
 use App\Filament\Admin\Resources\ContactMessages\Pages\ListContactMessages;
 use App\Filament\Admin\Resources\ContactMessages\Schemas\ContactMessageForm;
 use App\Filament\Admin\Resources\ContactMessages\Tables\ContactMessagesTable;
+use App\Filament\Resources\PermissionAwareResource;
 use App\Models\ContactMessage;
 use BackedEnum;
-use Filament\Resources\Resource;
 use Filament\Schemas\Schema;
 use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Table;
 use UnitEnum;
 
-class ContactMessageResource extends Resource
+class ContactMessageResource extends PermissionAwareResource
 {
     protected static ?string $model = ContactMessage::class;
 

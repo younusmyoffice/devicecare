@@ -1,5 +1,5 @@
 {
-  "measuredAt": "2026-11-26T12:40:14.669Z",
+  "measuredAt": "2026-11-28T12:55:52.988Z",
   "targets": {
     "performance": 85,
     "accessibility": 90,
@@ -8,13 +8,13 @@
   },
   "pages": {
     "home": {
-      "performance": 98,
+      "performance": 97,
       "accessibility": 100,
       "best-practices": 100,
       "seo": 100
     },
     "laptop-listing": {
-      "performance": 99,
+      "performance": 96,
       "accessibility": 100,
       "best-practices": 100,
       "seo": 100
@@ -26,7 +26,7 @@
       "seo": 100
     },
     "repair-booking": {
-      "performance": 89,
+      "performance": 87,
       "accessibility": 100,
       "best-practices": 100,
       "seo": 66

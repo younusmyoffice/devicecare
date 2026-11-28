@@ -7,15 +7,15 @@ use App\Filament\Admin\Resources\Areas\Pages\EditArea;
 use App\Filament\Admin\Resources\Areas\Pages\ListAreas;
 use App\Filament\Admin\Resources\Areas\Schemas\AreaForm;
 use App\Filament\Admin\Resources\Areas\Tables\AreasTable;
+use App\Filament\Resources\PermissionAwareResource;
 use App\Models\Area;
 use BackedEnum;
-use Filament\Resources\Resource;
 use Filament\Schemas\Schema;
 use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Table;
 use UnitEnum;
 
-class AreaResource extends Resource
+class AreaResource extends PermissionAwareResource
 {
     protected static ?string $model = Area::class;
 

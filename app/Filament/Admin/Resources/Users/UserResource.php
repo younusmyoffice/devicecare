@@ -7,17 +7,18 @@ use App\Filament\Admin\Resources\Users\Pages\EditUser;
 use App\Filament\Admin\Resources\Users\Pages\ListUsers;
 use App\Filament\Admin\Resources\Users\Schemas\UserForm;
 use App\Filament\Admin\Resources\Users\Tables\UsersTable;
+use App\Filament\Resources\PermissionAwareResource;
 use App\Models\User;
 use BackedEnum;
-use Filament\Resources\Resource;
 use Filament\Schemas\Schema;
 use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Table;
 use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletingScope;
 use UnitEnum;
 
-class UserResource extends Resource
+class UserResource extends PermissionAwareResource
 {
     protected static ?string $model = User::class;
 
@@ -49,6 +50,23 @@ class UserResource extends Resource
             'create' => CreateUser::route('/create'),
             'edit' => EditUser::route('/{record}/edit'),
         ];
+    }
+
+    public static function canDelete(Model $record): bool
+    {
+        return parent::canDelete($record) && ! static::isLastSuperAdmin($record);
+    }
+
+    public static function canForceDelete(Model $record): bool
+    {
+        return parent::canForceDelete($record) && ! static::isLastSuperAdmin($record);
+    }
+
+    protected static function isLastSuperAdmin(Model $record): bool
+    {
+        return $record instanceof User
+            && $record->hasRole('super_admin')
+            && User::role('super_admin')->count() <= 1;
     }
 
     public static function getRecordRouteBindingEloquentQuery(): Builder

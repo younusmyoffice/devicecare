@@ -7,15 +7,15 @@ use App\Filament\Admin\Resources\Parts\Pages\EditPart;
 use App\Filament\Admin\Resources\Parts\Pages\ListParts;
 use App\Filament\Admin\Resources\Parts\Schemas\PartForm;
 use App\Filament\Admin\Resources\Parts\Tables\PartsTable;
+use App\Filament\Resources\PermissionAwareResource;
 use App\Models\Part;
 use BackedEnum;
-use Filament\Resources\Resource;
 use Filament\Schemas\Schema;
 use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Table;
 use UnitEnum;
 
-class PartResource extends Resource
+class PartResource extends PermissionAwareResource
 {
     protected static ?string $model = Part::class;
 

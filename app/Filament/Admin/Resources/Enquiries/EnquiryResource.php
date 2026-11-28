@@ -7,15 +7,15 @@ use App\Filament\Admin\Resources\Enquiries\Pages\EditEnquiry;
 use App\Filament\Admin\Resources\Enquiries\Pages\ListEnquiries;
 use App\Filament\Admin\Resources\Enquiries\Schemas\EnquiryForm;
 use App\Filament\Admin\Resources\Enquiries\Tables\EnquiriesTable;
+use App\Filament\Resources\PermissionAwareResource;
 use App\Models\Enquiry;
 use BackedEnum;
-use Filament\Resources\Resource;
 use Filament\Schemas\Schema;
 use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Table;
 use UnitEnum;
 
-class EnquiryResource extends Resource
+class EnquiryResource extends PermissionAwareResource
 {
     protected static ?string $model = Enquiry::class;
 

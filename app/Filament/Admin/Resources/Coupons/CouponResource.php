@@ -7,15 +7,15 @@ use App\Filament\Admin\Resources\Coupons\Pages\EditCoupon;
 use App\Filament\Admin\Resources\Coupons\Pages\ListCoupons;
 use App\Filament\Admin\Resources\Coupons\Schemas\CouponForm;
 use App\Filament\Admin\Resources\Coupons\Tables\CouponsTable;
+use App\Filament\Resources\PermissionAwareResource;
 use App\Models\Coupon;
 use BackedEnum;
-use Filament\Resources\Resource;
 use Filament\Schemas\Schema;
 use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Table;
 use UnitEnum;
 
-class CouponResource extends Resource
+class CouponResource extends PermissionAwareResource
 {
     protected static ?string $model = Coupon::class;
 

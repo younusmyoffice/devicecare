@@ -7,15 +7,15 @@ use App\Filament\Admin\Resources\Brands\Pages\EditBrand;
 use App\Filament\Admin\Resources\Brands\Pages\ListBrands;
 use App\Filament\Admin\Resources\Brands\Schemas\BrandForm;
 use App\Filament\Admin\Resources\Brands\Tables\BrandsTable;
+use App\Filament\Resources\PermissionAwareResource;
 use App\Models\Brand;
 use BackedEnum;
-use Filament\Resources\Resource;
 use Filament\Schemas\Schema;
 use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Table;
 use UnitEnum;
 
-class BrandResource extends Resource
+class BrandResource extends PermissionAwareResource
 {
     protected static ?string $model = Brand::class;
 

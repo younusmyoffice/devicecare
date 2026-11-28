@@ -7,15 +7,15 @@ use App\Filament\Admin\Resources\BusinessQuotes\Pages\EditBusinessQuote;
 use App\Filament\Admin\Resources\BusinessQuotes\Pages\ListBusinessQuotes;
 use App\Filament\Admin\Resources\BusinessQuotes\Schemas\BusinessQuoteForm;
 use App\Filament\Admin\Resources\BusinessQuotes\Tables\BusinessQuotesTable;
+use App\Filament\Resources\PermissionAwareResource;
 use App\Models\BusinessQuote;
 use BackedEnum;
-use Filament\Resources\Resource;
 use Filament\Schemas\Schema;
 use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Table;
 use UnitEnum;
 
-class BusinessQuoteResource extends Resource
+class BusinessQuoteResource extends PermissionAwareResource
 {
     protected static ?string $model = BusinessQuote::class;
 

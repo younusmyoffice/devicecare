@@ -7,15 +7,15 @@ use App\Filament\Admin\Resources\Payouts\Pages\EditPayout;
 use App\Filament\Admin\Resources\Payouts\Pages\ListPayouts;
 use App\Filament\Admin\Resources\Payouts\Schemas\PayoutForm;
 use App\Filament\Admin\Resources\Payouts\Tables\PayoutsTable;
+use App\Filament\Resources\PermissionAwareResource;
 use App\Models\Payout;
 use BackedEnum;
-use Filament\Resources\Resource;
 use Filament\Schemas\Schema;
 use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Table;
 use UnitEnum;
 
-class PayoutResource extends Resource
+class PayoutResource extends PermissionAwareResource
 {
     protected static ?string $model = Payout::class;
 

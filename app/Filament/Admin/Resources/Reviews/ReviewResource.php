@@ -7,15 +7,15 @@ use App\Filament\Admin\Resources\Reviews\Pages\EditReview;
 use App\Filament\Admin\Resources\Reviews\Pages\ListReviews;
 use App\Filament\Admin\Resources\Reviews\Schemas\ReviewForm;
 use App\Filament\Admin\Resources\Reviews\Tables\ReviewsTable;
+use App\Filament\Resources\PermissionAwareResource;
 use App\Models\Review;
 use BackedEnum;
-use Filament\Resources\Resource;
 use Filament\Schemas\Schema;
 use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Table;
 use UnitEnum;
 
-class ReviewResource extends Resource
+class ReviewResource extends PermissionAwareResource
 {
     protected static ?string $model = Review::class;
 

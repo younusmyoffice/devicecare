@@ -7,15 +7,15 @@ use App\Filament\Admin\Resources\Orders\Pages\EditOrder;
 use App\Filament\Admin\Resources\Orders\Pages\ListOrders;
 use App\Filament\Admin\Resources\Orders\Schemas\OrderForm;
 use App\Filament\Admin\Resources\Orders\Tables\OrdersTable;
+use App\Filament\Resources\PermissionAwareResource;
 use App\Models\Order;
 use BackedEnum;
-use Filament\Resources\Resource;
 use Filament\Schemas\Schema;
 use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Table;
 use UnitEnum;
 
-class OrderResource extends Resource
+class OrderResource extends PermissionAwareResource
 {
     protected static ?string $model = Order::class;
 

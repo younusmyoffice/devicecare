@@ -7,15 +7,15 @@ use App\Filament\Admin\Resources\Cities\Pages\EditCity;
 use App\Filament\Admin\Resources\Cities\Pages\ListCities;
 use App\Filament\Admin\Resources\Cities\Schemas\CityForm;
 use App\Filament\Admin\Resources\Cities\Tables\CitiesTable;
+use App\Filament\Resources\PermissionAwareResource;
 use App\Models\City;
 use BackedEnum;
-use Filament\Resources\Resource;
 use Filament\Schemas\Schema;
 use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Table;
 use UnitEnum;
 
-class CityResource extends Resource
+class CityResource extends PermissionAwareResource
 {
     protected static ?string $model = City::class;
 

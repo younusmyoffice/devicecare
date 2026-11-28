@@ -244,7 +244,7 @@ class AccountController extends Controller
         $ids = session()->get('wishlist', []);
 
         return view('pages.account.wishlist', [
-            'products' => Product::whereIn('id', $ids)->get(),
+            'products' => Product::whereIn('id', $ids)->with('brand')->get(),
         ]);
     }
 

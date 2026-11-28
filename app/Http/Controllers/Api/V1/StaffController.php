@@ -38,7 +38,7 @@ class StaffController extends Controller
         ]);
 
         $jobs = RepairJob::query()
-            ->with(['services', 'statusLogs', 'deviceModel', 'brand', 'category'])
+            ->with(['services', 'statusLogs', 'deviceModel', 'brand', 'category', 'user'])
             ->when(! $this->isAdmin($user), fn ($q) => $q->where('technician_id', $user->id))
             ->when($request->string('scope')->toString() === 'today', fn ($q) => $q->whereDate('slot_date', today()))
             ->when(in_array($request->string('scope')->toString(), ['active', 'today'], true), fn ($q) => $q->active())
@@ -260,7 +260,7 @@ class StaffController extends Controller
     private function findJob(Request $request, string $code): RepairJob
     {
         $job = RepairJob::where('code', strtoupper($code))
-            ->with(['services', 'statusLogs', 'deviceModel', 'brand', 'category'])
+            ->with(['services', 'statusLogs', 'deviceModel', 'brand', 'category', 'user'])
             ->firstOrFail();
 
         abort_unless($this->isAdmin($request->user()) || $job->technician_id === $request->user()->id, 403);

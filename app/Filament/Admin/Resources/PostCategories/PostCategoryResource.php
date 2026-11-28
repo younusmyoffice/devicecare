@@ -7,15 +7,15 @@ use App\Filament\Admin\Resources\PostCategories\Pages\EditPostCategory;
 use App\Filament\Admin\Resources\PostCategories\Pages\ListPostCategories;
 use App\Filament\Admin\Resources\PostCategories\Schemas\PostCategoryForm;
 use App\Filament\Admin\Resources\PostCategories\Tables\PostCategoriesTable;
+use App\Filament\Resources\PermissionAwareResource;
 use App\Models\PostCategory;
 use BackedEnum;
-use Filament\Resources\Resource;
 use Filament\Schemas\Schema;
 use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Table;
 use UnitEnum;
 
-class PostCategoryResource extends Resource
+class PostCategoryResource extends PermissionAwareResource
 {
     protected static ?string $model = PostCategory::class;
 

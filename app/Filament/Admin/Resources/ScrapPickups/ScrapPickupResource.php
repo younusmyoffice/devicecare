@@ -7,17 +7,17 @@ use App\Filament\Admin\Resources\ScrapPickups\Pages\EditScrapPickup;
 use App\Filament\Admin\Resources\ScrapPickups\Pages\ListScrapPickups;
 use App\Filament\Admin\Resources\ScrapPickups\Schemas\ScrapPickupForm;
 use App\Filament\Admin\Resources\ScrapPickups\Tables\ScrapPickupsTable;
+use App\Filament\Resources\PermissionAwareResource;
 use App\Models\Pincode;
 use App\Models\ScrapPickup;
 use BackedEnum;
-use Filament\Resources\Resource;
 use Filament\Schemas\Schema;
 use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Table;
 use Illuminate\Database\Eloquent\Builder;
 use UnitEnum;
 
-class ScrapPickupResource extends Resource
+class ScrapPickupResource extends PermissionAwareResource
 {
     protected static ?string $model = ScrapPickup::class;
 

@@ -116,7 +116,7 @@ All demo users have the password `password`; the storefront signs in by OTP, whi
 
 | Role | Panel sign-in (email / `password`) | Phone (storefront OTP) | Panel |
 | --- | --- | --- | --- |
-| Admin | admin@devicecare.in | 9000000001 | `/admin` |
+| Owner (super admin) | admin@devicecare.in | 9000000001 | `/admin` |
 | Technician | technician@devicecare.in | 9000000002 | `/technician` |
 | Agent | agent@devicecare.in | 9000000003 | `/agent` |
 | Customer | — | 9000000004 | storefront |
@@ -211,7 +211,7 @@ RAZORPAYX_ACCOUNT_NUMBER=
 ## Tests and quality gates
 
 ```bash
-./bin/php -d memory_limit=1G vendor/bin/pest   # Pest suite (408 tests) — see note below
+./bin/php -d memory_limit=1G vendor/bin/pest   # Pest suite (445 tests) — see note below
 npm run test:e2e              # Playwright browser suite, desktop + mobile (own server on :8898, own DB devicecare_e2e)
 npm run test:e2e:desktop      # one viewport only
 npm run test:e2e:mobile       # one viewport only

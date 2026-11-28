@@ -2,6 +2,7 @@
 
 namespace App\Filament\Admin\Pages;
 
+use App\Models\User;
 use App\Services\BulkMediaService;
 use BackedEnum;
 use Filament\Notifications\Notification;
@@ -11,6 +12,13 @@ use UnitEnum;
 
 class BulkMedia extends Page
 {
+    public static function canAccess(): bool
+    {
+        $user = auth()->user();
+
+        return $user instanceof User && ($user->hasRole('super_admin') || $user->can('catalog.manage'));
+    }
+
     use WithFileUploads;
 
     protected static string|BackedEnum|null $navigationIcon = 'heroicon-o-photo';

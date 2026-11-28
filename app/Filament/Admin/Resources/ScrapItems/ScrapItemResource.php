@@ -7,15 +7,15 @@ use App\Filament\Admin\Resources\ScrapItems\Pages\EditScrapItem;
 use App\Filament\Admin\Resources\ScrapItems\Pages\ListScrapItems;
 use App\Filament\Admin\Resources\ScrapItems\Schemas\ScrapItemForm;
 use App\Filament\Admin\Resources\ScrapItems\Tables\ScrapItemsTable;
+use App\Filament\Resources\PermissionAwareResource;
 use App\Models\ScrapItem;
 use BackedEnum;
-use Filament\Resources\Resource;
 use Filament\Schemas\Schema;
 use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Table;
 use UnitEnum;
 
-class ScrapItemResource extends Resource
+class ScrapItemResource extends PermissionAwareResource
 {
     protected static ?string $model = ScrapItem::class;
 

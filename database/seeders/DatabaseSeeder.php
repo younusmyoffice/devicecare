@@ -550,7 +550,10 @@ class DatabaseSeeder extends Seeder
         }
     }
 
-    private function accessAndUsers(): void
+    /**
+     * Roles and permissions only: shared by the demo seeder and ProductionSeeder.
+     */
+    public function seedAccessControl(): void
     {
         $roles = ['super_admin', 'admin', 'store_manager', 'technician', 'pickup_agent', 'customer', 'business_customer'];
 
@@ -564,6 +567,7 @@ class DatabaseSeeder extends Seeder
             'buyback.view', 'buyback.inspect', 'buyback.pay',
             'scrap.view', 'scrap.weigh', 'scrap.pay',
             'catalog.manage', 'content.manage', 'settings.manage', 'reports.view',
+            'users.manage', 'finance.manage',
         ];
 
         foreach ($permissions as $permission) {
@@ -571,10 +575,16 @@ class DatabaseSeeder extends Seeder
         }
 
         Role::findByName('super_admin', 'web')->syncPermissions($permissions);
-        Role::findByName('admin', 'web')->syncPermissions($permissions);
-        Role::findByName('store_manager', 'web')->syncPermissions(['repair.view', 'repair.assign', 'order.view', 'buyback.view', 'scrap.view', 'reports.view']);
+        // Only the platform owner may manage staff accounts and roles.
+        Role::findByName('admin', 'web')->syncPermissions(array_values(array_diff($permissions, ['users.manage'])));
+        Role::findByName('store_manager', 'web')->syncPermissions(['repair.view', 'repair.assign', 'order.view', 'buyback.view', 'scrap.view', 'reports.view', 'catalog.manage']);
         Role::findByName('technician', 'web')->syncPermissions(['repair.view', 'repair.quote', 'repair.update']);
         Role::findByName('pickup_agent', 'web')->syncPermissions(['buyback.view', 'buyback.inspect', 'buyback.pay', 'scrap.view', 'scrap.weigh', 'scrap.pay']);
+    }
+
+    private function accessAndUsers(): void
+    {
+        $this->seedAccessControl();
 
         // Never create demo accounts (or their sample records) on a production install.
         if (app()->environment('production')) {
@@ -585,7 +595,7 @@ class DatabaseSeeder extends Seeder
         $bengaluru = DB::table('cities')->where('slug', 'bengaluru')->value('id');
 
         $users = [
-            ['Admin', '9000000001', 'admin@devicecare.in', 'staff', null, 'admin'],
+            ['Admin', '9000000001', 'admin@devicecare.in', 'staff', null, 'super_admin'],
             ['Ravi Kumar', '9000000002', 'technician@devicecare.in', 'staff', null, 'technician'],
             ['Meena Joseph', '9000000003', 'agent@devicecare.in', 'staff', null, 'pickup_agent'],
             ['Demo Customer', '9000000004', 'customer@devicecare.in', 'customer', 1, 'customer'],

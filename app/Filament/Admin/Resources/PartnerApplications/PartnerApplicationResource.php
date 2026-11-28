@@ -7,15 +7,15 @@ use App\Filament\Admin\Resources\PartnerApplications\Pages\EditPartnerApplicatio
 use App\Filament\Admin\Resources\PartnerApplications\Pages\ListPartnerApplications;
 use App\Filament\Admin\Resources\PartnerApplications\Schemas\PartnerApplicationForm;
 use App\Filament\Admin\Resources\PartnerApplications\Tables\PartnerApplicationsTable;
+use App\Filament\Resources\PermissionAwareResource;
 use App\Models\PartnerApplication;
 use BackedEnum;
-use Filament\Resources\Resource;
 use Filament\Schemas\Schema;
 use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Table;
 use UnitEnum;
 
-class PartnerApplicationResource extends Resource
+class PartnerApplicationResource extends PermissionAwareResource
 {
     protected static ?string $model = PartnerApplication::class;
 

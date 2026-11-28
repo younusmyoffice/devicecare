@@ -28,7 +28,7 @@ class ProductController extends Controller
 
         $products = Product::active()
             ->inStock()
-            ->with(['brand:id,name,slug', 'deviceModel:id,name,category_id,brand_id'])
+            ->with(['brand:id,name,slug', 'deviceModel.brand'])
             ->when($data['brand'] ?? null, fn ($q, $brand) => $q->whereHas('brand', fn ($b) => $b->where('slug', $brand)))
             ->when($data['condition'] ?? null, fn ($q, $condition) => $q->where('condition_type', $condition))
             ->when($data['grade'] ?? null, fn ($q, $grade) => $q->where('grade', $grade))
@@ -50,7 +50,7 @@ class ProductController extends Controller
     public function show(string $slug): ProductResource
     {
         $product = Cache::remember('api.product.'.$slug, now()->addMinutes(10), fn () => Product::active()
-            ->with(['brand', 'deviceModel'])
+            ->with(['brand', 'deviceModel.brand'])
             ->where('slug', $slug)
             ->firstOrFail());
 

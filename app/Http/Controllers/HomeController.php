@@ -28,11 +28,11 @@ class HomeController extends Controller
         return view('pages.home', [
             'categories' => DeviceCategory::active()->withCount('models')->get(),
             'brands' => Brand::active()->take(10)->get(),
-            'featured' => Product::active()->inStock()->orderByDesc('is_featured')->latest()->take(6)->get(),
+            'featured' => Product::active()->inStock()->with('brand')->orderByDesc('is_featured')->latest()->take(6)->get(),
             'rates' => $rateCard,
             'testimonials' => Testimonial::where('is_active', true)->orderByDesc('is_featured')->latest()->take(6)->get(),
             'faqs' => Faq::where('is_active', true)->where('page', 'home')->orderBy('sort_order')->take(6)->get(),
-            'posts' => Post::published()->latest('published_at')->take(3)->get(),
+            'posts' => Post::published()->with('category')->latest('published_at')->take(3)->get(),
             'banners' => Banner::where('is_active', true)->where('position', 'home')->orderBy('sort_order')->get(),
             'scrapItems' => ScrapItem::where('is_active', true)->count(),
             'stats' => [

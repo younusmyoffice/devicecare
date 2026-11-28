@@ -7,15 +7,15 @@ use App\Filament\Admin\Resources\BuybackQuestionOptions\Pages\EditBuybackQuestio
 use App\Filament\Admin\Resources\BuybackQuestionOptions\Pages\ListBuybackQuestionOptions;
 use App\Filament\Admin\Resources\BuybackQuestionOptions\Schemas\BuybackQuestionOptionForm;
 use App\Filament\Admin\Resources\BuybackQuestionOptions\Tables\BuybackQuestionOptionsTable;
+use App\Filament\Resources\PermissionAwareResource;
 use App\Models\BuybackQuestionOption;
 use BackedEnum;
-use Filament\Resources\Resource;
 use Filament\Schemas\Schema;
 use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Table;
 use UnitEnum;
 
-class BuybackQuestionOptionResource extends Resource
+class BuybackQuestionOptionResource extends PermissionAwareResource
 {
     protected static ?string $model = BuybackQuestionOption::class;
 

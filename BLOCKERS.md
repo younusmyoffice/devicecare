@@ -80,3 +80,16 @@ Measured 24 Nov 2026 with `npm run lighthouse` (mobile preset, Playwright Chromi
 - Browser E2E covers Chromium only (desktop 1366×768 and mobile 390×844); Safari/Firefox not run.
 - axe-core is now wired into the E2E suite (`tests/e2e/a11y.spec.ts`) and green on desktop and mobile; Lighthouse accessibility is 94–97 on the key pages.
 - No fresh `git clone` install test; installs were verified in place and via the release zip.
+
+### B17 — Line coverage cannot be measured locally
+
+The PHP build behind `./bin/php` has neither `xdebug` nor `pcov`, so
+`pest --coverage` cannot run. Coverage is evidenced by the module matrix in
+`AUDIT.md`; on CI or a normal PHP build, install `pcov` and add
+`--coverage --min=85` to the gate.
+
+### B18 — Factories exist only for `User`
+
+`database/factories/UserFactory.php` is the only factory. Feature tests build their
+data through `DatabaseSeeder` or explicit model creation. Factories with a state per
+status would shorten new tests but are not required by any current assertion.

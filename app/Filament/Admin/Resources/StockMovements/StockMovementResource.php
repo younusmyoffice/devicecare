@@ -7,15 +7,15 @@ use App\Filament\Admin\Resources\StockMovements\Pages\EditStockMovement;
 use App\Filament\Admin\Resources\StockMovements\Pages\ListStockMovements;
 use App\Filament\Admin\Resources\StockMovements\Schemas\StockMovementForm;
 use App\Filament\Admin\Resources\StockMovements\Tables\StockMovementsTable;
+use App\Filament\Resources\PermissionAwareResource;
 use App\Models\StockMovement;
 use BackedEnum;
-use Filament\Resources\Resource;
 use Filament\Schemas\Schema;
 use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Table;
 use UnitEnum;
 
-class StockMovementResource extends Resource
+class StockMovementResource extends PermissionAwareResource
 {
     protected static ?string $model = StockMovement::class;
 

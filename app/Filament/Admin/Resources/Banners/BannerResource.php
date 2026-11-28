@@ -7,15 +7,15 @@ use App\Filament\Admin\Resources\Banners\Pages\EditBanner;
 use App\Filament\Admin\Resources\Banners\Pages\ListBanners;
 use App\Filament\Admin\Resources\Banners\Schemas\BannerForm;
 use App\Filament\Admin\Resources\Banners\Tables\BannersTable;
+use App\Filament\Resources\PermissionAwareResource;
 use App\Models\Banner;
 use BackedEnum;
-use Filament\Resources\Resource;
 use Filament\Schemas\Schema;
 use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Table;
 use UnitEnum;
 
-class BannerResource extends Resource
+class BannerResource extends PermissionAwareResource
 {
     protected static ?string $model = Banner::class;
 

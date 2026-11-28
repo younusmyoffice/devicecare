@@ -62,7 +62,7 @@ it('reports an unknown foreign key as a row error', function () {
 });
 
 it('downloads templates and CSV/XLSX exports', function () {
-    $admin = User::role('admin')->firstOrFail();
+    $admin = User::where('phone', '9000000001')->firstOrFail();
 
     $this->actingAs($admin)->get('/admin/bulk/brands/template.csv')->assertOk();
     $this->actingAs($admin)->get('/admin/bulk/brands/export.csv')->assertOk();

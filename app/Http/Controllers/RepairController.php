@@ -40,7 +40,7 @@ class RepairController extends Controller
             'category' => $category,
             'brands' => Brand::active()->whereHas('models', fn ($q) => $q->where('category_id', $category->id))->get(),
             'services' => Service::active()->where(fn ($q) => $q->where('category_id', $category->id)->orWhereNull('category_id'))->get(),
-            'popularModels' => DeviceModel::active()->where('category_id', $category->id)->take(8)->get(),
+            'popularModels' => DeviceModel::active()->with('brand')->where('category_id', $category->id)->take(8)->get(),
         ]);
     }
 

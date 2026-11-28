@@ -9,10 +9,10 @@ use App\Filament\Admin\Resources\RepairJobs\Pages\ViewRepairJob;
 use App\Filament\Admin\Resources\RepairJobs\Schemas\RepairJobForm;
 use App\Filament\Admin\Resources\RepairJobs\Schemas\RepairJobInfolist;
 use App\Filament\Admin\Resources\RepairJobs\Tables\RepairJobsTable;
+use App\Filament\Resources\PermissionAwareResource;
 use App\Models\Pincode;
 use App\Models\RepairJob;
 use BackedEnum;
-use Filament\Resources\Resource;
 use Filament\Schemas\Schema;
 use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Table;
@@ -20,7 +20,7 @@ use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\SoftDeletingScope;
 use UnitEnum;
 
-class RepairJobResource extends Resource
+class RepairJobResource extends PermissionAwareResource
 {
     protected static ?string $model = RepairJob::class;
 

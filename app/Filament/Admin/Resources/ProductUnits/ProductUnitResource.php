@@ -7,15 +7,15 @@ use App\Filament\Admin\Resources\ProductUnits\Pages\EditProductUnit;
 use App\Filament\Admin\Resources\ProductUnits\Pages\ListProductUnits;
 use App\Filament\Admin\Resources\ProductUnits\Schemas\ProductUnitForm;
 use App\Filament\Admin\Resources\ProductUnits\Tables\ProductUnitsTable;
+use App\Filament\Resources\PermissionAwareResource;
 use App\Models\ProductUnit;
 use BackedEnum;
-use Filament\Resources\Resource;
 use Filament\Schemas\Schema;
 use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Table;
 use UnitEnum;
 
-class ProductUnitResource extends Resource
+class ProductUnitResource extends PermissionAwareResource
 {
     protected static ?string $model = ProductUnit::class;
 

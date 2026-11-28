@@ -7,15 +7,15 @@ use App\Filament\Admin\Resources\ServicePrices\Pages\EditServicePrice;
 use App\Filament\Admin\Resources\ServicePrices\Pages\ListServicePrices;
 use App\Filament\Admin\Resources\ServicePrices\Schemas\ServicePriceForm;
 use App\Filament\Admin\Resources\ServicePrices\Tables\ServicePricesTable;
+use App\Filament\Resources\PermissionAwareResource;
 use App\Models\ServicePrice;
 use BackedEnum;
-use Filament\Resources\Resource;
 use Filament\Schemas\Schema;
 use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Table;
 use UnitEnum;
 
-class ServicePriceResource extends Resource
+class ServicePriceResource extends PermissionAwareResource
 {
     protected static ?string $model = ServicePrice::class;
 

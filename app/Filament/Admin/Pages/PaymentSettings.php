@@ -3,6 +3,7 @@
 namespace App\Filament\Admin\Pages;
 
 use App\Models\Setting;
+use App\Models\User;
 use App\Services\Payments\PaymentManager;
 use BackedEnum;
 use Filament\Actions\Action;
@@ -18,6 +19,13 @@ use UnitEnum;
  */
 class PaymentSettings extends Page
 {
+    public static function canAccess(): bool
+    {
+        $user = auth()->user();
+
+        return $user instanceof User && ($user->hasRole('super_admin') || $user->can('settings.manage'));
+    }
+
     protected static string|BackedEnum|null $navigationIcon = 'heroicon-o-credit-card';
 
     protected static string|UnitEnum|null $navigationGroup = 'Settings';

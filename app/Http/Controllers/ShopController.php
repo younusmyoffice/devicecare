@@ -82,7 +82,7 @@ class ShopController extends Controller
         return view('pages.laptops.show', [
             'product' => $product->load('brand', 'deviceModel'),
             'reviews' => Review::approved()->where('reviewable_type', Product::class)->where('reviewable_id', $product->id)->latest()->take(5)->get(),
-            'similar' => Product::active()->inStock()
+            'similar' => Product::active()->inStock()->with('brand')
                 ->where('id', '!=', $product->id)
                 ->where(fn ($q) => $q->where('brand_id', $product->brand_id)->orWhere('price', '<=', $product->price * 1.3))
                 ->take(4)->get(),
@@ -221,7 +221,7 @@ class ShopController extends Controller
         $ids = session()->get('compare', []);
 
         return view('pages.laptops.compare', [
-            'products' => Product::whereIn('id', $ids)->get(),
+            'products' => Product::whereIn('id', $ids)->with('brand')->get(),
         ]);
     }
 }

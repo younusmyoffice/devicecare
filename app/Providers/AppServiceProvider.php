@@ -8,7 +8,9 @@ use App\Services\Payments\PaymentManager;
 use App\Services\Shipping\FakeShippingProvider;
 use App\Services\Shipping\ShiprocketShippingProvider;
 use Illuminate\Cache\RateLimiting\Limit;
+use Illuminate\Database\Eloquent\Model;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\Facades\URL;
 use Illuminate\Support\ServiceProvider;
@@ -35,6 +37,13 @@ class AppServiceProvider extends ServiceProvider
             URL::forceScheme('https');
             $this->guardProductionServices();
         }
+
+        // Surface N+1 queries during development and in the test suite instead
+        // of letting them reach production.
+        Model::preventLazyLoading(! $this->app->isProduction());
+
+        // The platform owner is never blocked by a missing granular permission.
+        Gate::before(fn ($user) => method_exists($user, 'hasRole') && $user->hasRole('super_admin') ? true : null);
 
         // The browser E2E suite signs several personas in within a minute from
         // one IP; E2E_MODE only ever arrives from the Playwright dev server.

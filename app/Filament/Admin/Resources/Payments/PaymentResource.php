@@ -7,15 +7,15 @@ use App\Filament\Admin\Resources\Payments\Pages\EditPayment;
 use App\Filament\Admin\Resources\Payments\Pages\ListPayments;
 use App\Filament\Admin\Resources\Payments\Schemas\PaymentForm;
 use App\Filament\Admin\Resources\Payments\Tables\PaymentsTable;
+use App\Filament\Resources\PermissionAwareResource;
 use App\Models\Payment;
 use BackedEnum;
-use Filament\Resources\Resource;
 use Filament\Schemas\Schema;
 use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Table;
 use UnitEnum;
 
-class PaymentResource extends Resource
+class PaymentResource extends PermissionAwareResource
 {
     protected static ?string $model = Payment::class;
 

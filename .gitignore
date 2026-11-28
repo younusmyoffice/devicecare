@@ -43,3 +43,4 @@ Thumbs.db
 /storage/lighthouse/*.html
 /test-results
 /deploy/staging-secrets
+/public/sitemap.xml

@@ -15,6 +15,7 @@ use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 use Illuminate\Support\Carbon;
+use Illuminate\Validation\ValidationException;
 use Laravel\Sanctum\HasApiTokens;
 use Spatie\Permission\Traits\HasRoles;
 
@@ -63,6 +64,16 @@ class User extends Authenticatable implements FilamentUser, HasName
             'reward_points' => 'integer',
             'type' => UserType::class,
         ];
+    }
+
+    protected static function booted(): void
+    {
+        // The platform must always keep at least one person who can administer it.
+        static::deleting(function (User $user): void {
+            if ($user->hasRole('super_admin') && static::role('super_admin')->count() <= 1) {
+                throw ValidationException::withMessages(['user' => 'The last super admin cannot be deleted.']);
+            }
+        });
     }
 
     public function getFilamentName(): string

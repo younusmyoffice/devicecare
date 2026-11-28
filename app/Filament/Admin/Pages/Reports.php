@@ -6,12 +6,20 @@ use App\Models\BuybackRequest;
 use App\Models\Order;
 use App\Models\RepairJob;
 use App\Models\ScrapPickup;
+use App\Models\User;
 use BackedEnum;
 use Filament\Pages\Page;
 use UnitEnum;
 
 class Reports extends Page
 {
+    public static function canAccess(): bool
+    {
+        $user = auth()->user();
+
+        return $user instanceof User && ($user->hasRole('super_admin') || $user->can('reports.view'));
+    }
+
     protected static string|BackedEnum|null $navigationIcon = 'heroicon-o-chart-bar';
 
     protected static string|UnitEnum|null $navigationGroup = 'Reports';

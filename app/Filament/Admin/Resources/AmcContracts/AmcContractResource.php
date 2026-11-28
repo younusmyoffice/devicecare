@@ -7,15 +7,15 @@ use App\Filament\Admin\Resources\AmcContracts\Pages\EditAmcContract;
 use App\Filament\Admin\Resources\AmcContracts\Pages\ListAmcContracts;
 use App\Filament\Admin\Resources\AmcContracts\Schemas\AmcContractForm;
 use App\Filament\Admin\Resources\AmcContracts\Tables\AmcContractsTable;
+use App\Filament\Resources\PermissionAwareResource;
 use App\Models\AmcContract;
 use BackedEnum;
-use Filament\Resources\Resource;
 use Filament\Schemas\Schema;
 use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Table;
 use UnitEnum;
 
-class AmcContractResource extends Resource
+class AmcContractResource extends PermissionAwareResource
 {
     protected static ?string $model = AmcContract::class;
 

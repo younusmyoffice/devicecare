@@ -3,6 +3,7 @@
 namespace App\Filament\Admin\Pages;
 
 use App\Models\Setting;
+use App\Models\User;
 use BackedEnum;
 use Filament\Actions\Action;
 use Filament\Forms\Components\ColorPicker;
@@ -21,6 +22,13 @@ use UnitEnum;
  */
 class BrandingSettings extends Page
 {
+    public static function canAccess(): bool
+    {
+        $user = auth()->user();
+
+        return $user instanceof User && ($user->hasRole('super_admin') || $user->can('settings.manage'));
+    }
+
     protected static string|BackedEnum|null $navigationIcon = 'heroicon-o-paint-brush';
 
     protected static string|UnitEnum|null $navigationGroup = 'Settings';

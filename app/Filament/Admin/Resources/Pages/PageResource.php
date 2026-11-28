@@ -7,15 +7,15 @@ use App\Filament\Admin\Resources\Pages\Pages\EditPage;
 use App\Filament\Admin\Resources\Pages\Pages\ListPages;
 use App\Filament\Admin\Resources\Pages\Schemas\PageForm;
 use App\Filament\Admin\Resources\Pages\Tables\PagesTable;
+use App\Filament\Resources\PermissionAwareResource;
 use App\Models\Page;
 use BackedEnum;
-use Filament\Resources\Resource;
 use Filament\Schemas\Schema;
 use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Table;
 use UnitEnum;
 
-class PageResource extends Resource
+class PageResource extends PermissionAwareResource
 {
     protected static ?string $model = Page::class;
 

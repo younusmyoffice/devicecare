@@ -39,12 +39,16 @@ On the server:
 ```bash
 php artisan key:generate
 php artisan migrate --force
-php artisan db:seed --force
+php artisan db:seed --class=ProductionSeeder --force
 php artisan storage:link
 php artisan optimize
 php artisan app:create-admin
 ```
-In production, the seeder loads reference data only (categories, brands, enums, pages), never demo users.
+`ProductionSeeder` creates roles, permissions and an empty settings skeleton — no
+demo users, products, orders or sample repairs. Load the real catalogue afterwards
+from **Admin → Settings → Bulk data** (cities, areas, pincodes, time slots, brands,
+models, services, prices, scrap rates, products) or enter it by hand. Do **not** run
+plain `db:seed` on a live database: that is the demo seeder.
 
 ## 3. `.env` values
 | Key | Value |

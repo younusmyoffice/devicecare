@@ -5,11 +5,19 @@ namespace App\Filament\Admin\Widgets;
 use App\Models\Order;
 use App\Models\RepairJob;
 use App\Models\ScrapPickup;
+use App\Models\User;
 use Filament\Widgets\ChartWidget;
 use Illuminate\Support\Carbon;
 
 class OperationsChart extends ChartWidget
 {
+    public static function canView(): bool
+    {
+        $user = auth()->user();
+
+        return $user instanceof User && ($user->hasRole('super_admin') || $user->can('reports.view'));
+    }
+
     protected static ?bool $isLazyLoaded = false;
 
     protected static ?int $sort = 2;

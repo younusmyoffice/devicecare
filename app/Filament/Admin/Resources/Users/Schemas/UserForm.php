@@ -3,12 +3,15 @@
 namespace App\Filament\Admin\Resources\Users\Schemas;
 
 use App\Enums\UserType;
+use App\Models\User;
+use Closure;
 use Filament\Forms\Components\DateTimePicker;
 use Filament\Forms\Components\Select;
 use Filament\Forms\Components\Textarea;
 use Filament\Forms\Components\TextInput;
 use Filament\Forms\Components\Toggle;
 use Filament\Schemas\Schema;
+use Spatie\Permission\Models\Role;
 
 class UserForm
 {
@@ -64,6 +67,27 @@ class UserForm
                     ->default(null)
                     ->columnSpanFull(),
                 DateTimePicker::make('two_factor_confirmed_at'),
+                Select::make('roles')
+                    ->label('Roles')
+                    ->relationship('roles', 'name')
+                    ->multiple()
+                    ->preload()
+                    ->searchable()
+                    ->visible(fn (): bool => auth()->user()?->hasRole('super_admin') ?? false)
+                    ->rules([
+                        fn (?User $record): Closure => function (string $attribute, $value, Closure $fail) use ($record): void {
+                            if (! $record?->hasRole('super_admin')) {
+                                return;
+                            }
+
+                            $selected = array_map('intval', (array) $value);
+                            $superAdminId = (int) Role::findByName('super_admin', 'web')->id;
+
+                            if (! in_array($superAdminId, $selected, true) && User::role('super_admin')->count() <= 1) {
+                                $fail('The last super admin must keep the super_admin role.');
+                            }
+                        },
+                    ]),
             ]);
     }
 }

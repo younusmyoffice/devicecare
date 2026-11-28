@@ -6,11 +6,19 @@ use App\Models\BuybackRequest;
 use App\Models\Order;
 use App\Models\RepairJob;
 use App\Models\ScrapPickup;
+use App\Models\User;
 use Filament\Widgets\StatsOverviewWidget;
 use Filament\Widgets\StatsOverviewWidget\Stat;
 
 class BusinessOverview extends StatsOverviewWidget
 {
+    public static function canView(): bool
+    {
+        $user = auth()->user();
+
+        return $user instanceof User && ($user->hasRole('super_admin') || $user->can('reports.view'));
+    }
+
     protected static ?bool $isLazyLoaded = false;
 
     protected static ?int $sort = 1;

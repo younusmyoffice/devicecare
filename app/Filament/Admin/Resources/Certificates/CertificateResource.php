@@ -7,15 +7,15 @@ use App\Filament\Admin\Resources\Certificates\Pages\EditCertificate;
 use App\Filament\Admin\Resources\Certificates\Pages\ListCertificates;
 use App\Filament\Admin\Resources\Certificates\Schemas\CertificateForm;
 use App\Filament\Admin\Resources\Certificates\Tables\CertificatesTable;
+use App\Filament\Resources\PermissionAwareResource;
 use App\Models\Certificate;
 use BackedEnum;
-use Filament\Resources\Resource;
 use Filament\Schemas\Schema;
 use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Table;
 use UnitEnum;
 
-class CertificateResource extends Resource
+class CertificateResource extends PermissionAwareResource
 {
     protected static ?string $model = Certificate::class;
 

@@ -7,15 +7,15 @@ use App\Filament\Admin\Resources\InventoryUnits\Pages\EditInventoryUnit;
 use App\Filament\Admin\Resources\InventoryUnits\Pages\ListInventoryUnits;
 use App\Filament\Admin\Resources\InventoryUnits\Schemas\InventoryUnitForm;
 use App\Filament\Admin\Resources\InventoryUnits\Tables\InventoryUnitsTable;
+use App\Filament\Resources\PermissionAwareResource;
 use App\Models\InventoryUnit;
 use BackedEnum;
-use Filament\Resources\Resource;
 use Filament\Schemas\Schema;
 use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Table;
 use UnitEnum;
 
-class InventoryUnitResource extends Resource
+class InventoryUnitResource extends PermissionAwareResource
 {
     protected static ?string $model = InventoryUnit::class;
 

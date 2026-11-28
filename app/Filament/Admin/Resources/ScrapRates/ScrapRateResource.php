@@ -7,15 +7,15 @@ use App\Filament\Admin\Resources\ScrapRates\Pages\EditScrapRate;
 use App\Filament\Admin\Resources\ScrapRates\Pages\ListScrapRates;
 use App\Filament\Admin\Resources\ScrapRates\Schemas\ScrapRateForm;
 use App\Filament\Admin\Resources\ScrapRates\Tables\ScrapRatesTable;
+use App\Filament\Resources\PermissionAwareResource;
 use App\Models\ScrapRate;
 use BackedEnum;
-use Filament\Resources\Resource;
 use Filament\Schemas\Schema;
 use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Table;
 use UnitEnum;
 
-class ScrapRateResource extends Resource
+class ScrapRateResource extends PermissionAwareResource
 {
     protected static ?string $model = ScrapRate::class;
 

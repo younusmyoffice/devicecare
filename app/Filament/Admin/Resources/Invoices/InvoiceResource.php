@@ -7,15 +7,15 @@ use App\Filament\Admin\Resources\Invoices\Pages\EditInvoice;
 use App\Filament\Admin\Resources\Invoices\Pages\ListInvoices;
 use App\Filament\Admin\Resources\Invoices\Schemas\InvoiceForm;
 use App\Filament\Admin\Resources\Invoices\Tables\InvoicesTable;
+use App\Filament\Resources\PermissionAwareResource;
 use App\Models\Invoice;
 use BackedEnum;
-use Filament\Resources\Resource;
 use Filament\Schemas\Schema;
 use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Table;
 use UnitEnum;
 
-class InvoiceResource extends Resource
+class InvoiceResource extends PermissionAwareResource
 {
     protected static ?string $model = Invoice::class;
 

@@ -51,7 +51,7 @@ class BuybackController extends Controller
             'answers.*' => ['integer'],
         ]);
 
-        $model = DeviceModel::findOrFail($data['device_model_id']);
+        $model = DeviceModel::with('brand')->findOrFail($data['device_model_id']);
         $estimate = $pricing->estimate($model, $data['answers'] ?? []);
 
         return response()->json([

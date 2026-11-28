@@ -7,15 +7,15 @@ use App\Filament\Admin\Resources\Services\Pages\EditService;
 use App\Filament\Admin\Resources\Services\Pages\ListServices;
 use App\Filament\Admin\Resources\Services\Schemas\ServiceForm;
 use App\Filament\Admin\Resources\Services\Tables\ServicesTable;
+use App\Filament\Resources\PermissionAwareResource;
 use App\Models\Service;
 use BackedEnum;
-use Filament\Resources\Resource;
 use Filament\Schemas\Schema;
 use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Table;
 use UnitEnum;
 
-class ServiceResource extends Resource
+class ServiceResource extends PermissionAwareResource
 {
     protected static ?string $model = Service::class;
 

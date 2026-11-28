@@ -7,15 +7,15 @@ use App\Filament\Admin\Resources\WarrantyClaims\Pages\EditWarrantyClaim;
 use App\Filament\Admin\Resources\WarrantyClaims\Pages\ListWarrantyClaims;
 use App\Filament\Admin\Resources\WarrantyClaims\Schemas\WarrantyClaimForm;
 use App\Filament\Admin\Resources\WarrantyClaims\Tables\WarrantyClaimsTable;
+use App\Filament\Resources\PermissionAwareResource;
 use App\Models\WarrantyClaim;
 use BackedEnum;
-use Filament\Resources\Resource;
 use Filament\Schemas\Schema;
 use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Table;
 use UnitEnum;
 
-class WarrantyClaimResource extends Resource
+class WarrantyClaimResource extends PermissionAwareResource
 {
     protected static ?string $model = WarrantyClaim::class;
 

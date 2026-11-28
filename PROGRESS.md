@@ -112,7 +112,7 @@ _Phase 9 was built and shipped, then removed in Phase 10: the PWA replaced the n
 | Check | Result |
 | --- | --- |
 | `migrate:fresh --seed` | ✅ |
-| Tests (`./bin/php vendor/bin/pest`) | ✅ 408 passed, 1154 assertions (incl. API, staff mode, a11y-supporting UI fixes, purge and rate limits) |
+| Tests (`./bin/php vendor/bin/pest`) | ✅ 445 passed, 1918 assertions (strict lazy-loading on; API, staff mode, permissions, audit log, scheduler, state machines, purge and rate limits) |
 | Pint | ✅ |
 | PHPStan level 5 | ✅ no errors |
 | `npm run build` | ✅ |
@@ -131,3 +131,16 @@ _Phase 9 was built and shipped, then removed in Phase 10: the PWA replaced the n
 4. Media files are placeholders (B11).
 5. Staging site and legal sign-off are human-only items (B15, B16).
 6. Lighthouse not measured — no CLI available (B14).
+## Phase 12 — End-to-end completion audit
+| Item | Status | Notes |
+| --- | --- | --- |
+| P12.1 Audit & coverage matrix | [x] | `AUDIT.md`: inventory of 351 routes / 56 resources / 62 models / 22 enums, module × capability matrix, gaps, evidence |
+| P12.2 Permission matrix | [x] | `PermissionAwareResource` map for all 50 admin resources (closed by default), `users.manage` + `finance.manage`, page/widget gates, roles UI for super admins only, last-super-admin guards. `PermissionMatrixTest` (6 roles × 14 URLs, abilities, panels) |
+| P12.3 Admin audit trail | [x] | `AuditServiceProvider` logs staff create/update/delete with before/after, secrets stripped; `AuditLogTest` |
+| P12.4 Filament CRUD tests | [x] | `FilamentCrudTest`: create/edit/validation for products, categories, coupons; permission-denied create |
+| P12.5 Scheduler | [x] | `sitemap:generate` command added (was scheduled but missing); `ScheduleTest` asserts every scheduled task, every custom command, heartbeat and static sitemap |
+| P12.6 State machines | [x] | `StateMachineTest`: every allowed and disallowed transition for repair, order, scrap and buyback |
+| P12.7 Production seeder | [x] | `ProductionSeeder` (roles, permissions, settings, no users); `ProductionSeederTest` |
+| P12.8 N+1 prevention | [x] | `Model::preventLazyLoading()` outside production; violations fixed |
+| P12.9 Coverage measurement | [~] | No `xdebug`/`pcov` on this PHP build — B17 |
+| P12.10 Factories for every model | [~] | Only `UserFactory` exists — B18 |

@@ -117,6 +117,6 @@ it('lets only the owner or staff download a payout receipt', function () {
     $pickup->update(['user_id' => $stranger->id]);
     $this->actingAs($stranger)->get(route('payouts.receipt', $payout))->assertOk();
 
-    $admin = User::role('admin')->first();
+    $admin = User::where('phone', '9000000001')->firstOrFail();
     $this->actingAs($admin)->get(route('payouts.receipt', $payout))->assertOk();
 });

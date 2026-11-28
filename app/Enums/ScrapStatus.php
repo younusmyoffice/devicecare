@@ -48,4 +48,10 @@ enum ScrapStatus: string
     {
         return in_array($next, $this->allowedTransitions(), true);
     }
+
+    /** @return array<string, string> */
+    public static function options(): array
+    {
+        return collect(self::cases())->mapWithKeys(fn (self $s) => [$s->value => $s->label()])->all();
+    }
 }

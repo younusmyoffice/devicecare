@@ -7,15 +7,15 @@ use App\Filament\Admin\Resources\DeviceModels\Pages\EditDeviceModel;
 use App\Filament\Admin\Resources\DeviceModels\Pages\ListDeviceModels;
 use App\Filament\Admin\Resources\DeviceModels\Schemas\DeviceModelForm;
 use App\Filament\Admin\Resources\DeviceModels\Tables\DeviceModelsTable;
+use App\Filament\Resources\PermissionAwareResource;
 use App\Models\DeviceModel;
 use BackedEnum;
-use Filament\Resources\Resource;
 use Filament\Schemas\Schema;
 use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Table;
 use UnitEnum;
 
-class DeviceModelResource extends Resource
+class DeviceModelResource extends PermissionAwareResource
 {
     protected static ?string $model = DeviceModel::class;
 

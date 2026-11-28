@@ -7,15 +7,15 @@ use App\Filament\Admin\Resources\Suppliers\Pages\EditSupplier;
 use App\Filament\Admin\Resources\Suppliers\Pages\ListSuppliers;
 use App\Filament\Admin\Resources\Suppliers\Schemas\SupplierForm;
 use App\Filament\Admin\Resources\Suppliers\Tables\SuppliersTable;
+use App\Filament\Resources\PermissionAwareResource;
 use App\Models\Supplier;
 use BackedEnum;
-use Filament\Resources\Resource;
 use Filament\Schemas\Schema;
 use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Table;
 use UnitEnum;
 
-class SupplierResource extends Resource
+class SupplierResource extends PermissionAwareResource
 {
     protected static ?string $model = Supplier::class;
 

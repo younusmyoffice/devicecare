@@ -22,7 +22,7 @@ class BlogController extends Controller
         return view('pages.blog.index', [
             'posts' => $posts,
             'categories' => PostCategory::withCount('posts')->get(),
-            'featured' => Post::published()->latest('published_at')->first(),
+            'featured' => Post::published()->with('category')->latest('published_at')->first(),
         ]);
     }
 
@@ -34,7 +34,7 @@ class BlogController extends Controller
 
         return view('pages.blog.show', [
             'post' => $post->load('category', 'author'),
-            'related' => Post::published()->where('id', '!=', $post->id)
+            'related' => Post::published()->with('category')->where('id', '!=', $post->id)
                 ->when($post->post_category_id, fn ($q) => $q->where('post_category_id', $post->post_category_id))
                 ->latest('published_at')->take(3)->get(),
         ]);

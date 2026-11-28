@@ -88,7 +88,7 @@ class CatalogController extends Controller
             'city_id' => ['nullable', 'integer', 'exists:cities,id'],
         ]);
 
-        $model = DeviceModel::with('category')->findOrFail($data['device_model_id']);
+        $model = DeviceModel::with('category', 'brand')->findOrFail($data['device_model_id']);
 
         $services = Service::active()
             ->where(fn ($q) => $q->where('category_id', $model->category_id)->orWhereNull('category_id'))

@@ -7,15 +7,15 @@ use App\Filament\Admin\Resources\AmcPlans\Pages\EditAmcPlan;
 use App\Filament\Admin\Resources\AmcPlans\Pages\ListAmcPlans;
 use App\Filament\Admin\Resources\AmcPlans\Schemas\AmcPlanForm;
 use App\Filament\Admin\Resources\AmcPlans\Tables\AmcPlansTable;
+use App\Filament\Resources\PermissionAwareResource;
 use App\Models\AmcPlan;
 use BackedEnum;
-use Filament\Resources\Resource;
 use Filament\Schemas\Schema;
 use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Table;
 use UnitEnum;
 
-class AmcPlanResource extends Resource
+class AmcPlanResource extends PermissionAwareResource
 {
     protected static ?string $model = AmcPlan::class;
 

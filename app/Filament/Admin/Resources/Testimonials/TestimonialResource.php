@@ -7,15 +7,15 @@ use App\Filament\Admin\Resources\Testimonials\Pages\EditTestimonial;
 use App\Filament\Admin\Resources\Testimonials\Pages\ListTestimonials;
 use App\Filament\Admin\Resources\Testimonials\Schemas\TestimonialForm;
 use App\Filament\Admin\Resources\Testimonials\Tables\TestimonialsTable;
+use App\Filament\Resources\PermissionAwareResource;
 use App\Models\Testimonial;
 use BackedEnum;
-use Filament\Resources\Resource;
 use Filament\Schemas\Schema;
 use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Table;
 use UnitEnum;
 
-class TestimonialResource extends Resource
+class TestimonialResource extends PermissionAwareResource
 {
     protected static ?string $model = Testimonial::class;
 

@@ -7,15 +7,15 @@ use App\Filament\Admin\Resources\NotificationLogs\Pages\EditNotificationLog;
 use App\Filament\Admin\Resources\NotificationLogs\Pages\ListNotificationLogs;
 use App\Filament\Admin\Resources\NotificationLogs\Schemas\NotificationLogForm;
 use App\Filament\Admin\Resources\NotificationLogs\Tables\NotificationLogsTable;
+use App\Filament\Resources\PermissionAwareResource;
 use App\Models\NotificationLog;
 use BackedEnum;
-use Filament\Resources\Resource;
 use Filament\Schemas\Schema;
 use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Table;
 use UnitEnum;
 
-class NotificationLogResource extends Resource
+class NotificationLogResource extends PermissionAwareResource
 {
     protected static ?string $model = NotificationLog::class;
 
