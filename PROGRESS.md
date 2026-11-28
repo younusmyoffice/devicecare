@@ -140,7 +140,9 @@ _Phase 9 was built and shipped, then removed in Phase 10: the PWA replaced the n
 | P12.4 Filament CRUD tests | [x] | `FilamentCrudTest`: create/edit/validation for products, categories, coupons; permission-denied create |
 | P12.5 Scheduler | [x] | `sitemap:generate` command added (was scheduled but missing); `ScheduleTest` asserts every scheduled task, every custom command, heartbeat and static sitemap |
 | P12.6 State machines | [x] | `StateMachineTest`: every allowed and disallowed transition for repair, order, scrap and buyback |
-| P12.7 Production seeder | [x] | `ProductionSeeder` (roles, permissions, settings, no users); `ProductionSeederTest` |
+| P12.7 Production seeder | [x] | `ProductionSeeder` (roles, permissions, settings, the eight publishable policy drafts flagged for legal review, no users); `ProductionSeederTest` |
 | P12.8 N+1 prevention | [x] | `Model::preventLazyLoading()` outside production; violations fixed |
 | P12.9 Coverage measurement | [~] | No `xdebug`/`pcov` on this PHP build — B17 |
 | P12.10 Factories for every model | [~] | Only `UserFactory` exists — B18 |
+| P12.11 Release boot verification | [x] | `devicecare-6c8def3.zip` unzipped into a clean folder, fresh DB, `ProductionSeeder`, served: 355 routes, 14 key pages 200, no PHP errors. Caught and fixed the missing policy pages on a production seed |
+| P12.12 Gates | [x] | Pest 445/1918, Pint, PHPStan L5, `npm run build`, E2E desktop 55 / mobile 53+2 skipped, Lighthouse home 97 · listing 96 · product 85 · repair 87 · scrap 89 |

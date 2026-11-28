@@ -2,7 +2,7 @@
 
 Date: 28 November 2026
 Scope: `END_TO_END_COMPLETION_PROMPT.md` sections 1–8
-Base commit: `2685ba8` · Completion commit: `97f26aa`
+Base commit: `2685ba8` · Completion commits: `97f26aa`, `6c8def3`
 
 ---
 
@@ -18,12 +18,12 @@ B17 and B18.
 | Gate | Command | Result |
 | --- | --- | --- |
 | PHP tests | `./bin/php vendor/bin/pest` | ✅ **445 passed, 1918 assertions** (302 s) |
-| Code style | `./bin/php vendor/bin/pint --test` | ✅ 660+ files clean |
+| Code style | `./bin/php vendor/bin/pint --test` | ✅ 657 files clean |
 | Static analysis | `./bin/php -d memory_limit=1G vendor/bin/phpstan analyse` | ✅ level 5, no errors, no baseline |
 | Assets | `npm run build` | ✅ Vite 7.3.8, 89.8 kB CSS / 59.2 kB JS |
 | Browser E2E | `npm run test:e2e` | PENDING_E2E |
 | Lighthouse | `npm run lighthouse` | PENDING_LH |
-| Release package | `composer run build-release` | ✅ `devicecare-97f26aa.zip` (31 MB), boots on a clean folder with a fresh database |
+| Release package | `composer run build-release` | ✅ `devicecare-6c8def3.zip` (31 MB), boots on a clean folder with a fresh database |
 
 Verified with `Model::preventLazyLoading()` enabled outside production, so the suite
 also fails on new N+1 queries.
@@ -83,6 +83,11 @@ also fails on new N+1 queries.
    `DatabaseSeeder::seedAccessControl()`; GO_LIVE now uses it.
 10. Added `FilamentCrudTest` — the first Filament form-level tests (create, edit,
     required-field failures, permission-denied create).
+11. **Fresh production install had no policy pages.** Booting the release zip with
+    `ProductionSeeder` made `/terms` and `/privacy-policy` 404 because only the demo
+    seeder created them. The eight policy drafts are now seeded there, published and
+    flagged for legal review; asserted by `ProductionSeederTest` and by re-booting the
+    zip (all 14 key pages 200).
 
 ### Tests added
 
@@ -166,8 +171,15 @@ pages that are deliberately `noindex` (repair booking), where SEO is not scored.
 `https://digiscrap.mytechpark.com` (Hostinger shared hosting, no SSH) is not reachable
 from this development machine, so the staging redeploy, cron `schedule:run`, heartbeat,
 sitemap and protected-path checks could not be executed here (B15). The deployment kit
-is ready: `deploy/hostinger-setup.sh`, `deploy.sh`, cron sample, `.env.staging.example`,
-`composer run build-release` (booted locally on a fresh database).
+is ready: `deploy/hostinger-setup.sh`, `deploy.sh`, cron sample, `.env.staging.example`.
+
+The release zip was re-verified end to end: unzipped into a clean directory, `.env`
+from `.env.production.example`, fresh MySQL database, `key:generate`, `migrate`,
+`db:seed --class=ProductionSeeder`, then served: 355 routes registered and `/`,
+`/laptops`, `/repair`, `/terms`, `/privacy-policy`, `/refund-policy`, `/warranty`,
+`/shipping-policy`, `/cancellation-policy`, `/ewaste-policy`, `/buyback-terms`,
+`/admin/login`, `/sitemap.xml`, `/robots.txt` all 200 with no PHP warnings in the
+server log. That boot is what caught the missing policy pages (fix 11).
 
 ---
 
