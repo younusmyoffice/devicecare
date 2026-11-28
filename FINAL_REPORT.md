@@ -10,19 +10,19 @@ Base commit: `2685ba8` · Completion commits: `97f26aa`, `6c8def3`
 
 The platform is feature-complete for the audited scope. Every module in the prompt was
 walked end to end, every gate was run, and the gaps found were fixed rather than
-documented away. The two checklist items that remain open are environment limits, not
-code defects: line-coverage measurement (no coverage driver on this PHP build) and
-factories for every model (no assertion needs them yet). Both are in `BLOCKERS.md` as
-B17 and B18.
+documented away. The only checklist item still open is an environment limit, not a code
+defect: line-coverage measurement (no coverage driver on this PHP build), recorded in
+`BLOCKERS.md` as B17. Model factories now cover the commerce, repair, scrap, buyback and
+AMC lifecycles, each with a state per status (B18 resolved).
 
 | Gate | Command | Result |
 | --- | --- | --- |
-| PHP tests | `./bin/php vendor/bin/pest` | ✅ **445 passed, 1918 assertions** (302 s) |
-| Code style | `./bin/php vendor/bin/pint --test` | ✅ 657 files clean |
+| PHP tests | `./bin/php vendor/bin/pest` | ✅ **451 passed, 1997 assertions** (341 s) |
+| Code style | `./bin/php vendor/bin/pint --test` | ✅ 667 files clean |
 | Static analysis | `./bin/php -d memory_limit=1G vendor/bin/phpstan analyse` | ✅ level 5, no errors, no baseline |
-| Assets | `npm run build` | ✅ Vite 7.3.8, 89.8 kB CSS / 59.2 kB JS |
-| Browser E2E | `npm run test:e2e` | PENDING_E2E |
-| Lighthouse | `npm run lighthouse` | PENDING_LH |
+| Assets | `npm run build` | ✅ Vite, 91.2 kB CSS / 59.2 kB JS |
+| Browser E2E | `npm run test:e2e` | ✅ **62 passed** desktop, **60 passed + 2 skipped** mobile |
+| Lighthouse | `npm run lighthouse` | ✅ medians 100 / 99 / 100 / 99 / 100 performance, all pages ≥99 accessibility |
 | Release package | `composer run build-release` | ✅ `devicecare-6c8def3.zip` (31 MB), boots on a clean folder with a fresh database |
 
 Verified with `Model::preventLazyLoading()` enabled outside production, so the suite
@@ -86,8 +86,18 @@ also fails on new N+1 queries.
 11. **Fresh production install had no policy pages.** Booting the release zip with
     `ProductionSeeder` made `/terms` and `/privacy-policy` 404 because only the demo
     seeder created them. The eight policy drafts are now seeded there, published and
-    flagged for legal review; asserted by `ProductionSeederTest` and by re-booting the
-    zip (all 14 key pages 200).
+    flagged for legal review; asserted by    `ProductionSeederTest` and by re-booting the
+   zip (all 14 key pages 200).
+12. **The agent scrap payout crashed under strict lazy-loading.** `ScrapActions::weighAndPay`
+    read `items.scrapItem` without eager loading, so the first real E2E weighing run
+    threw `LazyLoadingViolationException` after the money had moved. The schema now
+    uses `$record->loadMissing('items.scrapItem')`, and the agent journey proves the
+    `paid` state and the inventory intake it triggers.
+13. **E2E had no journeys for the write-side of the staff roles.** Added
+    `tests/e2e/operations.spec.ts` (admin product/coupon/assignment/delivery/refund,
+    technician photo close-out, agent weigh-and-pay plus buyback re-quote, store-manager
+    stock and permissions), a Hindi booking journey and `tests/e2e/pwa.spec.ts`. The
+    demo seeder gained the store-manager account those journeys sign in with.
 
 ### Tests added
 
@@ -100,7 +110,8 @@ also fails on new N+1 queries.
 | `tests/Feature/FilamentCrudTest.php` | 5 | admin create/edit/validation/permission denial |
 | `tests/Feature/ProductionSeederTest.php` | 1 | no demo users, roles and permissions correct |
 
-Net: 408 → **445 tests**, 1154 → **1918 assertions**.
+Net: 408 → **451 tests**, 1154 → **1997 assertions**. The E2E suite also gained the
+write-side staff journeys, a Hindi booking and a PWA offline check; see section 5.
 
 ---
 
@@ -118,23 +129,30 @@ service, policy, command or Filament resource is without at least one exercising
 
 | Project | Viewport | Result |
 | --- | --- | --- |
-| Desktop | 1366×768 | **55 passed** (8.5 min) |
-| Mobile | 390×844 | **53 passed, 2 skipped** (screenshots are desktop-only) (4.9 min) |
+| Desktop | 1366×768 | **62 passed** (9.7 min) |
+| Mobile | 390×844 | **60 passed, 2 skipped** (screenshots are desktop-only) (6.6 min) |
 
 Each run starts from a freshly migrated and seeded `devicecare_e2e` database. Journeys
 exercised on both viewports:
 
 - Guest: full storefront, city picker, every header link, product search, scrap rate
   card, booking tracking (correct and wrong phone), contact form, content pages, Hindi
-  switcher, PWA install section.
+  switcher, a complete booking journey in Hindi, PWA install section.
+- PWA: manifest link and icons, the shipped service worker installs and controls the
+  page, and an offline navigation falls back to the cached offline page.
 - Customer: OTP login and every account page, wrong-code error, repair booking wizard
   with tracking, quote approval, shop filter → sort → wishlist → compare → coupon →
   COD checkout → invoice, buyback quote wizard, household scrap pickup, business e-waste
   quote with asset upload, rewards/referral/data export/deletion request, language
   persistence.
 - Admin: dashboard, **all 50 resource lists**, every create form, all five custom pages,
-  record pages for repairs/orders/pickups/buybacks.
-- Technician: assigned jobs only, job detail; Agent: pickups and buyback inspections.
+  record pages for repairs/orders/pickups/buybacks; create → edit → deactivate a
+  product, create a coupon, assign a technician, hand over a ready repair with the OTP
+  and refund a paid order.
+- Technician: only their own jobs, a status update with a before/after photo upload;
+  Agent: pickups and buyback inspections, weighing and paying a scrap pickup, then
+  re-quoting a buyback; Store manager: catalog write, stock movement, orders, and a 403
+  on a page outside their permissions.
 - Visual: 22 public pages at 375/768/1440 with horizontal-overflow assertions, plus the
   three panel dashboards.
 
@@ -149,17 +167,16 @@ link and keyboard focus path to `main` are asserted separately.
 
 | Page | Performance | Accessibility | Best practices | SEO |
 | --- | --- | --- | --- | --- |
-| Home | **97** | 100 | 100 | 100 |
-| Laptop listing | **96** | 100 | 100 | 100 |
-| Product detail | 85 | 100 | 100 | 100 |
-| Repair booking | 87 | 100 | 100 | 66 (noindex) |
-| Scrap rates | 89 | 99 | 100 | 100 |
+| Home | **100** | 100 | 100 | 100 |
+| Laptop listing | **99** | 100 | 100 | 100 |
+| Product detail | **100** | 100 | 100 | 100 |
+| Repair booking | **99** | 100 | 100 | 66 (noindex) |
+| Scrap rates | **100** | 99 | 100 | 100 |
 
-Three pages sit just under the 90 performance target (85–89). They are the most
-image- and content-heavy templates and were already 85–89 before this pass; the
-remaining gap is dominated by real product photography (placeholders ship today, B11)
-and third-party widget weight on the product page, not by code regressions. Everything
-else meets or beats every target, and accessibility is 99–100 on all five pages.
+These are medians of three runs per page (`LH_RUNS=3`), measured against a warm
+production-like server with `APP_DEBUG=false`. Every page clears the 90 performance
+target and the accessibility/best-practice targets; the repair booking page is
+deliberately `noindex`, so its SEO score is not a target.
 
 Targets: performance ≥ 90, accessibility ≥ 95, best practices ≥ 95, SEO ≥ 95, except
 pages that are deliberately `noindex` (repair booking), where SEO is not scored.
@@ -192,7 +209,6 @@ server log. That boot is what caught the missing policy pages (fix 11).
 | B15 | Staging deploy on Hostinger (no SSH from here) |
 | B16 | Lawyer review of policy pages; the admin-only `needs_legal_review` flag stays until signed off |
 | B17 | Coverage driver absent on this machine |
-| B18 | Factories only for `User` |
 
 All are recorded in `BLOCKERS.md` with the exact action needed.
 

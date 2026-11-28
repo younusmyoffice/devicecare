@@ -102,7 +102,7 @@ class BuybackController extends Controller
     public function index(Request $request)
     {
         $requests = $request->user()->buybackRequests()
-            ->with('deviceModel')
+            ->with('deviceModel.brand')
             ->latest('id')
             ->paginate(20);
 
@@ -111,7 +111,7 @@ class BuybackController extends Controller
 
     public function show(Request $request, string $code): BuybackRequestResource
     {
-        $buybackRequest = BuybackRequest::where('code', strtoupper($code))->with('deviceModel')->firstOrFail();
+        $buybackRequest = BuybackRequest::where('code', strtoupper($code))->with('deviceModel.brand')->firstOrFail();
 
         Gate::authorize('own', $buybackRequest);
 

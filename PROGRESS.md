@@ -2,7 +2,7 @@
 
 Status: ✅ done and verified · 🟡 partial · ⛔ not built
 
-_Last updated: 2026-11-23_
+_Last updated: 2026-11-28_
 
 ## Phase 0 — Foundation ✅
 Git, Laravel 12, MySQL, Filament 4, Livewire 3, Tailwind 4, Pest, Pint, Larastan, state files, money/codes/settings, OTP auth, three panels, public layout and SEO components.
@@ -98,7 +98,7 @@ _Phase 9 was built and shipped, then removed in Phase 10: the PWA replaced the n
 | Item | Status | Notes |
 | --- | --- | --- |
 | P11.1 Fresh-clone install test | [~] | Verified in place and by booting the release zip; a literal `git clone` install has not been run |
-| P11.2 Playwright E2E suite | [x] | `npm run test:e2e`: guest, customer, admin, technician, agent; desktop + mobile, each on a fresh `devicecare_e2e` DB and its own server (:8898) |
+| P11.2 Playwright E2E suite | [x] | `npm run test:e2e`: guest (including Hindi booking), customer, staff, operations (admin product/coupon/assign/deliver/refund, technician photo close-out, agent payout and buyback re-quote, store manager) and PWA offline; desktop + mobile, each on a fresh `devicecare_e2e` DB and its own server (:8898) |
 | P11.3 Visual & UX review | [~] | 22 pages × 375/768/1440 captured in storage/screenshots with automated horizontal-overflow assertions; fixed dark-hero heading colour and low-contrast text. Full human review of every image not done |
 | P11.4 Content completeness | [x] | No placeholders; unique titles/meta/canonical/OG (SeoMetaTest); Hindi complete, enforced by HindiCoverageTest |
 | P11.5 Accessibility | [x] | `tests/e2e/a11y.spec.ts` wires axe-core and fails serious/critical violations; 29 checks per viewport green (storefront, account, checkout, legal, skip-link) |
@@ -112,7 +112,7 @@ _Phase 9 was built and shipped, then removed in Phase 10: the PWA replaced the n
 | Check | Result |
 | --- | --- |
 | `migrate:fresh --seed` | ✅ |
-| Tests (`./bin/php vendor/bin/pest`) | ✅ 445 passed, 1918 assertions (strict lazy-loading on; API, staff mode, permissions, audit log, scheduler, state machines, purge and rate limits) |
+| Tests (`./bin/php vendor/bin/pest`) | ✅ 450 passed, 1983 assertions (strict lazy-loading on; API, staff mode, permissions, audit log, scheduler, state machines, purge and rate limits) |
 | Pint | ✅ |
 | PHPStan level 5 | ✅ no errors |
 | `npm run build` | ✅ |
@@ -143,6 +143,6 @@ _Phase 9 was built and shipped, then removed in Phase 10: the PWA replaced the n
 | P12.7 Production seeder | [x] | `ProductionSeeder` (roles, permissions, settings, the eight publishable policy drafts flagged for legal review, no users); `ProductionSeederTest` |
 | P12.8 N+1 prevention | [x] | `Model::preventLazyLoading()` outside production; violations fixed |
 | P12.9 Coverage measurement | [~] | No `xdebug`/`pcov` on this PHP build — B17 |
-| P12.10 Factories for every model | [~] | Only `UserFactory` exists — B18 |
+| P12.10 Factories for every model | [x] | Nine factories cover the commerce, repair, scrap, buyback and AMC lifecycles, each with a state per status; `tests/Feature/FactoryTest.php` proves every state and cast. Lookup tables stay seeder-driven |
 | P12.11 Release boot verification | [x] | `devicecare-6c8def3.zip` unzipped into a clean folder, fresh DB, `ProductionSeeder`, served: 355 routes, 14 key pages 200, no PHP errors. Caught and fixed the missing policy pages on a production seed |
-| P12.12 Gates | [x] | Pest 445/1918, Pint, PHPStan L5, `npm run build`, E2E desktop 55 / mobile 53+2 skipped, Lighthouse home 97 · listing 96 · product 85 · repair 87 · scrap 89 |
+| P12.12 Gates | [x] | Pest 451/1997, Pint 667 files, PHPStan L5, `npm run build`, E2E desktop 62 / mobile 60+2 skipped, Lighthouse (3-run medians) home 100 · listing 99 · product 100 · repair 99 · scrap 100 |

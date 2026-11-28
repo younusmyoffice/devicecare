@@ -7,6 +7,7 @@ export const STAFF = {
     admin: { email: 'admin@devicecare.in', password: 'password' },
     technician: { email: 'technician@devicecare.in', password: 'password' },
     agent: { email: 'agent@devicecare.in', password: 'password' },
+    store: { email: 'store@devicecare.in', password: 'password' },
 };
 
 export function projectName(testInfo: TestInfo): string {

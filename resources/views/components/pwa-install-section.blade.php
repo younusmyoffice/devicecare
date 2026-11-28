@@ -3,24 +3,7 @@
 {{-- Public "install our app" block. Works on Android/Chrome (native prompt),
      iOS Safari (manual instructions) and hides itself when already installed. --}}
 <div
-    x-data="{
-        promptEvent: null,
-        ios: /iPad|iPhone|iPod/.test(window.navigator.userAgent),
-        standalone: window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true,
-        installed: false,
-        prompt() {
-            if (!this.promptEvent) return;
-            this.promptEvent.prompt();
-            this.promptEvent.userChoice.then((choice) => {
-                if (choice.outcome === 'accepted') this.installed = true;
-                this.promptEvent = null;
-            });
-        }
-    }"
-    x-on:appinstalled.window="installed = true"
-    x-on:beforeinstallprompt.window.prevent="promptEvent = $event"
-    x-show="!standalone && !installed"
-    x-cloak
+    id="pwa-install-section"
     {{ $attributes->merge(['class' => 'rounded-3xl border border-brand-100 bg-brand-50']) }}
 >
     <div class="{{ $compact ? 'p-5' : 'p-6 sm:p-8' }} flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
@@ -37,16 +20,58 @@
         <div class="flex flex-col gap-2 sm:items-end">
             <button
                 type="button"
-                class="btn-primary whitespace-nowrap"
-                x-show="!ios && promptEvent"
-                x-on:click="prompt"
+                id="pwa-install-section-action"
+                class="btn-primary hidden whitespace-nowrap"
             >{{ __('Install app') }}</button>
-            <p class="hidden text-xs text-slate-600 sm:block" x-show="ios">
+            <p id="pwa-install-section-ios" class="hidden text-xs text-slate-600 sm:block">
                 {{ __('On iPhone/iPad: tap Share, then “Add to Home Screen”.') }}
             </p>
-            <p class="text-xs text-slate-500" x-show="!ios && !promptEvent">
+            <p id="pwa-install-section-fallback" class="text-xs text-slate-500">
                 {{ __('Open this site in Chrome or Edge, then choose “Install app” from the browser menu.') }}
             </p>
         </div>
     </div>
 </div>
+
+<script>
+    (function () {
+        var section = document.getElementById('pwa-install-section');
+        if (!section) return;
+
+        var standalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+        if (standalone) {
+            section.remove();
+            return;
+        }
+
+        var action = document.getElementById('pwa-install-section-action');
+        var iosHint = document.getElementById('pwa-install-section-ios');
+        var fallback = document.getElementById('pwa-install-section-fallback');
+        var deferred = null;
+
+        if (/iPad|iPhone|iPod/.test(window.navigator.userAgent)) {
+            iosHint.classList.remove('hidden');
+            fallback.remove();
+        }
+
+        window.addEventListener('beforeinstallprompt', function (event) {
+            event.preventDefault();
+            deferred = event;
+            action.classList.remove('hidden');
+            fallback?.remove();
+        });
+
+        window.addEventListener('appinstalled', function () {
+            section.remove();
+        });
+
+        action.addEventListener('click', function () {
+            if (!deferred) return;
+            deferred.prompt();
+            deferred.userChoice.then(function (choice) {
+                if (choice.outcome === 'accepted') section.remove();
+                deferred = null;
+            });
+        });
+    })();
+</script>

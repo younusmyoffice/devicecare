@@ -2,6 +2,8 @@
 
 namespace App\Models;
 
+use Database\Factories\AddressFactory;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
@@ -13,6 +15,9 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
  */
 class Address extends Model
 {
+    /** @use HasFactory<AddressFactory> */
+    use HasFactory;
+
     protected $fillable = ['user_id', 'label', 'name', 'phone', 'line1', 'line2', 'landmark', 'city_id', 'area_id', 'pincode', 'lat', 'lng', 'is_default'];
 
     protected function casts(): array

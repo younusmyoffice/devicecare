@@ -2,6 +2,8 @@
 
 namespace App\Models;
 
+use Database\Factories\ReviewFactory;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\MorphTo;
@@ -13,6 +15,9 @@ use Illuminate\Database\Eloquent\Relations\MorphTo;
  */
 class Review extends Model
 {
+    /** @use HasFactory<ReviewFactory> */
+    use HasFactory;
+
     protected $fillable = ['user_id', 'author_name', 'reviewable_type', 'reviewable_id', 'rating', 'title', 'comment', 'is_approved'];
 
     protected function casts(): array

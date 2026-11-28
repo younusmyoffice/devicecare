@@ -3,7 +3,9 @@
 namespace App\Models;
 
 use App\Enums\AmcStatus;
+use Database\Factories\AmcContractFactory;
 use Illuminate\Database\Eloquent\Collection;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
@@ -23,6 +25,9 @@ use Illuminate\Support\Carbon;
  */
 class AmcContract extends Model
 {
+    /** @use HasFactory<AmcContractFactory> */
+    use HasFactory;
+
     protected $fillable = ['code', 'user_id', 'amc_plan_id', 'renewal_of_id', 'company_name', 'gstin', 'devices_count', 'start_date', 'end_date', 'amount', 'status', 'notes', 'reminder_sent_at'];
 
     protected function casts(): array

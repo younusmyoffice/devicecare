@@ -5,7 +5,9 @@ namespace App\Models;
 use App\Enums\OrderStatus;
 use App\Enums\PaymentMethod;
 use App\Enums\PaymentStatus;
+use Database\Factories\OrderFactory;
 use Illuminate\Database\Eloquent\Collection;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
@@ -34,6 +36,9 @@ use Illuminate\Support\Carbon;
  */
 class Order extends Model
 {
+    /** @use HasFactory<OrderFactory> */
+    use HasFactory;
+
     protected $fillable = [
         'code', 'user_id', 'status', 'payment_status', 'payment_method', 'payment_gateway', 'gateway_order_id', 'subtotal', 'discount',
         'shipping', 'tax', 'total', 'coupon_code', 'shipping_address', 'billing_address',

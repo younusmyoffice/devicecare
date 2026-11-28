@@ -5,7 +5,7 @@
         ? \App\Models\Cart::where('user_id', auth()->id())->withCount('items')->first()?->items_count ?? 0
         : 0;
 @endphp
-<header class="sticky top-0 z-30 border-b border-slate-200 bg-white/95 backdrop-blur" x-data="{ mobile: false }">
+<header class="sticky top-0 z-30 border-b border-slate-200 bg-white/95 backdrop-blur">
     <div class="container-page flex items-center justify-between gap-4 py-3">
         <a href="{{ route('home') }}" class="flex shrink-0 items-center gap-2" aria-label="{{ brand('name') }} home">
             <img src="{{ asset('images/logo.svg') }}" alt="{{ brand('name') }}" class="h-9 w-auto" width="180" height="36">
@@ -45,13 +45,13 @@
             @else
                 <a href="{{ route('login') }}" class="btn-primary btn-sm hidden sm:inline-flex">{{ __('Login') }}</a>
             @endauth
-            <button type="button" class="rounded-lg p-2 text-slate-700 lg:hidden" @click="mobile = !mobile" aria-label="Toggle menu" :aria-expanded="mobile">
+            <button type="button" id="nav-toggle" class="rounded-lg p-2 text-slate-700 lg:hidden" aria-label="Toggle menu" aria-controls="mobile-nav" aria-expanded="false">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="h-6 w-6" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
             </button>
         </div>
     </div>
 
-    <div class="lg:hidden" x-show="mobile" x-cloak x-transition>
+    <div id="mobile-nav" class="hidden lg:hidden">
         <div class="container-page grid gap-1 border-t border-slate-200 py-3">
             <a href="{{ route('repair.index') }}" class="rounded-lg px-3 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50">{{ __('Repair') }}</a>
             <a href="{{ route('laptops.index') }}" class="rounded-lg px-3 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50">{{ __('Buy Laptops') }}</a>
@@ -73,6 +73,19 @@
                     <a href="{{ route('login') }}" class="btn-outline">{{ __('Login') }}</a>
                 @endauth
             </div>
-        </div>
+                </div>
     </div>
+
+    <script>
+        (function () {
+            var toggle = document.getElementById('nav-toggle');
+            var nav = document.getElementById('mobile-nav');
+            if (!toggle || !nav) return;
+
+            toggle.addEventListener('click', function () {
+                var open = nav.classList.toggle('hidden');
+                toggle.setAttribute('aria-expanded', String(!open));
+            });
+        })();
+    </script>
 </header>

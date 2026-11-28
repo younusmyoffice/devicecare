@@ -80,7 +80,7 @@ path only · — not applicable.
 - **API** — `ApiV1Test`, `ApiExtrasTest`, `ApiStaffTest`, `ApiGateTest`.
 - **Security** — `SecurityHeadersTest`, `RateLimitTest`, `ProductionSafetyTest`,
   `CustomerIsolationTest`, `LegalPagesTest`.
-- **E2E** — `tests/e2e/{guest,customer,staff}.spec.ts` on desktop and mobile.
+- **E2E** — `tests/e2e/{guest,customer,staff,operations,pwa}.spec.ts` on desktop and mobile.
 
 ---
 
@@ -108,7 +108,7 @@ path only · — not applicable.
 | Unit | `tests/Unit` | money/exact paise math, all four state machines, every status label/option |
 | Feature | `tests/Feature` | routes, policies, permissions, CRUD, jobs, commands, notifications, API, SEO, i18n, security |
 | Integration | Feature tests with `Http::fake()` | Razorpay, Cashfree, webhooks, Shiprocket, payouts, SMS/WhatsApp drivers (success, failure, malformed, duplicate) |
-| E2E | `tests/e2e` | guest booking, customer purchase + invoice + review, buyback + scrap, quote approve/reject, admin/technician/agent panels, PWA, axe |
+| E2E | `tests/e2e` | guest booking (English and Hindi), customer purchase + invoice + review, buyback + scrap, quote approve/reject, admin product/coupon/assignment/delivery/refund, technician photo close-out, agent weigh-and-pay plus buyback re-quote, store-manager stock and permissions, PWA offline, axe |
 | Visual | `tests/e2e/screenshots.spec.ts` | 22 pages at 375/768/1440 with horizontal-overflow assertions |
 | Performance | `npm run lighthouse` | mobile preset, see `FINAL_REPORT.md` |
 

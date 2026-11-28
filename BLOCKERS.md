@@ -88,8 +88,11 @@ The PHP build behind `./bin/php` has neither `xdebug` nor `pcov`, so
 `AUDIT.md`; on CI or a normal PHP build, install `pcov` and add
 `--coverage --min=85` to the gate.
 
-### B18 — Factories exist only for `User`
+### B18 — Model factories (resolved)
 
-`database/factories/UserFactory.php` is the only factory. Feature tests build their
-data through `DatabaseSeeder` or explicit model creation. Factories with a state per
-status would shorten new tests but are not required by any current assertion.
+Factories now exist for the models that carry lifecycle status: `Product`, `Order`,
+`RepairJob`, `Address`, `Coupon`, `Review`, `ScrapPickup`, `BuybackRequest` and
+`AmcContract`, each with named states (`->shipped()`, `->quoted()`, `->collected()`,
+`->active()`, …). `tests/Feature/FactoryTest.php` creates every state and asserts the
+enum casts, so a drifting factory fails the suite. Lookup tables (cities, brands,
+services, settings) are still seeded rather than factory-built; no test needs them.

@@ -5,7 +5,9 @@ namespace App\Models;
 use App\Enums\PaymentStatus;
 use App\Enums\RepairStatus;
 use App\Enums\ServiceMode;
+use Database\Factories\RepairJobFactory;
 use Illuminate\Database\Eloquent\Collection;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
@@ -54,6 +56,9 @@ use Illuminate\Support\Carbon;
  */
 class RepairJob extends Model
 {
+    /** @use HasFactory<RepairJobFactory> */
+    use HasFactory;
+
     use SoftDeletes;
 
     protected $fillable = [

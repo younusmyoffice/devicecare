@@ -2,6 +2,8 @@
 
 namespace App\Models;
 
+use Database\Factories\CouponFactory;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Carbon;
 
@@ -17,6 +19,9 @@ use Illuminate\Support\Carbon;
  */
 class Coupon extends Model
 {
+    /** @use HasFactory<CouponFactory> */
+    use HasFactory;
+
     protected $fillable = ['code', 'type', 'value', 'min_order', 'max_discount', 'usage_limit', 'used_count', 'valid_from', 'valid_to', 'is_active'];
 
     protected function casts(): array

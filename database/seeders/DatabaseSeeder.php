@@ -601,6 +601,7 @@ class DatabaseSeeder extends Seeder
             ['Demo Customer', '9000000004', 'customer@devicecare.in', 'customer', 1, 'customer'],
             ['Ananya Rao', '9000000005', 'ananya@example.com', 'customer', 0, 'customer'],
             ['Rohit Menon', '9000000006', 'rohit@example.com', 'customer', 0, 'customer'],
+            ['Store Manager', '9000000007', 'store@devicecare.in', 'staff', null, 'store_manager'],
         ];
 
         foreach ($users as [$name, $phone, $email, $type, $reward, $role]) {

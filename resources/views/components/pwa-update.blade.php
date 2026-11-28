@@ -1,9 +1,6 @@
 <div
-    x-data="{ available: false, reloading: false }"
-    x-on:app-update-available.window="available = true"
-    x-show="available"
-    x-cloak
-    class="fixed inset-x-3 top-3 z-50 mx-auto flex max-w-md items-center gap-3 rounded-2xl bg-brand-900 p-3 text-white shadow-xl"
+    id="app-update"
+    class="fixed inset-x-3 top-3 z-50 mx-auto hidden max-w-md items-center gap-3 rounded-2xl bg-brand-900 p-3 text-white shadow-xl"
     role="status"
     aria-live="polite"
 >
@@ -13,8 +10,24 @@
     <p class="min-w-0 flex-1 text-sm font-medium">{{ __('A new version of the app is ready.') }}</p>
     <button
         type="button"
+        id="app-update-refresh"
         class="btn bg-white px-3 py-1.5 text-xs font-semibold text-brand-900 hover:bg-slate-100"
-        x-on:click="reloading = true; window.location.reload()"
-        x-bind:disabled="reloading"
     >{{ __('Refresh') }}</button>
 </div>
+
+<script>
+    (function () {
+        var banner = document.getElementById('app-update');
+        if (!banner) return;
+
+        window.addEventListener('app-update-available', function () {
+            banner.classList.remove('hidden');
+            banner.classList.add('flex');
+        });
+
+        document.getElementById('app-update-refresh').addEventListener('click', function () {
+            this.disabled = true;
+            window.location.reload();
+        });
+    })();
+</script>

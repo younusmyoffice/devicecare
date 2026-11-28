@@ -18,6 +18,7 @@ use App\Services\RepairService;
 use App\Services\ServiceabilityService;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\RateLimiter;
+use Illuminate\Validation\ValidationException;
 use Livewire\Attributes\Url;
 use Livewire\Component;
 
@@ -243,44 +244,48 @@ class BookingWizard extends Component
 
         $timeSlot = TimeSlot::find($this->timeSlotId);
 
-        $job = $repairs->book([
-            'device_category_id' => $this->categoryId,
-            'brand_id' => $this->brandId,
-            'device_model_id' => $this->unknownModel ? null : $this->modelId,
-            'device_details' => [
-                'serial' => $this->serial,
-                'color' => $this->deviceColor,
-                'unknown_model' => $this->unknownModel,
-            ],
-            'service_ids' => $this->serviceIds,
-            'service_mode' => $this->serviceMode,
-            'address' => [
-                'label' => 'Service address',
-                'name' => $this->name,
-                'phone' => $otp->normalise($this->phone),
-                'line1' => $this->addressLine1,
-                'line2' => $this->addressLine2,
-                'landmark' => $this->landmark,
-                'city_id' => current_city()?->id ?? City::where('is_active', true)->value('id'),
+        try {
+            $job = $repairs->book([
+                'device_category_id' => $this->categoryId,
+                'brand_id' => $this->brandId,
+                'device_model_id' => $this->unknownModel ? null : $this->modelId,
+                'device_details' => [
+                    'serial' => $this->serial,
+                    'color' => $this->deviceColor,
+                    'unknown_model' => $this->unknownModel,
+                ],
+                'service_ids' => $this->serviceIds,
+                'service_mode' => $this->serviceMode,
+                'address' => [
+                    'label' => 'Service address',
+                    'name' => $this->name,
+                    'phone' => $otp->normalise($this->phone),
+                    'line1' => $this->addressLine1,
+                    'line2' => $this->addressLine2,
+                    'landmark' => $this->landmark,
+                    'city_id' => current_city()?->id ?? City::where('is_active', true)->value('id'),
+                    'pincode' => $this->pincode,
+                ],
+                'address_snapshot' => [
+                    'name' => $this->name,
+                    'phone' => $otp->normalise($this->phone),
+                    'line1' => $this->addressLine1,
+                    'line2' => $this->addressLine2,
+                    'landmark' => $this->landmark,
+                    'city' => current_city()?->name,
+                    'pincode' => $this->pincode,
+                ],
                 'pincode' => $this->pincode,
-            ],
-            'address_snapshot' => [
-                'name' => $this->name,
-                'phone' => $otp->normalise($this->phone),
-                'line1' => $this->addressLine1,
-                'line2' => $this->addressLine2,
-                'landmark' => $this->landmark,
-                'city' => current_city()?->name,
-                'pincode' => $this->pincode,
-            ],
-            'pincode' => $this->pincode,
-            'slot_date' => $this->slotDate,
-            'time_slot_id' => $this->timeSlotId,
-            'notes' => $this->notes,
-        ], $user);
+                'slot_date' => $this->slotDate,
+                'time_slot_id' => $this->timeSlotId,
+                'notes' => $this->notes,
+            ], $user);
 
-        $this->bookingCode = $job->code;
-        $this->step = 9;
+            $this->bookingCode = $job->code;
+            $this->step = 9;
+        } catch (ValidationException $e) {
+            $this->addError('timeSlotId', collect($e->errors())->flatten()->first() ?? 'That slot is no longer available.');
+        }
     }
 
     public function back(): void

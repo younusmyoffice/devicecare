@@ -126,6 +126,48 @@ test.describe('Guest storefront', () => {
         }
     });
 
+    test('Hindi booking flow completes and tracks in Hindi', async ({ page }, testInfo) => {
+        test.setTimeout(120_000);
+        await page.goto('/');
+        await page.getByRole('link', { name: 'हिं' }).click();
+        await page.waitForLoadState('networkidle');
+
+        await page.goto('/repair/book');
+        await expect(page.getByRole('heading', { name: 'आप क्या ठीक कराना चाहेंगे?' })).toBeVisible();
+        await page.getByRole('button', { name: /^Laptop/ }).first().click();
+        await page.getByRole('button', { name: 'Dell', exact: true }).click();
+        await page.getByRole('button', { name: /Latitude/ }).first().click();
+        await page.getByRole('button', { name: /Screen replacement/ }).first().click();
+        await page.getByRole('button', { name: 'जारी रखें' }).click();
+
+        await expect(page.getByRole('heading', { name: 'हम इसे कैसे ठीक करें?' })).toBeVisible();
+        await page.getByRole('radio').first().check({ force: true });
+        await page.getByRole('button', { name: 'जारी रखें' }).click();
+
+        await page.locator('#pincode').fill('560038');
+        await page.getByRole('button', { name: 'जांचें' }).click();
+        await page.locator('#address1').fill('12, 5th Cross, Indiranagar');
+        await page.getByRole('button', { name: 'जारी रखें' }).click();
+
+        await page.getByRole('radio').first().check({ force: true });
+        await page.getByRole('button', { name: 'जारी रखें' }).click();
+
+        await page.locator('#name').fill('Hindi E2E');
+        await page.locator('#phone').fill('9876543212');
+        await page.getByRole('button', { name: 'ओटीपी भेजें' }).click();
+        await page.locator('#otp').fill('123456');
+        await page.getByRole('button', { name: 'बुकिंग पक्की करें' }).click();
+
+        await expect(page.getByRole('heading', { name: 'बुकिंग पक्की' })).toBeVisible();
+        const code = (await page.locator('text=/RPR-\\d+/').first().innerText()).trim();
+        expect(code).toMatch(/^RPR-/);
+        await shot(page, testInfo, '06-hindi-booking');
+
+        await page.getByRole('link', { name: 'मेरा रिपेयर ट्रैक करें' }).click();
+        await expect(page.getByRole('heading', { name: code })).toBeVisible();
+        await expect(page.getByText('टाइमलाइन')).toBeVisible();
+    });
+
     test('language switcher translates the public site', async ({ page }) => {
         await page.goto('/');
         await page.getByRole('link', { name: 'हिं' }).click();

@@ -1,41 +1,131 @@
 {
-  "measuredAt": "2026-11-28T12:55:52.988Z",
+  "measuredAt": "2026-11-28T19:40:29.316Z",
   "targets": {
-    "performance": 85,
-    "accessibility": 90,
-    "best-practices": 90,
+    "performance": 90,
+    "accessibility": 95,
+    "best-practices": 95,
     "seo": 95
   },
   "pages": {
     "home": {
-      "performance": 97,
+      "performance": 100,
       "accessibility": 100,
       "best-practices": 100,
-      "seo": 100
+      "seo": 100,
+      "range": {
+        "performance": [
+          100,
+          100
+        ],
+        "accessibility": [
+          100,
+          100
+        ],
+        "best-practices": [
+          100,
+          100
+        ],
+        "seo": [
+          100,
+          100
+        ]
+      }
     },
     "laptop-listing": {
-      "performance": 96,
+      "performance": 99,
       "accessibility": 100,
       "best-practices": 100,
-      "seo": 100
+      "seo": 100,
+      "range": {
+        "performance": [
+          97,
+          99
+        ],
+        "accessibility": [
+          100,
+          100
+        ],
+        "best-practices": [
+          100,
+          100
+        ],
+        "seo": [
+          100,
+          100
+        ]
+      }
     },
     "product-detail": {
-      "performance": 85,
+      "performance": 100,
       "accessibility": 100,
       "best-practices": 100,
-      "seo": 100
+      "seo": 100,
+      "range": {
+        "performance": [
+          99,
+          100
+        ],
+        "accessibility": [
+          100,
+          100
+        ],
+        "best-practices": [
+          100,
+          100
+        ],
+        "seo": [
+          100,
+          100
+        ]
+      }
     },
     "repair-booking": {
-      "performance": 87,
+      "performance": 99,
       "accessibility": 100,
       "best-practices": 100,
-      "seo": 66
+      "seo": 66,
+      "range": {
+        "performance": [
+          99,
+          100
+        ],
+        "accessibility": [
+          100,
+          100
+        ],
+        "best-practices": [
+          100,
+          100
+        ],
+        "seo": [
+          66,
+          66
+        ]
+      }
     },
     "scrap-rates": {
-      "performance": 89,
+      "performance": 100,
       "accessibility": 99,
       "best-practices": 100,
-      "seo": 100
+      "seo": 100,
+      "range": {
+        "performance": [
+          100,
+          100
+        ],
+        "accessibility": [
+          99,
+          99
+        ],
+        "best-practices": [
+          100,
+          100
+        ],
+        "seo": [
+          100,
+          100
+        ]
+      }
     }
   }
 }

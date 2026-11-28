@@ -29,7 +29,7 @@ class ScrapActions
                 ->color('success')
                 ->visible(fn (ScrapPickup $record) => in_array($record->status, [ScrapStatus::Requested, ScrapStatus::Scheduled, ScrapStatus::AgentAssigned, ScrapStatus::Collected], true))
                 ->schema(fn (ScrapPickup $record) => [
-                    ...$record->items->map(fn ($item) => TextInput::make('qty.'.$item->id)
+                    ...$record->loadMissing('items.scrapItem')->items->map(fn ($item) => TextInput::make('qty.'.$item->id)
                         ->label(($item->scrapItem?->name ?? 'Item').' — '.$item->scrapItem?->unit)
                         ->numeric()
                         ->minValue(0)

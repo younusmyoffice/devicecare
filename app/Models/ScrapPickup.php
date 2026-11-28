@@ -4,7 +4,9 @@ namespace App\Models;
 
 use App\Enums\PayoutMethod;
 use App\Enums\ScrapStatus;
+use Database\Factories\ScrapPickupFactory;
 use Illuminate\Database\Eloquent\Collection;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
@@ -30,6 +32,9 @@ use Illuminate\Support\Carbon;
  */
 class ScrapPickup extends Model
 {
+    /** @use HasFactory<ScrapPickupFactory> */
+    use HasFactory;
+
     protected $fillable = [
         'code', 'user_id', 'type', 'address_id', 'address_snapshot', 'pincode', 'slot_date',
         'time_slot_id', 'agent_id', 'status', 'estimated_amount', 'final_amount', 'weight_total',

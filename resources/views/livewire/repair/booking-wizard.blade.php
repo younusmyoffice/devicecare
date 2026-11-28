@@ -239,9 +239,9 @@
 
                 <div class="mt-5 flex items-center gap-3">
                     <button type="button" wire:click="back" class="btn-ghost btn-sm">{{ __("← Back") }}</button>
-                    <button type="button" wire:click="book" class="btn-accent" wire:loading.attr="disabled">
-                        <span wire:loading.remove>{{ __("Confirm booking") }}</span>
-                        <span wire:loading>{{ __("Booking…") }}</span>
+                    <button type="button" wire:click="book" class="btn-accent" wire:loading.attr="disabled" wire:target="book">
+                        <span wire:loading.remove wire:target="book">{{ __("Confirm booking") }}</span>
+                        <span wire:loading wire:target="book">{{ __("Booking…") }}</span>
                     </button>
                 </div>
             @endif

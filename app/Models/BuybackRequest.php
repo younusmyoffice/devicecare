@@ -4,7 +4,9 @@ namespace App\Models;
 
 use App\Enums\BuybackStatus;
 use App\Enums\PayoutMethod;
+use Database\Factories\BuybackRequestFactory;
 use Illuminate\Database\Eloquent\Collection;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\MorphMany;
@@ -32,6 +34,9 @@ use Illuminate\Support\Carbon;
  */
 class BuybackRequest extends Model
 {
+    /** @use HasFactory<BuybackRequestFactory> */
+    use HasFactory;
+
     protected $fillable = [
         'code', 'user_id', 'device_model_id', 'variant', 'answers', 'estimated_price', 'final_price',
         'agent_id', 'address_id', 'address_snapshot', 'pincode', 'slot_date', 'time_slot_id', 'status',

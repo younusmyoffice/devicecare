@@ -35,9 +35,9 @@ class AccountController extends Controller
 
         return view('pages.account.dashboard', [
             'user' => $user,
-            'activeRepairs' => $user->repairJobs()->active()->with('deviceModel')->latest()->take(3)->get(),
+            'activeRepairs' => $user->repairJobs()->active()->with('deviceModel.brand')->latest()->take(3)->get(),
             'recentOrders' => $user->orders()->with('items')->latest()->take(3)->get(),
-            'buybacks' => $user->buybackRequests()->with('deviceModel')->latest()->take(3)->get(),
+            'buybacks' => $user->buybackRequests()->with('deviceModel.brand')->latest()->take(3)->get(),
             'pickups' => $user->scrapPickups()->latest()->take(3)->get(),
             'counts' => [
                 'repairs' => $user->repairJobs()->count(),
@@ -144,7 +144,7 @@ class AccountController extends Controller
     public function buybacks(): View
     {
         return view('pages.account.buybacks', [
-            'requests' => auth()->user()->buybackRequests()->with('deviceModel')->latest()->paginate(10),
+            'requests' => auth()->user()->buybackRequests()->with('deviceModel.brand')->latest()->paginate(10),
         ]);
     }
 
@@ -187,6 +187,7 @@ class AccountController extends Controller
         $repairIds = auth()->user()->repairJobs()->pluck('id');
 
         $invoices = Invoice::query()
+            ->with('invoiceable')
             ->where(fn ($q) => $q->where('invoiceable_type', Order::class)->whereIn('invoiceable_id', $orderIds))
             ->orWhere(fn ($q) => $q->where('invoiceable_type', RepairJob::class)->whereIn('invoiceable_id', $repairIds))
             ->latest()
@@ -194,7 +195,7 @@ class AccountController extends Controller
 
         return view('pages.account.invoices', [
             'invoices' => $invoices,
-            'certificates' => Certificate::where(fn ($q) => $q->where('certifiable_type', ScrapPickup::class)->whereIn('certifiable_id', auth()->user()->scrapPickups()->pluck('id')))
+            'certificates' => Certificate::with('certifiable')->where(fn ($q) => $q->where('certifiable_type', ScrapPickup::class)->whereIn('certifiable_id', auth()->user()->scrapPickups()->pluck('id')))
                 ->orWhere(fn ($q) => $q->where('certifiable_type', BusinessQuote::class)->whereIn('certifiable_id', BusinessQuote::where('user_id', auth()->id())->pluck('id')))
                 ->latest()->get(),
         ]);
