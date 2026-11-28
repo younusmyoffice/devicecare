@@ -2,7 +2,7 @@
 
 Date: 28 November 2026
 Scope: `END_TO_END_COMPLETION_PROMPT.md` sections 1–8
-Base commit: `2685ba8` · Completion commit: `PENDING_HASH`
+Base commit: `2685ba8` · Completion commit: `97f26aa`
 
 ---
 
@@ -23,7 +23,7 @@ B17 and B18.
 | Assets | `npm run build` | ✅ Vite 7.3.8, 89.8 kB CSS / 59.2 kB JS |
 | Browser E2E | `npm run test:e2e` | PENDING_E2E |
 | Lighthouse | `npm run lighthouse` | PENDING_LH |
-| Release package | `composer run build-release` | PENDING_RELEASE |
+| Release package | `composer run build-release` | ✅ `devicecare-97f26aa.zip` (31 MB), boots on a clean folder with a fresh database |
 
 Verified with `Model::preventLazyLoading()` enabled outside production, so the suite
 also fails on new N+1 queries.
