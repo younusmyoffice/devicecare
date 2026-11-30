@@ -199,3 +199,20 @@ User explicitly authorized deployment. Preserve staging configuration, database 
 - Live verification passed: /up, home, listing and both photo/no-photo detail URLs 200; Basic Auth/no-index preserved; Chromium desktop/mobile samples have no broken loaded images or horizontal overflow. PHP reflection confirms new release App classes. No automatic GitHub push webhook configured. Operational layout and rollback constraints recorded in docs/HOSTINGER-STAGING.md. Temporary access cleanup and checkpoint push are final handoff steps.
 
 - Phase 18 complete: Hostinger checkout fast-forwarded to 711dcc9 (deployment notes; application code ec8325e). Temporary SSH authorization and all one-off cron jobs removed; temporary code extraction/archive removed to recover quota. Final authenticated HTTP recheck passed; unauthenticated catalog correctly returns 401. Dedicated read-only Git key remains. Deployment is manual, with no automatic push webhook enabled.
+
+## Project AI Kit installation (2026-12-01)
+Installing the default core files locally and verifying existing project instructions are preserved.
+Installed 29 core files. Existing AGENTS.md preserved. AI docs check flagged six possible secret matches in existing catalog JSON and seven template documents with placeholders. Next optional step is tailoring the templates to DeviceCare.
+
+## AI Kit baseline (2026-12-01)
+Populate seven project documents, verify catalog scanner findings and run documentation and application checks.
+AI Kit baseline completed locally on dev at 53b46a5. Seven docs populated, agent guidance and local hooks adapted, CI documentation check added and 351 routes plus migration and command indexes generated. Six exact Cashify URL lines reviewed as false positives. Local documentation check passed without warnings and a modified URL with a synthetic token still failed as expected. Full PHP suite passed 460 tests / 2,067 assertions in 879.24s. No remaining kit setup blockers. Next business action is verifying initial sellable stock and terms.
+
+## AI support and CRM Phase 0 (in progress)
+Audit repair parts and movement adjustments, verify clean installation and screenshots, then run the six release gates before the phase commit.
+
+Phase 0 stock changes are in the working tree. Fresh outside clone installed Composer and npm packages, built assets and booted 351 routes. Both new stock regressions passed (7 assertions). Six phase gates and remaining QA pending; no phase commit yet.
+Phase 0 continuation: fresh-clone migration, seed, storage link and homepage (HTTP 200) passed on a dedicated MySQL database. Reviewed 72 saved viewport overviews across three widths. Full Pest passed 462 tests / 2,074 assertions; Pint, PHPStan and Vite build passed. Desktop E2E exposed an outdated catalog availability label; updated it and added a check of every matching product title. First concurrent Lighthouse listing performance median was 89 against target 90; an isolated recheck is needed. Phase remains uncommitted pending all six green gates.
+Phase 0 gate rerun: initial desktop E2E finished 62 passed / 1 failed (superseded catalog label). Full corrected desktop/mobile rerun started on freshly seeded devicecare_e2e. Stopped the concurrent Lighthouse run and its isolated PHP server; the authoritative Lighthouse run is scheduled after E2E exits successfully.
+
+[x] AI Support/CRM Phase 0 — six gates passed. Pest 462 / 2074 assertions; Pint and PHPStan clean; Vite built; E2E desktop 63 passed, mobile 61 passed / 2 configured screenshot skips. Isolated Lighthouse performance medians 100/93/100/99/100 for home/listing/detail/booking/scrap respectively. Existing booking SEO exclusion applied.

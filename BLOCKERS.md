@@ -114,3 +114,12 @@ services, settings) are still seeded rather than factory-built; no test needs th
 - Phase 16 checks complete: full suite had one missing Hindi-key failure, fixed with 5/52 affected tests passing. No fresh full-suite rerun. Code/media packages are local only. Git push and staging publication await the repository URL; actual stock/warranty/photo approvals are still outstanding.
 - Repository destination resolved: devicecare origin and both remote branches verified at ec8325e. Hostinger Git linkage remains absent (empty repositories list; gitAutoDeployment null). A GitHub push alone has not deployed the catalog or its separate media archive.
 - Phase 18: Hostinger deployment completed manually from dev/ec8325e. Earlier Git linkage/deployment blockers resolved. Account quota constrains duplicate dependencies; release shares matching package directories with separate autoload files. No automatic push webhook; future releases must preserve shared storage and handle changed dependencies separately. See docs/HOSTINGER-STAGING.md. Real stock/warranty approval and 720 photos remain outstanding.
+
+Project AI Kit docs check flags six possible secret matches in reference-products.json; review findings before enabling the check in CI.
+
+- 2026-12-01 AI Kit scanner review resolved. Five listing paths and one image path contained model suffixes ending in sk followed by a hyphen. Six exact reviewed lines are exempted only in their original file. A synthetic credential on a modified line still fails the scanner.
+
+AI/support/CRM production inputs: configure Anthropic and inbound messaging credentials outside Git, confirm business hours and SLA targets. For testing use fakes. Historical measured coverage 77.04%; permanent local coverage driver and target remain open.
+Phase 0 gate findings: desktop search assertion expected outdated listing copy (corrected; full rerun pending). Concurrent Lighthouse listing score 89/90, with accessibility, best practices and SEO at 100. Recheck performance without concurrent browser load before treating this as an application regression.
+
+Phase 0 E2E and Lighthouse blockers resolved on sequential full rerun.

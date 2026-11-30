@@ -115,3 +115,6 @@ Architecture and product decisions, with the reasoning behind them. Newest broad
 **Decision:** Removed the global `text-slate-900` from the `h1–h4` base rule so headings inherit their section's colour (white on dark heroes, slate-800 in body copy), and replaced low-contrast utilities used on tinted/dark surfaces (`text-white/50`, `text-slate-400` on white) with AA-passing equivalents. The cart link now exposes a visually-hidden label and hides its count badge from the accessibility tree.
 
 **Why:** The base rule forced dark headings on branded hero sections, which was both a real visual bug and the source of every `color-contrast`/`aria-prohibited-attr` failure axe-core found. Wiring axe into `tests/e2e/a11y.spec.ts` makes regressions fail the suite in both viewports.
+
+### Repair part allocation and inventory movements
+New adjustments use signed quantities. Repair allocation writes a negative stock movement and the repair-part row in one transaction. A conditional database update checks the current balance when consuming stock, so a stale screen cannot reserve the last unit twice.

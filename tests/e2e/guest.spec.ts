@@ -49,9 +49,12 @@ test.describe('Guest storefront', () => {
         await page.waitForLoadState('networkidle');
 
         await expect(page).toHaveURL(/q=MacBook/i);
-        await expect(page.locator('text=laptops available')).toBeVisible();
-        const cards = page.locator('article, .card').filter({ has: page.getByRole('link') });
-        expect(await cards.count()).toBeGreaterThan(0);
+        await expect(page.getByText(/laptops listed/i)).toBeVisible();
+        const titles = page.locator('article h3');
+        await expect(titles.first()).toContainText(/MacBook/i);
+        for (const title of await titles.allTextContents()) {
+            expect(title).toMatch(/MacBook/i);
+        }
     });
 
     test('scrap rate card shows city rates', async ({ page }, testInfo) => {

@@ -19,7 +19,7 @@ class StockMovementForm
                     ->required(),
                 TextInput::make('type')
                     ->required(),
-                TextInput::make('qty')
+                TextInput::make('qty')->integer()->helperText('Use a negative quantity to consume stock and a positive quantity to receive stock.')
                     ->required()
                     ->numeric(),
                 TextInput::make('unit_cost')

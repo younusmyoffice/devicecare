@@ -41,7 +41,7 @@ These are the exact steps a fresh clone needs on a normal PHP 8.3 machine (no pr
 
 ```bash
 # 1. Code
-git clone <repo-url> devicecare && cd devicecare
+git clone https://github.com/younusmyoffice/devicecare.git devicecare && cd devicecare
 
 # 2. Environment (required before Composer package discovery)
 cp .env.example .env
