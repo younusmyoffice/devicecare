@@ -2,6 +2,7 @@
 
 use App\Models\PushSubscription;
 use App\Models\User;
+use App\Services\Ai\FakeAiClient;
 use App\Services\WebPushService;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Artisan;
@@ -104,4 +105,10 @@ it('runs the go-live check and fails outside production', function () {
     $exit = Artisan::call('app:go-live-check');
 
     expect($exit)->toBe(1);
+});
+
+it('prevents the fake assistant from replying in production', function () {
+    $this->app['env'] = 'production';
+    expect(fn () => (new FakeAiClient)->complete([], [], [], []))
+        ->toThrow(RuntimeException::class);
 });

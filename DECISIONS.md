@@ -118,3 +118,6 @@ Architecture and product decisions, with the reasoning behind them. Newest broad
 
 ### Repair part allocation and inventory movements
 New adjustments use signed quantities. Repair allocation writes a negative stock movement and the repair-part row in one transaction. A conditional database update checks the current balance when consuming stock, so a stale screen cannot reserve the last unit twice.
+
+### Assistant foundation
+Use the official Anthropic PHP SDK and inject a scripted client in tests. Keep the key in environment configuration. Store configurable token rates as integer paise per million tokens and round provider turns up to whole paise. Live requests require configured rates and a positive daily budget. Serialize billable turns using a shared cache lock to avoid concurrent spend checks racing. A single provider response can cross the budget before actual usage is known. The next round checks recorded spend again.

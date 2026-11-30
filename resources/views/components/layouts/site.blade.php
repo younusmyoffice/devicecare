@@ -58,7 +58,11 @@
     <link rel="preload" href="{{ asset('fonts/inter-latin-400.woff2') }}" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="{{ asset('fonts/inter-latin-600.woff2') }}" as="font" type="font/woff2" crossorigin>
 
-    @vite(['resources/css/app.css', 'resources/js/app.js'])
+    @if (request()->routeIs('home'))
+        @vite('resources/css/app.css')
+    @else
+        @vite(['resources/css/app.css', 'resources/js/app.js'])
+    @endif
     @if ($needsLivewire)
         @livewireStyles
     @endif

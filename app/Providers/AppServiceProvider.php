@@ -4,6 +4,10 @@ namespace App\Providers;
 
 use App\Contracts\PaymentGateway;
 use App\Contracts\ShippingProvider;
+use App\Models\Setting;
+use App\Services\Ai\AiClient;
+use App\Services\Ai\AnthropicAiClient;
+use App\Services\Ai\FakeAiClient;
 use App\Services\Payments\PaymentManager;
 use App\Services\Shipping\FakeShippingProvider;
 use App\Services\Shipping\ShiprocketShippingProvider;
@@ -20,6 +24,14 @@ class AppServiceProvider extends ServiceProvider
 {
     public function register(): void
     {
+        $this->app->singleton(AiClient::class, function () {
+            return match (Setting::get('ai.driver', config('ai.driver'))) {
+                'anthropic' => new AnthropicAiClient,
+                'fake' => new FakeAiClient,
+                default => throw new RuntimeException('Unsupported assistant driver.'),
+            };
+        });
+
         $this->app->singleton(PaymentManager::class, fn () => new PaymentManager);
 
         $this->app->singleton(PaymentGateway::class, fn () => $this->app->make(PaymentManager::class)->gateway());
@@ -50,6 +62,11 @@ class AppServiceProvider extends ServiceProvider
         $isLocal = $this->app->environment('local', 'testing');
         $otpPerPhone = ($isLocal || config('app.e2e_mode')) ? 30 : 3;
         $otpPerIp = ($isLocal || config('app.e2e_mode')) ? 120 : 10;
+
+        RateLimiter::for('ai-chat', fn (Request $request) => [
+            Limit::perMinute(20)->by('ai-ip:'.$request->ip()),
+            Limit::perMinute(20)->by('ai-user:'.($request->user()?->getAuthIdentifier() ?? $request->ip())),
+        ]);
 
         RateLimiter::for('otp', fn (Request $request) => [
             Limit::perMinute($otpPerPhone)->by($request->input('phone', $request->ip())),
@@ -128,6 +145,10 @@ class AppServiceProvider extends ServiceProvider
             $missing[] = 'SHIPPING_DRIVER=shiprocket';
         } elseif (! config('services.shiprocket.token')) {
             $missing[] = 'SHIPROCKET_TOKEN';
+        }
+
+        if (config('ai.enabled') && config('ai.driver') !== 'anthropic') {
+            $missing[] = 'AI_DRIVER=anthropic';
         }
 
         if ($missing !== []) {

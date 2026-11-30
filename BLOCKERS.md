@@ -123,3 +123,4 @@ AI/support/CRM production inputs: configure Anthropic and inbound messaging cred
 Phase 0 gate findings: desktop search assertion expected outdated listing copy (corrected; full rerun pending). Concurrent Lighthouse listing score 89/90, with accessibility, best practices and SEO at 100. Recheck performance without concurrent browser load before treating this as an application regression.
 
 Phase 0 E2E and Lighthouse blockers resolved on sequential full rerun.
+Phase 1 live enablement requires provider credentials, approved model-specific token prices in paise and an approved daily budget. Defaults disable live spend. Composer reported 19 advisories across 11 installed packages after SDK installation; dependency remediation and provider pricing review remain open.

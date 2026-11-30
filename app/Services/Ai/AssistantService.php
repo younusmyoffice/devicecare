@@ -1,0 +1,110 @@
+<?php
+
+namespace App\Services\Ai;
+
+use App\Models\AiConversation;
+use App\Models\AiMessage;
+use App\Models\Setting;
+use Illuminate\Support\Facades\Cache;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Log;
+use Throwable;
+
+class AssistantService
+{
+    private const BUSY = 'Our assistant is busy. Please reach us through /contact.';
+
+    public function __construct(private AiClient $client, private ToolRegistry $tools) {}
+
+    public function reply(AiConversation $conversation, string $message): AssistantReply
+    {
+        $options = config('ai');
+        unset($options['api_key']);
+        foreach ($options as $key => $default) {
+            $options[$key] = Setting::get('ai.'.$key, $default);
+        }
+        if ($options['enabled'] && $options['driver'] === 'anthropic' && min($options['input_paise_per_million'], $options['output_paise_per_million'], $options['cache_read_paise_per_million'], $options['cache_write_paise_per_million']) <= 0) {
+            return new AssistantReply(self::BUSY, 'pricing_unconfigured');
+        }
+        if (! $options['enabled'] || trim($message) === '' || mb_strlen($message) > 4000) {
+            return new AssistantReply(self::BUSY, 'unavailable');
+        }
+        // Serialize budget checks and billable turns, including simultaneous guests.
+        $lock = Cache::lock('assistant:billable-turn', 900);
+        if (! $lock->get()) {
+            return new AssistantReply(self::BUSY, 'busy');
+        }
+        try {
+            $conversation->refresh();
+            if ($conversation->status !== 'active' || $conversation->messages()->where('role', 'user')->count() >= $options['per_conversation_message_limit']) {
+                return new AssistantReply(self::BUSY, 'closed');
+            }
+            if ($this->overBudget($options)) {
+                return new AssistantReply(self::BUSY, 'budget');
+            }
+            $history = $conversation->messages()->orderBy('id')->get()->map(fn ($row) => ['role' => $row->role, 'content' => $row->content])->all();
+            $conversation->messages()->create(['role' => 'user', 'content' => $message]);
+            $history[] = ['role' => 'user', 'content' => $message];
+            $system = [['type' => 'text', 'text' => file_get_contents(resource_path('prompts/assistant.md')), 'cacheControl' => ['type' => 'ephemeral']]];
+            for ($round = 0; ; $round++) {
+                if ($this->overBudget($options)) {
+                    return new AssistantReply(self::BUSY, 'budget');
+                }
+                $start = hrtime(true);
+                try {
+                    $response = $this->client->complete($history, $system, $this->tools->schemas(), $options);
+                } catch (Throwable) {
+                    return new AssistantReply(self::BUSY, 'provider_error');
+                }
+                $reason = $response['stop_reason'] ?? 'unknown';
+                $blocks = $response['content'] ?? [];
+                $usage = $response['usage'] ?? [];
+                $tools = array_filter($blocks, fn ($block) => ($block['type'] ?? '') === 'tool_use');
+                $result = match ($reason) {
+                    'end_turn' => implode("\n", array_column(array_filter($blocks, fn ($b) => ($b['type'] ?? '') === 'text'), 'text')),
+                    'refusal' => 'I cannot help with that request. You can talk to a person at /contact.',
+                    'max_tokens' => 'Please ask a shorter question or contact our team at /contact.',
+                    default => self::BUSY,
+                };
+                if ($reason === 'refusal') {
+                    Log::info('Assistant refusal', ['category' => $response['stop_details']['category'] ?? 'unknown']);
+                }
+                $input = (int) ($usage['input_tokens'] ?? 0);
+                $output = (int) ($usage['output_tokens'] ?? 0);
+                $cached = (int) ($usage['cache_read_input_tokens'] ?? 0);
+                $write = (int) ($usage['cache_creation_input_tokens'] ?? 0);
+                $cost = (int) ceil(($input * $options['input_paise_per_million'] + $output * $options['output_paise_per_million'] + $cached * $options['cache_read_paise_per_million'] + $write * $options['cache_write_paise_per_million']) / 1000000);
+                DB::transaction(function () use ($conversation, $reason, $result, $input, $output, $cached, $write, $cost, $options, $tools, $start) {
+                    $conversation->messages()->create(['role' => 'assistant', 'content' => $result, 'tool_calls' => array_values(array_column($tools, 'name')), 'stop_reason' => $reason, 'model' => $options['model'], 'input_tokens' => $input, 'output_tokens' => $output, 'cache_read_tokens' => $cached, 'cost_paise' => $cost, 'latency_ms' => (int) ((hrtime(true) - $start) / 1000000)]);
+                    $conversation->increment('total_tokens', $input + $output + $cached + $write);
+                    $conversation->increment('total_cost_paise', $cost);
+                });
+                if ($reason !== 'tool_use') {
+                    return new AssistantReply($result, $reason);
+                }
+                if (! $tools || $round >= min(6, $options['max_tool_rounds'])) {
+                    return new AssistantReply(self::BUSY, 'round_limit');
+                }
+                $history[] = ['role' => 'assistant', 'content' => $blocks];
+                $results = [];
+                foreach ($tools as $tool) {
+                    try {
+                        $data = $this->tools->execute($conversation, $tool['name'], $tool['input']);
+                        $results[] = ['type' => 'tool_result', 'tool_use_id' => $tool['id'], 'content' => json_encode($data, JSON_THROW_ON_ERROR)];
+                    } catch (Throwable) {
+                        $results[] = ['type' => 'tool_result', 'tool_use_id' => $tool['id'], 'is_error' => true, 'content' => 'Request unavailable.'];
+                    }
+                }
+                $history[] = ['role' => 'user', 'content' => $results];
+            }
+        } finally {
+            $lock->release();
+        }
+    }
+
+    /** @phpstan-impure Queries the current spend after each recorded provider turn. */
+    private function overBudget(array $options): bool
+    {
+        return AiMessage::where('created_at', '>=', today())->sum('cost_paise') >= $options['daily_budget_paise'];
+    }
+}

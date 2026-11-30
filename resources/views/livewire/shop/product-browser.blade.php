@@ -59,12 +59,7 @@
 
             <div>
                 <label class="label" for="f-cpu">{{ __("Processor") }}</label>
-                <select id="f-cpu" wire:model.live="cpu" class="input">
-                    <option value="">{{ __("Any processor") }}</option>
-                    @foreach ($cpus as $value)
-                        <option value="{{ $value }}">{{ $value }}</option>
-                    @endforeach
-                </select>
+                <input id="f-cpu" type="search" wire:model.live.debounce.350ms="cpu" class="input" placeholder="{{ __('Any processor') }}">
             </div>
 
             <div>

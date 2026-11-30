@@ -119,7 +119,6 @@ class ProductBrowser extends Component
             'grades' => ProductGrade::cases(),
             'rams' => Product::active()->distinct()->orderBy('ram')->pluck('ram')->filter()->values(),
             'storages' => Product::active()->distinct()->orderBy('storage')->pluck('storage')->filter()->values(),
-            'cpus' => Product::active()->distinct()->orderBy('cpu')->pluck('cpu')->filter()->values(),
             'maxAvailable' => (int) (Product::active()->max('price') / 100),
         ]);
     }

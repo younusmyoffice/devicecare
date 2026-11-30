@@ -216,3 +216,12 @@ Phase 0 continuation: fresh-clone migration, seed, storage link and homepage (HT
 Phase 0 gate rerun: initial desktop E2E finished 62 passed / 1 failed (superseded catalog label). Full corrected desktop/mobile rerun started on freshly seeded devicecare_e2e. Stopped the concurrent Lighthouse run and its isolated PHP server; the authoritative Lighthouse run is scheduled after E2E exits successfully.
 
 [x] AI Support/CRM Phase 0 — six gates passed. Pest 462 / 2074 assertions; Pint and PHPStan clean; Vite built; E2E desktop 63 passed, mobile 61 passed / 2 configured screenshot skips. Isolated Lighthouse performance medians 100/93/100/99/100 for home/listing/detail/booking/scrap respectively. Existing booking SEO exclusion applied.
+
+## AI Support/CRM Phase 1 — in progress
+Install official SDK, implement assistant client and persistence, then exercise fake responses and gates.
+
+Phase 1 checkpoint: installed anthropic-ai/sdk v1.15.0 after reading the official README and example. Added initial AI config, prompt, schema, models, client adapters, rate limiter and environment guard. Assistant orchestration, settings page, tests and all phase gates remain pending. No live API calls made.
+Phase 1 working tree includes a fake/Anthropic binding, sorted tool schemas, validated input, combined tool results, six-round ceiling, shared budget lock, token/cost/latency recording, stop-reason handling, rate limits and a permission-gated settings page. Nine focused tests (27 assertions) passed before adding positive tool, rate-limiter and production checks. Pint and PHPStan passed; full Pest, E2E and isolated Lighthouse gates running. No phase commit yet.
+Final Phase 1 Pest passed 475 tests / 2,113 assertions, including SDK serialization. E2E passed 63 desktop and 61 mobile with two configured skips. Initial Lighthouse homepage performance median was 89/90. The homepage now loads the stylesheet without the unused Axios bootstrap bundle. Rechecking Lighthouse before the phase commit.
+
+[x] Phase 1 — PHP 475 tests / 2113 assertions, Pint, PHPStan, build, desktop 63 and mobile 61 with 2 configured skips passed. Final isolated Lighthouse medians 95/94/99/95/92 passed. Homepage bundle and processor filter optimizations were made after the browser suite. No live provider traffic.
