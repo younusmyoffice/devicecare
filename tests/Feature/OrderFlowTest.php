@@ -3,12 +3,15 @@
 use App\Enums\OrderStatus;
 use App\Enums\PaymentStatus;
 use App\Models\Brand;
+use App\Models\Coupon;
 use App\Models\DeviceCategory;
 use App\Models\DeviceModel;
+use App\Models\Order;
 use App\Models\Product;
 use App\Models\User;
 use App\Services\CartService;
 use App\Services\OrderService;
+use App\Services\Payments\PaymentManager;
 use Illuminate\Validation\ValidationException;
 
 function makeProduct(): Product
@@ -97,4 +100,85 @@ it('rejects cash on delivery above the configured limit', function () {
         'customer_name' => $user->name, 'customer_phone' => '9876500000',
         'payment_method' => 'cod',
     ]))->toThrow(ValidationException::class);
+});
+
+function placeFor(User $user, CartService $carts): Order
+{
+    return app(OrderService::class)->place($user, $carts->cart(), [
+        'shipping_address' => ['name' => $user->name, 'line1' => '1 Test Street', 'city' => 'Bengaluru', 'state' => 'Karnataka', 'pincode' => '560001'],
+        'customer_name' => $user->name,
+        'customer_phone' => '9876500000',
+        'payment_method' => 'razorpay',
+        'delivery_type' => 'shipping',
+    ]);
+}
+
+it('never oversells when another checkout takes the last unit mid-checkout', function () {
+    $user = User::factory()->create();
+    $product = makeProduct();
+    $product->update(['stock_qty' => 1]);
+    $carts = app(CartService::class);
+    $this->actingAs($user);
+    $carts->add($product, 1);
+
+    // Simulate a concurrent order committing after our pre-check read stock = 1.
+    $sold = false;
+    Product::retrieved(function (Product $p) use (&$sold) {
+        if (! $sold) {
+            $sold = true;
+            Product::whereKey($p->id)->update(['stock_qty' => 0]);
+        }
+    });
+
+    expect(fn () => placeFor($user, $carts))->toThrow(ValidationException::class);
+    expect($product->fresh()->stock_qty)->toBe(0)
+        ->and(Order::count())->toBe(0)
+        ->and($carts->cart()->items()->count())->toBe(1);
+});
+
+it('rolls back stock when a coupon hits its usage limit during checkout', function () {
+    $user = User::factory()->create();
+    $product = makeProduct();
+    $coupon = Coupon::create([
+        'code' => 'LAST1', 'type' => 'flat', 'value' => 10000, 'usage_limit' => 1, 'used_count' => 0, 'is_active' => true,
+    ]);
+    $this->actingAs($user);
+    app(CartService::class)->add($product, 1);
+
+    // Totals were priced with the coupon, but another customer used its last slot before commit.
+    $carts = Mockery::mock(CartService::class)->makePartial();
+    $carts->shouldReceive('totalsFor')->andReturnUsing(fn ($cart) => array_merge(
+        app(CartService::class)->totalsFor($cart), ['coupon' => $coupon]
+    ));
+    $coupon->update(['used_count' => 1]);
+    $orders = new OrderService($carts, app(PaymentManager::class));
+
+    expect(fn () => $orders->place($user, app(CartService::class)->cart(), [
+        'shipping_address' => ['line1' => 'x', 'city' => 'Bengaluru', 'state' => 'Karnataka', 'pincode' => '560001'],
+        'payment_method' => 'razorpay',
+    ]))->toThrow(ValidationException::class);
+
+    expect($product->fresh()->stock_qty)->toBe(2)
+        ->and($coupon->fresh()->used_count)->toBe(1)
+        ->and(Order::count())->toBe(0);
+});
+
+it('refuses to redeem more reward points than the balance at commit time', function () {
+    $user = User::factory()->create(['reward_points' => 100]);
+    $product = makeProduct();
+    $carts = Mockery::mock(CartService::class)->makePartial();
+    $carts->shouldReceive('totalsFor')->andReturnUsing(fn ($cart) => array_merge(
+        app(CartService::class)->totalsFor($cart), ['points_used' => 500, 'points_discount' => 50000]
+    ));
+    $this->actingAs($user);
+    app(CartService::class)->add($product, 1);
+    $orders = new OrderService($carts, app(PaymentManager::class));
+
+    expect(fn () => $orders->place($user, app(CartService::class)->cart(), [
+        'shipping_address' => ['line1' => 'x', 'city' => 'Bengaluru', 'state' => 'Karnataka', 'pincode' => '560001'],
+        'payment_method' => 'razorpay',
+    ]))->toThrow(ValidationException::class);
+
+    expect($user->fresh()->reward_points)->toBe(100)
+        ->and($product->fresh()->stock_qty)->toBe(2);
 });

@@ -9,6 +9,7 @@ use App\Events\OrderStatusChanged;
 use App\Models\Cart;
 use App\Models\Coupon;
 use App\Models\Order;
+use App\Models\Product;
 use App\Models\ProductUnit;
 use App\Models\User;
 use App\Services\Payments\PaymentManager;
@@ -57,6 +58,41 @@ class OrderService
         }
 
         return DB::transaction(function () use ($user, $cart, $data, $totals, $method, $gatewayName) {
+            // Re-check inside the transaction with atomic conditional updates, so two
+            // concurrent checkouts can never oversell stock, coupons or reward points.
+            foreach ($cart->items as $item) {
+                $reserved = Product::whereKey($item->product_id)
+                    ->where('is_active', true)
+                    ->where('stock_qty', '>=', $item->qty)
+                    ->decrement('stock_qty', $item->qty);
+
+                if ($reserved === 0) {
+                    throw ValidationException::withMessages([
+                        'cart' => $item->product->title.' is no longer available in that quantity.',
+                    ]);
+                }
+            }
+
+            if ($totals['coupon']) {
+                $claimed = Coupon::whereKey($totals['coupon']->id)
+                    ->where(fn ($q) => $q->whereNull('usage_limit')->orWhereColumn('used_count', '<', 'usage_limit'))
+                    ->increment('used_count');
+
+                if ($claimed === 0) {
+                    throw ValidationException::withMessages(['coupon' => 'This coupon has reached its usage limit.']);
+                }
+            }
+
+            if ($totals['points_used'] > 0) {
+                $redeemed = User::whereKey($user->id)
+                    ->where('reward_points', '>=', $totals['points_used'])
+                    ->decrement('reward_points', $totals['points_used']);
+
+                if ($redeemed === 0) {
+                    throw ValidationException::withMessages(['points' => 'Your reward points balance has changed. Please review your cart.']);
+                }
+            }
+
             $order = Order::create([
                 'code' => CodeGenerator::next('ORD'),
                 'user_id' => $user->id,
@@ -83,6 +119,7 @@ class OrderService
             foreach ($cart->items as $item) {
                 $unit = ProductUnit::where('product_id', $item->product_id)
                     ->where('status', 'available')
+                    ->lockForUpdate()
                     ->first();
 
                 if ($unit) {
@@ -98,16 +135,9 @@ class OrderService
                     'tax' => (int) round($item->lineTotal() * 18 / 118),
                     'total' => $item->lineTotal(),
                 ]);
-
-                $item->product->decrement('stock_qty', $item->qty);
-            }
-
-            if ($totals['coupon']) {
-                Coupon::whereKey($totals['coupon']->id)->increment('used_count');
             }
 
             if ($totals['points_used'] > 0) {
-                $user->decrement('reward_points', $totals['points_used']);
                 $user->rewardTransactions()->create([
                     'points' => -$totals['points_used'],
                     'type' => 'redeemed',
