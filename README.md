@@ -43,11 +43,11 @@ These are the exact steps a fresh clone needs on a normal PHP 8.3 machine (no pr
 # 1. Code
 git clone <repo-url> devicecare && cd devicecare
 
-# 2. PHP dependencies
-composer install --no-interaction --prefer-dist
-
-# 3. Environment
+# 2. Environment (required before Composer package discovery)
 cp .env.example .env
+
+# 3. PHP dependencies
+composer install --no-interaction --prefer-dist
 php artisan key:generate
 
 # 4. Database (MySQL 8 / MariaDB 10.6+)
@@ -104,8 +104,9 @@ On a machine with a normal PHP build, replace `./bin/php` and `./bin/php compose
 `artisan serve` starts the built-in PHP server with the raw `php` binary, so on this machine the panel pages lose `intl` and fail with `The "intl" PHP extension is required`. Run the built-in server through the wrapper instead (from the project root):
 
 ```bash
-./bin/php -S 127.0.0.1:8899 -t public \
-  vendor/laravel/framework/src/Illuminate/Foundation/resources/server.php
+cd public
+../bin/php -S 127.0.0.1:8899 -t . \
+  ../vendor/laravel/framework/src/Illuminate/Foundation/resources/server.php
 ```
 
 Run `./bin/php artisan filament:assets` after every Filament upgrade; without published assets the panels render unstyled.
@@ -313,3 +314,24 @@ Health check: `/up`. Scheduled jobs: `orders:expire-pending`, `amc:send-expiry-r
 - `PROGRESS.md` — milestone-by-milestone status.
 - `DECISIONS.md` — architecture and product decisions with rationale.
 - `BLOCKERS.md` — known constraints, environment caveats and follow-ups.
+
+### Additional QA (30 November 2026)
+
+Growth/inventory reports are described in ADMIN_GUIDE.md. PCOV measured 77.04%
+line coverage (9,199/11,940 executable statements), with 454 tests / 2,006 assertions
+passing. CI now uploads Clover coverage; an 85% threshold is not yet met.
+
+Cross-browser runs: `node scripts/e2e-prepare.mjs` then
+`npx playwright test --project=firefox` or `--project=webkit` after
+`npx playwright install firefox webkit`. Run them sequentially because they share
+the E2E database and report directory. WebKit is an engine test, not actual Safari
+or iOS-device certification. Firefox offline emulation has an explicit expected
+failure; actual isolated-server shutdown produced the correct offline page.
+
+The clean-clone QA used a separate MySQL schema and the local PHP wrapper for
+machine-specific extensions. Do not use the development database for QA seeding.
+
+To reproduce the Firefox real network-loss check against an already seeded QA
+schema: `QA_DATABASE=devicecare_e2e node scripts/verify-firefox-offline.mjs`.
+It starts its own server on port 8896, registers the worker, stops only that server
+and asserts the offline heading on an uncached navigation.

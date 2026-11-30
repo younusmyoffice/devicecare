@@ -22,6 +22,8 @@ export default defineConfig({
         actionTimeout: 15_000,
     },
     projects: [
+        { name: 'firefox', use: { ...devices['Desktop Firefox'] } },
+        { name: 'webkit', use: { ...devices['Desktop Safari'] } },
         {
             name: 'desktop',
             use: { ...devices['Desktop Chrome'], viewport: { width: 1366, height: 768 } },

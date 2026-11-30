@@ -96,3 +96,18 @@ Factories now exist for the models that carry lifecycle status: `Product`, `Orde
 `->active()`, …). `tests/Feature/FactoryTest.php` creates every state and asserts the
 enum casts, so a drifting factory fails the suite. Lookup tables (cities, brands,
 services, settings) are still seeded rather than factory-built; no test needs them.
+
+## 2026-11-30 QA/content checkpoint
+
+- PCOV locally compiled: line coverage measured 77.04% (9,199/11,940); B17 tooling limitation resolved, 85% target not met.
+- Analytics implemented in working tree: cohorts, inventory age, recorded inventory gross profit (not company net profit).
+- Reference website data is staged under docs/business-content. Real inventory/photos, business contact details, coverage areas and appointment capacity remain unconfirmed.
+- Browser QA is underway; Firefox offline emulation and WebKit keyboard navigation need verification.
+- Firefox PWA: real network-loss check passed (stopped isolated clone server, navigated to uncached URL, received “You're offline”). Playwright context.setOffline still lets the worker obtain localhost 404; regression is marked expected failure specifically for Firefox, not silently skipped. WebKit fallback passes.
+- WebKit keyboard test resolved using Option-Tab for macOS link navigation. Actual Safari application/iOS hardware remains untested; these are Playwright WebKit results.
+
+- WebKit CRUD recheck passed on isolated server :8895. Earlier reused-server request timeout was not reproduced there. Full browser suites were not repeated after targeted fixes. Native Safari/iOS and complete native-size visual review remain outstanding.
+- Phase 14: website-sourced drafts now exist in the local database (five products with catalog photos, eight scrap items/rates). Publishing and operational configuration remain incomplete: source pages do not reveal DeviceCare stock or capacity, and multiple unrelated identities cannot form one accurate contact profile. Identity choice requested.
+- Expanded source collection includes old/out-of-stock records and 570 listings with no image URL. Missing photos are recorded rather than substituted; supplier availability never becomes DeviceCare sellable stock.
+- Full laptop import completed: 3,245 local source drafts, 720 without usable source images. Source coverage is the Cashify all-laptops collection, not all merchandise from every linked website. Activation still requires DeviceCare inventory/condition/warranty decisions.
+- Phase 16 staging preview: no local Git remote; connected GitHub account has no matching DeviceCare/scrap repository and Hostinger has no Git deployment attached. Requested repository URL. Staging remains behind Basic Auth; no remote files/database changed. Source previews may be shown on staging, but actual DeviceCare stock/warranty remains unknown. Missing source photos: 720.

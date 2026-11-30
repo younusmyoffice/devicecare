@@ -128,9 +128,16 @@ class Product extends Model
         return (int) round((($this->mrp - $this->price) / $this->mrp) * 100);
     }
 
+    public function isSourcePreview(): bool
+    {
+        return str_starts_with((string) $this->sku, 'SOURCE-')
+            && (($this->condition_report['stock_status'] ?? null) === 'unknown'
+                || ($this->condition_report['warranty_status'] ?? null) === 'unknown');
+    }
+
     public function inStock(): bool
     {
-        return $this->stock_qty > 0;
+        return ! $this->isSourcePreview() && $this->stock_qty > 0;
     }
 
     public function averageRating(): float

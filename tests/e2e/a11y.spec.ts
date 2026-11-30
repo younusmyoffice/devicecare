@@ -87,9 +87,10 @@ test.describe('Accessibility (axe-core)', () => {
         await shot(page, testInfo, 'a11y-checkout');
     });
 
-    test('skip link and keyboard focus reach the main landmark', async ({ page }) => {
+    test('skip link and keyboard focus reach the main landmark', async ({ page, browserName }) => {
         await page.goto('/');
-        await page.keyboard.press('Tab');
+        await page.waitForLoadState('networkidle');
+        await page.keyboard.press(browserName === 'webkit' ? 'Alt+Tab' : 'Tab');
         const skip = page.getByRole('link', { name: /skip to content/i }).first();
         await expect(skip).toBeFocused();
         await page.keyboard.press('Enter');

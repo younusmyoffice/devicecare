@@ -124,3 +124,10 @@ Replace every seeded placeholder before the site goes public:
 - [ ] **Legal pages:** the seeded policies are marked **Draft — requires legal review** in Admin → Pages (admin-only flag, never shown publicly). Have a lawyer review and edit them, then switch the flag off.
 - [ ] **Notification templates:** approved DLT/WhatsApp wording.
 - [ ] **Remove demo data:** `php artisan app:purge-demo-data --force` on any seeded staging copy.
+
+## Growth and inventory analytics
+Business reports now includes a twelve-month shop customer cohort table. Cohorts use the first currently paid, non-cancelled/non-refunded order's payment month; each cell counts distinct customers purchasing in that month. Future months are blank and the current month is partial. Refunds can restate historical cohorts.
+
+Inventory gross profit uses sold inventory records in the selected month: recorded sale price minus acquisition and refurbishment cost. Missing sale prices are excluded and counted. This is an operational gross-profit estimate, not company net profit: overhead, tax adjustments and refunds are excluded. Check the recorded costs before relying on it.
+
+Inventory age always describes current unsold stock, regardless of the month selector. Buckets are 0–30, 31–60, 61–90 and 91+ calendar days since acquisition; missing/future acquisition dates show Unknown. Sold, scrap and parts records are excluded.

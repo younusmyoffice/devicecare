@@ -200,6 +200,7 @@ test.describe('Customer journeys', () => {
         await qty.fill('5');
         await qty.blur();
         await expect(page.getByText('Estimated payout')).toBeVisible();
+        await expect(page.locator('.text-3xl').filter({ hasText: '₹900' })).toBeVisible();
 
         await page.locator('#p-name').fill('E2E Scrap');
         await page.locator('#p-phone').fill('9876543213');

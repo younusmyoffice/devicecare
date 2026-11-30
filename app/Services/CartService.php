@@ -44,7 +44,7 @@ class CartService
     {
         $cart = $this->cart();
 
-        if (! $product->is_active || $product->stock_qty < 1) {
+        if (! $product->is_active || ! $product->inStock()) {
             throw ValidationException::withMessages(['cart' => 'This laptop is out of stock.']);
         }
 

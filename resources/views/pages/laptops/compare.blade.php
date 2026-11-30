@@ -17,7 +17,7 @@
                                 </td>
                             @endforeach
                         </tr>
-                        @foreach (['Price' => fn ($p) => money($p->price), 'Processor' => fn ($p) => $p->cpu, 'RAM' => fn ($p) => $p->ram, 'Storage' => fn ($p) => trim($p->storage.' '.$p->storage_type), 'Display' => fn ($p) => trim($p->screen_size.' '.$p->resolution), 'Condition' => fn ($p) => $p->condition_type?->label(), 'Grade' => fn ($p) => $p->grade?->value, 'Battery health' => fn ($p) => $p->battery_health ? $p->battery_health.'%' : '—', 'Warranty' => fn ($p) => $p->warranty_months.' months'] as $label => $fn)
+                        @foreach (['Price' => fn ($p) => money($p->price), 'Processor' => fn ($p) => $p->cpu, 'RAM' => fn ($p) => $p->ram, 'Storage' => fn ($p) => trim($p->storage.' '.$p->storage_type), 'Display' => fn ($p) => trim($p->screen_size.' '.$p->resolution), 'Condition' => fn ($p) => $p->condition_type?->label(), 'Grade' => fn ($p) => $p->grade?->value, 'Battery health' => fn ($p) => $p->battery_health ? $p->battery_health.'%' : '—', 'Warranty' => fn ($p) => $p->isSourcePreview() ? 'Unconfirmed' : $p->warranty_months.' months'] as $label => $fn)
                             <tr><th class="bg-slate-50 px-4 py-2 text-left text-xs font-medium text-slate-500">{{ $label }}</th>
                                 @foreach ($products as $product)<td class="px-4 py-2">{{ $fn($product) ?: '—' }}</td>@endforeach
                             </tr>

@@ -1,0 +1,17 @@
+{
+  "status": "reference_only_not_approved_for_sale",
+  "checked_on": "2026-11-30",
+  "source": "https://www.kabadiwalla.in/cms-rates",
+  "currency": "INR",
+  "notes": "Competitor advertised rates; market and bulk rates vary. DeviceCare service area, rates and acceptance policy require owner confirmation.",
+  "items": [
+    {"name":"Copper","unit":"kg","rate_paise":55000},
+    {"name":"Brass","unit":"kg","rate_paise":38000},
+    {"name":"Aluminium","unit":"kg","rate_paise":15000},
+    {"name":"Iron","unit":"kg","rate_paise":2600},
+    {"name":"Metal e-waste","unit":"kg","rate_paise":3000},
+    {"name":"Plastic e-waste","unit":"kg","rate_paise":1600},
+    {"name":"Scrap laptop","unit":"piece","rate_paise":50000},
+    {"name":"Computer CPU","unit":"piece","rate_paise":25000}
+  ]
+}

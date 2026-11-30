@@ -98,7 +98,7 @@
     <x-site.topbar />
     <x-site.header />
 
-    <main id="main" class="flex-1 pb-20 lg:pb-0">
+    <main tabindex="-1" id="main" class="flex-1 pb-20 lg:pb-0">
         {{ $slot }}
     </main>
 

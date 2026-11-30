@@ -2,7 +2,7 @@ name: CI
 
 on:
   push:
-    branches: [main]
+    branches: [main, 'codex/**']
   pull_request:
 
 jobs:
@@ -30,7 +30,7 @@ jobs:
         with:
           php-version: '8.3'
           extensions: mbstring, intl, pdo_mysql, bcmath, gd, zip, exif, iconv
-          coverage: none
+          coverage: pcov
 
       - name: Set up Node
         uses: actions/setup-node@v4
@@ -44,12 +44,14 @@ jobs:
           path: vendor
           key: composer-${{ hashFiles('composer.lock') }}
 
+      - name: Copy environment
+        run: cp .env.example .env
+
       - name: Install PHP dependencies
         run: composer install --no-interaction --prefer-dist --no-progress
 
       - name: Prepare environment
         run: |
-          cp .env.example .env
           php artisan key:generate
           sed -i 's/^DB_DATABASE=.*/DB_DATABASE=devicecare_test/' .env
           sed -i 's/^DB_USERNAME=.*/DB_USERNAME=root/' .env
@@ -70,4 +72,10 @@ jobs:
         run: php artisan migrate:fresh --seed --force
 
       - name: Tests
-        run: php artisan test --compact
+        run: vendor/bin/pest --coverage-clover=storage/coverage.xml
+
+      - name: Upload line coverage
+        uses: actions/upload-artifact@v4
+        with:
+          name: php-line-coverage
+          path: storage/coverage.xml

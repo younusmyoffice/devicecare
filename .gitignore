@@ -44,3 +44,6 @@ Thumbs.db
 /test-results
 /deploy/staging-secrets
 /public/sitemap.xml
+
+/storage/coverage.xml
+/storage/*-results/

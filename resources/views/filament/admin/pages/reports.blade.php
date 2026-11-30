@@ -99,4 +99,31 @@
             </table>
         </div>
     </div>
+    @php($growth = $summary['growth'])
+    <section class="mt-6 rounded-xl bg-white p-5 dark:bg-gray-900">
+        <h3 class="font-semibold">Inventory gross profit — selected month</h3>
+        <p>Recorded sales {{ money($growth['revenue']) }} · Acquisition and refurbishment {{ money($growth['cost']) }} · Gross profit {{ money($growth['profit']) }} · Margin {{ $growth['margin'] === null ? 'N/A' : $growth['margin'].'%' }}</p>
+        <p class="text-sm">Uses sold inventory records and recorded costs; excludes overheads, tax adjustments and refunds. This is not company net profit. Missing sale prices: {{ $growth['missing_prices'] }} (excluded).</p>
+    </section>
+    <section class="mt-6 rounded-xl bg-white p-5 dark:bg-gray-900">
+        <h3 class="font-semibold">Inventory age — current stock</h3>
+        <p class="text-sm">Days since acquisition; excludes sold, scrap and parts units. Cost is acquisition plus refurbishment.</p>
+        <table class="mt-3 w-full text-sm"><thead><tr><th scope="col">Age</th><th scope="col">Units</th><th scope="col">Recorded cost</th></tr></thead><tbody>
+        @foreach ($growth['ages'] as $age => $row)
+            <tr><th scope="row">{{ $age }}</th><td class="text-center">{{ $row['units'] }}</td><td class="text-center">{{ money($row['cost']) }}</td></tr>
+        @endforeach
+        </tbody></table>
+    </section>
+    <section class="mt-6 rounded-xl bg-white p-5 dark:bg-gray-900">
+        <h3 class="font-semibold">Shop customer cohorts</h3>
+        <p class="text-sm">First paid purchase month; percentage purchasing again in each following month. Currently refunded/cancelled orders are excluded. Current month is partial; future months show —.</p>
+        <div class="overflow-x-auto"><table class="mt-3 w-full text-sm"><thead><tr><th scope="col">Cohort</th><th scope="col">Customers</th>@foreach(range(0,11) as $offset)<th scope="col">M{{ $offset }}</th>@endforeach</tr></thead><tbody>
+        @forelse($growth['cohorts'] as $cohort => $row)
+            <tr><th scope="row">{{ $cohort }}</th><td>{{ $row['customers'] }}</td>
+            @foreach($row['retained'] as $offset => $count)
+                <td>{{ \Illuminate\Support\Carbon::parse($cohort.'-01')->addMonths($offset)->gt($growth['end']) ? '—' : round($count / $row['customers'] * 100, 1).'%' }}</td>
+            @endforeach</tr>
+        @empty<tr><td colspan="14">No paid customers in these cohorts.</td></tr>@endforelse
+        </tbody></table></div>
+    </section>
 </x-filament-panels::page>

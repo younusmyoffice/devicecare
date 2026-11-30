@@ -2,7 +2,7 @@
     <section class="border-b border-slate-200 bg-slate-50 py-8">
         <div class="container-page">
             <h1 class="text-3xl font-bold">{{ $seo['heading'] }}</h1>
-            <p class="mt-2 max-w-2xl text-sm text-slate-600">Every laptop is cleaned, tested on 40+ checkpoints and graded honestly. 6-month warranty, GST invoice and 7-day replacement.</p>
+            <p class="mt-2 max-w-2xl text-sm text-slate-600">Compare specifications and prices. Check each listing for availability, condition and warranty. Catalog previews show reference prices and cannot be purchased until verified.</p>
             <div class="mt-4 flex flex-wrap gap-2 text-xs">
                 <a href="{{ route('laptops.refurbished') }}" class="rounded-full bg-white px-3 py-1.5 font-medium ring-1 ring-slate-200 hover:ring-brand-500">{{ __("Refurbished") }}</a>
                 <a href="{{ route('laptops.second-hand') }}" class="rounded-full bg-white px-3 py-1.5 font-medium ring-1 ring-slate-200 hover:ring-brand-500">{{ __("Second hand") }}</a>

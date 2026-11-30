@@ -15,7 +15,7 @@
     ],
 ]">
     <div class="container-page py-8">
-        <nav class="text-xs text-slate-500"><a href="{{ route('laptops.index') }}" class="hover:underline">{{ __("Laptops") }}</a> / <a href="{{ route('laptops.brand', $product->brand) }}" class="hover:underline">{{ $product->brand?->name }}</a> / <span>{{ $product->title }}</span></nav>
+        <nav class="text-xs text-slate-500"><a href="{{ route('laptops.index') }}" class="hover:underline">{{ __("Laptops") }}</a> / @if ($product->brand)<a href="{{ route('laptops.brand', $product->brand) }}" class="hover:underline">{{ $product->brand->name }}</a> /@endif <span>{{ $product->title }}</span></nav>
 
         <div class="mt-4 grid gap-8 lg:grid-cols-2">
             <div>
@@ -23,7 +23,7 @@
                     @if ($product->primaryPhoto())
                         <img src="{{ asset('storage/'.$product->primaryPhoto()) }}" alt="{{ $product->title }}" loading="eager" decoding="async" width="800" height="600" class="aspect-[4/3] w-full object-cover">
                     @else
-                        <div class="flex aspect-[4/3] items-center justify-center text-sm font-semibold text-brand-800">{{ $product->brand?->name }} {{ $product->deviceModel?->name }}</div>
+                        <div class="flex aspect-[4/3] items-center justify-center text-sm font-semibold text-brand-800">Photo unavailable · {{ $product->brand?->name }}</div>
                     @endif
                 </div>
                 @if (count($product->photos ?? []) > 1)
@@ -39,7 +39,7 @@
                 <div class="flex flex-wrap gap-2 text-[11px] font-semibold uppercase tracking-wide">
                     <span class="rounded-full bg-brand-50 px-2.5 py-1 text-brand-800">{{ $product->condition_type?->label() }}</span>
                     @if ($product->grade)
-                        <span class="rounded-full bg-accent-50 px-2.5 py-1 text-accent-700">Grade {{ $product->grade->value }}</span>
+                        <span class="rounded-full bg-accent-50 px-2.5 py-1 text-accent-700">{{ $product->isSourcePreview() ? 'Catalog preview' : 'Grade '.$product->grade->value }}</span>
                     @endif
                     @if ($product->warranty_months)
                         <span class="rounded-full bg-slate-100 px-2.5 py-1 text-slate-600">{{ $product->warranty_months }}-month warranty</span>
@@ -54,7 +54,11 @@
                         <span class="text-sm font-semibold text-emerald-700">{{ $product->discountPercent() }}% off</span>
                     @endif
                 </div>
+                @if ($product->isSourcePreview())
+                    <p class="mt-2 text-sm text-amber-800">Catalog preview · Reference price only. DeviceCare stock, condition and warranty are unconfirmed. Source photos do not show an inspected DeviceCare unit.</p>
+                @else
                 <p class="mt-1 text-xs text-slate-500">Inclusive of GST · {{ $deliveryEstimate['estimate'] ?? 'Delivery in 2–4 days' }}</p>
+                @endif
 
                 <dl class="mt-5 grid grid-cols-2 gap-x-4 gap-y-2 text-sm">
                     @foreach (['Processor' => $product->cpu, 'RAM' => $product->ram, 'Storage' => trim($product->storage.' '.$product->storage_type), 'Display' => trim($product->screen_size.' '.$product->resolution), 'Graphics' => $product->gpu, 'OS' => $product->os] as $label => $value)
@@ -75,11 +79,12 @@
                         </form>
                         <a href="{{ route('cart.index') }}" class="btn-outline">{{ __("View cart") }}</a>
                     @else
-                        <span class="rounded-lg bg-slate-100 px-4 py-2.5 text-sm font-semibold text-slate-500">{{ __("Out of stock") }}</span>
+                        <span class="rounded-lg bg-slate-100 px-4 py-2.5 text-sm font-semibold text-slate-500">{{ $product->isSourcePreview() ? 'Availability unconfirmed' : __('Out of stock') }}</span>
                     @endif
                     <form method="POST" action="{{ route('wishlist.toggle', $product) }}">@csrf<button class="btn-ghost">{{ __("Save") }}</button></form>
                     <form method="POST" action="{{ route('compare.toggle', $product) }}">@csrf<button class="btn-ghost">{{ __("Compare") }}</button></form>
                 </div>
+                @if (! $product->isSourcePreview())
                 <p class="mt-2 text-xs text-slate-500">{{ $product->stock_qty }} unit(s) available · Ships from Bengaluru</p>
 
                 <div class="mt-6 grid gap-2 text-xs text-slate-600 sm:grid-cols-3">
@@ -87,6 +92,7 @@
                     <p class="rounded-lg bg-slate-50 px-3 py-2">{{ __("GST invoice") }}</p>
                     <p class="rounded-lg bg-slate-50 px-3 py-2">{{ __("Free delivery") }}</p>
                 </div>
+                @endif
             </div>
         </div>
 
@@ -95,10 +101,10 @@
                 <h2 class="text-lg font-bold">{{ __("About this laptop") }}</h2>
                 <div class="prose prose-sm mt-3 max-w-none text-slate-700">{!! nl2br(e($product->description)) !!}</div>
 
-                @if (! empty($product->condition_report))
+                @if (! $product->isSourcePreview() && ! empty($product->condition_report))
                     <h2 class="mt-8 text-lg font-bold">{{ __("Condition report") }}</h2>
                     <dl class="mt-3 grid gap-2 sm:grid-cols-2">
-                        @foreach ($product->condition_report as $key => $value)
+                        @foreach (Arr::except($product->condition_report, ['source_id', 'source_url', 'source_available_quantity', 'checked_on', 'photo_source_url', 'stock_status', 'warranty_status', 'image_note']) as $key => $value)
                             <div class="flex justify-between rounded-lg border border-slate-200 px-3 py-2 text-sm">
                                 <dt class="text-slate-600">{{ Str::headline($key) }}</dt>
                                 <dd class="font-medium">{{ is_bool($value) ? ($value ? 'Yes' : 'No') : $value }}</dd>
@@ -109,11 +115,11 @@
             </div>
             <div class="card h-fit p-5">
                 <h2 class="text-sm font-semibold uppercase tracking-wide text-slate-500">{{ __("What's in the box") }}</h2>
-                <p class="mt-2 text-sm text-slate-700">{{ $product->accessories ?: 'Laptop and charger' }}</p>
+                <p class="mt-2 text-sm text-slate-700">{{ $product->accessories ?: ($product->isSourcePreview() ? 'Accessories unconfirmed' : 'Laptop and charger') }}</p>
                 <h2 class="mt-4 text-sm font-semibold uppercase tracking-wide text-slate-500">{{ __("Warranty") }}</h2>
-                <p class="mt-2 text-sm text-slate-700">{{ $product->warranty_months }} months on hardware, excluding physical and liquid damage.</p>
+                <p class="mt-2 text-sm text-slate-700">@if ($product->isSourcePreview()) Warranty unconfirmed @else {{ $product->warranty_months }} months on hardware, excluding physical and liquid damage. @endif</p>
                 <h2 class="mt-4 text-sm font-semibold uppercase tracking-wide text-slate-500">{{ __("Returns") }}</h2>
-                <p class="mt-2 text-sm text-slate-700">{{ __("7-day replacement for functional issues. Raise a request from your account.") }}</p>
+                <p class="mt-2 text-sm text-slate-700">{{ $product->isSourcePreview() ? 'Return terms unconfirmed' : __('7-day replacement for functional issues. Raise a request from your account.') }}</p>
             </div>
         </div>
 

@@ -100,7 +100,7 @@
                     placeholder="{{ __('Search by model, CPU, RAM…') }}"
                     class="input w-full sm:w-64"
                 >
-                <p class="text-sm text-slate-600"><strong class="text-slate-900">{{ $products->total() }}</strong> {{ __("laptops available") }}</p>
+                <p class="text-sm text-slate-600"><strong class="text-slate-900">{{ $products->total() }}</strong> {{ __("laptops listed") }}</p>
             </div>
             <div class="flex items-center gap-2">
                 <label for="f-sort" class="text-xs text-slate-500">{{ __("Sort by") }}</label>

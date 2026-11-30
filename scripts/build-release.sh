@@ -33,6 +33,10 @@ git ls-files --cached --others --exclude-standard -z \
     done
 cp .env.production.example .env.staging.example "$STAGE/" 2>/dev/null || true
 
+echo "==> Source catalog import data"
+mkdir -p "$STAGE/docs/business-content"
+cp docs/business-content/*.json "$STAGE/docs/business-content/"
+
 echo "==> Built assets"
 rm -rf "$STAGE/public/build" && cp -R public/build "$STAGE/public/build"
 [ -d public/css/filament ] && mkdir -p "$STAGE/public/css" && cp -R public/css/filament "$STAGE/public/css/"

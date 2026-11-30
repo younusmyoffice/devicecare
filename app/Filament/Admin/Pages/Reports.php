@@ -7,6 +7,7 @@ use App\Models\Order;
 use App\Models\RepairJob;
 use App\Models\ScrapPickup;
 use App\Models\User;
+use App\Services\GrowthAnalytics;
 use BackedEnum;
 use Filament\Pages\Page;
 use UnitEnum;
@@ -75,6 +76,7 @@ class Reports extends Page
             ->get();
 
         return [
+            'growth' => app(GrowthAnalytics::class)->report($from),
             'from' => $from,
             'to' => $to,
             'order_count' => (clone $orders)->count(),
