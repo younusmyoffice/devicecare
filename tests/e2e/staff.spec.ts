@@ -75,7 +75,7 @@ test.describe('Technician panel', () => {
         const row = page.locator('table tbody tr a[href*="/technician/repair-jobs/"]').first();
         if (await row.count()) {
             await row.click();
-            await page.waitForLoadState('networkidle');
+            await expect(page.getByRole('heading', { name: 'Edit Repair Job', exact: true })).toBeVisible();
             await expectHealthy(page);
             await shot(page, testInfo, '42-technician-job');
         }
@@ -100,7 +100,8 @@ test.describe('Pickup agent panel', () => {
             const row = page.locator(`table tbody tr a[href*="/agent/${slug}/"]`).first();
             if (await row.count()) {
                 await row.click();
-                await page.waitForLoadState('networkidle');
+                const heading = slug === 'scrap-pickups' ? 'Edit Scrap Pickup' : 'Edit Buyback Request';
+                await expect(page.getByRole('heading', { name: heading, exact: true })).toBeVisible();
                 await expectHealthy(page);
             }
         }

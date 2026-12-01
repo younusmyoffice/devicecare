@@ -10,9 +10,9 @@ class LogNotificationDriver implements NotificationDriver
 {
     public function send(NotificationLog $log): void
     {
-        Log::channel('single')->info('Notification ('.$log->channel.') to '.$log->recipient, [
-            'subject' => $log->subject,
-            'body' => $log->body,
+        Log::channel('single')->info('Notification dispatched', [
+            'id' => $log->id,
+            'channel' => $log->channel,
             'template' => $log->template_key,
         ]);
 

@@ -15,7 +15,7 @@ class OtpService
 
     /**
      * Send an OTP to a phone number. In local/testing the code is always 123456
-     * and is logged to storage/logs/laravel.log.
+     * for local verification.
      */
     public function send(string $phone, OtpPurpose $purpose = OtpPurpose::Login): string
     {
@@ -46,7 +46,7 @@ class OtpService
 
         Cache::put('otp-last:'.$phone, $code, now()->addMinutes(10));
 
-        Log::info('OTP generated', ['phone' => $phone, 'purpose' => $purpose->value, 'code' => $code]);
+        Log::info('OTP generated', ['purpose' => $purpose->value]);
         app(NotificationService::class)->sendOtp($phone, $code);
 
         return $code;
@@ -56,7 +56,7 @@ class OtpService
     {
         $phone = $this->normalise($phone);
 
-        if ($this->isTestMode() && $code === self::TEST_CODE) {
+        if ($purpose !== OtpPurpose::Support && $this->isTestMode() && $code === self::TEST_CODE) {
             return true;
         }
 
@@ -75,7 +75,8 @@ class OtpService
         }
 
         if (! hash_equals($otp->code, $code)) {
-            $otp->increment('attempts');
+            // Older MariaDB schemas implicitly update the first timestamp on writes.
+            $otp->increment('attempts', 1, ['expires_at' => $otp->expires_at]);
 
             return false;
         }

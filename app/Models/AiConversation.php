@@ -4,8 +4,12 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Support\Carbon;
 use Illuminate\Support\Str;
 
+/**
+ * @property Carbon|null $verified_until
+ */
 class AiConversation extends Model
 {
     protected $fillable = ['user_id', 'session_id', 'channel', 'locale'];

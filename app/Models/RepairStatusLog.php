@@ -7,6 +7,7 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 /**
+ * @property RepairStatus $status
  * @property-read RepairJob|null $repairJob
  * @property-read User|null $changedBy
  */

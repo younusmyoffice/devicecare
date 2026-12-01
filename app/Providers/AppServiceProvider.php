@@ -8,6 +8,22 @@ use App\Models\Setting;
 use App\Services\Ai\AiClient;
 use App\Services\Ai\AnthropicAiClient;
 use App\Services\Ai\FakeAiClient;
+use App\Services\Ai\ToolRegistry;
+use App\Services\Ai\Tools\BuybackEstimate;
+use App\Services\Ai\Tools\CheckPincode;
+use App\Services\Ai\Tools\CreatePickupRequest;
+use App\Services\Ai\Tools\CreateTicket;
+use App\Services\Ai\Tools\HandoffToHuman;
+use App\Services\Ai\Tools\ProductSearch;
+use App\Services\Ai\Tools\RepairPriceEstimate;
+use App\Services\Ai\Tools\RequestCallback;
+use App\Services\Ai\Tools\ScrapRates;
+use App\Services\Ai\Tools\SearchHelp;
+use App\Services\Ai\Tools\TrackBuyback;
+use App\Services\Ai\Tools\TrackOrder;
+use App\Services\Ai\Tools\TrackPickup;
+use App\Services\Ai\Tools\TrackRepair;
+use App\Services\Ai\Tools\VerifyCustomer;
 use App\Services\Payments\PaymentManager;
 use App\Services\Shipping\FakeShippingProvider;
 use App\Services\Shipping\ShiprocketShippingProvider;
@@ -24,6 +40,24 @@ class AppServiceProvider extends ServiceProvider
 {
     public function register(): void
     {
+        $this->app->singleton(ToolRegistry::class, fn () => new ToolRegistry([
+            new BuybackEstimate,
+            new CheckPincode,
+            new ProductSearch,
+            new RepairPriceEstimate,
+            new ScrapRates,
+            new RequestCallback,
+            new CreatePickupRequest,
+            new CreateTicket,
+            new HandoffToHuman,
+            new VerifyCustomer,
+            new TrackRepair,
+            new TrackOrder,
+            new TrackPickup,
+            new TrackBuyback,
+            new SearchHelp,
+        ]));
+
         $this->app->singleton(AiClient::class, function () {
             return match (Setting::get('ai.driver', config('ai.driver'))) {
                 'anthropic' => new AnthropicAiClient,

@@ -1,5 +1,5 @@
 {
-  "measuredAt": "2026-11-30T23:06:15.890Z",
+  "measuredAt": "2026-12-01T00:07:46.215Z",
   "targets": {
     "performance": 90,
     "accessibility": 95,
@@ -8,14 +8,14 @@
   },
   "pages": {
     "home": {
-      "performance": 95,
+      "performance": 99,
       "accessibility": 100,
       "best-practices": 100,
       "seo": 100,
       "range": {
         "performance": [
-          92,
-          98
+          97,
+          100
         ],
         "accessibility": [
           100,
@@ -32,14 +32,14 @@
       }
     },
     "laptop-listing": {
-      "performance": 94,
+      "performance": 92,
       "accessibility": 100,
       "best-practices": 100,
       "seo": 100,
       "range": {
         "performance": [
-          94,
-          95
+          62,
+          94
         ],
         "accessibility": [
           100,
@@ -56,13 +56,13 @@
       }
     },
     "product-detail": {
-      "performance": 99,
+      "performance": 100,
       "accessibility": 100,
       "best-practices": 100,
       "seo": 100,
       "range": {
         "performance": [
-          94,
+          99,
           100
         ],
         "accessibility": [
@@ -80,14 +80,14 @@
       }
     },
     "repair-booking": {
-      "performance": 95,
+      "performance": 100,
       "accessibility": 100,
       "best-practices": 100,
       "seo": 66,
       "range": {
         "performance": [
           91,
-          99
+          100
         ],
         "accessibility": [
           100,
@@ -104,14 +104,14 @@
       }
     },
     "scrap-rates": {
-      "performance": 92,
+      "performance": 98,
       "accessibility": 99,
       "best-practices": 100,
       "seo": 100,
       "range": {
         "performance": [
-          87,
-          99
+          94,
+          100
         ],
         "accessibility": [
           99,

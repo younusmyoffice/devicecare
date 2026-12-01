@@ -225,3 +225,16 @@ Phase 1 working tree includes a fake/Anthropic binding, sorted tool schemas, val
 Final Phase 1 Pest passed 475 tests / 2,113 assertions, including SDK serialization. E2E passed 63 desktop and 61 mobile with two configured skips. Initial Lighthouse homepage performance median was 89/90. The homepage now loads the stylesheet without the unused Axios bootstrap bundle. Rechecking Lighthouse before the phase commit.
 
 [x] Phase 1 — PHP 475 tests / 2113 assertions, Pint, PHPStan, build, desktop 63 and mobile 61 with 2 configured skips passed. Final isolated Lighthouse medians 95/94/99/95/92 passed. Homepage bundle and processor filter optimizations were made after the browser suite. No live provider traffic.
+
+## Phase 2 — Assistant tools (in progress)
+Implement validated tools and enforce ownership and verified guest access at execution.
+
+Phase 2 now has six registered public lookup tools for help, pincodes, repair prices, scrap rates, buyback estimates and laptops. Focused Pest verification passed seven tests covering FAQ publication and invalid arguments for each lookup. Protected tracking, customer verification, writes, broader happy-path coverage and phase gates remain pending. The changes are local.
+
+All 15 tools are registered in the working tree. Focused tests for ownership, OTP expiry and retry, and duplicate writes passed (9 tests, 41 assertions). The MariaDB schema implicitly updated OTP expiry after a failed attempt; preserving the expiry in the update fixed the regression. Full gates pending.
+
+Phase 2 gate checkpoint — Pint, PHPStan and the asset build passed. The fake-provider isolation test initially hit the default zero budget before tool dispatch. Its fixture now sets a positive test budget. Added coverage for catalog prices, service availability, verified guest access for all four record types and write attempts across customers. Full Pest rerun and browser verification are pending; Lighthouse is queued to run separately.
+
+Phase 2 full Pest rerun passed 501 tests / 2,197 assertions. The isolated Lighthouse run passed with performance medians 99/92/100/100/98. Two desktop staff scenarios reached their edit forms and then timed out waiting for network idle. Their assertions now wait for the expected edit heading. Full desktop and mobile rerun started.
+
+[x] Phase 2 — all 15 assistant tools registered. Full Pest passed 501 tests / 2,197 assertions. Pint, PHPStan, build and isolated Lighthouse passed. The full E2E rerun passed 63 desktop and 61 mobile tests with two configured skips.
