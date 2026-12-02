@@ -25,6 +25,9 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      - name: Check AI project documentation
+        run: bash scripts/check-ai-docs.sh
+
       - name: Set up PHP
         uses: shivammathur/setup-php@v2
         with:

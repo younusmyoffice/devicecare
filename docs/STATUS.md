@@ -1,0 +1,30 @@
+# DeviceCare status
+
+2026-12-01 · dev at 53b46a5 · Codex
+
+## Current
+
+The AI Kit baseline documents the existing Laravel application. The current local branch includes checkout concurrency fixes and planning documents added after the recorded staging deployment. Production readiness still depends on business approval, legal review and the remaining QA items.
+
+**Next action** — Review actual stock, selling prices and warranty terms for the first batch of preview SKUs. The staging deployment recorded 3,245 previews, including 720 without photos.
+
+**Uncommitted work at setup** — The kit archive and extracted distribution, installed adapters, hooks, scripts and document templates, and edits to PROGRESS.md and BLOCKERS.md were present. This setup adds project documentation, generated context and a CI documentation check.
+
+| Document | How to use it |
+|---|---|
+| README, ADMIN_GUIDE, STAFF_GUIDE, docs/api.md | Current operating and developer references. Check routes and commands against the generated indexes. |
+| PROGRESS, BLOCKERS, root DECISIONS | Chronological record. Later dated entries update earlier constraints. |
+| HOSTINGER-STAGING, QA-2026-11-30 | Dated deployment and test evidence. |
+| PROJECT_PLAN, MASTER_PROMPT, completion prompts, AI support/CRM plan and prompt | Planning material. Verify implementation in code before treating a proposal as shipped. |
+| AUDIT, FINAL_REPORT, GO_LIVE | Historical audit and release checklist. Consult current tests and staging evidence for sign-off. |
+
+## History
+
+### 2026-12-01 · Baseline
+Filled seven AI Kit documents and adapted scanning and navigation to DeviceCare. The six reported matches were model slugs in URL paths. See [decisions](DECISIONS.md) and [test evidence](TESTING.md). Production and native Safari were outside this baseline check.
+
+Baseline verification passed on the local development machine. The full PHP suite passed 460 tests with 2,067 assertions. The AI documentation check passed without warnings, all seven documents' local links resolved, and a changed catalog URL with a synthetic token was rejected.
+
+### 2026-12-02 · AI support and CRM
+
+Phases 0–2 passed their gates on dev through 064fc4a. Phase 3 is in local verification. Staging still has the previously recorded catalog release. See [the phase log](../PROGRESS.md) for individual checks.
