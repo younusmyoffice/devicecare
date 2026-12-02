@@ -4,6 +4,7 @@ use App\Enums\BuybackStatus;
 use App\Enums\OrderStatus;
 use App\Enums\RepairStatus;
 use App\Enums\ScrapStatus;
+use App\Enums\TicketStatus;
 
 /*
 |--------------------------------------------------------------------------
@@ -16,6 +17,13 @@ use App\Enums\ScrapStatus;
 */
 
 dataset('state machines', [
+    'ticket' => [TicketStatus::class, [
+        'open' => ['pending_customer', 'pending_internal', 'resolved', 'closed'],
+        'pending_customer' => ['open', 'pending_internal', 'resolved', 'closed'],
+        'pending_internal' => ['open', 'pending_customer', 'resolved', 'closed'],
+        'resolved' => ['open', 'closed'],
+        'closed' => [],
+    ]],
     'repair' => [RepairStatus::class, [
         'booked' => ['technician_assigned', 'diagnosed', 'cancelled'],
         'technician_assigned' => ['picked_up', 'diagnosed', 'on_hold', 'cancelled'],

@@ -3,8 +3,7 @@
 namespace App\Services\Ai\Tools;
 
 use App\Models\AiConversation;
-use App\Models\Ticket;
-use App\Support\CodeGenerator;
+use App\Services\TicketService;
 
 class CreateTicket extends CreateRequest
 {
@@ -25,7 +24,7 @@ class CreateTicket extends CreateRequest
 
     protected function createRecord(AiConversation $conversation, array $input): string
     {
-        $ticket = Ticket::create(['user_id' => $conversation->user_id, 'subject' => $input['subject'], 'code' => CodeGenerator::next('TKT')]);
+        $ticket = app(TicketService::class)->open('chat', $input['subject'], auth()->user());
         $conversation->forceFill(['ticket_id' => $ticket->id, 'status' => 'handed_off'])->save();
 
         return $ticket->code;

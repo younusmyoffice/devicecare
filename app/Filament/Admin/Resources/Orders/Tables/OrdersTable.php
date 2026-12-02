@@ -97,7 +97,7 @@ class OrdersTable
                 //
             ])
             ->recordActions([
-                ...OrderActions::make(),
+                ...(auth()->user()?->hasRole('support_agent') && ! auth()->user()->hasAnyRole(['admin', 'super_admin', 'store_manager']) ? [] : OrderActions::make()),
                 EditAction::make(),
             ])
             ->toolbarActions([

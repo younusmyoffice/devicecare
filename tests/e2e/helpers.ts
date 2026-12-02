@@ -4,6 +4,7 @@ import path from 'node:path';
 
 export const CUSTOMER_PHONE = '9000000004';
 export const STAFF = {
+    support: { email: 'support-agent@example.test', password: 'password' },
     admin: { email: 'admin@devicecare.in', password: 'password' },
     technician: { email: 'technician@devicecare.in', password: 'password' },
     agent: { email: 'agent@devicecare.in', password: 'password' },

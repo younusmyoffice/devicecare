@@ -5,8 +5,10 @@ namespace App\Http\Controllers;
 use App\Models\ContactMessage;
 use App\Models\NewsletterSubscriber;
 use App\Services\NotificationService;
+use App\Services\TicketService;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 use Illuminate\View\View;
 
 class ContactController extends Controller
@@ -26,7 +28,11 @@ class ContactController extends Controller
             'message' => ['required', 'string', 'max:3000'],
         ]);
 
-        ContactMessage::create($data);
+        DB::transaction(function () use ($data, $request) {
+            ContactMessage::create($data);
+            $ticket = app(TicketService::class)->open('web', $data['subject'] ?? 'Contact request', $request->user(), $data);
+            $ticket->messages()->create(['author_id' => $request->user()?->id, 'body' => $data['message']]);
+        });
 
         $notifications->send('contact_message', null, [
             'name' => $data['name'],

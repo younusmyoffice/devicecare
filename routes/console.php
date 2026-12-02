@@ -13,3 +13,4 @@ Schedule::command('backup:monitor')->dailyAt('06:00')->withoutOverlapping();
 Schedule::command('sitemap:generate')->dailyAt('03:15')->withoutOverlapping();
 Schedule::command('queue:prune-failed --hours=168')->weekly();
 Schedule::command('model:prune')->daily();
+Schedule::command('tickets:check-sla')->everyFiveMinutes()->withoutOverlapping();

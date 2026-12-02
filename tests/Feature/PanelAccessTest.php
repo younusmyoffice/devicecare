@@ -7,6 +7,7 @@ beforeEach(function () {
 });
 
 dataset('admin resources', [
+    '/admin/tickets', '/admin/canned-replies', '/admin/sla-policies',
     '/admin/amc-contracts', '/admin/amc-plans', '/admin/areas', '/admin/banners', '/admin/brands',
     '/admin/business-quotes', '/admin/buyback-base-prices', '/admin/buyback-question-options',
     '/admin/buyback-questions', '/admin/buyback-requests', '/admin/certificates', '/admin/cities',
@@ -94,3 +95,10 @@ it('forbids technicians from an agent resource', function (string $path) {
 
     $this->get($path)->assertForbidden();
 })->with('agent resources');
+
+it('admits support agents to the inbox and denies configuration changes', function () {
+    $agent = User::factory()->create();
+    $agent->assignRole('support_agent');
+    $this->actingAs($agent)->get('/admin/tickets')->assertOk();
+    $this->get('/admin/sla-policies')->assertForbidden();
+});

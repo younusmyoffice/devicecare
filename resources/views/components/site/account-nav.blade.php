@@ -1,6 +1,7 @@
 @php
     $links = [
         ['account.dashboard', 'Overview'],
+        ['account.tickets', __('My tickets')],
         ['account.chats', __('My chats')],
         ['account.repairs', 'Repairs'],
         ['account.orders', 'Orders'],

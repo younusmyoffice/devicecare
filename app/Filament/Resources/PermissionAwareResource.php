@@ -12,6 +12,7 @@ use App\Models\BuybackBasePrice;
 use App\Models\BuybackQuestion;
 use App\Models\BuybackQuestionOption;
 use App\Models\BuybackRequest;
+use App\Models\CannedReply;
 use App\Models\Certificate;
 use App\Models\City;
 use App\Models\ContactMessage;
@@ -46,9 +47,11 @@ use App\Models\ScrapRate;
 use App\Models\Service;
 use App\Models\ServicePrice;
 use App\Models\Setting;
+use App\Models\SlaPolicy;
 use App\Models\StockMovement;
 use App\Models\Supplier;
 use App\Models\Testimonial;
+use App\Models\Ticket;
 use App\Models\TimeSlot;
 use App\Models\User;
 use App\Models\WarrantyClaim;
@@ -68,6 +71,9 @@ abstract class PermissionAwareResource extends Resource
 {
     /** @var array<class-string<Model>, string> */
     protected const PERMISSIONS = [
+        Ticket::class => 'support.manage',
+        CannedReply::class => 'support.configure',
+        SlaPolicy::class => 'support.configure',
         // Repairs & service
         RepairJob::class => 'repair.view',
         WarrantyClaim::class => 'repair.view',
@@ -160,48 +166,58 @@ abstract class PermissionAwareResource extends Resource
         return static::permits();
     }
 
+    protected static function permitsMutation(): bool
+    {
+        if (in_array(static::getModel(), [Order::class, RepairJob::class], true) && auth()->user()?->hasRole('support_agent')
+            && ! auth()->user()->hasAnyRole(['super_admin', 'admin', 'store_manager'])) {
+            return false;
+        }
+
+        return static::permits();
+    }
+
     public static function canCreate(): bool
     {
-        return static::permits();
+        return static::permitsMutation();
     }
 
     public static function canEdit(Model $record): bool
     {
-        return static::permits();
+        return static::permitsMutation();
     }
 
     public static function canDelete(Model $record): bool
     {
-        return static::permits();
+        return static::permitsMutation();
     }
 
     public static function canDeleteAny(): bool
     {
-        return static::permits();
+        return static::permitsMutation();
     }
 
     public static function canForceDelete(Model $record): bool
     {
-        return static::permits();
+        return static::permitsMutation();
     }
 
     public static function canForceDeleteAny(): bool
     {
-        return static::permits();
+        return static::permitsMutation();
     }
 
     public static function canRestore(Model $record): bool
     {
-        return static::permits();
+        return static::permitsMutation();
     }
 
     public static function canRestoreAny(): bool
     {
-        return static::permits();
+        return static::permitsMutation();
     }
 
     public static function canReorder(): bool
     {
-        return static::permits();
+        return static::permitsMutation();
     }
 }

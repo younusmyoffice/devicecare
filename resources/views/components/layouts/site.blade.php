@@ -57,7 +57,7 @@
     <link rel="apple-touch-icon" href="/icons/icon-192.png">
     <link rel="preload" href="{{ asset('fonts/inter-latin-variable.woff2') }}" as="font" type="font/woff2" crossorigin>
 
-    @if (request()->routeIs('home', 'laptops.index'))
+    @if (request()->routeIs('home', 'laptops.index', 'repair.book', 'scrap.rates'))
         @vite('resources/css/app.css')
     @else
         @vite(['resources/css/app.css', 'resources/js/app.js'])

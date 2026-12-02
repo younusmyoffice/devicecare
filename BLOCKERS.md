@@ -124,3 +124,5 @@ Phase 0 gate findings: desktop search assertion expected outdated listing copy (
 
 Phase 0 E2E and Lighthouse blockers resolved on sequential full rerun.
 Phase 1 live enablement requires provider credentials, approved model-specific token prices in paise and an approved daily budget. Defaults disable live spend. Composer reported 19 advisories across 11 installed packages after SDK installation; dependency remediation and provider pricing review remain open.
+
+Support desk defaults awaiting business approval: Monday–Friday 09:00–18:00 application time; first-response/resolution targets in business minutes are low 480/1920, normal 240/960, high 60/480, urgent 30/240. Email and WhatsApp inbound use fake drivers until channel credentials are configured.

@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\AccountController;
+use App\Http\Controllers\AccountTicketController;
 use App\Http\Controllers\Admin\BulkDataController;
 use App\Http\Controllers\Admin\ReportController;
 use App\Http\Controllers\AmcController;
@@ -148,6 +149,11 @@ Route::post('/logout', LogoutController::class)->middleware('auth')->name('logou
 /* ------------------------------- Account ------------------------------- */
 Route::prefix('account')->name('account.')->middleware('auth')->group(function () {
     Route::get('/', [AccountController::class, 'dashboard'])->name('dashboard');
+    Route::get('/tickets', [AccountTicketController::class, 'index'])->name('tickets');
+    Route::get('/tickets/{code}', [AccountTicketController::class, 'show'])->name('tickets.show');
+    Route::post('/tickets/{code}/reply', [AccountTicketController::class, 'reply'])->name('tickets.reply');
+    Route::post('/tickets/{code}/close', [AccountTicketController::class, 'close'])->name('tickets.close');
+    Route::post('/tickets/{code}/rate', [AccountTicketController::class, 'rate'])->name('tickets.rate');
     Route::get('/chats', [ChatHistoryController::class, 'index'])->name('chats');
     Route::get('/chats/{uuid}', [ChatHistoryController::class, 'show'])->name('chats.show');
     Route::get('/repairs', [AccountController::class, 'repairs'])->name('repairs');

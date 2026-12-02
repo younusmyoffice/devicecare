@@ -11,6 +11,7 @@ use App\Enums\ScrapStatus;
 use App\Enums\ServiceMode;
 use App\Models\DeviceModel;
 use App\Models\User;
+use App\Services\SupportConfiguration;
 use App\Support\CodeGenerator;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\DB;
@@ -580,6 +581,7 @@ class DatabaseSeeder extends Seeder
         Role::findByName('store_manager', 'web')->syncPermissions(['repair.view', 'repair.assign', 'order.view', 'buyback.view', 'scrap.view', 'reports.view', 'catalog.manage']);
         Role::findByName('technician', 'web')->syncPermissions(['repair.view', 'repair.quote', 'repair.update']);
         Role::findByName('pickup_agent', 'web')->syncPermissions(['buyback.view', 'buyback.inspect', 'buyback.pay', 'scrap.view', 'scrap.weigh', 'scrap.pay']);
+        SupportConfiguration::install();
     }
 
     private function accessAndUsers(): void
@@ -601,6 +603,7 @@ class DatabaseSeeder extends Seeder
             ['Demo Customer', '9000000004', 'customer@devicecare.in', 'customer', 1, 'customer'],
             ['Ananya Rao', '9000000005', 'ananya@example.com', 'customer', 0, 'customer'],
             ['Rohit Menon', '9000000006', 'rohit@example.com', 'customer', 0, 'customer'],
+            ['Support Agent', '9000000008', 'support-agent@example.test', 'staff', null, 'support_agent'],
             ['Store Manager', '9000000007', 'store@devicecare.in', 'staff', null, 'store_manager'],
         ];
 

@@ -1,9 +1,11 @@
 <?php
 
 use App\Filament\Admin\Resources\Coupons\CouponResource;
+use App\Filament\Admin\Resources\Orders\OrderResource;
 use App\Filament\Admin\Resources\Payouts\PayoutResource;
 use App\Filament\Admin\Resources\Products\ProductResource;
 use App\Filament\Admin\Resources\RepairJobs\RepairJobResource;
+use App\Filament\Admin\Resources\Tickets\TicketResource;
 use App\Filament\Admin\Resources\Users\UserResource;
 use App\Models\User;
 use Filament\Facades\Filament;
@@ -102,7 +104,7 @@ it('maps every admin resource to a declared permission', function () {
         'buyback.view', 'buyback.inspect', 'buyback.pay',
         'scrap.view', 'scrap.weigh', 'scrap.pay',
         'catalog.manage', 'content.manage', 'settings.manage', 'reports.view',
-        'users.manage', 'finance.manage',
+        'users.manage', 'finance.manage', 'support.manage', 'support.configure',
     ];
 
     $resources = Filament::getPanel('admin')->getResources();
@@ -156,6 +158,7 @@ it('lets each role reach only its own panels', function () {
     $expected = [
         'super_admin' => ['admin' => true, 'technician' => true, 'agent' => true],
         'admin' => ['admin' => true, 'technician' => true, 'agent' => true],
+        'support_agent' => ['admin' => true, 'technician' => false, 'agent' => false],
         'store_manager' => ['admin' => true, 'technician' => false, 'agent' => false],
         'technician' => ['admin' => false, 'technician' => true, 'agent' => false],
         'pickup_agent' => ['admin' => false, 'technician' => false, 'agent' => true],
@@ -181,4 +184,13 @@ it('never lets a deactivated staff member into a panel', function () {
     $admin->update(['is_active' => false]);
 
     expect($admin->fresh()->canAccessPanel(Filament::getPanel('admin')))->toBeFalse();
+});
+
+it('allows the support inbox and read-only repair and order lists for support agents', function () {
+    $this->actingAs(staffWithRole('support_agent'));
+    expect(TicketResource::canViewAny())->toBeTrue()
+        ->and(RepairJobResource::canViewAny())->toBeTrue()
+        ->and(RepairJobResource::canCreate())->toBeFalse()
+        ->and(OrderResource::canCreate())->toBeFalse()
+        ->and(UserResource::canViewAny())->toBeFalse();
 });

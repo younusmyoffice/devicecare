@@ -122,7 +122,7 @@ class RepairJobsTable
                 TrashedFilter::make(),
             ])
             ->recordActions([
-                ...RepairActions::make(),
+                ...(auth()->user()?->hasRole('support_agent') && ! auth()->user()->hasAnyRole(['admin', 'super_admin', 'store_manager']) ? [] : RepairActions::make()),
                 ViewAction::make(),
                 EditAction::make(),
             ])
