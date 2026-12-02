@@ -10,7 +10,12 @@ class Setting extends Model
 
     public static function get(string $key, mixed $default = null): mixed
     {
-        $value = cache()->rememberForever('setting.'.$key, fn () => static::where('key', $key)->value('value'));
+        $attribute = 'devicecare.setting.'.$key;
+        $attributes = request()->attributes;
+        if (! $attributes->has($attribute)) {
+            $attributes->set($attribute, cache()->rememberForever('setting.'.$key, fn () => static::where('key', $key)->value('value')));
+        }
+        $value = $attributes->get($attribute);
 
         if ($value === null) {
             return $default;
@@ -30,5 +35,6 @@ class Setting extends Model
         ]);
 
         cache()->forget('setting.'.$key);
+        request()->attributes->remove('devicecare.setting.'.$key);
     }
 }

@@ -12,9 +12,5 @@
             </div>
         </div>
     </section>
-    <livewire:shop.product-browser
-        :preset-condition="$presetCondition"
-        :preset-brand="$presetBrand"
-        :preset-max-price="$presetMaxPrice"
-        :brands="$brands" />
+    @include('pages.laptops.filters')
 </x-layouts.site>

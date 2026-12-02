@@ -11,6 +11,7 @@ use App\Services\CartService;
 use App\Services\OrderService;
 use App\Services\Payments\CashfreePaymentGateway;
 use App\Services\Payments\PaymentManager;
+use App\Services\ProductCatalog;
 use App\Services\ServiceabilityService;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -25,16 +26,12 @@ class ShopController extends Controller
     public function index(Request $request, array $seo = []): View
     {
         return view('pages.laptops.index', [
-            'brands' => Brand::active()->whereHas('products', fn ($q) => $q->where('is_active', true))->get(),
-            'presetCondition' => $request->query('condition'),
-            'presetBrand' => $request->query('brand'),
-            'presetMaxPrice' => $request->query('max_price'),
             'seo' => $seo + [
                 'title' => 'Buy refurbished & second-hand laptops',
                 'heading' => 'Refurbished & second-hand laptops',
                 'description' => 'Tested refurbished laptops with 6-month warranty, GST invoice and free delivery. Filter by brand, budget and condition.',
             ],
-        ]);
+        ] + app(ProductCatalog::class)->browse($request));
     }
 
     public function refurbished(): View

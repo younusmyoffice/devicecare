@@ -3,7 +3,7 @@
    cached or served from cache. */
 const CACHE = 'devicecare-v1';
 const SHELL = ['/offline', '/icons/icon-192.png', '/icons/icon-512.png'];
-const NEVER_CACHE = [/^\/admin/, /^\/technician/, /^\/agent/, /^\/account/, /^\/cart/, /^\/checkout/, /^\/pay\//, /^\/api\//, /^\/webhooks\//, /^\/payouts\//];
+const NEVER_CACHE = [/^\/support\/chat/, /^\/admin/, /^\/technician/, /^\/agent/, /^\/account/, /^\/cart/, /^\/checkout/, /^\/pay\//, /^\/api\//, /^\/webhooks\//, /^\/payouts\//];
 
 self.addEventListener('install', (event) => {
     event.waitUntil(caches.open(CACHE).then((cache) => cache.addAll(SHELL)).then(() => self.skipWaiting()));

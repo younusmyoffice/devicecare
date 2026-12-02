@@ -17,7 +17,7 @@
     // component need it; everything else stays a plain server-rendered page.
     $needsLivewire = $livewire ?? in_array(request()->route()?->getName(), [
         'cart.index', 'checkout', 'login', 'ewaste.schedule', 'sell.model',
-        'laptops.index', 'repair.book',
+        'repair.book',
     ], true);
 @endphp
 
@@ -55,10 +55,9 @@
     <meta name="apple-mobile-web-app-status-bar-style" content="default">
     <meta name="apple-mobile-web-app-title" content="{{ brand('name') }}">
     <link rel="apple-touch-icon" href="/icons/icon-192.png">
-    <link rel="preload" href="{{ asset('fonts/inter-latin-400.woff2') }}" as="font" type="font/woff2" crossorigin>
-    <link rel="preload" href="{{ asset('fonts/inter-latin-600.woff2') }}" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="{{ asset('fonts/inter-latin-variable.woff2') }}" as="font" type="font/woff2" crossorigin>
 
-    @if (request()->routeIs('home'))
+    @if (request()->routeIs('home', 'laptops.index'))
         @vite('resources/css/app.css')
     @else
         @vite(['resources/css/app.css', 'resources/js/app.js'])
@@ -107,6 +106,7 @@
     </main>
 
     <x-site.footer />
+    <x-site.chat-launcher />
     <x-site.mobile-bar />
 
     <a href="{{ whatsapp_link('Hi! I need help with my device.') }}"

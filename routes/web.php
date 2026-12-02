@@ -7,6 +7,7 @@ use App\Http\Controllers\AmcController;
 use App\Http\Controllers\Auth\LogoutController;
 use App\Http\Controllers\BlogController;
 use App\Http\Controllers\CertificateController;
+use App\Http\Controllers\ChatHistoryController;
 use App\Http\Controllers\ContactController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\LocationController;
@@ -32,6 +33,8 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', HomeController::class)->name('home');
+
+Route::view('/support/chat', 'pages.chat.frame')->name('support.chat');
 
 Route::get('/manifest.webmanifest', [PwaController::class, 'manifest'])->name('pwa.manifest');
 Route::get('/panel-manifests/{panel}.webmanifest', [PwaController::class, 'staffManifest'])
@@ -145,6 +148,8 @@ Route::post('/logout', LogoutController::class)->middleware('auth')->name('logou
 /* ------------------------------- Account ------------------------------- */
 Route::prefix('account')->name('account.')->middleware('auth')->group(function () {
     Route::get('/', [AccountController::class, 'dashboard'])->name('dashboard');
+    Route::get('/chats', [ChatHistoryController::class, 'index'])->name('chats');
+    Route::get('/chats/{uuid}', [ChatHistoryController::class, 'show'])->name('chats.show');
     Route::get('/repairs', [AccountController::class, 'repairs'])->name('repairs');
     Route::get('/repairs/{job:code}', [AccountController::class, 'repair'])->name('repairs.show');
     Route::post('/repairs/{job:code}/rate', [AccountController::class, 'rateRepair'])->name('repairs.rate');

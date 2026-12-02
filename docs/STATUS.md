@@ -28,3 +28,5 @@ Baseline verification passed on the local development machine. The full PHP suit
 ### 2026-12-02 · AI support and CRM
 
 Phases 0–2 passed their gates on dev through 064fc4a. Phase 3 is in local verification. Staging still has the previously recorded catalog release. See [the phase log](../PROGRESS.md) for individual checks.
+
+Phase 3 completed locally on dev. The on-demand support chat, verification, feedback and private transcripts passed full PHP and browser verification. Homepage and catalog listing Lighthouse performance medians both reached 98. The last staging release remains ec8325e.

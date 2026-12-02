@@ -123,3 +123,7 @@ New adjustments use signed quantities. Repair allocation writes a negative stock
 Use the official Anthropic PHP SDK and inject a scripted client in tests. Keep the key in environment configuration. Store configurable token rates as integer paise per million tokens and round provider turns up to whole paise. Live requests require configured rates and a positive daily budget. Serialize billable turns using a shared cache lock to avoid concurrent spend checks racing. A single provider response can cross the budget before actual usage is known. The next round checks recorded spend again.
 
 Support verification uses a session-bound form. The model can request verification status, while the form sends and confirms the support OTP directly. Assistant writes serialize on the conversation row and store a receipt in the same transaction as the business record so retries return its original code.
+
+The chat launcher opens a same-origin Livewire frame inside a native modal dialog. Its initial markup keeps the frame inside an inert template, so ordinary page views keep their existing script and network costs. Customer chat documents are excluded from the PWA navigation cache.
+
+Laptop catalog filters now navigate with URL query parameters. The listing can render and filter products without initializing the Livewire runtime; the support frame and other interactive workflows continue using it.
