@@ -7,7 +7,7 @@ EXT="$DIR/.php-ext"
 PHP_BIN="${DEVICECARE_PHP_BIN:-/opt/local/bin/php83}"
 
 if [ -d "$EXT/scan" ]; then
-  DEFAULT_SCAN="$("$PHP_BIN" -r 'echo PHP_CONFIG_FILE_SCAN_DIR;')"
+  DEFAULT_SCAN="$("$PHP_BIN" -n -r 'echo PHP_CONFIG_FILE_SCAN_DIR;')"
   export PHP_INI_SCAN_DIR="$EXT/scan${DEFAULT_SCAN:+:$DEFAULT_SCAN}"
   exec "$PHP_BIN" "$@"
 fi

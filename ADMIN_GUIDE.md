@@ -131,3 +131,11 @@ Business reports now includes a twelve-month shop customer cohort table. Cohorts
 Inventory gross profit uses sold inventory records in the selected month: recorded sale price minus acquisition and refurbishment cost. Missing sale prices are excluded and counted. This is an operational gross-profit estimate, not company net profit: overhead, tax adjustments and refunds are excluded. Check the recorded costs before relying on it.
 
 Inventory age always describes current unsold stock, regardless of the month selector. Buckets are 0–30, 31–60, 61–90 and 91+ calendar days since acquisition; missing/future acquisition dates show Unknown. Sold, scrap and parts records are excluded.
+
+## AI support, service desk and CRM
+
+Open **Settings → AI settings** to enable the chat launcher, select the driver and model, and set token rates and daily budget in paise. Keep the API key in server environment configuration. Turn off the enabled switch to stop new chat turns. Review thumbs-down and refused answers under **Support → AI review**.
+
+Use the Support inbox to review unassigned and overdue tickets. Configure canned replies and SLA policies in the Support group. Customer 360 under CRM brings together service records, lifetime value, activity, tags and follow-ups. Save customer segments using city, tag, recent repairs and purchase history, then export matching members to CSV. Use Leads to assign an owner, record a follow-up date and track conversion. Only a super administrator can merge customer accounts with matching contact details. The destination retains the operational history.
+
+Service dashboards under Reports support city and date filters and CSV download. Funnel counts start when visit tracking is installed. Chat and ticket retention days are available in AI settings.

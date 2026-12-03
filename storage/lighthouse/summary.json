@@ -1,5 +1,5 @@
 {
-  "measuredAt": "2026-12-03T14:17:24.280Z",
+  "measuredAt": "2026-12-03T14:41:03.393Z",
   "targets": {
     "performance": 90,
     "accessibility": 95,
@@ -14,7 +14,7 @@
       "seo": 100,
       "range": {
         "performance": [
-          100,
+          96,
           100
         ],
         "accessibility": [
@@ -62,7 +62,7 @@
       "seo": 100,
       "range": {
         "performance": [
-          100,
+          96,
           100
         ],
         "accessibility": [
@@ -80,7 +80,7 @@
       }
     },
     "repair-booking": {
-      "performance": 100,
+      "performance": 99,
       "accessibility": 100,
       "best-practices": 100,
       "seo": 66,
@@ -110,7 +110,7 @@
       "seo": 100,
       "range": {
         "performance": [
-          100,
+          99,
           100
         ],
         "accessibility": [

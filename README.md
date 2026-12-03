@@ -335,3 +335,9 @@ To reproduce the Firefox real network-loss check against an already seeded QA
 schema: `QA_DATABASE=devicecare_e2e node scripts/verify-firefox-offline.mjs`.
 It starts its own server on port 8896, registers the worker, stops only that server
 and asserts the offline heading on an uncached navigation.
+
+## Support and CRM verification
+
+The assistant uses the fake driver during local QA and automated tests. Staff can use the Support inbox and CRM group in the admin panel. On an existing database, run `./bin/php artisan migrate` and `./bin/php artisan crm:backfill-activities`. The backfill can be repeated.
+
+For an opt-in provider evaluation, configure the live driver, API key, model token prices and a positive budget in a dedicated local evaluation environment. Run `./bin/php artisan ai:eval`. The command uses the 40 synthetic cases in `tests/ai-evals/cases.json` and fixture tool responses. It records pass rate, cost in paise and latency in `storage/ai-evals/report.json`. Actual provider calls incur charges. Tests and CI reject the command.

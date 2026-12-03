@@ -55,3 +55,9 @@ Open **AMC visits**, then **Check in** on arrival, complete the checklist and no
 - Every rupee you collect or pay must be recorded in the panel the same day.
 - Customer data on devices is private. Never open personal files.
 - Problems? Call or WhatsApp the office number shown in your panel.
+
+## Working a support shift
+
+Open the Support inbox and check Unassigned and Overdue. Claim a ticket, review the linked chat and customer history, then use Reply to contact the customer. The open chat refreshes public staff replies every eight seconds. Internal notes are visible to authorized staff. Use the ticket status and priority actions to reflect progress, link the relevant service record and resolve the ticket once the issue is settled. Customers can view public replies, close the case and submit a satisfaction rating in My tickets.
+
+Use Customer 360 for past repairs, purchases and contacts. Add a dated task for a promised follow-up. Due work appears under My follow-ups. On Leads, record the owner, next date and stage, and link the resulting customer or order when the lead converts.

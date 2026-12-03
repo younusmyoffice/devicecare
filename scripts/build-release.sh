@@ -25,7 +25,7 @@ npm run build >/dev/null
 
 echo "==> Copying tracked + new (non-ignored) files"
 git ls-files --cached --others --exclude-standard -z \
-  | grep -zvE '^(tests/|node_modules/|\.github/|scripts/|tools/|stubs/|docs/|test-results/|playwright\.config\.ts|phpunit\.xml|phpstan\.neon|composer\.phar|\.env($|\.)|storage/)' \
+  | grep -zvE '^(project-ai-kit/|project-ai-kit\.zip$|tests/|node_modules/|\.github/|scripts/|tools/|stubs/|docs/|test-results/|playwright\.config\.ts|phpunit\.xml|phpstan\.neon|composer\.phar|\.env($|\.)|storage/)' \
   | while IFS= read -r -d '' f; do
       [ -e "$f" ] || continue
       mkdir -p "$STAGE/$(dirname "$f")"
@@ -36,6 +36,9 @@ cp .env.production.example .env.staging.example "$STAGE/" 2>/dev/null || true
 echo "==> Source catalog import data"
 mkdir -p "$STAGE/docs/business-content"
 cp docs/business-content/*.json "$STAGE/docs/business-content/"
+
+mkdir -p "$STAGE/tests/ai-evals"
+cp tests/ai-evals/cases.json "$STAGE/tests/ai-evals/"
 
 echo "==> Built assets"
 rm -rf "$STAGE/public/build" && cp -R public/build "$STAGE/public/build"

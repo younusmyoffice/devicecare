@@ -318,3 +318,12 @@ Implement masked analytics, configurable retention, account export and anonymisa
 Phase 8 applied the additive privacy migration to the local database. The privacy, CRM and dashboard tests passed together with 10 tests and 67 assertions. Pint, static analysis and build passed. Check the full Pest, E2E and isolated Lighthouse logs in storage/logs/phase8/20261203-192319 before committing.
 
 Phase 8 passed all six gates locally on dev. Pest passed 541 tests with 2405 assertions. Desktop E2E passed 69 and mobile passed 67. Lighthouse performance medians were home 100, laptop-listing 100, product-detail 100, repair-booking 100, scrap-rates 100. Gate logs: storage/logs/phase8/20261203-192319.
+
+## Phase 9 — Evaluations, documentation and staging (in progress)
+Verify the evaluation corpus and command, update the operator guides, run all six gates and build the release. Confirm a fresh staging database backup before migrating or switching releases. Record actual deployment and smoke results in FINAL_REPORT.md.
+
+Phase 9 evaluation corpus and test-environment guard passed 2 focused tests with 124 assertions. No live evaluation has run. Full gate logs are in storage/logs/phase9/20261203-194744. After the gates, build the release, take a fresh verified staging database backup, migrate without seeding and exercise the widget, tickets and Customer 360 on staging before recording delivery.
+
+Phase 9 passed the six application gates. The first release packaging attempt exposed a local wrapper bug when Composer spawned a second PHP process. Reading the compiled scan directory with PHP configuration disabled preserves OpenSSL in the child process. The nested-process regression check passed. Release verification and staging smoke tests follow.
+
+Phase 9 passed all six gates locally on dev. Pest passed 543 tests with 2529 assertions. Desktop E2E passed 69 and mobile passed 67. Lighthouse performance medians were home 100, laptop-listing 100, product-detail 100, repair-booking 99, scrap-rates 100. Gate logs: storage/logs/phase9/20261203-194744.

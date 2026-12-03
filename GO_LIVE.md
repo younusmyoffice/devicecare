@@ -116,3 +116,9 @@ Build a new release zip locally, upload it, unzip it over the old code (keep `.e
 php artisan migrate --force && php artisan optimize
 ```
 **Rollback:** keep the previous release folder, and switch the symlink back if something breaks.
+
+## Support and CRM rollout
+
+Back up the staging database and verify the dump before migrations. Preserve the shared environment and uploads. Run migrations and the CRM backfill without seeding. Use the fake driver for staging unless a live key, model pricing and an approved budget have been configured. Smoke-test chat handoff, staff reply and Customer 360 behind the staging access controls.
+
+Before a production launch, the owner must approve the AI budget, token prices, privacy wording, retention periods, staffing hours and SLA policies. Configure and test authorized inbound email and WhatsApp providers before advertising either channel. Check scheduler execution for SLA checks, lead capture and retention pruning. Record approval and a rollback plan before enabling live service.
