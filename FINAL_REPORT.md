@@ -228,3 +228,33 @@ npm run lighthouse
 
 `./bin/php` is required on this machine (system PHP lacks `intl`); on a normal PHP
 build use `php` and `composer`.
+
+## AI support and CRM build checkpoint
+Phase 0 is in progress. Two part inventory regression tests passed (7 assertions). Fresh clone dependency installation, frontend build and route boot passed. Phase gates, subsequent implementation and staging deployment are pending.
+
+Phase 0 gates passed and committed as 99c5700. Pest 462/2074, browser desktop 63 and mobile 61 with two configured skips, isolated Lighthouse performance medians 100/93/100/99/100. Phase 1 is in development.
+
+## AI support and CRM delivery — 3 December 2026
+
+The staging application runs dev revision `46a99c8`, including all application changes since `ec8325e`. Phases 0–4 introduced the assistant client and tools, customer chat, ticket operations, staff inbox, account tickets and SLA tracking. Phase 5 added escalation, staff replies in the open widget and business-hours deadlines. Phase 6 added Customer 360, activities, lifetime value, segments, leads, follow-ups and audited duplicate merges. Phase 7 added date/city-filtered reports and flagged-answer review. Phase 8 added masked analytics, retention, personal data export and erasure. Phase 9 added 40 multilingual evaluation cases and staff and operator documentation.
+
+| Phase | Pest tests / assertions | Desktop / mobile E2E passes | Lighthouse performance medians |
+|---|---:|---:|---|
+| 0 | 462 / 2074 | 63 / 61 | 100 / 93 / 100 / 99 / 100 |
+| 1 | 475 / 2113 | 63 / 61 | 95 / 94 / 99 / 95 / 92 |
+| 2 | 501 / 2197 | 63 / 61 | 99 / 92 / 100 / 100 / 98 |
+| 3 | 505 / 2214 | 68 / 66 | 98 / 98 / 100 / 99 / 99 |
+| 4 | 524 / 2296 | 69 / 67 | 96 / 94 / 96 / 93 / 98 |
+| 5 | 531 / 2332 | 69 / 67 | 98 / 100 / 99 / 100 / 100 |
+| 6 | 535 / 2367 | 69 / 67 | 98 / 99 / 97 / 99 / 100 |
+| 7 | 538 / 2384 | 69 / 67 | 100 / 100 / 100 / 99 / 98 |
+| 8 | 541 / 2405 | 69 / 67 | 100 / 100 / 100 / 100 / 100 |
+| 9 | 543 / 2529 | 69 / 67 | 100 / 100 / 100 / 99 / 100 |
+
+Lighthouse columns are home, laptop listing, product detail, repair booking and scrap rates, in that order. Each phase passed the repository's performance, accessibility, best-practices and applicable SEO thresholds. The transactional booking page is deliberately noindex. The browser suites include axe checks and two mobile skips for screenshot scenarios already exercised at three widths in the desktop run. Pint, PHPStan and the Vite build passed before each phase commit.
+
+The production-dependency release archive was built with Composer. A verified pre-migration SQL dump is stored privately on the staging account at `/home/u972902690/devicecare-staging-backups/digiscrap-20261203T144948Z.sql.gz`. The release uses the existing environment file and shared uploads. Deployment applied migrations and the CRM backfill without seeding. External smoke checks exercised the support widget, authenticated ticket inbox and Customer 360 tickets tab.
+
+Staging uses the fake AI driver. The evaluation command's fail-closed guard and 40-case corpus were tested. Live model accuracy, provider cost and latency remain unmeasured. Open owner decisions include live credentials, inbound email and WhatsApp integration, policy approval and production SLA targets. Coverage-driver and native Safari limitations remain recorded in BLOCKERS.md.
+
+Hostinger’s quota required reusing unchanged dependency directories and 2,196 matching repository files. The prior checkout was retained. Staging still contained all 3,257 catalog records after migration, and the temporary smoke-test account was removed.

@@ -52,3 +52,11 @@ Temporary deployment SSH access and one-off cron jobs were removed after verific
 the dedicated read-only GitHub key remains for repository pulls. Existing demo records
 and business configuration were preserved. This is a staging preview, not production
 stock approval.
+
+## AI support and CRM release, 3 December 2026
+
+The public pointer now serves `releases/46a99c8f5165/public`. The scheduler and worker entry at `releases/dev` points to the same release. The preceding checkout is retained as `releases/prior-711dcc9`. Both the environment file and the upload store remain shared. Staging runs the fake AI driver with Basic Auth and noindex enabled.
+
+The full dependency copy exceeded the hosting quota before migration. The release reuses matching vendor directories and 2,196 byte-identical checkout files. The four new Composer packages and release autoloader are separate. Prepare future releases in a new directory and replace files atomically because identical source files can share inodes across releases.
+
+The last verified dump before migration was `digiscrap-20261203T144948Z.sql.gz` in the account-private `devicecare-staging-backups` directory. The catalog count was 3,257 before and after deployment. Browser checks passed for the widget, support inbox and Customer 360. The temporary support-agent account used for these checks was removed.
