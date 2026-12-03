@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Middleware\EnsureApiEnabled;
+use App\Http\Middleware\RecordVisit;
 use App\Http\Middleware\SecurityHeaders;
 use App\Http\Middleware\SetLocale;
 use App\Http\Middleware\StagingAccess;
@@ -23,6 +24,7 @@ return Application::configure(basePath: dirname(__DIR__))
             SecurityHeaders::class,
             SetLocale::class,
             StagingAccess::class,
+            RecordVisit::class,
         ]);
 
         $middleware->api(prepend: [

@@ -300,3 +300,14 @@ Staging SSH preflight succeeded. The current public pointer targets releases/dev
 Phase 6 full Pest passed 535 tests with 2,367 assertions, including the original permission matrix and customer detail checks. Pint, PHPStan and build passed. Browser and isolated Lighthouse results remain to be verified before committing.
 
 Phase 6 passed all six gates locally on dev. Pest passed 535 tests with 2367 assertions. Desktop E2E passed 69 and mobile passed 67. Lighthouse performance medians were home 98, laptop-listing 99, product-detail 97, repair-booking 99, scrap-rates 100. Gate logs: storage/logs/phase6/20261203-064936.
+
+## Phase 7 — Support, AI and CRM dashboards (in progress)
+Build filtered staff reports, CSV export, visit funnel and review queue. Verify every metric against a known dataset before the six phase gates.
+
+Phase 7 dashboards and CSV export are in the working tree, together with a staff dashboard widget, a flagged-answer queue and session funnel event tracking. Tests for every report metric, review access and ordered funnel events passed (3 tests, 15 assertions). Pint and PHPStan passed. Full gate logs are in storage/logs/phase7/20261203-072806.
+
+The 07:28 Phase 7 gate run was interrupted during full Pest and desktop E2E. Both processes exited without a result. Rerun all six gates and use the latest timestamped directory under storage/logs/phase7. After success run the Phase 7 commit, privacy gates, evaluation gates, fresh staging backup and deployment.
+
+Phase 7 rerun had one Pest failure in visit attribution. The feature test now sends the session cookie from its first response on the return visit and checks both the identifier and the added row count. The focused dashboard tests passed 3 tests with 17 assertions. Recheck full Pest, the completed browser summaries and isolated Lighthouse before the phase commit.
+
+Phase 7 passed all six gates locally on dev. Pest passed 538 tests with 2384 assertions. Desktop E2E passed 69 and mobile passed 67. Lighthouse performance medians were home 100, laptop-listing 100, product-detail 100, repair-booking 99, scrap-rates 98. Gate logs: storage/logs/phase7/20261203-185135.

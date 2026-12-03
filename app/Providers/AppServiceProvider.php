@@ -29,6 +29,7 @@ use App\Services\Crm\LeadCapture;
 use App\Services\Payments\PaymentManager;
 use App\Services\Shipping\FakeShippingProvider;
 use App\Services\Shipping\ShiprocketShippingProvider;
+use App\Services\VisitFunnel;
 use Illuminate\Cache\RateLimiting\Limit;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Http\Request;
@@ -86,6 +87,7 @@ class AppServiceProvider extends ServiceProvider
             $this->guardProductionServices();
         }
 
+        app(VisitFunnel::class)->listen();
         app(CustomerTimeline::class)->listen();
         foreach (LeadCapture::FORMS as $source) {
             $source::created(fn (Model $record) => app(LeadCapture::class)->captureForm($record));
