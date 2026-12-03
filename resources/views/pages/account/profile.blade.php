@@ -14,6 +14,8 @@
                     <div><label class="label" for="p-company">{{ __("Company") }}</label><input id="p-company" name="company_name" class="input" value="{{ old('company_name', $user->company_name) }}"></div>
                     <div class="sm:col-span-2"><label class="label" for="p-gstin">{{ __("GSTIN (for business invoices)") }}</label><input id="p-gstin" name="gstin" class="input" value="{{ old('gstin', $user->gstin) }}"></div>
                 </div>
+                <input type="hidden" name="cart_followup" value="0">
+                <label class="mt-4 block"><input type="checkbox" name="cart_followup" value="1" @checked($user->cart_followup_consent_at)> {{ __('Contact me about unfinished carts') }}</label>
                 <button class="btn-primary mt-4">{{ __("Save changes") }}</button>
             </form>
 

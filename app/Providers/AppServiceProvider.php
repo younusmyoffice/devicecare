@@ -24,6 +24,8 @@ use App\Services\Ai\Tools\TrackOrder;
 use App\Services\Ai\Tools\TrackPickup;
 use App\Services\Ai\Tools\TrackRepair;
 use App\Services\Ai\Tools\VerifyCustomer;
+use App\Services\Crm\CustomerTimeline;
+use App\Services\Crm\LeadCapture;
 use App\Services\Payments\PaymentManager;
 use App\Services\Shipping\FakeShippingProvider;
 use App\Services\Shipping\ShiprocketShippingProvider;
@@ -82,6 +84,11 @@ class AppServiceProvider extends ServiceProvider
         if ($this->app->environment('production')) {
             URL::forceScheme('https');
             $this->guardProductionServices();
+        }
+
+        app(CustomerTimeline::class)->listen();
+        foreach (LeadCapture::FORMS as $source) {
+            $source::created(fn (Model $record) => app(LeadCapture::class)->captureForm($record));
         }
 
         // Surface N+1 queries during development and in the test suite instead

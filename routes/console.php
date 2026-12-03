@@ -1,5 +1,6 @@
 <?php
 
+use App\Services\Crm\LeadCapture;
 use Illuminate\Support\Facades\Schedule;
 
 Schedule::call(fn () => cache()->put('scheduler_last_run', now(), now()->addDay()))->everyMinute()->name('scheduler-heartbeat');
@@ -14,3 +15,5 @@ Schedule::command('sitemap:generate')->dailyAt('03:15')->withoutOverlapping();
 Schedule::command('queue:prune-failed --hours=168')->weekly();
 Schedule::command('model:prune')->daily();
 Schedule::command('tickets:check-sla')->everyFiveMinutes()->withoutOverlapping();
+
+Schedule::call(fn () => app(LeadCapture::class)->scan())->hourly()->name('crm-lead-capture')->withoutOverlapping();

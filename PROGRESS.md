@@ -285,3 +285,18 @@ Phase 5 working tree routes complaint, dispute, refund, explicit human requests 
 Phase 5 full Pest passed 531 tests with 2,332 assertions on the isolated MySQL test database. Desktop E2E completed both screenshot scenarios. Next verify the desktop and mobile summaries in `storage/logs/phase5/e2e.log`, then the isolated five-page Lighthouse run in `storage/logs/phase5/lighthouse.log`.
 
 Phase 5 passed all six gates. 531 passed (2332 assertions). Desktop/mobile E2E passes 69/67. Lighthouse performance medians 98/100/99/100/100.
+
+## Phase 6 — Customer 360 and leads (in progress)
+Add activity capture and backfill, lifetime value, staff customer records, consent-aware leads, segments, follow-ups and audited customer merge. Verify permissions and accounting before the six release gates.
+
+Phase 6 working tree includes the Customer 360 resource, activity timeline/backfill, saved segments and CSV, tags, lead capture and editing, follow-up reminders, profile opt-in and audited customer merge. Local devicecare database migration and backfill succeeded. Four focused tests passed with 29 assertions. PHPStan identified three filter type errors. Added the model's JSON cast shape. Next check the six gates in the timestamped subdirectory of storage/logs/phase6. Stage this phase only after they pass.
+
+The first Phase 6 full Pest run flagged duplicate model registration in the permission matrix. Customer 360 now uses a customer-scoped model over the users table. The unchanged permission test passed all 59 assertions. The replacement six-gate run is in storage/logs/phase6/20261203-064558. Use that run for Phase 6 verification.
+
+After introducing the scoped Customer model, Customer 360 exposed an Eloquent foreign-key inference error. The model now uses the existing user_id key on related records. CRM and permission suites passed together (18 tests, 193 assertions). The current six-gate run is storage/logs/phase6/20261203-064936. Phase 5 and its ancestors have been pushed to origin/dev. The staging preflight is recorded in BLOCKERS.md.
+
+Staging SSH preflight succeeded. The current public pointer targets releases/dev/public at 711dcc9, with the existing shared .env and storage links. Backup digiscrap-20261203T012319Z.sql.gz (369,674 bytes) is in the account-private devicecare-staging-backups directory. Verified gzip integrity, users/products CREATE TABLE statements, and SHA-256. No deployment or staging migration has run.
+
+Phase 6 full Pest passed 535 tests with 2,367 assertions, including the original permission matrix and customer detail checks. Pint, PHPStan and build passed. Browser and isolated Lighthouse results remain to be verified before committing.
+
+Phase 6 passed all six gates locally on dev. Pest passed 535 tests with 2367 assertions. Desktop E2E passed 69 and mobile passed 67. Lighthouse performance medians were home 98, laptop-listing 99, product-detail 97, repair-booking 99, scrap-rates 100. Gate logs: storage/logs/phase6/20261203-064936.

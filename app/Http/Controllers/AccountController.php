@@ -263,7 +263,12 @@ class AccountController extends Controller
             'gstin' => ['nullable', 'string', 'max:20'],
         ]);
 
-        auth()->user()->update($data);
+        $user = $request->user();
+        if ($request->has('cart_followup')) {
+            $request->validate(['cart_followup' => ['boolean']]);
+            $user->forceFill(['cart_followup_consent_at' => $request->boolean('cart_followup') ? ($user->cart_followup_consent_at ?? now()) : null]);
+        }
+        $user->fill($data)->save();
 
         return back()->with('status', 'Profile updated.');
     }

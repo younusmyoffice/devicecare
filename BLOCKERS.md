@@ -126,3 +126,5 @@ Phase 0 E2E and Lighthouse blockers resolved on sequential full rerun.
 Phase 1 live enablement requires provider credentials, approved model-specific token prices in paise and an approved daily budget. Defaults disable live spend. Composer reported 19 advisories across 11 installed packages after SDK installation; dependency remediation and provider pricing review remain open.
 
 Support desk defaults awaiting business approval: Monday–Friday 09:00–18:00 application time; first-response/resolution targets in business minutes are low 480/1920, normal 240/960, high 60/480, urgent 30/240. Email and WhatsApp inbound use fake drivers until channel credentials are configured.
+
+Phase 9 staging access preflight resolved on 3 December 2026. The connected Hostinger API account did not list the site, but the existing deployment SSH identity opened the documented checkout at 711dcc9. A private compressed SQL dump passed integrity and checksum checks. Take a fresh verified backup immediately before applying the release.

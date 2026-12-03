@@ -129,3 +129,5 @@ The chat launcher opens a same-origin Livewire frame inside a native modal dialo
 Laptop catalog filters now navigate with URL query parameters. The listing can render and filter products without initializing the Livewire runtime; the support frame and other interactive workflows continue using it.
 
 Chat handoff uses the ticket as the source of staff replies and keeps the transcript on its conversation. While the support frame is open and visible, it polls public messages every eight seconds. Closing the frame stops polling. The ticket’s business-hours response deadline supplies the estimate shown before the first reply.
+
+Customer 360 calculates lifetime value in paise from paid order and repair totals plus successful AMC payments. The activity backfill imports creation events for existing records, using a stable source key. Later status transitions retain their own history. Abandoned carts require a customer opt-in on My profile. Customer merges move operational history in a transaction, revoke the retired account's sessions and tokens, and retain an audit entry.
