@@ -21,6 +21,7 @@ use App\Models\WarrantyClaim;
 use App\Services\BuybackService;
 use App\Services\InvoiceService;
 use App\Services\OrderService;
+use App\Services\SupportPrivacy;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Gate;
@@ -295,7 +296,7 @@ class AccountController extends Controller
             'buybacks' => $user->buybackRequests,
             'scrap_pickups' => $user->scrapPickups,
             'reward_transactions' => $user->rewardTransactions,
-        ];
+        ] + app(SupportPrivacy::class)->export($user);
 
         activity()->performedOn($user)->withProperties(['type' => 'data_export'])->log('Personal data exported');
 

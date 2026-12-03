@@ -25,6 +25,6 @@ class AiReview extends Page
     {
         abort_unless(self::canAccess(), 403);
 
-        return AiMessage::where('role', 'assistant')->where(fn ($q) => $q->where('feedback', 'down')->orWhere('stop_reason', 'refusal'))->latest('id')->paginate(25);
+        return AiMessage::where('role', 'assistant')->where(fn ($q) => $q->where('feedback', 'down')->orWhere('stop_reason', 'refusal'))->latest('id')->paginate(25, ['id', 'conversation_id', 'created_at', 'analytics_text', 'stop_reason']);
     }
 }

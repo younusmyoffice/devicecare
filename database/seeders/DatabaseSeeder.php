@@ -12,6 +12,7 @@ use App\Enums\ServiceMode;
 use App\Models\DeviceModel;
 use App\Models\User;
 use App\Services\SupportConfiguration;
+use App\Services\SupportPrivacy;
 use App\Support\CodeGenerator;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\DB;
@@ -455,7 +456,7 @@ class DatabaseSeeder extends Seeder
 
         foreach ($pages as [$slug, $title, $excerpt, $body]) {
             DB::table('pages')->insert([
-                'slug' => $slug, 'title' => $title, 'excerpt' => $excerpt, 'body' => $body,
+                'slug' => $slug, 'title' => $title, 'excerpt' => $excerpt, 'body' => $body.($slug === 'privacy-policy' ? SupportPrivacy::NOTICE : ''),
                 'is_published' => true, 'needs_legal_review' => true,
                 'created_at' => now(), 'updated_at' => now(),
             ]);

@@ -1,6 +1,8 @@
 <?php
 
 return [
+    'chat_retention_days' => 180,
+    'ticket_retention_days' => 365,
     'enabled' => env('AI_ENABLED', false),
     'driver' => env('AI_DRIVER', 'fake'),
     'api_key' => env('ANTHROPIC_API_KEY'),

@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use App\Enums\UserType;
+use App\Services\SupportPrivacy;
 use Database\Factories\UserFactory;
 use Filament\Models\Contracts\FilamentUser;
 use Filament\Models\Contracts\HasName;
@@ -74,6 +75,7 @@ class User extends Authenticatable implements FilamentUser, HasName
                 throw ValidationException::withMessages(['user' => 'The last super admin cannot be deleted.']);
             }
         });
+        static::deleting(fn (User $user) => app(SupportPrivacy::class)->anonymise($user));
     }
 
     public function getFilamentName(): string

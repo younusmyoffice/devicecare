@@ -311,3 +311,10 @@ The 07:28 Phase 7 gate run was interrupted during full Pest and desktop E2E. Bot
 Phase 7 rerun had one Pest failure in visit attribution. The feature test now sends the session cookie from its first response on the return visit and checks both the identifier and the added row count. The focused dashboard tests passed 3 tests with 17 assertions. Recheck full Pest, the completed browser summaries and isolated Lighthouse before the phase commit.
 
 Phase 7 passed all six gates locally on dev. Pest passed 538 tests with 2384 assertions. Desktop E2E passed 69 and mobile passed 67. Lighthouse performance medians were home 100, laptop-listing 100, product-detail 100, repair-booking 99, scrap-rates 98. Gate logs: storage/logs/phase7/20261203-185135.
+
+## Phase 8 — Privacy and retention (in progress)
+Implement masked analytics, configurable retention, account export and anonymisation. Exercise the migration on existing local data and test owner isolation and retention boundaries.
+
+Phase 8 applied the additive privacy migration to the local database. The privacy, CRM and dashboard tests passed together with 10 tests and 67 assertions. Pint, static analysis and build passed. Check the full Pest, E2E and isolated Lighthouse logs in storage/logs/phase8/20261203-192319 before committing.
+
+Phase 8 passed all six gates locally on dev. Pest passed 541 tests with 2405 assertions. Desktop E2E passed 69 and mobile passed 67. Lighthouse performance medians were home 100, laptop-listing 100, product-detail 100, repair-booking 100, scrap-rates 100. Gate logs: storage/logs/phase8/20261203-192319.

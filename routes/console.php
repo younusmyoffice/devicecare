@@ -17,3 +17,6 @@ Schedule::command('model:prune')->daily();
 Schedule::command('tickets:check-sla')->everyFiveMinutes()->withoutOverlapping();
 
 Schedule::call(fn () => app(LeadCapture::class)->scan())->hourly()->name('crm-lead-capture')->withoutOverlapping();
+
+Schedule::command('ai:prune')->dailyAt('03:30')->withoutOverlapping();
+Schedule::command('tickets:prune')->dailyAt('03:45')->withoutOverlapping();

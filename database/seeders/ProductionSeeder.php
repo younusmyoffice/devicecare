@@ -3,6 +3,7 @@
 namespace Database\Seeders;
 
 use App\Models\Setting;
+use App\Services\SupportPrivacy;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\DB;
 
@@ -63,7 +64,7 @@ class ProductionSeeder extends Seeder
                 [
                     'title' => $title,
                     'excerpt' => $excerpt,
-                    'body' => '<h2>'.$title.'</h2><p>'.$body.'</p>',
+                    'body' => '<h2>'.$title.'</h2><p>'.$body.'</p>'.($slug === 'privacy-policy' ? SupportPrivacy::NOTICE : ''),
                     'is_published' => true,
                     'needs_legal_review' => true,
                     'created_at' => now(),
