@@ -14,6 +14,17 @@
             </article>
         @endforeach
     </div>
+    @if ($ticket)
+        <section wire:poll.visible.8s aria-live="polite">
+            <p>{{ __('Support ticket') }} {{ $ticket->code }}</p>
+            @if (! $ticket->first_response_at && $ticket->first_response_due_at)
+                <p>{{ __('Expected reply by') }} {{ $ticket->first_response_due_at->format('d M Y H:i T') }}</p>
+            @endif
+            @foreach ($ticket->messages as $reply)
+                <p wire:key="support-reply-{{ $reply->id }}" class="whitespace-pre-wrap">{{ $reply->body }}</p>
+            @endforeach
+        </section>
+    @endif
     <p role="status">{{ $notice }}</p>
     @if ($chat->status === 'active')
         <div class="flex flex-wrap gap-2">

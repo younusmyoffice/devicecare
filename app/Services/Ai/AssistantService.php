@@ -39,6 +39,12 @@ class AssistantService
             if ($conversation->status !== 'active' || $conversation->messages()->where('role', 'user')->count() >= $options['per_conversation_message_limit']) {
                 return new AssistantReply(self::BUSY, 'closed');
             }
+            $trigger = HandoffReason::detect($message);
+            if ($trigger && ConversationAccess::owns($conversation)) {
+                $conversation->messages()->create(['role' => 'user', 'content' => $message]);
+
+                return $this->handoff($conversation, $trigger);
+            }
             if ($this->overBudget($options)) {
                 return new AssistantReply(self::BUSY, 'budget');
             }
@@ -54,7 +60,9 @@ class AssistantService
                 try {
                     $response = $this->client->complete($history, $system, $this->tools->schemas(), $options);
                 } catch (Throwable) {
-                    return new AssistantReply(self::BUSY, 'provider_error');
+                    $conversation->messages()->create(['role' => 'assistant', 'content' => self::BUSY, 'stop_reason' => 'provider_error']);
+
+                    return $this->afterAnswer($conversation, self::BUSY, 'provider_error');
                 }
                 $reason = $response['stop_reason'] ?? 'unknown';
                 $blocks = $response['content'] ?? [];
@@ -80,7 +88,7 @@ class AssistantService
                     $conversation->increment('total_cost_paise', $cost);
                 });
                 if ($reason !== 'tool_use') {
-                    return new AssistantReply($result, $reason);
+                    return $this->afterAnswer($conversation, $result, $reason);
                 }
                 if (! $tools || $round >= min(6, $options['max_tool_rounds'])) {
                     return new AssistantReply(self::BUSY, 'round_limit');
@@ -90,6 +98,9 @@ class AssistantService
                 foreach ($tools as $tool) {
                     try {
                         $data = $this->tools->execute($conversation, $tool['name'], $tool['input']);
+                        if (in_array($tool['name'], ['create_ticket', 'handoff_to_human'], true) && $conversation->refresh()->status === 'handed_off') {
+                            return new AssistantReply(__('Your ticket').' '.$data['code'], 'handed_off');
+                        }
                         $results[] = ['type' => 'tool_result', 'tool_use_id' => $tool['id'], 'content' => json_encode($data, JSON_THROW_ON_ERROR)];
                     } catch (Throwable) {
                         $results[] = ['type' => 'tool_result', 'tool_use_id' => $tool['id'], 'is_error' => true, 'content' => 'Request unavailable.'];
@@ -100,6 +111,26 @@ class AssistantService
         } finally {
             $lock->release();
         }
+    }
+
+    private function afterAnswer(AiConversation $conversation, string $text, string $reason): AssistantReply
+    {
+        $failed = ['refusal', 'provider_error', 'max_tokens'];
+        if (in_array($reason, $failed, true) && ConversationAccess::owns($conversation)) {
+            $recent = $conversation->messages()->where('role', 'assistant')->where('stop_reason', '!=', 'tool_use')->latest('id')->limit(2)->pluck('stop_reason');
+            if ($recent->count() === 2 && $recent->diff($failed)->isEmpty()) {
+                return $this->handoff($conversation, HandoffReason::Unanswered);
+            }
+        }
+
+        return new AssistantReply($text, $reason);
+    }
+
+    private function handoff(AiConversation $conversation, HandoffReason $reason): AssistantReply
+    {
+        $result = $this->tools->execute($conversation, 'handoff_to_human', ['subject' => $reason->value]);
+
+        return new AssistantReply(__('Your ticket').' '.$result['code'], 'handed_off');
     }
 
     /** @phpstan-impure Queries the current spend after each recorded provider turn. */

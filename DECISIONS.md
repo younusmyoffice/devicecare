@@ -127,3 +127,5 @@ Support verification uses a session-bound form. The model can request verificati
 The chat launcher opens a same-origin Livewire frame inside a native modal dialog. Its initial markup keeps the frame inside an inert template, so ordinary page views keep their existing script and network costs. Customer chat documents are excluded from the PWA navigation cache.
 
 Laptop catalog filters now navigate with URL query parameters. The listing can render and filter products without initializing the Livewire runtime; the support frame and other interactive workflows continue using it.
+
+Chat handoff uses the ticket as the source of staff replies and keeps the transcript on its conversation. While the support frame is open and visible, it polls public messages every eight seconds. Closing the frame stops polling. The ticket’s business-hours response deadline supplies the estimate shown before the first reply.

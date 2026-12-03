@@ -4,6 +4,7 @@ namespace App\Livewire\Chat;
 
 use App\Models\AiConversation;
 use App\Models\Setting;
+use App\Models\Ticket;
 use App\Services\Ai\AssistantService;
 use App\Services\Ai\ConversationAccess;
 use App\Services\Ai\ToolRegistry;
@@ -103,7 +104,7 @@ class Widget extends Component
     {
         $chat = $this->chat();
 
-        return view('livewire.chat.widget', ['chat' => $chat, 'messages' => $chat->messages()->where(fn ($q) => $q
+        return view('livewire.chat.widget', ['chat' => $chat, 'ticket' => $chat->status === 'handed_off' ? Ticket::with(['messages' => fn ($query) => $query->where('is_internal', false)->orderBy('id')])->find($chat->ticket_id) : null, 'messages' => $chat->messages()->where(fn ($q) => $q
             ->whereNull('stop_reason')->orWhere('stop_reason', '!=', 'tool_use'))->orderBy('id')->get()]);
     }
 }

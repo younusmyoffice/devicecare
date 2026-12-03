@@ -3,6 +3,7 @@
 namespace App\Services\Ai\Tools;
 
 use App\Models\AiConversation;
+use App\Services\Ai\HandoffReason;
 use App\Services\TicketService;
 
 class CreateTicket extends CreateRequest
@@ -24,7 +25,10 @@ class CreateTicket extends CreateRequest
 
     protected function createRecord(AiConversation $conversation, array $input): string
     {
-        $ticket = app(TicketService::class)->open('chat', $input['subject'], auth()->user());
+        $latest = $conversation->messages()->where('role', 'user')->latest('id')->first();
+        $reason = HandoffReason::detect((string) $latest?->content) ?? HandoffReason::tryFrom($input['subject']) ?? HandoffReason::detect($input['subject']) ?? HandoffReason::Requested;
+        $ticket = app(TicketService::class)->open('chat', $input['subject'], auth()->user(), [], $reason->priority());
+        $ticket->update(['category' => $reason->value]);
         $conversation->forceFill(['ticket_id' => $ticket->id, 'status' => 'handed_off'])->save();
 
         return $ticket->code;

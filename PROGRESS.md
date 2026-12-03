@@ -276,3 +276,12 @@ Phase 4 full PHP passed 524 tests / 2,296 assertions. Desktop passed 69 and mobi
 Repair booking passed the Lighthouse retry at 90. Scrap rates missed by one point (89), so the read-only scrap rates page now also omits the unused Axios bootstrap. Repeat the complete five-page audit after the targeted browser verification; do not combine scores from different runs.
 
 Phase 4 passed all six gates. 524 passed (2296 assertions). Desktop/mobile E2E passes 69/67. Lighthouse performance medians 96/94/96/93/98.
+
+## Phase 5 — Human handoff (in progress)
+Implement escalation triggers, stop model turns after handoff, show public ticket replies while chat is open, and display expected response times.
+
+Phase 5 working tree routes complaint, dispute, refund, explicit human requests and consecutive failed answers to a transcript-linked ticket with category and priority. The widget polls public messages every eight seconds during handoff, displays the response deadline and removes its frame on close. Focused fake-client and widget verification passed 19 tests/74 assertions. Pint and PHPStan passed. Exact next step: inspect storage/logs/phase5/{build,pest,e2e,lighthouse}.log, resolve failures, update docs/STATUS.md, then commit after six green gates. Phase 6 remains pending.
+
+Phase 5 full Pest passed 531 tests with 2,332 assertions on the isolated MySQL test database. Desktop E2E completed both screenshot scenarios. Next verify the desktop and mobile summaries in `storage/logs/phase5/e2e.log`, then the isolated five-page Lighthouse run in `storage/logs/phase5/lighthouse.log`.
+
+Phase 5 passed all six gates. 531 passed (2332 assertions). Desktop/mobile E2E passes 69/67. Lighthouse performance medians 98/100/99/100/100.
