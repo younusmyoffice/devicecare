@@ -82,7 +82,7 @@ class RepairJobResource extends PermissionAwareResource
 
     public static function getGloballySearchableAttributes(): array
     {
-        return ['code', 'customer_name', 'customer_phone'];
+        return ['code', 'user.name', 'user.phone'];
     }
 
     public static function getRecordTitleAttribute(): ?string

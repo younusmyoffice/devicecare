@@ -2,7 +2,9 @@
 
 ## Current
 
-4 December 2026 · dev
+5 December 2026 · dev
+
+The six local gates passed after the browser QA and admin repair-search fixes. Desktop WebKit passed 71 tests and emulated iPhone 13 passed all three release scenarios. Native macOS Safari rendered all 22 public QA routes, and the visual review covered 75 captures. Native iPhone verification and hosted CI require owner action. See FINAL_REPORT.md and BLOCKERS.md.
 
 Staging now serves 53654dc. The fresh database backup passed integrity checks and the authenticated paid-order invoice download passed over HTTPS. See FINAL_REPORT.md for the API configuration and smoke evidence.
 

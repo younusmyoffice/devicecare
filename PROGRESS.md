@@ -374,3 +374,19 @@ Coverage verification passed all six gates on dev. PCOV measured 86.86% (11,650/
 Verified dev and origin/dev at 53654dc. Take and validate a fresh staging dump, switch the shared-storage release and verify the paid-order API invoice link and PDF before publishing the report.
 
 Staging now serves 53654dc. The fresh database backup passed integrity checks and the authenticated paid-order invoice download passed over HTTPS. See FINAL_REPORT.md for the API configuration and smoke evidence.
+
+## Browser and screenshot closeout
+
+Verify the hosted CI annotation, native Safari and iOS availability, then inspect the full storefront and panel screenshot set and record findings before pushing dev.
+
+Safari 27.2 rendered all 22 public QA routes. Desktop and iPhone WebKit profiles passed the public-page smoke checks. The tablet consent regression failed before the fix and passed on Chromium and WebKit afterward. The footer logo and screenshot coverage are corrected. GitHub check 145228201267 reported a billing or spending-limit block. Pest, Pint, PHPStan and the build passed. Continue with the full Chromium, Lighthouse and WebKit runs in storage/logs/visual-qa, confirm the final image review, then update FINAL_REPORT.md and push dev.
+
+The 75 refreshed screenshots passed review, including original-size crop checks and OCR across 290 bands. Desktop Chromium passed 73 tests. Mobile exposed a forced click on a hidden radio in Hindi booking. The test now dismisses Hindi consent, taps the visible time-slot label and asserts its checked state. The next verification sequence is /tmp/dc-rerun-gates.sh, logging the full Chromium rerun, standalone Lighthouse, desktop WebKit and emulated iPhone checkout to storage/logs/visual-qa. Check failures before committing and pushing.
+
+The six gates passed and the responsive fixes were pushed as fe3fb97. GitHub run 47404843289 reconfirmed the account billing restriction. Extended WebKit testing exposed a real SQL error in admin global repair search during the refund flow. The focused Pest case failed on the missing column then passed three assertions after switching to the customer relationship. The staff order scenario now targets the orders table search. Verify the final runs from /tmp/dc-search-gates.sh under storage/logs/visual-qa (*-final.log), then commit the search fix, update FINAL_REPORT.md and push dev. Staging remains at 53654dc.
+
+All three release scenarios now pass together on emulated iPhone 13 WebKit. The staff journey waits for its filtered order row before opening the action and the customer journey dismisses consent. The active final verification is /tmp/dc-final-sequence.sh. Check storage/logs/visual-qa/webkit-final.log, chromium-final.log, pest-final.log, lh-final.log and published.log. The sequence validates all six gate results before writing the final counts and pushing. After publication, verify the GitHub annotation for the final commit.
+
+Desktop WebKit pointer events started hitting the document root while the Mac display was asleep. A minimal support-button click reproduced this at both 1x and 2x and passed at both scales after waking the display. The full Pest result is 597 passed with 2,905 assertions. Chromium and standalone Lighthouse are running via /tmp/dc-remaining-gates.sh. After Lighthouse, /tmp/dc-webkit-awake.sh keeps the display awake for a fresh full WebKit run, validates the completed logs, and publishes the report and fix. See published.log and verify the final GitHub run.
+
+Verification complete. All six gates passed after the repair-search correction. Pest passed 597 tests, Chromium passed 73 desktop and 71 mobile, WebKit passed 71 and the iPhone profile passed three release scenarios. Remaining external QA requires a native iPhone and an Actions billing resolution. See FINAL_REPORT.md for results and BLOCKERS.md for owner actions.

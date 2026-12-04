@@ -38,8 +38,9 @@ test('online checkout verifies a failed attempt, accepts a retry and supports ca
 
 async function orderAction(page: Page, code: string, label: string, fields?: (dialog: ReturnType<Page['locator']>) => Promise<void>) {
     await page.goto('/admin/orders');
-    const search = page.getByRole('searchbox').first();
+    const search = page.locator('.fi-ta-search-field').getByRole('searchbox');
     await search.fill(code);
+    await expect(page.locator('tbody tr')).toHaveCount(1);
     const row = page.locator('tbody tr').filter({ hasText: code }).first();
     await row.getByRole('button', { name: label, exact: true }).click();
     const dialog = page.locator('.fi-modal-open .fi-modal-window');
@@ -72,6 +73,7 @@ test('staff receive and inspect a customer return and settle two partial refunds
 
 test('customer declines a repair quote, opens a warranty claim and purchases AMC', async ({ page }) => {
     await loginCustomer(page);
+    await page.getByRole('button', { name: 'Got it' }).click();
     await page.goto(records.quote);
     await page.getByRole('button', { name: 'Decline quote' }).click();
     await expect(page.getByText(/quote is closed|declined the quote/i).first()).toBeVisible();

@@ -9,12 +9,14 @@ use App\Filament\Admin\Resources\Orders\Pages\EditOrder;
 use App\Filament\Admin\Resources\Orders\Pages\ListOrders;
 use App\Filament\Admin\Resources\Products\Pages\CreateProduct;
 use App\Filament\Admin\Resources\Products\Pages\EditProduct;
+use App\Filament\Admin\Resources\RepairJobs\RepairJobResource;
 use App\Filament\Admin\Resources\RepairJobs\Schemas\RepairJobForm;
 use App\Filament\Admin\Resources\ScrapPickups\Schemas\ScrapPickupForm;
 use App\Models\Coupon;
 use App\Models\DeviceCategory;
 use App\Models\Order;
 use App\Models\Product;
+use App\Models\RepairJob;
 use App\Models\User;
 use Filament\Facades\Filament;
 use Filament\Forms\Components\Field;
@@ -152,3 +154,12 @@ it('protects workflow fields across staff forms', function (string $form) {
     BuybackRequestForm::class,
     RepairJobForm::class,
 ]);
+
+it('finds repair jobs by code and customer details in admin global search', function () {
+    $customer = User::factory()->create(['name' => 'Searchable Repair Customer', 'phone' => '9000012345']);
+    $job = RepairJob::factory()->for($customer, 'user')->create();
+
+    foreach ([$job->code, $customer->name, $customer->phone] as $term) {
+        expect(RepairJobResource::getGlobalSearchResults($term)->pluck('title'))->toContain($job->code);
+    }
+});

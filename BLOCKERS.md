@@ -12,12 +12,12 @@ Live collection and payout require approved provider accounts and credentials. S
 
 ## Verification and hosting
 
-Native Safari and iOS device review remain open. Playwright WebKit results are recorded separately. The historical PHP coverage baseline was 77.04%. See FINAL_REPORT.md for the new measured result and outstanding release checks.
+A native iPhone test still needs a trusted iPhone or access to an iOS device lab. This Mac has no usable iOS target or Simulator runtime. On the device, check Safari navigation, consent and chat, booking, and checkout with fake payments. Desktop Safari rendered all 22 public QA routes. To run automated interactions in the installed desktop Safari, enable Allow Remote Automation in Safari’s developer settings. See FINAL_REPORT.md for the separate WebKit results.
 
 Hostinger disk and inode quotas constrain release packaging. Reuse only byte-identical dependencies and keep shared environment and upload data. A Git push alone does not switch the staging release. The staging runbook and final report record the deployment evidence.
 
-GitHub Actions picked up the dev push at 6af435e, but GitHub refused to start the job because of the account billing status or Actions spending limit. The account owner must resolve the billing restriction and rerun CI. The six local gates and package audits have separate results.
+GitHub accepted the dev push at fe3fb97 but did not start a runner. The annotation cites failed account payments or an Actions spending limit. The account owner must check Billing & plans, resolve the restriction and rerun the latest dev workflow. [Blocked CI run](https://github.com/younusmyoffice/devicecare/actions/runs/47404843289)
 
-The full native-size visual review is still open. Firefox previously passed an offline check against a stopped test server. Its Playwright offline-emulation case remains an expected failure. This release runs the full Chromium desktop and mobile suites.
+Firefox previously passed an offline check against a stopped test server. Its Playwright offline-emulation case remains an expected failure. The current screenshot review covers the seeded QA catalog. Repeat it when the owner approves the live inventory and photos.
 
 Local verification uses the PHP wrapper and isolated MySQL database. PCOV is available as a locally compiled extension for the measured coverage run.

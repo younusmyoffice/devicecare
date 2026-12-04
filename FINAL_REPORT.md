@@ -1,5 +1,23 @@
 # DeviceCare launch hardening
 
+## Browser and visual QA, 4–5 December 2026
+
+Native Safari 27.2 on macOS opened all 22 public routes in the screenshot suite. Each route matched its expected URL, document title and rendered heading. Playwright WebKit passed seven public routes and a FAQ interaction with desktop Safari and emulated iPhone 13 profiles. Both profiles checked for horizontal overflow. Native Safari WebDriver was disabled and no iOS device or Simulator was available.
+
+The local screenshot suite now captures a distinct blog article and renders offscreen article content during full-page capture. All 75 screenshots were reviewed across 375, 768 and 1440 px, covering 22 public pages and the admin, technician and agent dashboards. Review included full-page layout sheets, native-size samples from every capture and a text scan of 290 overlapping native-size image bands. Twelve archived catalog and staging captures supplied additional photo and placeholder examples. The local captures are in `storage/screenshots/`.
+
+The support launcher intercepted the tablet cookie notice’s **Got it** button. A click regression reproduced it before the fix and passed afterward in Chromium and WebKit. The corrected layouts leave room between the controls. Restoring the footer logo’s original colors made the DeviceCare mark visible on its light background.
+
+All six local gates passed for `fe3fb97`. Pest passed 596 tests with 2,902 assertions. Pint, PHPStan and the frontend build passed. Chromium passed 73 desktop and 71 mobile cases. The desktop project covers both screenshot cases at all three widths. The mobile Hindi booking test now dismisses the translated consent notice and checks the selected time slot through its visible label.
+
+Standalone Lighthouse passed all configured thresholds. Median performance scores were 98 for home, 100 for the laptop listing, 99 for product detail, 95 for repair booking and 100 for scrap rates.
+
+Extended WebKit testing exposed an HTTP 500 during the staff refund scenario. Filament global repair search queried two nonexistent columns. A Pest regression reproduced the SQL failure. Searching the repair code or the related customer’s name or phone now returns the job, and the refund journey uses the order table’s own search field.
+
+After this fix the full gates passed again. Pest passed 597 tests with 2,905 assertions. Pint, PHPStan, the frontend build and Chromium (73 desktop, 71 mobile) passed. Standalone Lighthouse performance medians were home 100, laptop-listing 100, product-detail 100, repair-booking 99, scrap-rates 100. Desktop WebKit passed all 71 applicable tests. Both screenshot cases run under desktop Chromium at all three widths. Emulated iPhone 13 WebKit passed all three release scenarios, including payment failure and retry, cancellation, return inspection, partial refunds, quote rejection, warranty claim and AMC purchase. These flows used test providers.
+
+GitHub received the dev push at `fe3fb97` but did not start the job. Its check annotation cites account payments or the Actions spending limit. The account owner must resolve billing and rerun CI. [GitHub Actions evidence](https://github.com/younusmyoffice/devicecare/actions/runs/47404843289)
+
 ## Coverage verification on dev, 4 December 2026
 
 Application line coverage reached **86.86% (11,650/13,412 executable lines)**, up from 80.70%. The full Pest run used PCOV and the existing Clover source configuration.
