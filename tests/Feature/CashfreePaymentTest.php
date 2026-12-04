@@ -5,7 +5,9 @@ use App\Enums\PaymentStatus;
 use App\Models\Order;
 use App\Models\Setting;
 use App\Models\User;
+use App\Services\OrderService;
 use App\Services\Payments\PaymentManager;
+use Illuminate\Http\Client\RequestException;
 use Illuminate\Support\Facades\Http;
 
 beforeEach(function () {
@@ -177,7 +179,7 @@ it('records a Cashfree refund webhook once', function () {
     $this->call('POST', '/webhooks/cashfree', [], [], [], $headers, $body)->assertOk();
     $this->call('POST', '/webhooks/cashfree', [], [], [], $headers, $body)->assertOk();
 
-    expect($order->fresh()->payment_status)->toBe(PaymentStatus::Refunded)
+    expect($order->fresh()->payment_status)->toBe(PaymentStatus::PartiallyRefunded)
         ->and($order->payments()->where('gateway_id', 'rfnd_cf_1')->count())->toBe(1);
 });
 
@@ -188,4 +190,69 @@ it('offers only gateways enabled in settings and rejects disabled ones', functio
         ->and(app(PaymentManager::class)->default())->toBe('cashfree')
         ->and(app(PaymentManager::class)->enabled('razorpay'))->toBeFalse()
         ->and(app(PaymentManager::class)->options())->toBe([['name' => 'cashfree', 'label' => 'Cashfree']]);
+});
+
+it('reconciles a captured Cashfree order and expires only the unpaid one', function () {
+    $paid = cashfreeOrder();
+    $unpaid = cashfreeOrder();
+    Order::whereKey([$paid->id, $unpaid->id])->update(['created_at' => now()->subHours(2)]);
+    Http::preventStrayRequests();
+    $base = 'sandbox.cashfree.com/pg/orders/';
+    Http::fake([
+        $base.$paid->gateway_order_id.'/payments' => Http::response([['cf_payment_id' => 'cf_captured', 'payment_status' => 'SUCCESS']]),
+        $base.$paid->gateway_order_id.'/payments/cf_captured' => Http::response([
+            'cf_payment_id' => 'cf_captured', 'payment_status' => 'SUCCESS', 'payment_amount' => 1500,
+            'order_id' => $paid->gateway_order_id,
+        ]),
+        $base.$unpaid->gateway_order_id.'/payments' => Http::response([]),
+    ]);
+    $this->artisan('orders:expire-pending')->assertSuccessful();
+    expect($paid->fresh()->payment_status)->toBe(PaymentStatus::Paid)
+        ->and($unpaid->fresh()->status)->toBe(OrderStatus::Cancelled);
+});
+
+it('matches a merchant refund reply to later Cashfree status notifications', function () {
+    $order = cashfreeOrder();
+    $service = app(OrderService::class);
+    $service->markPaid($order, 'cf_cap');
+    $key = (string) str()->uuid();
+    $reference = str_replace('-', '', $key);
+    Http::preventStrayRequests();
+    Http::fake(['*/refunds' => Http::response(['refund_id' => $reference, 'refund_status' => 'PENDING', 'refund_amount' => 500])]);
+    $service->refund($order, 50000, $key);
+    expect($order->fresh()->payment_status)->toBe(PaymentStatus::Paid);
+    foreach (['SUCCESS', 'SUCCESS'] as $status) {
+        $body = json_encode(['type' => 'REFUND_STATUS_WEBHOOK', 'data' => ['refund' => [
+            'order_id' => $order->gateway_order_id, 'refund_id' => $reference, 'cf_refund_id' => 'cf_other',
+            'refund_status' => $status, 'refund_amount' => 500,
+        ]]]);
+        $timestamp = (string) time();
+        $this->call('POST', '/webhooks/cashfree', [], [], [], [
+            'CONTENT_TYPE' => 'application/json', 'HTTP_X_WEBHOOK_SIGNATURE' => cashfreeWebhookSignature($body, $timestamp),
+            'HTTP_X_WEBHOOK_TIMESTAMP' => $timestamp,
+        ], $body)->assertOk();
+    }
+    expect($order->fresh()->payment_status)->toBe(PaymentStatus::PartiallyRefunded)
+        ->and($order->payments()->where('method', 'refund')->count())->toBe(1);
+});
+
+it('can retry a lost refund acknowledgement with identical provider keys and releases a failed reservation', function () {
+    $order = cashfreeOrder();
+    $service = app(OrderService::class);
+    $service->markPaid($order, 'cf_retry');
+    $key = (string) str()->uuid();
+    $reference = str_replace('-', '', $key);
+    Http::preventStrayRequests();
+    Http::fakeSequence()->push([], 503)->push([
+        'refund_id' => $reference, 'refund_status' => 'FAILED', 'refund_amount' => 100,
+    ]);
+    expect(fn () => $service->refund($order, 10000, $key))->toThrow(RequestException::class);
+    $service->refund($order, 10000, $key);
+    expect($order->fresh()->payment_status)->toBe(PaymentStatus::Paid)
+        ->and($order->payments()->where('refund_key', $key)->firstOrFail()->status)->toBe(PaymentStatus::Failed);
+    Http::assertSentCount(2);
+    foreach (Http::recorded() as [$request]) {
+        expect($request->header('x-idempotency-key'))->toBe([$key])
+            ->and($request['refund_id'])->toBe($reference);
+    }
 });

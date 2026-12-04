@@ -3,7 +3,6 @@
 namespace App\Filament\Admin\Resources\ScrapPickups\Schemas;
 
 use App\Enums\PayoutMethod;
-use App\Enums\ScrapStatus;
 use Filament\Forms\Components\DatePicker;
 use Filament\Forms\Components\DateTimePicker;
 use Filament\Forms\Components\Select;
@@ -48,10 +47,6 @@ class ScrapPickupForm
                     ->searchable()
                     ->preload()
                     ->default(null),
-                Select::make('status')
-                    ->options(ScrapStatus::class)
-                    ->default('requested')
-                    ->required(),
                 TextInput::make('estimated_amount')
                     ->required()
                     ->numeric()

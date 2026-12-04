@@ -1,14 +1,24 @@
 <?php
 
+use App\Enums\PaymentStatus;
+use App\Filament\Admin\Resources\AmcContracts\Schemas\AmcContractForm;
+use App\Filament\Admin\Resources\BuybackRequests\Schemas\BuybackRequestForm;
 use App\Filament\Admin\Resources\Coupons\Pages\CreateCoupon;
 use App\Filament\Admin\Resources\DeviceCategories\Pages\CreateDeviceCategory;
+use App\Filament\Admin\Resources\Orders\Pages\EditOrder;
+use App\Filament\Admin\Resources\Orders\Pages\ListOrders;
 use App\Filament\Admin\Resources\Products\Pages\CreateProduct;
 use App\Filament\Admin\Resources\Products\Pages\EditProduct;
+use App\Filament\Admin\Resources\RepairJobs\Schemas\RepairJobForm;
+use App\Filament\Admin\Resources\ScrapPickups\Schemas\ScrapPickupForm;
 use App\Models\Coupon;
 use App\Models\DeviceCategory;
+use App\Models\Order;
 use App\Models\Product;
 use App\Models\User;
 use Filament\Facades\Filament;
+use Filament\Forms\Components\Field;
+use Filament\Schemas\Schema;
 use Livewire\Livewire;
 
 /*
@@ -109,3 +119,36 @@ it('blocks the create form when the role lacks the permission', function () {
     $this->get('/admin/coupons/create')->assertForbidden();
     $this->get('/admin/products/create')->assertSuccessful();
 });
+
+it('offers staff a partial Cashfree refund using the captured payment', function () {
+    $order = Order::factory()->paid()->create(['payment_method' => 'cashfree', 'payment_gateway' => 'cashfree']);
+    $order->payments()->create(['gateway' => 'cashfree', 'method' => 'cashfree', 'gateway_id' => 'cf_ref', 'amount' => $order->total, 'status' => 'paid']);
+    Livewire::test(ListOrders::class)
+        ->assertTableActionVisible('refund', $order)
+        ->callTableAction('refund', $order, ['amount' => 250, 'reason' => 'Damaged accessory', 'request_key' => (string) str()->uuid()])
+        ->assertHasNoFormErrors();
+    expect($order->fresh()->payment_status)->toBe(PaymentStatus::PartiallyRefunded)
+        ->and($order->payments()->where('refund_reason', 'Damaged accessory')->firstOrFail()->amount)->toBe(250);
+});
+
+it('keeps order and payment status out of the editable order form', function () {
+    $order = Order::factory()->create();
+    Livewire::test(EditOrder::class, ['record' => $order->code])
+        ->assertFormFieldDoesNotExist('status')
+        ->assertFormFieldDoesNotExist('payment_status');
+});
+
+it('protects workflow fields across staff forms', function (string $form) {
+    $schema = $form::configure(Schema::make());
+    $fields = collect($schema->getComponents(withHidden: true))->filter(fn ($component) => $component instanceof Field)
+        ->map(fn ($field) => $field->getName());
+    expect($fields->contains('status'))->toBeFalse()->and($fields->contains('payment_status'))->toBeFalse();
+})->with([
+    App\Filament\Agent\Resources\BuybackRequests\Schemas\BuybackRequestForm::class,
+    App\Filament\Agent\Resources\ScrapPickups\Schemas\ScrapPickupForm::class,
+    App\Filament\Technician\Resources\RepairJobs\Schemas\RepairJobForm::class,
+    AmcContractForm::class,
+    ScrapPickupForm::class,
+    BuybackRequestForm::class,
+    RepairJobForm::class,
+]);

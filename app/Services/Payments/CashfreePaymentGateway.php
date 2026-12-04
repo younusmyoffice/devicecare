@@ -137,15 +137,15 @@ class CashfreePaymentGateway implements PaymentGateway
             throw new RuntimeException('Cashfree refunds require the gateway order id.');
         }
 
-        $response = $this->client()->post('/orders/'.rawurlencode($gatewayOrderId).'/refunds', [
-            'refund_id' => 'rfnd_'.Str::lower(Str::random(16)),
+        $response = $this->client()->withHeaders(['x-idempotency-key' => $notes['refund_key']])->post('/orders/'.rawurlencode($gatewayOrderId).'/refunds', [
+            'refund_id' => str_replace('-', '', $notes['refund_key']),
             'refund_amount' => round($amountPaise / 100, 2),
             'refund_note' => $notes['note'] ?? 'Refund',
         ])->throw()->json();
 
         return [
             'id' => (string) ($response['refund_id'] ?? ''),
-            'status' => strtolower((string) ($response['refund_status'] ?? 'pending')) === 'success' ? 'processed' : 'pending',
+            'status' => strtolower((string) ($response['refund_status'] ?? 'pending')),
             'amount' => (int) round(((float) ($response['refund_amount'] ?? 0)) * 100),
         ];
     }

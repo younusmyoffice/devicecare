@@ -44,3 +44,9 @@ Phase 8 passed all six gates locally on dev. Pest passed 541 tests with 2405 ass
 Phase 9 passed all six gates locally on dev. Pest passed 543 tests with 2529 assertions. Desktop E2E passed 69 and mobile passed 67. Lighthouse performance medians were home 100, laptop-listing 100, product-detail 100, repair-booking 99, scrap-rates 100. Gate logs: storage/logs/phase9/20261203-194744.
 
 Phases 5–9 are committed and staging runs 46a99c8. Verified database backup, migrations, CRM backfill, support widget, authenticated tickets and Customer 360. See FINAL_REPORT.md for measured results.
+
+### 4 December launch hardening
+
+Phase A is under local verification. The focused checkout, staff-form and returns run passed 23 tests with 94 assertions. The existing staging release predates these changes. Release decisions depend on the six full gates, dependency remediation and staging verification.
+
+Phase A passed all six gates. The full logs and Lighthouse summary are in storage/logs/phaseA/20261204-175348. The next phase upgrades locked dependencies and adds CI audits on dev.

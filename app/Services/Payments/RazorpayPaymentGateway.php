@@ -3,6 +3,7 @@
 namespace App\Services\Payments;
 
 use App\Contracts\PaymentGateway;
+use Illuminate\Support\Facades\Http;
 use Razorpay\Api\Api;
 use RuntimeException;
 
@@ -75,6 +76,21 @@ class RazorpayPaymentGateway implements PaymentGateway
         ];
     }
 
+    public function latestPayment(string $gatewayOrderId): array
+    {
+        $payments = $this->api->order->fetch($gatewayOrderId)->payments()->toArray();
+        foreach ($payments['items'] as $payment) {
+            if ($payment['status'] === 'captured') {
+                return [
+                    'id' => (string) $payment['id'], 'status' => 'captured',
+                    'amount' => (int) $payment['amount'], 'order_id' => (string) $payment['order_id'],
+                ];
+            }
+        }
+
+        return ['id' => '', 'status' => 'pending', 'amount' => 0];
+    }
+
     public function verifyWebhook(string $body, string $signature, ?string $timestamp = null): bool
     {
         if (! $this->webhookSecret) {
@@ -86,11 +102,11 @@ class RazorpayPaymentGateway implements PaymentGateway
 
     public function refund(string $gatewayPaymentId, int $amountPaise, array $notes = [], ?string $gatewayOrderId = null): array
     {
-        $refund = $this->api->refund->create([
-            'payment_id' => $gatewayPaymentId,
-            'amount' => $amountPaise,
-            'notes' => $notes,
-        ]);
+        $refund = Http::withBasicAuth(config('services.razorpay.key'), config('services.razorpay.secret'))
+            ->withHeaders(['X-Refund-Idempotency' => $notes['refund_key']])
+            ->timeout(20)->post('https://api.razorpay.com/v1/payments/'.rawurlencode($gatewayPaymentId).'/refund', [
+                'amount' => $amountPaise, 'receipt' => $notes['refund_key'], 'notes' => $notes,
+            ])->throw()->json();
 
         return ['id' => $refund['id'], 'status' => (string) $refund['status'], 'amount' => (int) $refund['amount']];
     }

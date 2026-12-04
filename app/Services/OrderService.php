@@ -5,6 +5,7 @@ namespace App\Services;
 use App\Enums\OrderStatus;
 use App\Enums\PaymentMethod;
 use App\Enums\PaymentStatus;
+use App\Enums\TicketPriority;
 use App\Events\OrderStatusChanged;
 use App\Models\Cart;
 use App\Models\Coupon;
@@ -40,6 +41,17 @@ class OrderService
             }
         }
 
+        $changed = [];
+        foreach ($cart->items as $item) {
+            if ($item->price !== $item->product->price) {
+                $item->update(['price' => $item->product->price]);
+                $changed[] = $item->product->title.' ('.money($item->price).')';
+            }
+        }
+        if ($changed) {
+            throw ValidationException::withMessages(['cart' => 'Prices changed. Review the updated cart before checkout: '.implode(', ', $changed)]);
+        }
+
         $totals = $this->carts->totalsFor($cart);
         $method = PaymentMethod::from($data['payment_method']);
 
@@ -63,12 +75,13 @@ class OrderService
             foreach ($cart->items as $item) {
                 $reserved = Product::whereKey($item->product_id)
                     ->where('is_active', true)
+                    ->where('price', $item->price)
                     ->where('stock_qty', '>=', $item->qty)
                     ->decrement('stock_qty', $item->qty);
 
                 if ($reserved === 0) {
                     throw ValidationException::withMessages([
-                        'cart' => $item->product->title.' is no longer available in that quantity.',
+                        'cart' => $item->product->title.' price or stock has changed. Please review your cart.',
                     ]);
                 }
             }
@@ -117,18 +130,17 @@ class OrderService
             ]);
 
             foreach ($cart->items as $item) {
-                $unit = ProductUnit::where('product_id', $item->product_id)
-                    ->where('status', 'available')
-                    ->lockForUpdate()
-                    ->first();
-
-                if ($unit) {
-                    $unit->update(['status' => 'reserved', 'order_id' => $order->id]);
+                $units = ProductUnit::where('product_id', $item->product_id);
+                $reservedUnits = (clone $units)->where('status', 'available')->orderBy('id')
+                    ->limit($item->qty)->lockForUpdate()->pluck('id');
+                if ($reservedUnits->count() < $item->qty && $units->exists()) {
+                    throw ValidationException::withMessages(['cart' => $item->product->title.' has insufficient available serial numbers.']);
                 }
+                ProductUnit::whereKey($reservedUnits)->update(['status' => 'reserved', 'order_id' => $order->id]);
 
                 $order->items()->create([
                     'product_id' => $item->product_id,
-                    'product_unit_id' => $unit?->id,
+                    'product_unit_id' => $reservedUnits->first(),
                     'title' => $item->product->title,
                     'price' => $item->price,
                     'qty' => $item->qty,
@@ -203,25 +215,28 @@ class OrderService
      */
     public function markPaid(Order $order, ?string $gatewayPaymentId = null, array $raw = []): Order
     {
-        if ($order->payment_status === PaymentStatus::Paid) {
-            return $order;
-        }
-
         return DB::transaction(function () use ($order, $gatewayPaymentId, $raw) {
+            $order = Order::lockForUpdate()->findOrFail($order->id);
+            if (in_array($order->payment_status, [PaymentStatus::Paid, PaymentStatus::PartiallyRefunded, PaymentStatus::Refunded], true)) {
+                return $order;
+            }
+
             $order->update([
                 'payment_status' => PaymentStatus::Paid,
                 'razorpay_payment_id' => $order->payment_gateway === 'cashfree' ? $order->razorpay_payment_id : $gatewayPaymentId,
                 'paid_at' => now(),
             ]);
 
-            $payment = $order->payments()->latest('id')->first();
+            $payment = $order->payments()->whereIn('status', ['pending', 'failed'])->where('method', '!=', 'refund')->latest('id')->first();
             $payment?->update([
                 'gateway_id' => $gatewayPaymentId,
                 'status' => PaymentStatus::Paid,
                 'raw' => $raw,
             ]);
 
-            if ($order->status === OrderStatus::Placed) {
+            if ($order->status === OrderStatus::Cancelled) {
+                $this->flagCancelledCapture($order);
+            } elseif ($order->status === OrderStatus::Placed) {
                 $this->transition($order, OrderStatus::Confirmed, null, 'Payment received');
             }
 
@@ -231,88 +246,117 @@ class OrderService
 
     public function transition(Order $order, OrderStatus $next, ?User $actor = null, ?string $note = null): Order
     {
-        if ($order->status === $next) {
-            return $order;
-        }
-
-        if (! $order->status->canTransitionTo($next)) {
-            throw ValidationException::withMessages([
-                'status' => "Cannot change order status from {$order->status->label()} to {$next->label()}.",
-            ]);
-        }
-
-        $from = $order->status;
-
-        $order->update(array_filter([
-            'status' => $next,
-            'shipped_at' => $next === OrderStatus::Shipped ? now() : null,
-            'delivered_at' => $next === OrderStatus::Delivered ? now() : null,
-            'cancelled_at' => $next === OrderStatus::Cancelled ? now() : null,
-        ], fn ($value) => $value !== null));
-
-        if ($next === OrderStatus::Delivered) {
-            $order->items()->whereNotNull('product_unit_id')->get()->each(function ($item) {
-                ProductUnit::whereKey($item->product_unit_id)->update(['status' => 'sold']);
-            });
-
-            if ($order->isCod()) {
-                $order->update(['payment_status' => PaymentStatus::Paid, 'paid_at' => now()]);
+        return DB::transaction(function () use ($order, $next, $actor, $note) {
+            $order = Order::lockForUpdate()->findOrFail($order->id);
+            if ($order->status === $next) {
+                return $order;
             }
-        }
 
-        if ($next === OrderStatus::Cancelled) {
-            $this->restoreStock($order);
-        }
+            if (! $order->status->canTransitionTo($next)) {
+                throw ValidationException::withMessages([
+                    'status' => "Cannot change order status from {$order->status->label()} to {$next->label()}.",
+                ]);
+            }
 
-        event(new OrderStatusChanged($order->fresh(), $from, $next, $actor, $note));
+            if ($next === OrderStatus::ReturnRequested && ! $order->withinReturnWindow()) {
+                throw ValidationException::withMessages(['return' => 'The return window has closed.']);
+            }
 
-        return $order->fresh();
+            if ($next === OrderStatus::Returned && $order->items()->whereNull('inspection_passed')->exists()) {
+                throw ValidationException::withMessages(['return' => 'Inspect every return line before completing the return.']);
+            }
+            if ($next === OrderStatus::Refunded && $order->payment_status !== PaymentStatus::Refunded) {
+                throw ValidationException::withMessages(['return' => 'The gateway must settle the refund first.']);
+            }
+
+            $from = $order->status;
+
+            $order->update(array_filter([
+                'status' => $next,
+                'shipped_at' => $next === OrderStatus::Shipped ? now() : null,
+                'delivered_at' => $next === OrderStatus::Delivered && ! $order->delivered_at ? now() : null,
+                'cancelled_at' => $next === OrderStatus::Cancelled ? now() : null,
+            ], fn ($value) => $value !== null));
+
+            if ($next === OrderStatus::Delivered && $from === OrderStatus::Shipped) {
+                ProductUnit::where('order_id', $order->id)->where('status', 'reserved')->update(['status' => 'sold']);
+
+                if ($order->isCod()) {
+                    $order->update(['payment_status' => PaymentStatus::Paid, 'paid_at' => now()]);
+                }
+            }
+
+            if ($next === OrderStatus::Cancelled) {
+                $this->restoreStock($order);
+                if (in_array($order->payment_status, [PaymentStatus::Paid, PaymentStatus::PartiallyRefunded], true)) {
+                    $this->flagCancelledCapture($order);
+                }
+                if ($order->coupon_code) {
+                    Coupon::where('code', $order->coupon_code)->where('used_count', '>', 0)->decrement('used_count');
+                }
+                $points = -(int) User::find($order->user_id)?->rewardTransactions()->where([
+                    'reference_type' => Order::class, 'reference_id' => $order->id, 'type' => 'redeemed',
+                ])->sum('points');
+                if ($points > 0) {
+                    User::findOrFail($order->user_id)->addRewardPoints($points, 'Cancelled order '.$order->code, $order);
+                }
+            }
+
+            event(new OrderStatusChanged($order->fresh(), $from, $next, $actor, $note));
+
+            return $order->fresh();
+        });
     }
 
-    public function refund(Order $order, ?int $amountPaise = null): Order
+    /** @param array<int, array{passed: int, unit_ids?: list<int>}> $inspection */
+    public function inspectReturn(Order $order, array $inspection, ?User $actor = null): Order
     {
-        $amount = $amountPaise ?? $order->total;
+        return DB::transaction(function () use ($order, $inspection, $actor) {
+            $order = Order::lockForUpdate()->findOrFail($order->id);
+            if ($order->status === OrderStatus::Returned) {
+                return $order;
+            }
+            if ($order->status !== OrderStatus::ReturnReceived) {
+                throw ValidationException::withMessages(['return' => 'Receive the return before inspection.']);
+            }
+            foreach ($order->items as $item) {
+                $line = $inspection[$item->id] ?? [];
+                $passed = filter_var($line['passed'] ?? null, FILTER_VALIDATE_INT);
+                $ids = array_values(array_unique($line['unit_ids'] ?? []));
+                $sold = ProductUnit::where('order_id', $order->id)->where('product_id', $item->product_id)->where('status', 'sold');
+                $serialized = (clone $sold)->exists();
+                if ($passed === false || $passed < 0 || $passed > $item->qty || ($serialized && count($ids) !== $passed)
+                    || (clone $sold)->whereKey($ids)->count() !== count($ids)) {
+                    throw ValidationException::withMessages(['return' => 'Enter the quantity and serials that passed inspection for every line.']);
+                }
+                ProductUnit::whereKey($ids)->update(['status' => 'available', 'order_id' => null]);
+                $sold->update(['status' => 'inspection_failed']);
+                $item->forceFill(['inspection_passed' => $passed, 'inspection_unit_ids' => json_encode($ids, JSON_THROW_ON_ERROR)])->save();
+                if ($passed > 0) {
+                    $item->product?->increment('stock_qty', $passed);
+                }
+            }
 
-        $paid = $order->payments()->where('status', PaymentStatus::Paid)->latest('id')->first();
-        $paymentId = $paid?->gateway_id ?: $order->razorpay_payment_id;
+            return $this->transition($order, OrderStatus::Returned, $actor, 'Return inspected');
+        });
+    }
 
-        if (! $paymentId) {
-            throw ValidationException::withMessages(['refund' => 'This order has no captured online payment to refund.']);
-        }
+    public function refund(Order $order, ?int $amountPaise = null, ?string $requestKey = null, ?string $reason = null): Order
+    {
+        return app(OrderRefunds::class)->request($order, $amountPaise, $requestKey, $reason);
+    }
 
-        $gatewayName = $paid?->gateway ?: ($order->payment_gateway ?: 'razorpay');
-        $refund = $this->gateways->gateway($gatewayName)->refund(
-            $paymentId,
-            $amount,
-            ['order' => $order->code],
-            $order->gateway_order_id ?: $order->razorpay_order_id
-        );
-
-        $order->payments()->create([
-            'gateway' => $gatewayName,
-            'gateway_order_id' => $order->gateway_order_id,
-            'gateway_id' => $refund['id'],
-            'amount' => $amount,
-            'method' => 'refund',
-            'status' => PaymentStatus::Refunded,
-            'raw' => $refund,
-        ]);
-
-        $order->update(['payment_status' => PaymentStatus::Refunded]);
-
-        if ($order->status === OrderStatus::Returned) {
-            $this->transition($order, OrderStatus::Refunded, null, 'Refund processed');
-        }
-
-        return $order->fresh();
+    private function flagCancelledCapture(Order $order): void
+    {
+        app(TicketService::class)->open('system', 'Refund required for cancelled order '.$order->code, $order->user, priority: TicketPriority::Urgent);
     }
 
     protected function restoreStock(Order $order): void
     {
-        foreach ($order->items as $item) {
+        foreach ($order->items()->with('product')->get() as $item) {
             $item->product?->increment('stock_qty', $item->qty);
 
-            ProductUnit::where('order_id', $order->id)->update(['status' => 'available', 'order_id' => null]);
         }
+        ProductUnit::where('order_id', $order->id)->where('status', 'reserved')->update(['status' => 'available', 'order_id' => null]);
     }
 }

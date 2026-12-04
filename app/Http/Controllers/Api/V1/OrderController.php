@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\Api\V1;
 
+use App\Enums\OrderStatus;
 use App\Http\Controllers\Controller;
 use App\Http\Resources\OrderResource;
 use App\Models\Order;
@@ -72,6 +73,13 @@ class OrderController extends Controller
             'data' => new OrderResource($order->load('items')),
             'payment' => $payment,
         ], 201);
+    }
+
+    public function requestReturn(Request $request, Order $order, OrderService $orders): OrderResource
+    {
+        Gate::authorize('own', $order);
+
+        return new OrderResource($orders->transition($order, OrderStatus::ReturnRequested, $request->user(), 'Return requested by customer'));
     }
 
     public function index(Request $request)

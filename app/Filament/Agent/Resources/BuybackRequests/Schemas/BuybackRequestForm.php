@@ -2,7 +2,6 @@
 
 namespace App\Filament\Agent\Resources\BuybackRequests\Schemas;
 
-use App\Enums\BuybackStatus;
 use App\Enums\PayoutMethod;
 use Filament\Forms\Components\DatePicker;
 use Filament\Forms\Components\DateTimePicker;
@@ -65,10 +64,6 @@ class BuybackRequestForm
                     ->searchable()
                     ->preload()
                     ->default(null),
-                Select::make('status')
-                    ->options(BuybackStatus::class)
-                    ->default('requested')
-                    ->required(),
                 TextInput::make('seller_name')
                     ->required(),
                 TextInput::make('seller_phone')

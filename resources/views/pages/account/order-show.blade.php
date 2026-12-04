@@ -31,7 +31,7 @@
 
             <div class="mt-4 flex flex-wrap gap-3">
                 <a href="{{ route('account.orders.invoice', $order) }}" class="btn-outline btn-sm">{{ __("Download invoice") }}</a>
-                @if ($order->status === \App\Enums\OrderStatus::Delivered)
+                @if ($order->withinReturnWindow())
                     <form method="POST" action="{{ route('account.orders.return', $order) }}">@csrf<button class="btn-ghost btn-sm">{{ __("Request return") }}</button></form>
                 @endif
             </div>

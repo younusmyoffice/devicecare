@@ -2,10 +2,7 @@
 
 namespace App\Filament\Admin\Resources\Orders\Schemas;
 
-use App\Enums\OrderStatus;
 use App\Enums\PaymentMethod;
-use App\Enums\PaymentStatus;
-use Filament\Forms\Components\DateTimePicker;
 use Filament\Forms\Components\Select;
 use Filament\Forms\Components\Textarea;
 use Filament\Forms\Components\TextInput;
@@ -23,14 +20,6 @@ class OrderForm
                     ->relationship('user', 'name')
                     ->searchable()
                     ->preload()
-                    ->required(),
-                Select::make('status')
-                    ->options(OrderStatus::class)
-                    ->default('placed')
-                    ->required(),
-                Select::make('payment_status')
-                    ->options(PaymentStatus::class)
-                    ->default('pending')
                     ->required(),
                 Select::make('payment_method')
                     ->options(PaymentMethod::class)
@@ -81,14 +70,6 @@ class OrderForm
                     ->default(null),
                 TextInput::make('tracking_no')
                     ->default(null),
-                TextInput::make('razorpay_order_id')
-                    ->default(null),
-                TextInput::make('razorpay_payment_id')
-                    ->default(null),
-                DateTimePicker::make('paid_at'),
-                DateTimePicker::make('shipped_at'),
-                DateTimePicker::make('delivered_at'),
-                DateTimePicker::make('cancelled_at'),
                 Textarea::make('notes')
                     ->default(null)
                     ->columnSpanFull(),

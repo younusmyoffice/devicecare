@@ -125,6 +125,8 @@ test.describe('Admin operations', () => {
         await page.goto('/admin/orders');
         const refund = page.locator('table tbody tr').filter({ has: page.getByRole('button', { name: 'Refund' }) }).first();
         await openTableAction(page, refund, 'Refund');
+        await expect(dialog(page).getByLabel('Refund amount (paise)')).toHaveValue(/^[1-9]\d*$/);
+        await dialog(page).getByLabel('Reason').fill('Approved full refund for the test order');
         await submitDialog(page);
         await expect(page.getByText('Refund initiated').first()).toBeVisible();
         await page.reload();

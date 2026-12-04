@@ -36,6 +36,9 @@ interface PaymentGateway
      */
     public function fetchPayment(string $gatewayOrderId, string $gatewayPaymentId): array;
 
+    /** @return array{id: string, status: string, amount: int, order_id?: string} */
+    public function latestPayment(string $gatewayOrderId): array;
+
     /**
      * @param  array<string, mixed>  $notes
      * @return array{id: string, status: string, amount: int}

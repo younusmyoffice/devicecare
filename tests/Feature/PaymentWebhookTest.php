@@ -3,6 +3,7 @@
 use App\Enums\OrderStatus;
 use App\Enums\PaymentStatus;
 use App\Models\Order;
+use App\Models\Ticket;
 use App\Models\User;
 use App\Services\OrderService;
 use App\Services\Payments\FakePaymentGateway;
@@ -168,3 +169,17 @@ it('revisits markPaid without double counting', function () {
     expect($order->fresh()->paid_at->equalTo($first))->toBeTrue()
         ->and($order->payments()->count())->toBe(1);
 });
+
+it('opens one urgent refund ticket for a cancelled order with a captured payment', function (bool $late) {
+    $order = webhookOrder();
+    $orders = app(OrderService::class);
+    if (! $late) {
+        $orders->markPaid($order, 'pay_cancelled');
+    }
+    $orders->transition($order, OrderStatus::Cancelled);
+    $orders->markPaid($order, 'pay_cancelled');
+    $orders->markPaid($order, 'pay_cancelled');
+    expect($order->fresh()->status)->toBe(OrderStatus::Cancelled)
+        ->and(Ticket::where('subject', 'like', '%'.$order->code.'%')->where('priority', 'urgent')->count())->toBe(1)
+        ->and($order->payments()->where('gateway_id', 'pay_cancelled')->where('status', 'paid')->count())->toBe(1);
+})->with([true, false]);

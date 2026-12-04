@@ -106,6 +106,12 @@ class Order extends Model
         return $this->payment_status === PaymentStatus::Paid;
     }
 
+    public function withinReturnWindow(): bool
+    {
+        return $this->status === OrderStatus::Delivered && $this->delivered_at
+            && now()->betweenIncluded($this->delivered_at, $this->delivered_at->copy()->addDays(max(0, (int) config('brand.return_window_days'))));
+    }
+
     public function isCod(): bool
     {
         return $this->payment_method === PaymentMethod::Cod;

@@ -13,7 +13,7 @@ use Illuminate\Database\Eloquent\Relations\MorphTo;
  */
 class Payment extends Model
 {
-    protected $fillable = ['payable_type', 'payable_id', 'gateway', 'gateway_id', 'amount', 'method', 'status', 'raw'];
+    protected $fillable = ['payable_type', 'payable_id', 'gateway', 'gateway_id', 'gateway_order_id', 'refund_key', 'refund_reason', 'amount', 'method', 'status', 'raw'];
 
     protected function casts(): array
     {

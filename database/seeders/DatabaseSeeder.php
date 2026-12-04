@@ -10,6 +10,7 @@ use App\Enums\RepairStatus;
 use App\Enums\ScrapStatus;
 use App\Enums\ServiceMode;
 use App\Models\DeviceModel;
+use App\Models\Order;
 use App\Models\User;
 use App\Services\SupportConfiguration;
 use App\Services\SupportPrivacy;
@@ -752,6 +753,14 @@ class DatabaseSeeder extends Seeder
                 'razorpay_order_id' => 'order_demo_'.Str::random(10), 'razorpay_payment_id' => 'pay_demo_'.Str::random(10),
                 'paid_at' => now()->subDays(6), 'shipped_at' => now()->subDays(5), 'delivered_at' => now()->subDays(3),
                 'created_at' => now()->subDays(7), 'updated_at' => now(),
+            ]);
+
+            $capture = DB::table('orders')->find($orderId);
+            DB::table('payments')->insert([
+                'payable_type' => Order::class, 'payable_id' => $orderId,
+                'gateway' => 'razorpay', 'gateway_id' => $capture->razorpay_payment_id,
+                'gateway_order_id' => $capture->razorpay_order_id, 'method' => 'razorpay',
+                'amount' => $product->price, 'status' => 'paid', 'created_at' => $capture->paid_at, 'updated_at' => now(),
             ]);
 
             DB::table('order_items')->insert([

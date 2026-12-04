@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Enums\PaymentStatus;
 use App\Models\Order;
 use App\Models\Payout;
+use App\Services\OrderRefunds;
 use App\Services\OrderService;
 use App\Services\Payments\CashfreePaymentGateway;
 use App\Services\Payments\RazorpayPaymentGateway;
@@ -55,8 +56,8 @@ class WebhookController extends Controller
             $entity = $payload['payload']['payment']['entity'] ?? [];
             $order = Order::where('razorpay_order_id', $entity['order_id'] ?? '')->orWhere('gateway_order_id', $entity['order_id'] ?? '')->first();
 
-            if ($order && $order->payment_status !== PaymentStatus::Paid) {
-                $order->payments()->latest('id')->first()?->update([
+            if ($order && $order->payment_status === PaymentStatus::Pending) {
+                $order->payments()->whereIn('status', ['pending', 'failed'])->where('method', '!=', 'refund')->latest('id')->first()?->update([
                     'gateway_id' => $entity['id'] ?? null,
                     'status' => PaymentStatus::Failed,
                     'raw' => $entity,
@@ -64,22 +65,15 @@ class WebhookController extends Controller
             }
         }
 
-        if ($event === 'refund.processed') {
+        if (in_array($event, ['refund.created', 'refund.processed', 'refund.failed'], true)) {
             $entity = $payload['payload']['refund']['entity'] ?? [];
-            $order = Order::where('razorpay_payment_id', $entity['payment_id'] ?? '')
-                ->orWhereHas('payments', fn ($q) => $q->where('gateway_id', $entity['payment_id'] ?? ''))
+            $paymentId = (string) ($entity['payment_id'] ?? '');
+            $order = Order::where('razorpay_payment_id', $paymentId)
+                ->orWhereHas('payments', fn ($q) => $q->where('gateway', 'razorpay')->where('gateway_id', $paymentId))
                 ->first();
-
-            if ($order && ! $order->payments()->where('gateway_id', $entity['id'] ?? '')->exists()) {
-                $order->update(['payment_status' => PaymentStatus::Refunded]);
-                $order->payments()->create([
-                    'gateway' => 'razorpay',
-                    'gateway_id' => $entity['id'] ?? null,
-                    'amount' => (int) ($entity['amount'] ?? 0),
-                    'method' => 'refund',
-                    'status' => PaymentStatus::Refunded,
-                    'raw' => $entity,
-                ]);
+            if ($paymentId !== '' && $order) {
+                app(OrderRefunds::class)->reconcile($order, 'razorpay', (string) ($entity['id'] ?? ''),
+                    (int) ($entity['amount'] ?? 0), $entity['status'] ?? substr($event, 7), $entity['notes']['refund_key'] ?? null);
             }
         }
 
@@ -150,7 +144,7 @@ class WebhookController extends Controller
 
         Log::info('Cashfree webhook', ['type' => $type, 'order' => $orderEntity['order_id'] ?? null]);
 
-        $order = Order::where('gateway_order_id', $orderEntity['order_id'] ?? $data['order_id'] ?? '')->first();
+        $order = Order::where('gateway_order_id', $orderEntity['order_id'] ?? $refundEntity['order_id'] ?? $data['order_id'] ?? '')->first();
 
         if (! $order) {
             return response()->json(['ok' => true, 'ignored' => true]);
@@ -160,8 +154,8 @@ class WebhookController extends Controller
             $orders->markPaid($order, (string) ($paymentEntity['cf_payment_id'] ?? null), $paymentEntity + ['webhook' => true]);
         }
 
-        if ($type === 'PAYMENT_FAILED_WEBHOOK' && $order->payment_status !== PaymentStatus::Paid) {
-            $order->payments()->latest('id')->first()?->update([
+        if ($type === 'PAYMENT_FAILED_WEBHOOK' && $order->payment_status === PaymentStatus::Pending) {
+            $order->payments()->whereIn('status', ['pending', 'failed'])->where('method', '!=', 'refund')->latest('id')->first()?->update([
                 'gateway_id' => $paymentEntity['cf_payment_id'] ?? null,
                 'status' => PaymentStatus::Failed,
                 'raw' => $paymentEntity,
@@ -169,21 +163,12 @@ class WebhookController extends Controller
         }
 
         if (in_array($type, ['REFUND_STATUS_WEBHOOK', 'REFUND_PROCESSED_WEBHOOK'], true)) {
-            $refundId = (string) ($refundEntity['cf_refund_id'] ?? $refundEntity['refund_id'] ?? '');
-            $status = strtoupper((string) ($refundEntity['refund_status'] ?? ''));
-
-            if ($status === 'SUCCESS' && $refundId !== '' && ! $order->payments()->where('gateway_id', $refundId)->exists()) {
-                $order->payments()->create([
-                    'gateway' => 'cashfree',
-                    'gateway_id' => $refundId,
-                    'amount' => (int) round(((float) ($refundEntity['refund_amount'] ?? 0)) * 100),
-                    'method' => 'refund',
-                    'status' => PaymentStatus::Refunded,
-                    'raw' => $refundEntity,
-                ]);
-
-                $order->update(['payment_status' => PaymentStatus::Refunded]);
-            }
+            $reference = (string) ($refundEntity['refund_id'] ?? $refundEntity['cf_refund_id'] ?? '');
+            $key = preg_match('/^[a-f0-9]{32}$/i', $reference)
+                ? vsprintf('%s%s-%s-%s-%s-%s%s%s', str_split($reference, 4)) : null;
+            app(OrderRefunds::class)->reconcile($order, 'cashfree', $reference,
+                (int) round(((float) ($refundEntity['refund_amount'] ?? 0)) * 100),
+                (string) ($refundEntity['refund_status'] ?? ''), $key);
         }
 
         return response()->json(['ok' => true]);

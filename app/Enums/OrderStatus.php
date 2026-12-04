@@ -10,6 +10,8 @@ enum OrderStatus: string
     case Shipped = 'shipped';
     case Delivered = 'delivered';
     case ReturnRequested = 'return_requested';
+    case ReturnApproved = 'return_approved';
+    case ReturnReceived = 'return_received';
     case Returned = 'returned';
     case Refunded = 'refunded';
     case Cancelled = 'cancelled';
@@ -25,7 +27,7 @@ enum OrderStatus: string
             self::Placed, self::Confirmed => 'info',
             self::Packed, self::Shipped => 'warning',
             self::Delivered => 'success',
-            self::ReturnRequested, self::Returned => 'warning',
+            self::ReturnRequested, self::ReturnApproved, self::ReturnReceived, self::Returned => 'warning',
             self::Refunded, self::Cancelled => 'danger',
         };
     }
@@ -39,7 +41,9 @@ enum OrderStatus: string
             self::Packed => [self::Shipped, self::Cancelled],
             self::Shipped => [self::Delivered],
             self::Delivered => [self::ReturnRequested],
-            self::ReturnRequested => [self::Returned, self::Delivered],
+            self::ReturnRequested => [self::ReturnApproved, self::Delivered],
+            self::ReturnApproved => [self::ReturnReceived],
+            self::ReturnReceived => [self::Returned],
             self::Returned => [self::Refunded],
             self::Refunded, self::Cancelled => [],
         };

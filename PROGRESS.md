@@ -329,3 +329,14 @@ Phase 9 passed the six application gates. The first release packaging attempt ex
 Phase 9 passed all six gates locally on dev. Pest passed 543 tests with 2529 assertions. Desktop E2E passed 69 and mobile passed 67. Lighthouse performance medians were home 100, laptop-listing 100, product-detail 100, repair-booking 99, scrap-rates 100. Gate logs: storage/logs/phase9/20261203-194744.
 
 Phases 5–9 are committed and staging runs 46a99c8. Verified database backup, migrations, CRM backfill, support widget, authenticated tickets and Customer 360. See FINAL_REPORT.md for measured results.
+
+## Launch hardening Phase A — orders and payments
+Baseline is dev 3bde7f5. Checkout currently trusts the saved cart price, reserves one serial per line, and cancellation restores stock without returning redeemed points or coupon usage. The refund service marks every response fully refunded. Add red regression tests before changing each workflow. Only fake providers are permitted for verification.
+
+The checkout red-to-green run passed 9 tests and 34 assertions. Cashfree expiry, staff partial refunds, duplicate callbacks and late captures now have focused passing tests. The combined payment run passed 32 tests with one staff-form regression still red. All changes are local on dev. The full six-gate suite and staging deployment are pending. Next, finish inspection, credit notes and the staff workflow forms, and rerun the complete Phase A suite. Focused logs are under storage/logs/launch-a/.
+
+The focused return, staff-form and checkout suite passed 23 tests with 94 assertions. It covers expiry on both customer interfaces, inspection of specific serials, idempotent restocking and one credit note per settled refund. Refund reconciliation uses a persisted request key and both providers' idempotency headers. The initial locked Composer audit reproduced 21 advisories across 12 packages. The initial npm audit found zero. Run all six Phase A gates before committing.
+
+The first full Phase A run passed Pint, PHPStan and build. Pest reported one outdated state-machine expectation and desktop E2E exposed a demo order missing its capture record. Updated the transition matrix, the demo capture fixture and the refund form interaction. The focused rerun passed 34 tests with 700 assertions. The fresh six-gate run is in storage/logs/phaseA/20261204-175348. Resume by inspecting each gate exit code, including Lighthouse. Commit Phase A and push dev to origin only after all six pass. Keep both AI Kit paths untracked. For Phase B, the dependency trial path is recorded in /tmp/devicecare-launch-deps-path. The separate verified-purchase review draft is recorded in /tmp/devicecare-functional-path.
+
+Phase A passed all six gates. The full logs and Lighthouse summary are in storage/logs/phaseA/20261204-175348. The next phase upgrades locked dependencies and adds CI audits on dev.

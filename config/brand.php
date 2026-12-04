@@ -12,6 +12,7 @@ return [
     'state_code' => env('BRAND_STATE_CODE', '29'),
     'primary_color' => '#0F766E',
     'accent_color' => '#F59E0B',
+    'return_window_days' => (int) env('RETURN_WINDOW_DAYS', 7),
     'cod_max_amount' => (int) env('COD_MAX_AMOUNT', 3000000),
     'gst_rate' => 18,
     'inspection_fee' => 29900,

@@ -2,8 +2,6 @@
 
 namespace App\Filament\Technician\Resources\RepairJobs\Schemas;
 
-use App\Enums\PaymentStatus;
-use App\Enums\RepairStatus;
 use App\Enums\ServiceMode;
 use Filament\Forms\Components\DatePicker;
 use Filament\Forms\Components\DateTimePicker;
@@ -67,10 +65,6 @@ class RepairJobForm
                     ->searchable()
                     ->preload()
                     ->default(null),
-                Select::make('status')
-                    ->options(RepairStatus::class)
-                    ->default('booked')
-                    ->required(),
                 Textarea::make('diagnosis')
                     ->default(null)
                     ->columnSpanFull(),
@@ -96,10 +90,6 @@ class RepairJobForm
                     ->required()
                     ->numeric()
                     ->default(0),
-                Select::make('payment_status')
-                    ->options(PaymentStatus::class)
-                    ->default('pending')
-                    ->required(),
                 TextInput::make('payment_method')
                     ->default(null),
                 TextInput::make('amount_paid')

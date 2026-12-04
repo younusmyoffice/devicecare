@@ -43,6 +43,11 @@ class FakePaymentGateway implements PaymentGateway
         return ['id' => $gatewayPaymentId, 'status' => 'captured', 'amount' => 0, 'order_id' => $gatewayOrderId];
     }
 
+    public function latestPayment(string $gatewayOrderId): array
+    {
+        return ['id' => '', 'status' => 'pending', 'amount' => 0];
+    }
+
     public function verifyWebhook(string $body, string $signature, ?string $timestamp = null): bool
     {
         return $signature !== '' && $signature === hash_hmac('sha256', $body, 'fake-secret');
@@ -50,7 +55,7 @@ class FakePaymentGateway implements PaymentGateway
 
     public function refund(string $gatewayPaymentId, int $amountPaise, array $notes = [], ?string $gatewayOrderId = null): array
     {
-        return ['id' => 'rfnd_fake_'.Str::lower(Str::random(12)), 'status' => 'processed', 'amount' => $amountPaise];
+        return ['id' => 'rfnd_fake_'.($notes['refund_key'] ?? Str::uuid()), 'status' => 'processed', 'amount' => $amountPaise];
     }
 
     public function capture(string $gatewayPaymentId, int $amountPaise): array

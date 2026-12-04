@@ -8,6 +8,7 @@ use App\Models\DeviceCategory;
 use App\Models\DeviceModel;
 use App\Models\Order;
 use App\Models\Product;
+use App\Models\ProductUnit;
 use App\Models\User;
 use App\Services\CartService;
 use App\Services\OrderService;
@@ -181,4 +182,50 @@ it('refuses to redeem more reward points than the balance at commit time', funct
 
     expect($user->fresh()->reward_points)->toBe(100)
         ->and($product->fresh()->stock_qty)->toBe(2);
+});
+
+it('requires price confirmation before charging the new catalog price', function () {
+    $this->actingAs($user = User::factory()->create());
+    $product = makeProduct();
+    $carts = app(CartService::class);
+    $carts->add($product, 1);
+    $product->update(['price' => 3200000]);
+    expect(fn () => placeFor($user, $carts))->toThrow(ValidationException::class);
+    expect(Order::count())->toBe(0)->and($carts->cart()->items()->first()->price)->toBe(3200000);
+    expect(placeFor($user, $carts)->total)->toBe(3200000);
+});
+
+it('reserves and sells every serialized unit in a multiple quantity line', function () {
+    $this->actingAs($user = User::factory()->create());
+    $product = makeProduct();
+    foreach (['SERIAL-A', 'SERIAL-B'] as $serial) {
+        ProductUnit::create(['product_id' => $product->id, 'serial_no' => $serial, 'status' => 'available']);
+    }
+    $carts = app(CartService::class);
+    $carts->add($product, 2);
+    $order = placeFor($user, $carts);
+    $units = ProductUnit::where('order_id', $order->id);
+    expect((clone $units)->where('status', 'reserved')->count())->toBe(2);
+    foreach ([OrderStatus::Confirmed, OrderStatus::Packed, OrderStatus::Shipped, OrderStatus::Delivered] as $next) {
+        $order = app(OrderService::class)->transition($order, $next);
+    }
+    expect($units->where('status', 'sold')->count())->toBe(2);
+});
+
+it('restores the coupon and redeemed rewards once even with stale cancellation requests', function () {
+    $user = User::factory()->create(['reward_points' => 50]);
+    $product = makeProduct();
+    $coupon = Coupon::create(['code' => 'ONCE', 'type' => 'flat', 'value' => 100, 'used_count' => 0, 'is_active' => true]);
+    $this->actingAs($user);
+    $carts = app(CartService::class);
+    $carts->add($product, 1);
+    $carts->cart()->update(['coupon_code' => $coupon->code]);
+    session(['redeem_points' => 10]);
+    $order = placeFor($user, $carts);
+    $stale = $order->fresh();
+    expect($coupon->refresh()->used_count)->toBe(1)->and($user->refresh()->reward_points)->toBe(40);
+    app(OrderService::class)->transition($order, OrderStatus::Cancelled);
+    app(OrderService::class)->transition($stale, OrderStatus::Cancelled);
+    expect($coupon->refresh()->used_count)->toBe(0)->and($user->refresh()->reward_points)->toBe(50)
+        ->and($product->refresh()->stock_qty)->toBe(2);
 });

@@ -69,6 +69,7 @@ Route::prefix('v1')->name('api.v1.')->group(function () {
         Route::get('orders', [OrderController::class, 'index'])->name('orders.index');
         Route::post('orders', [OrderController::class, 'store'])->name('orders.store');
         Route::get('orders/{code}', [OrderController::class, 'show'])->name('orders.show');
+        Route::post('orders/{order:code}/return', [OrderController::class, 'requestReturn'])->name('orders.return');
         Route::post('orders/{code}/payments', [PaymentController::class, 'create'])->name('orders.payments.create');
         Route::post('orders/{code}/payments/verify', [PaymentController::class, 'verify'])->name('orders.payments.verify');
 

@@ -2,7 +2,6 @@
 
 namespace App\Filament\Admin\Resources\AmcContracts\Schemas;
 
-use App\Enums\AmcStatus;
 use Filament\Forms\Components\DatePicker;
 use Filament\Forms\Components\DateTimePicker;
 use Filament\Forms\Components\Select;
@@ -43,10 +42,6 @@ class AmcContractForm
                     ->required()
                     ->numeric()
                     ->default(0),
-                Select::make('status')
-                    ->options(AmcStatus::class)
-                    ->default('draft')
-                    ->required(),
                 Textarea::make('notes')
                     ->default(null)
                     ->columnSpanFull(),
