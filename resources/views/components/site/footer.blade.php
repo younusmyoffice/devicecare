@@ -5,7 +5,7 @@
 <footer class="mt-10 bg-slate-900 text-slate-300">
     <div class="container-page grid gap-8 py-12 sm:grid-cols-2 lg:grid-cols-4">
         <div>
-            <img src="{{ asset('images/logo.svg') }}" alt="{{ brand('name') }}" class="mb-4 h-9 w-auto brightness-0 invert" width="180" height="36">
+            <img src="{{ asset('images/logo.svg') }}" alt="{{ brand('name') }}" class="mb-4 h-9 w-auto rounded bg-white px-2" width="180" height="36">
             <p class="text-sm leading-relaxed text-slate-400">
                 {{ __('Doorstep laptop, MacBook, mobile and tablet repair. Refurbished laptops with warranty, instant buyback and authorised e-waste recycling across India.') }}
             </p>

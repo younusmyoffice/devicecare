@@ -3,7 +3,7 @@
 @if (! request()->cookie('cookie_consent'))
     <div
         id="cookie-banner"
-        class="fixed inset-x-3 bottom-20 z-40 mx-auto max-w-3xl rounded-2xl border border-slate-200 bg-white p-4 shadow-xl lg:bottom-6 sm:p-5"
+        class="fixed inset-x-3 {{ setting('ai.enabled', config('ai.enabled')) ? 'bottom-40' : 'bottom-20' }} z-40 mx-auto max-w-3xl rounded-2xl border border-slate-200 bg-white p-4 shadow-xl lg:bottom-6 sm:p-5"
         role="dialog"
         aria-label="{{ __('Cookie consent') }}"
     >

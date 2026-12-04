@@ -135,6 +135,8 @@ test.describe('Guest storefront', () => {
         await page.getByRole('link', { name: 'हिं' }).click();
         await page.waitForLoadState('networkidle');
 
+        await page.getByRole('button', { name: 'ठीक है' }).click();
+        await expect(page.getByRole('dialog', { name: 'कुकी सहमति' })).toHaveCount(0);
         await page.goto('/repair/book');
         await expect(page.getByRole('heading', { name: 'आप क्या ठीक कराना चाहेंगे?' })).toBeVisible();
         await page.getByRole('button', { name: /^Laptop/ }).first().click();
@@ -144,7 +146,7 @@ test.describe('Guest storefront', () => {
         await page.getByRole('button', { name: 'जारी रखें' }).click();
 
         await expect(page.getByRole('heading', { name: 'हम इसे कैसे ठीक करें?' })).toBeVisible();
-        await page.getByRole('radio').first().check({ force: true });
+        await page.getByRole('radio').first().check();
         await page.getByRole('button', { name: 'जारी रखें' }).click();
 
         await page.locator('#pincode').fill('560038');
@@ -152,7 +154,9 @@ test.describe('Guest storefront', () => {
         await page.locator('#address1').fill('12, 5th Cross, Indiranagar');
         await page.getByRole('button', { name: 'जारी रखें' }).click();
 
-        await page.getByRole('radio').first().check({ force: true });
+        const slot = page.locator('label').filter({ has: page.getByRole('radio') }).first();
+        await slot.click();
+        await expect(slot.getByRole('radio')).toBeChecked();
         await page.getByRole('button', { name: 'जारी रखें' }).click();
 
         await page.locator('#name').fill('Hindi E2E');

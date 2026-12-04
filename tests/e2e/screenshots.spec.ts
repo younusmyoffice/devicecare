@@ -1,4 +1,4 @@
-import { test, type Page } from '@playwright/test';
+import { expect, test, type Page } from '@playwright/test';
 import { mkdirSync } from 'node:fs';
 import path from 'node:path';
 import { expectNoHorizontalScroll, loginStaff } from './helpers';
@@ -31,7 +31,7 @@ const PUBLIC_PAGES: Array<[string, string]> = [
     ['about', '/about'],
     ['business', '/business'],
     ['blog', '/blog'],
-    ['blogs-post', '/blog'],
+    ['blog-post', '/blog/how-to-check-a-refurbished-laptop-before-buying'],
     ['partner', '/become-a-partner'],
 ];
 
@@ -45,10 +45,11 @@ async function capture(page: Page, width: number, name: string) {
     await page.setViewportSize({ width, height: width < 500 ? 844 : 900 });
     await page.goto('/');
     await page.waitForLoadState('networkidle');
-    await page.goto(name);
+    const response = await page.goto(name);
+    expect(response?.status()).toBe(200);
     await page.waitForLoadState('networkidle');
     await expectNoHorizontalScroll(page);
-    await page.screenshot({ path: path.join(dir, `${safe(name)}.png`), fullPage: true });
+    await page.screenshot({ path: path.join(dir, `${safe(name)}.png`), fullPage: true, style: 'article { content-visibility: visible !important; }' });
 }
 
 test.describe('Visual screenshots', () => {
