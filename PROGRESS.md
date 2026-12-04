@@ -358,3 +358,5 @@ Phase C passed all six gates. Private buyback IDs, signed partner invitations, m
 The new browser scenarios passed in isolated desktop and mobile runs. Apply them to dev, verify the payout adapter tests, measure application line coverage with PCOV and complete all six gates. Back up staging and verify the dump before switching the release.
 
 Phase D passed all six gates. Clover line coverage was 80.70% (10,824/13,412 executable lines).
+
+Launch hardening deployed to staging at d278190. A fresh database backup passed compression, table and checksum checks. The new staging workflow, heartbeat, scheduled worker, nightly archive and sitemap passed verification. See FINAL_REPORT.md.

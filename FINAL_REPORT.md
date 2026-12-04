@@ -1,3 +1,62 @@
+# DeviceCare launch hardening
+
+Staging application revision `d278190`. GitHub branch `dev`.
+
+| Item | Deliverable | Status | Commit | Evidence |
+|---:|---|---|---|---|
+| 1 | Refund reconciliation | Done | `a0da576` | Captured-balance cap, repeated request key, pending settlement, failed reservation and webhook replay tests. |
+| 2 | Staff refund action | Done | `a0da576` | Filament Cashfree action, partial amount and reason regression. |
+| 3 | Pending online order expiry | Done | `a0da576` | Simulated Cashfree paid and unpaid responses with stray HTTP disabled. |
+| 4 | Order cancellation and late capture | Done | `a0da576` | Stale cancellation restores stock, coupon and rewards once. Replayed capture opens one urgent ticket. |
+| 5 | Staff status transitions | Done | `a0da576` | Return-state matrix and editable-field tests across admin, technician and agent panels. |
+| 6 | Returns, inspection and credit notes | Done | `a0da576` | Web/API window, exact inspected serial, repeat inspection and credit note uniqueness. |
+| 7 | Serialized inventory and checkout pricing | Done | `a0da576` | Quantity-two reservation and sale, changed price blocks checkout until review. |
+| 8 | PHP advisory remediation | Done | `6af435e` | Locked Composer audit found zero advisories after the compatible upgrades. |
+| 9 | CI on dev and dependency audits | Blocked | `6af435e` | CI workflow includes dev and both audits. Local Composer and npm audits passed. GitHub run 47347266423 could not start because of account billing or spending limits. |
+| 10 | Private identity documents | Done | `cfc1b41` | Validated file upload, staff-only retrieval, retention and erasure tests. |
+| 11 | Partner onboarding | Done | `cfc1b41` | Linked account, signed invitation, recipient binding, acceptance replay and rejection notification tests. |
+| 12 | Verified product reviews | Done | `cfc1b41` | Delivered purchase required, cross-channel duplicate prevention and moderation tests. |
+| 13 | Inbound support | Done | `cfc1b41` | Signed Mailgun and Twilio fixtures, deduplication, reply threading and private attachment tests. |
+| 14 | Browser journeys | Done | `d278190` | Desktop and mobile release scenarios exercise failed/accepted payments, retry, cancellation, rejection, warranty, AMC and return-to-refund. |
+| 15 | Executable-line coverage | Done | `d278190` | 80.70% (10,824/13,412 executable lines). The historical baseline was 77.04%. |
+| 16 | Operating and release documentation | Done | `d278190` | Updated current status, blockers, README, operator guides, go-live and the release report. |
+| 17 | Staging release | Done | `d278190` | Verified compressed DB backup, active revision, protected website, scheduler, worker, nightly archive, sitemap and rolled-back order smoke. |
+
+## Gate measurements
+
+Lighthouse performance medians are listed in home, laptop listing, product detail, repair booking and scrap rates order.
+
+| Phase | Pest tests / assertions | Desktop / mobile browser tests | Lighthouse medians | Pint, PHPStan and build |
+|---|---|---|---|---|
+| A | 565 / 2659 | 69 / 67 | 99, 100, 100, 99, 100 | Passed |
+| B | 565 / 2659 | 69 / 67 | 97, 100, 99, 100, 100 | Passed |
+| C | 574 / 2707 | 69 / 67 | 98, 100, 99, 99, 100 | Passed |
+| D | 581 / 2729 | 72 / 70 | 99, 99, 100, 99, 100 | Passed |
+
+## Staging verification
+
+/home/u972902690/devicecare-staging-backups/digiscrap-20261204T144749Z.sql.gz: OK
+364550
+
+PASS catalog retains all 3257 pre-deployment products
+PASS partner invitation links existing account once
+PASS signed inbound message and duplicate delivery
+PASS delivered-purchase review enters moderation
+PASS partial refund and replay
+PASS inspected return fully refunded
+PASS staging fixtures rolled back
+PASS scheduler heartbeat
+PASS parseable sitemap
+PASS nightly archive age
+PASS nightly archive structure
+PASS nightly backup contains database dump
+PASS scheduled database queue configured
+PASS scheduled worker consumed smoke job
+
+Production credentials, business inventory and warranties, approved legal wording and native Safari device review remain open. See BLOCKERS.md. All payment, AI and messaging tests used fakes.
+
+## Earlier release reports
+
 # DeviceCare — End-to-End Completion Report
 
 Date: 28 November 2026

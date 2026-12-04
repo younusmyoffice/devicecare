@@ -60,3 +60,5 @@ The public pointer now serves `releases/46a99c8f5165/public`. The scheduler and 
 The full dependency copy exceeded the hosting quota before migration. The release reuses matching vendor directories and 2,196 byte-identical checkout files. The four new Composer packages and release autoloader are separate. Prepare future releases in a new directory and replace files atomically because identical source files can share inodes across releases.
 
 The last verified dump before migration was `digiscrap-20261203T144948Z.sql.gz` in the account-private `devicecare-staging-backups` directory. The catalog count was 3,257 before and after deployment. Browser checks passed for the widget, support inbox and Customer 360. The temporary support-agent account used for these checks was removed.
+
+Launch hardening deployed to staging at d278190. A fresh database backup passed compression, table and checksum checks. The new staging workflow, heartbeat, scheduled worker, nightly archive and sitemap passed verification. See FINAL_REPORT.md.
