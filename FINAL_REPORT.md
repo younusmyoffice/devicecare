@@ -15,7 +15,13 @@ Application line coverage reached **86.86% (11,650/13,412 executable lines)**, u
 
 New tests exercise partial refund requests at the provider boundary, payout rejection and retry, settlement polling, cart pricing, invoice downloads, tax exports, address ownership, staff permissions and service payments. Payment providers used test doubles. A paid-order API response previously failed on an undefined invoice route. Its regression test now follows the returned URL and downloads the invoice.
 
-This update targets GitHub dev. The verified staging application revision is still d278190.
+## Staging invoice verification, 4 December 2026
+
+Staging serves `53654dc` from both its public and scheduler release pointers. Before the switch, the 366,493-byte private database dump `digiscrap-20261204T172252Z.sql.gz` passed gzip integrity, application-table and SHA-256 checks. The new release uses the existing shared environment and uploads. There were no pending migrations and no seed was run.
+
+The public API retained its configured 404 response. A single isolated process running the deployed application enabled the API for the smoke test, authenticated a synthetic paid-order owner and obtained the invoice URL from the order response. Over staging HTTPS, the URL redirected an unauthenticated visitor and returned a PDF attachment to the authenticated owner (HTTP 200, 878,520 bytes). The downloaded bytes matched the generated invoice file. The fixture customer, order, token, session, invoice row and generated PDF were removed.
+
+## Earlier launch-hardening release
 
 Staging application revision `d278190`. GitHub branch `dev`.
 

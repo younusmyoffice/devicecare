@@ -368,3 +368,9 @@ Starting from 10,824 of 13,412 executable lines on dev. Add behavior tests from 
 The paid-order API regression reproduced a missing invoice route. The corrected serializer passed both the download test and the API checkout test (23 assertions). Focused tests cover checkout, quantities, coupons, rewards, account isolation, GST reporting, technician access, refund requests, payout rejection and settlement, and AMC renewal. Resume by checking storage/logs/coverage85 for the full PCOV and browser results, followed by isolated Lighthouse. Publish only after every gate passes and Clover reaches 85%.
 
 Coverage verification passed all six gates on dev. PCOV measured 86.86% (11,650/13,412 executable lines). See FINAL_REPORT.md for gate counts and staging status.
+
+## Staging invoice release
+
+Verified dev and origin/dev at 53654dc. Take and validate a fresh staging dump, switch the shared-storage release and verify the paid-order API invoice link and PDF before publishing the report.
+
+Staging now serves 53654dc. The fresh database backup passed integrity checks and the authenticated paid-order invoice download passed over HTTPS. See FINAL_REPORT.md for the API configuration and smoke evidence.

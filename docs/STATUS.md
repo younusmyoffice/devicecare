@@ -4,6 +4,8 @@
 
 4 December 2026 · dev
 
+Staging now serves 53654dc. The fresh database backup passed integrity checks and the authenticated paid-order invoice download passed over HTTPS. See FINAL_REPORT.md for the API configuration and smoke evidence.
+
 Coverage verification passed all six gates on dev. PCOV measured 86.86% (11,650/13,412 executable lines). See FINAL_REPORT.md for gate counts and staging status.
 
 AI/support/CRM phases 0–9 are complete. Order, payment and return transitions now run through services. The staff desk supports partial refunds, late capture review, inspected returns and credit notes. Dev pushes trigger a CI workflow with Composer and npm audits. Both audits passed locally. GitHub billing currently prevents hosted jobs from starting. Private buyback identity handling, partner invitations, moderated purchase reviews and signed inbound support are implemented.
