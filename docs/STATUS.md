@@ -4,6 +4,8 @@
 
 4 December 2026 · dev
 
+Coverage verification passed all six gates on dev. PCOV measured 86.86% (11,650/13,412 executable lines). See FINAL_REPORT.md for gate counts and staging status.
+
 AI/support/CRM phases 0–9 are complete. Order, payment and return transitions now run through services. The staff desk supports partial refunds, late capture review, inspected returns and credit notes. Dev pushes trigger a CI workflow with Composer and npm audits. Both audits passed locally. GitHub billing currently prevents hosted jobs from starting. Private buyback identity handling, partner invitations, moderated purchase reviews and signed inbound support are implemented.
 
 Use FINAL_REPORT.md for gate measurements, staging revision and remaining release checks. Use BLOCKERS.md for business inputs and operational constraints. Imported preview stock and warranty terms require confirmation before sale.

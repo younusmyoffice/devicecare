@@ -33,7 +33,7 @@ class OrderResource extends JsonResource
             'shipping_address' => $this->shipping_address,
             'courier' => $this->courier,
             'tracking_no' => $this->tracking_no,
-            'invoice_url' => $this->payment_status->value === 'paid' ? route('account.invoices.invoice', $this->code) : null,
+            'invoice_url' => $this->payment_status->value === 'paid' ? route('account.orders.invoice', $this->code) : null,
             'created_at' => $this->created_at?->toIso8601String(),
         ];
     }

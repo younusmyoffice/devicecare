@@ -1,5 +1,22 @@
 # DeviceCare launch hardening
 
+## Coverage verification on dev, 4 December 2026
+
+Application line coverage reached **86.86% (11,650/13,412 executable lines)**, up from 80.70%. The full Pest run used PCOV and the existing Clover source configuration.
+
+| Gate | Result |
+|---|---|
+| Pest | 596 tests passed, 2902 assertions |
+| Pint | Passed |
+| PHPStan | Passed |
+| Frontend build | Passed |
+| Browser E2E | 72 desktop and 70 mobile passed. The two screenshot cases run on desktop at three widths. |
+| Lighthouse | Passed all configured thresholds. Performance medians were home 98, laptop-listing 100, product-detail 100, repair-booking 99, scrap-rates 100. |
+
+New tests exercise partial refund requests at the provider boundary, payout rejection and retry, settlement polling, cart pricing, invoice downloads, tax exports, address ownership, staff permissions and service payments. Payment providers used test doubles. A paid-order API response previously failed on an undefined invoice route. Its regression test now follows the returned URL and downloads the invoice.
+
+This update targets GitHub dev. The verified staging application revision is still d278190.
+
 Staging application revision `d278190`. GitHub branch `dev`.
 
 | Item | Deliverable | Status | Commit | Evidence |

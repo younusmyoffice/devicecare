@@ -360,3 +360,11 @@ The new browser scenarios passed in isolated desktop and mobile runs. Apply them
 Phase D passed all six gates. Clover line coverage was 80.70% (10,824/13,412 executable lines).
 
 Launch hardening deployed to staging at d278190. A fresh database backup passed compression, table and checksum checks. The new staging workflow, heartbeat, scheduled worker, nightly archive and sitemap passed verification. See FINAL_REPORT.md.
+
+## Coverage target of 85%
+
+Starting from 10,824 of 13,412 executable lines on dev. Add behavior tests from the Clover gaps, run the unchanged six gates, record the measured result and push dev.
+
+The paid-order API regression reproduced a missing invoice route. The corrected serializer passed both the download test and the API checkout test (23 assertions). Focused tests cover checkout, quantities, coupons, rewards, account isolation, GST reporting, technician access, refund requests, payout rejection and settlement, and AMC renewal. Resume by checking storage/logs/coverage85 for the full PCOV and browser results, followed by isolated Lighthouse. Publish only after every gate passes and Clover reaches 85%.
+
+Coverage verification passed all six gates on dev. PCOV measured 86.86% (11,650/13,412 executable lines). See FINAL_REPORT.md for gate counts and staging status.
