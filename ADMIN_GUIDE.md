@@ -139,3 +139,11 @@ Open **Settings → AI settings** to enable the chat launcher, select the driver
 Use the Support inbox to review unassigned and overdue tickets. Configure canned replies and SLA policies in the Support group. Customer 360 under CRM brings together service records, lifetime value, activity, tags and follow-ups. Save customer segments using city, tag, recent repairs and purchase history, then export matching members to CSV. Use Leads to assign an owner, record a follow-up date and track conversion. Only a super administrator can merge customer accounts with matching contact details. The destination retains the operational history.
 
 Service dashboards under Reports support city and date filters and CSV download. Funnel counts start when visit tracking is installed. Chat and ticket retention days are available in AI settings.
+
+## Captures, cancellations and credit notes
+
+Open Orders and use the action for the next step. Shipping requires courier and tracking details. Staff with `order.refund` can refund a capture from either Razorpay or Cashfree. Enter the amount in paise and the reason. The default amount is the remaining available capture. Pending refunds reserve their amount. A failed refund releases it. A full settlement marks the payment refunded. Each settlement against an invoiced order produces a numbered credit note linked to the invoice and refund payment.
+
+An urgent support ticket identifies a cancelled order whose payment needs refund review, including a capture received after cancellation. Check the gateway reference and remaining balance before initiating another refund. The audit log records the requested amount, reason and request key.
+
+Use Partner Applications to approve or reject applicants. Approval links a matching phone account and sends a time-limited invitation. The signed-in applicant accepts before gaining their partner role. Reviewers should verify identity and role before approval. In Reviews, approve submissions before publishing them on a product page.

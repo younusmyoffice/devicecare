@@ -42,12 +42,15 @@ class WebhookController extends Controller
         Log::info('Razorpay webhook', ['event' => $event, 'id' => $payload['payload']['payment']['entity']['id'] ?? null]);
 
         if (in_array($event, ['payment.captured', 'order.paid'], true)) {
-            $entity = $payload['payload']['payment']['entity'] ?? $payload['payload']['order']['entity'] ?? [];
+            $entity = $payload['payload']['payment']['entity'] ?? [];
             $orderId = $entity['order_id'] ?? null;
 
+            if (empty($orderId) || empty($entity['id'])) {
+                return response()->json(['ok' => true, 'ignored' => true]);
+            }
             $order = Order::where('razorpay_order_id', $orderId)->orWhere('gateway_order_id', $orderId)->first();
 
-            if ($order) {
+            if ($order && (int) ($entity['amount'] ?? -1) === $order->total) {
                 $orders->markPaid($order, $entity['id'] ?? null, $entity);
             }
         }
@@ -150,7 +153,8 @@ class WebhookController extends Controller
             return response()->json(['ok' => true, 'ignored' => true]);
         }
 
-        if (in_array($type, ['PAYMENT_SUCCESS_WEBHOOK', 'PAYMENT_CAPTURED_WEBHOOK'], true)) {
+        if (in_array($type, ['PAYMENT_SUCCESS_WEBHOOK', 'PAYMENT_CAPTURED_WEBHOOK'], true) && ! empty($paymentEntity['cf_payment_id'])
+            && (int) round(((float) ($paymentEntity['payment_amount'] ?? -1)) * 100) === $order->total) {
             $orders->markPaid($order, (string) ($paymentEntity['cf_payment_id'] ?? null), $paymentEntity + ['webhook' => true]);
         }
 

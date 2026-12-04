@@ -341,3 +341,11 @@ and asserts the offline heading on an uncached navigation.
 The assistant uses the fake driver during local QA and automated tests. Staff can use the Support inbox and CRM group in the admin panel. On an existing database, run `./bin/php artisan migrate` and `./bin/php artisan crm:backfill-activities`. The backfill can be repeated.
 
 For an opt-in provider evaluation, configure the live driver, API key, model token prices and a positive budget in a dedicated local evaluation environment. Run `./bin/php artisan ai:eval`. The command uses the 40 synthetic cases in `tests/ai-evals/cases.json` and fixture tool responses. It records pass rate, cost in paise and latency in `storage/ai-evals/report.json`. Actual provider calls incur charges. Tests and CI reject the command.
+
+## Orders, refunds and inbound support
+
+Order amounts, refunds and credit notes use integer paise. Refund submission reserves the requested amount against the capture until the gateway settles or fails it. Both providers reconcile callbacks against the same refund record. Set `RETURN_WINDOW_DAYS` to change the seven-day delivery return window.
+
+Customer product reviews require a delivered purchase and staff moderation. Partner invitations expire after 48 hours and require the invited account to sign in. Staff identity uploads accept JPEG, PNG and PDF files up to 4 MiB. The dedicated private identity disk and the database belong in backups. Set `BUYBACK_PROOF_RETENTION_DAYS` to configure the default 90-day retention for closed buybacks.
+
+Mailgun posts inbound email to `/webhooks/support/email` using `MAILGUN_INBOUND_SIGNING_KEY`. Twilio posts WhatsApp messages to `/webhooks/support/whatsapp` using `TWILIO_INBOUND_ACCOUNT_SID`, `TWILIO_INBOUND_AUTH_TOKEN` and the exact externally configured `TWILIO_INBOUND_WEBHOOK_URL`. Missing credentials disable each endpoint. Signed provider retries are deduplicated. Replies carrying the parent message reference thread under the same sender. Each message accepts at most three JPEG, PNG or PDF attachments of 2 MiB each.

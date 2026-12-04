@@ -59,18 +59,21 @@ class PaymentController extends Controller
             return response()->json(['data' => ['status' => 'paid', 'order_code' => $order->code]]);
         }
 
-        $valid = false;
-
-        if ($gateway->isFake()) {
-            $valid = true;
-        } elseif ($data['gateway'] === 'razorpay') {
-            $valid = $gateway->verifySignature([
-                'razorpay_order_id' => (string) $order->gateway_order_id,
-                'razorpay_payment_id' => $data['gateway_payment_id'],
-            ], (string) ($data['signature'] ?? ''));
-        } else {
-            $status = $gateway->fetchPayment((string) $order->gateway_order_id, $data['gateway_payment_id']);
-            $valid = ($status['status'] ?? '') === 'PAID' && (int) ($status['amount'] ?? 0) >= $order->total;
+        $reference = (string) ($order->gateway_order_id ?: $order->razorpay_order_id);
+        $expectedGateway = $order->payment_gateway ?: $order->payment_method->value;
+        $valid = $reference !== '' && $expectedGateway === $data['gateway'];
+        if ($valid && ! $gateway->isFake()) {
+            if ($data['gateway'] === 'razorpay') {
+                $valid = $gateway->verifySignature([
+                    'razorpay_order_id' => $reference,
+                    'razorpay_payment_id' => $data['gateway_payment_id'],
+                ], (string) ($data['signature'] ?? ''));
+            }
+            if ($valid) {
+                $capture = $gateway->fetchPayment($reference, $data['gateway_payment_id']);
+                $valid = $capture['status'] === 'captured' && $capture['amount'] === $order->total
+                    && ($capture['order_id'] ?? null) === $reference && $capture['id'] === $data['gateway_payment_id'];
+            }
         }
 
         if (! $valid) {

@@ -1,22 +1,12 @@
 # DeviceCare status
 
-2026-12-01 · dev at 53b46a5 · Codex
-
 ## Current
 
-The AI Kit baseline documents the existing Laravel application. The current local branch includes checkout concurrency fixes and planning documents added after the recorded staging deployment. Production readiness still depends on business approval, legal review and the remaining QA items.
+4 December 2026 · dev
 
-**Next action** — Review actual stock, selling prices and warranty terms for the first batch of preview SKUs. The staging deployment recorded 3,245 previews, including 720 without photos.
+AI/support/CRM phases 0–9 are complete. Order, payment and return transitions now run through services. The staff desk supports partial refunds, late capture review, inspected returns and credit notes. Dev pushes trigger a CI workflow with Composer and npm audits. Both audits passed locally. GitHub billing currently prevents hosted jobs from starting. Private buyback identity handling, partner invitations, moderated purchase reviews and signed inbound support are implemented.
 
-**Uncommitted work at setup** — The kit archive and extracted distribution, installed adapters, hooks, scripts and document templates, and edits to PROGRESS.md and BLOCKERS.md were present. This setup adds project documentation, generated context and a CI documentation check.
-
-| Document | How to use it |
-|---|---|
-| README, ADMIN_GUIDE, STAFF_GUIDE, docs/api.md | Current operating and developer references. Check routes and commands against the generated indexes. |
-| PROGRESS, BLOCKERS, root DECISIONS | Chronological record. Later dated entries update earlier constraints. |
-| HOSTINGER-STAGING, QA-2026-11-30 | Dated deployment and test evidence. |
-| PROJECT_PLAN, MASTER_PROMPT, completion prompts, AI support/CRM plan and prompt | Planning material. Verify implementation in code before treating a proposal as shipped. |
-| AUDIT, FINAL_REPORT, GO_LIVE | Historical audit and release checklist. Consult current tests and staging evidence for sign-off. |
+Use FINAL_REPORT.md for gate measurements, staging revision and remaining release checks. Use BLOCKERS.md for business inputs and operational constraints. Imported preview stock and warranty terms require confirmation before sale.
 
 ## History
 
@@ -52,3 +42,5 @@ Phase A is under local verification. The focused checkout, staff-form and return
 Phase A passed all six gates. The full logs and Lighthouse summary are in storage/logs/phaseA/20261204-175348. The next phase upgrades locked dependencies and adds CI audits on dev.
 Phase B passed Pest, Pint, PHPStan, build, desktop/mobile E2E and Lighthouse. Locked Composer dependencies and npm audited clean. CI now runs both audits on dev pushes.
 Phase C passed all six gates. Private buyback IDs, signed partner invitations, moderated reviews and authenticated Mailgun and Twilio support intake are included. Live inbound service requires provider credentials and provider-side webhook setup.
+
+Phase D passed all six gates. Clover line coverage was 80.70% (10,824/13,412 executable lines).

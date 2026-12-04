@@ -122,3 +122,9 @@ php artisan migrate --force && php artisan optimize
 Back up the staging database and verify the dump before migrations. Preserve the shared environment and uploads. Run migrations and the CRM backfill without seeding. Use the fake driver for staging unless a live key, model pricing and an approved budget have been configured. Smoke-test chat handoff, staff reply and Customer 360 behind the staging access controls.
 
 Before a production launch, the owner must approve the AI budget, token prices, privacy wording, retention periods, staffing hours and SLA policies. Configure and test authorized inbound email and WhatsApp providers before advertising either channel. Check scheduler execution for SLA checks, lead capture and retention pruning. Record approval and a rollback plan before enabling live service.
+
+## Staging release verification
+
+Back up the current staging database to account-private storage, validate the compressed stream, verify the checksum and confirm application tables are present before migrating. Preserve shared configuration and uploads. Use the staging runbook to prepare a separate release and switch its public and cron links. Keep fake payment, messaging and AI drivers for smoke tests.
+
+Check an advancing scheduler heartbeat, a harmless job consumed by the configured worker, a recent valid nightly database archive and the generated public sitemap. Confirm the deployed Git revision, protected staging access and the catalog row count. Test the new customer and staff journeys using synthetic data. Business approval of stock, warranties and service capacity remains a production prerequisite.

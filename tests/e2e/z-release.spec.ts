@@ -1,0 +1,87 @@
+import { expect, test, type Page } from '@playwright/test';
+import { execFileSync } from 'node:child_process';
+import { loginCustomer, loginStaff } from './helpers';
+
+type Fixtures = { pending: string; delivered: string; quote: string; warranty: string };
+let records: Fixtures;
+
+test.beforeAll(() => {
+    const output = execFileSync('./bin/php', ['tests/e2e/fixtures/order-scenarios.php'], {
+        encoding: 'utf8', env: { ...process.env, DB_DATABASE: 'devicecare_e2e', APP_ENV: 'testing' },
+    });
+    records = JSON.parse(output.slice(output.indexOf('{')));
+});
+
+test('online checkout verifies a failed attempt, accepts a retry and supports cancellation', async ({ browser, page }) => {
+    await loginCustomer(page);
+    let attempt = 0;
+    await page.route('https://checkout.razorpay.com/v1/checkout.js', route => route.fulfill({
+        contentType: 'application/javascript',
+        body: `window.Razorpay = class {
+            constructor(options) { this.options = options; }
+            open() { this.options.handler({razorpay_order_id: this.options.order_id,
+                razorpay_payment_id: 'pay_browser_retry', razorpay_signature: '${attempt++ ? 'fake_accepted' : 'invalid'}'}); }
+        };`,
+    }));
+    await page.goto('/checkout/pay/' + records.pending);
+    await page.locator('#pay-now').click();
+    await expect(page.getByText(/Payment could not be verified/)).toBeVisible();
+    await page.locator('#pay-now').click();
+    await expect(page.getByRole('heading', { name: /Thank you/ })).toBeVisible();
+    const staff = await browser.newPage();
+    await loginStaff(staff, 'admin', 'admin');
+    await orderAction(staff, records.pending, 'Cancel order');
+    await page.goto('/account/orders/' + records.pending);
+    await expect(page.getByText('Cancelled', { exact: true }).first()).toBeVisible();
+    await staff.close();
+});
+
+async function orderAction(page: Page, code: string, label: string, fields?: (dialog: ReturnType<Page['locator']>) => Promise<void>) {
+    await page.goto('/admin/orders');
+    const search = page.getByRole('searchbox').first();
+    await search.fill(code);
+    const row = page.locator('tbody tr').filter({ hasText: code }).first();
+    await row.getByRole('button', { name: label, exact: true }).click();
+    const dialog = page.locator('.fi-modal-open .fi-modal-window');
+    if (fields) await fields(dialog);
+    await dialog.getByRole('button', { name: /^(Submit|Confirm)$/ }).click();
+    await expect(dialog).toHaveCount(0);
+}
+
+test('staff receive and inspect a customer return and settle two partial refunds', async ({ page, browser }) => {
+    await loginCustomer(page);
+    await page.goto('/account/orders/' + records.delivered);
+    await page.getByRole('button', { name: 'Request return' }).click();
+    const staff = await browser.newPage();
+    await loginStaff(staff, 'admin', 'admin');
+    await orderAction(staff, records.delivered, 'Approve return');
+    await orderAction(staff, records.delivered, 'Receive return');
+    await orderAction(staff, records.delivered, 'Inspect return', async dialog => {
+        await dialog.getByLabel(/quantity passed/).fill('1');
+    });
+    for (const amount of [4000, 6000]) {
+        await orderAction(staff, records.delivered, 'Refund', async dialog => {
+            await dialog.getByLabel('Refund amount (paise)').fill(String(amount));
+            await dialog.getByLabel('Reason').fill('Inspected customer return');
+        });
+        await page.reload();
+        await expect(page.getByText(amount === 4000 ? /Partially refunded/i : /Razorpay.*Refunded/i).first()).toBeVisible();
+    }
+    await staff.close();
+});
+
+test('customer declines a repair quote, opens a warranty claim and purchases AMC', async ({ page }) => {
+    await loginCustomer(page);
+    await page.goto(records.quote);
+    await page.getByRole('button', { name: 'Decline quote' }).click();
+    await expect(page.getByText(/quote is closed|declined the quote/i).first()).toBeVisible();
+    await page.goto('/account/repairs/' + records.warranty);
+    await page.getByPlaceholder('Describe the issue').fill('Replacement display flickers during startup.');
+    await page.getByRole('button', { name: 'Submit claim' }).click();
+    await expect(page.getByText(/Warranty claim raised/i)).toBeVisible();
+    await page.goto('/business/amc/essential-amc');
+    await page.locator('#company').fill('DeviceCare test customer');
+    await page.getByRole('button', { name: /Confirm AMC/ }).click();
+    await expect(page).toHaveURL(/\/account\/amc/);
+    await expect(page.getByText(/is active until/i)).toBeVisible();
+});

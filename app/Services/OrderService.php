@@ -228,11 +228,17 @@ class OrderService
             ]);
 
             $payment = $order->payments()->whereIn('status', ['pending', 'failed'])->where('method', '!=', 'refund')->latest('id')->first();
-            $payment?->update([
+            $payment ??= $order->payments()->make([
+                'gateway' => $order->payment_gateway ?: $order->payment_method->value,
+                'gateway_order_id' => $order->gateway_order_id ?: $order->razorpay_order_id,
+                'amount' => $order->total,
+                'method' => $order->payment_method->value,
+            ]);
+            $payment->fill([
                 'gateway_id' => $gatewayPaymentId,
                 'status' => PaymentStatus::Paid,
                 'raw' => $raw,
-            ]);
+            ])->save();
 
             if ($order->status === OrderStatus::Cancelled) {
                 $this->flagCancelledCapture($order);

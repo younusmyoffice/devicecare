@@ -352,3 +352,9 @@ Phase B passed Pest, Pint, PHPStan, build, desktop/mobile E2E and Lighthouse. Lo
 
 Focused tests first reproduced missing private ID uploads, partner approvals, delivered-purchase checks and inbound webhook handlers. In isolation, the implementation passed 12 tests with 55 assertions, including phone-bound invitation replay, private document erasure, reply threading and attachment access. Apply the changes to the patched application and run all six gates before pushing.
 Phase C passed all six gates. Private buyback IDs, signed partner invitations, moderated reviews and authenticated Mailgun and Twilio support intake are included. Live inbound service requires provider credentials and provider-side webhook setup.
+
+## Phase D — release verification
+
+The new browser scenarios passed in isolated desktop and mobile runs. Apply them to dev, verify the payout adapter tests, measure application line coverage with PCOV and complete all six gates. Back up staging and verify the dump before switching the release.
+
+Phase D passed all six gates. Clover line coverage was 80.70% (10,824/13,412 executable lines).

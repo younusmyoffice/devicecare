@@ -158,7 +158,8 @@ class ShopController extends Controller
                     ? $gateway->latestPayment((string) $order->gateway_order_id)
                     : ['id' => '', 'status' => 'pending', 'amount' => 0]);
 
-            if ($payment['status'] !== 'captured' || $payment['id'] === '') {
+            if ($payment['status'] !== 'captured' || $payment['id'] === '' || $payment['amount'] !== $order->total
+                || ($payment['order_id'] ?? null) !== $order->gateway_order_id) {
                 return back()->with('error', 'Payment is not complete yet. If money was debited, it will be reconciled automatically.');
             }
 
@@ -179,7 +180,8 @@ class ShopController extends Controller
 
         $verified = $gateway->fetchPayment((string) ($order->gateway_order_id ?: $order->razorpay_order_id), $data['razorpay_payment_id']);
 
-        if (! in_array($verified['status'], ['captured', 'authorized'], true)) {
+        if ($verified['status'] !== 'captured' || $verified['id'] !== $data['razorpay_payment_id']
+            || ($verified['order_id'] ?? null) !== $data['razorpay_order_id'] || (! $gateway->isFake() && $verified['amount'] !== $order->total)) {
             return back()->with('error', 'The payment is not captured yet. Please contact support if money was debited.');
         }
 

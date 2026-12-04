@@ -61,3 +61,11 @@ Open **AMC visits**, then **Check in** on arrival, complete the checklist and no
 Open the Support inbox and check Unassigned and Overdue. Claim a ticket, review the linked chat and customer history, then use Reply to contact the customer. The open chat refreshes public staff replies every eight seconds. Internal notes are visible to authorized staff. Use the ticket status and priority actions to reflect progress, link the relevant service record and resolve the ticket once the issue is settled. Customers can view public replies, close the case and submit a satisfaction rating in My tickets.
 
 Use Customer 360 for past repairs, purchases and contacts. Add a dated task for a promised follow-up. Due work appears under My follow-ups. On Leads, record the owner, next date and stage, and link the resulting customer or order when the lead converts.
+
+## Returns and private identity documents
+
+Customers can request a return from their order page during the configured window after delivery. In Orders, approve the return or reject it to restore delivered status. On physical arrival, select Receive return. During inspection, record the passed quantity for every line and select the serial numbers that passed. Only passing stock becomes available for sale. Staff with refund permission can then initiate the agreed refund and check settlement.
+
+On a buyback, use Upload ID proof and View ID proof. Staff access depends on inspection permission and, for a pickup agent, assignment to that buyback. Customer erasure removes the proof. The nightly retention command removes expired proofs for closed buybacks.
+
+Open the support ticket to read replies received by email or WhatsApp. Staff with support permission can download accepted attachments from the ticket conversation.
