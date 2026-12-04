@@ -2,7 +2,7 @@ name: CI
 
 on:
   push:
-    branches: [main, 'codex/**']
+    branches: [main, dev, 'codex/**']
   pull_request:
 
 jobs:
@@ -53,6 +53,9 @@ jobs:
       - name: Install PHP dependencies
         run: composer install --no-interaction --prefer-dist --no-progress
 
+      - name: Audit locked PHP dependencies
+        run: composer audit --locked
+
       - name: Prepare environment
         run: |
           php artisan key:generate
@@ -63,6 +66,7 @@ jobs:
       - name: Install and build frontend
         run: |
           npm ci
+          npm audit
           npm run build
 
       - name: Code style

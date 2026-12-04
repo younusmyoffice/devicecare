@@ -340,3 +340,10 @@ The focused return, staff-form and checkout suite passed 23 tests with 94 assert
 The first full Phase A run passed Pint, PHPStan and build. Pest reported one outdated state-machine expectation and desktop E2E exposed a demo order missing its capture record. Updated the transition matrix, the demo capture fixture and the refund form interaction. The focused rerun passed 34 tests with 700 assertions. The fresh six-gate run is in storage/logs/phaseA/20261204-175348. Resume by inspecting each gate exit code, including Lighthouse. Commit Phase A and push dev to origin only after all six pass. Keep both AI Kit paths untracked. For Phase B, the dependency trial path is recorded in /tmp/devicecare-launch-deps-path. The separate verified-purchase review draft is recorded in /tmp/devicecare-functional-path.
 
 Phase A passed all six gates. The full logs and Lighthouse summary are in storage/logs/phaseA/20261204-175348. The next phase upgrades locked dependencies and adds CI audits on dev.
+
+## Phase B — dependency security and CI
+
+Baseline audit found 21 Composer advisories across 12 packages. Install the audited compatible lock, enable both dependency audits for dev pushes, then run all six gates and push the verified commit.
+
+Phase A is on GitHub at a0da576. Phase B upgraded Laravel to 12.75.0 and Filament to 4.17.4. Composer and npm both reported zero vulnerabilities. Phase B passed Pest (565 tests, 2,659 assertions), Pint, PHPStan, the asset build and 69 desktop browser tests. Resume at storage/logs/phaseB/20261204-184659 for the mobile result and isolated Lighthouse run. Local phase runners commit and push only on success. Inspect storage/logs/launch-b/publish.log, storage/logs/launch-a/phase-c-publish.log and storage/logs/launch-d/ in order before restarting a runner. The release candidate also has a red-to-green payment-boundary regression in the isolated verification draft (22 focused tests, 75 assertions).
+Phase B passed Pest, Pint, PHPStan, build, desktop/mobile E2E and Lighthouse. Locked Composer dependencies and npm audited clean. CI now runs both audits on dev pushes.

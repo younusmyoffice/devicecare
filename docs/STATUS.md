@@ -50,3 +50,4 @@ Phases 5–9 are committed and staging runs 46a99c8. Verified database backup, m
 Phase A is under local verification. The focused checkout, staff-form and returns run passed 23 tests with 94 assertions. The existing staging release predates these changes. Release decisions depend on the six full gates, dependency remediation and staging verification.
 
 Phase A passed all six gates. The full logs and Lighthouse summary are in storage/logs/phaseA/20261204-175348. The next phase upgrades locked dependencies and adds CI audits on dev.
+Phase B passed Pest, Pint, PHPStan, build, desktop/mobile E2E and Lighthouse. Locked Composer dependencies and npm audited clean. CI now runs both audits on dev pushes.
