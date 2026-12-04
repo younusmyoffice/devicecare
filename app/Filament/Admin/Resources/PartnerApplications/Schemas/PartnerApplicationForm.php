@@ -35,14 +35,6 @@ class PartnerApplicationForm
                 Textarea::make('message')
                     ->default(null)
                     ->columnSpanFull(),
-                TextInput::make('status')
-                    ->required()
-                    ->default('pending'),
-                Select::make('user_id')
-                    ->relationship('user', 'name')
-                    ->searchable()
-                    ->preload()
-                    ->default(null),
                 Textarea::make('admin_notes')
                     ->default(null)
                     ->columnSpanFull(),

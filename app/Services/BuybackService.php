@@ -48,7 +48,6 @@ class BuybackService
                 'slot_date' => $data['slot_date'] ?? null,
                 'time_slot_id' => $data['time_slot_id'] ?? null,
                 'imei' => $data['imei'] ?? null,
-                'id_proof_path' => $data['id_proof_path'] ?? null,
                 'id_proof_type' => $data['id_proof_type'] ?? null,
             ]);
 

@@ -26,6 +26,8 @@ it('lists notifications and AMC contracts only for the owner', function () {
 it('accepts a review for a product and keeps it unapproved', function () {
     $user = User::where('phone', '9000000001')->firstOrFail();
     $product = Product::where('is_active', true)->firstOrFail();
+    $order = Order::factory()->delivered()->for($user)->create();
+    $order->items()->create(['product_id' => $product->id, 'title' => $product->title, 'qty' => 1, 'price' => $product->price, 'total' => $product->price]);
     Sanctum::actingAs($user);
 
     $this->postJson('/api/v1/reviews', [

@@ -12,6 +12,7 @@ use App\Services\OrderService;
 use App\Services\Payments\CashfreePaymentGateway;
 use App\Services\Payments\PaymentManager;
 use App\Services\ProductCatalog;
+use App\Services\ProductReviews;
 use App\Services\ServiceabilityService;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -78,6 +79,7 @@ class ShopController extends Controller
 
         return view('pages.laptops.show', [
             'product' => $product->load('brand', 'deviceModel'),
+            'canReview' => auth()->check() && app(ProductReviews::class)->eligible(auth()->user(), $product),
             'reviews' => Review::approved()->where('reviewable_type', Product::class)->where('reviewable_id', $product->id)->latest()->take(5)->get(),
             'similar' => Product::active()->inStock()->with('brand')
                 ->where('id', '!=', $product->id)
@@ -94,6 +96,13 @@ class ShopController extends Controller
         $order->load('items');
 
         return view('pages.orders.thank-you', ['order' => $order]);
+    }
+
+    public function review(Request $request, Product $product, ProductReviews $reviews): RedirectResponse
+    {
+        $reviews->submit($request->user(), $product, $request->only(['rating', 'title', 'comment']));
+
+        return back()->with('status', 'Review submitted for moderation.');
     }
 
     public function addToCart(Request $request, Product $product, CartService $carts): RedirectResponse

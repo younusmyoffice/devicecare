@@ -38,6 +38,13 @@ return [
             'report' => false,
         ],
 
+        'identity' => [
+            'driver' => 'local',
+            'root' => storage_path('app/private/buyback-identities'),
+            'visibility' => 'private',
+            'throw' => true,
+        ],
+
         'public' => [
             'driver' => 'local',
             'root' => storage_path('app/public'),

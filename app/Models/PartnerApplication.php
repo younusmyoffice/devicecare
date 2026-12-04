@@ -11,7 +11,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
  */
 class PartnerApplication extends Model
 {
-    protected $fillable = ['name', 'phone', 'email', 'type', 'city_id', 'experience', 'message', 'status', 'user_id', 'admin_notes'];
+    protected $fillable = ['submission_key', 'name', 'phone', 'email', 'type', 'city_id', 'experience', 'message', 'status', 'user_id', 'admin_notes'];
 
     /** @return BelongsTo<City, $this> */
     public function city(): BelongsTo

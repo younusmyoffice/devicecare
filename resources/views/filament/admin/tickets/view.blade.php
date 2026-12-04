@@ -6,7 +6,11 @@
     <x-filament::section heading="Conversation">
         @foreach ($record->messages()->orderBy('created_at')->orderBy('id')->get() as $entry)
             <article><strong>{{ $entry->is_internal ? 'Internal note' : 'Public message' }}</strong> · {{ $entry->created_at }}
-                <p class="whitespace-pre-wrap">{{ $entry->body }}</p></article>
+                <p class="whitespace-pre-wrap">{{ $entry->body }}</p>
+                @foreach ($entry->attachments ?? [] as $attachment)
+                    @if (isset($attachment['id'], $attachment['name']))<a href="{{ route('support.attachment', $attachment['id']) }}">{{ $attachment['name'] }}</a>@endif
+                @endforeach
+            </article>
         @endforeach
     </x-filament::section>
     <x-filament::section heading="Assistant transcript">

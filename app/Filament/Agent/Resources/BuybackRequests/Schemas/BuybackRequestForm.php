@@ -72,8 +72,6 @@ class BuybackRequestForm
                 TextInput::make('seller_email')
                     ->email()
                     ->default(null),
-                TextInput::make('id_proof_path')
-                    ->default(null),
                 TextInput::make('id_proof_type')
                     ->default(null),
                 TextInput::make('imei')

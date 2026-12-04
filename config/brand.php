@@ -1,6 +1,7 @@
 <?php
 
 return [
+    'proof_retention_days' => (int) env('BUYBACK_PROOF_RETENTION_DAYS', 90),
     'name' => env('BRAND_NAME', 'DeviceCare'),
     'tagline' => 'Repair. Buy. Sell. Recycle.',
     'phone' => env('BRAND_PHONE', '+918000000000'),

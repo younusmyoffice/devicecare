@@ -123,6 +123,24 @@
             </div>
         </div>
 
+        @if ($reviews->isNotEmpty())
+            <section class="mt-8"><h2 class="text-lg font-bold">Customer reviews</h2>
+                @foreach ($reviews as $review)
+                    <article class="mt-3"><strong>{{ $review->rating }}/5 · {{ $review->author_name }}</strong>
+                        <p>{{ $review->title }}</p><p>{{ $review->comment }}</p></article>
+                @endforeach
+            </section>
+        @endif
+        @if ($canReview)
+            <form class="card mt-8 grid gap-3 p-5" method="post" action="{{ route('laptops.reviews.store', $product->slug) }}">
+                @csrf
+                <h2 class="text-lg font-bold">Review your purchase</h2>
+                <label>Rating <select name="rating" required>@foreach(range(5, 1) as $rating)<option value="{{ $rating }}">{{ $rating }}/5</option>@endforeach</select></label>
+                <label>Review <textarea name="comment" maxlength="2000">{{ old('comment') }}</textarea></label>
+                @error('product')<p role="alert">{{ $message }}</p>@enderror
+                <button class="btn-primary">Submit review</button>
+            </form>
+        @endif
         @if ($similar->isNotEmpty())
             <section class="mt-12">
                 <h2 class="text-lg font-bold">{{ __("Similar laptops") }}</h2>

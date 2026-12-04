@@ -49,8 +49,6 @@ class BuybackRequestsTable
                     ->searchable(),
                 TextColumn::make('seller_email')
                     ->searchable(),
-                TextColumn::make('id_proof_path')
-                    ->searchable(),
                 TextColumn::make('id_proof_type')
                     ->searchable(),
                 TextColumn::make('imei')

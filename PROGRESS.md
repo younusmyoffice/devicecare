@@ -347,3 +347,8 @@ Baseline audit found 21 Composer advisories across 12 packages. Install the audi
 
 Phase A is on GitHub at a0da576. Phase B upgraded Laravel to 12.75.0 and Filament to 4.17.4. Composer and npm both reported zero vulnerabilities. Phase B passed Pest (565 tests, 2,659 assertions), Pint, PHPStan, the asset build and 69 desktop browser tests. Resume at storage/logs/phaseB/20261204-184659 for the mobile result and isolated Lighthouse run. Local phase runners commit and push only on success. Inspect storage/logs/launch-b/publish.log, storage/logs/launch-a/phase-c-publish.log and storage/logs/launch-d/ in order before restarting a runner. The release candidate also has a red-to-green payment-boundary regression in the isolated verification draft (22 focused tests, 75 assertions).
 Phase B passed Pest, Pint, PHPStan, build, desktop/mobile E2E and Lighthouse. Locked Composer dependencies and npm audited clean. CI now runs both audits on dev pushes.
+
+## Phase C — customer and support workflows
+
+Focused tests first reproduced missing private ID uploads, partner approvals, delivered-purchase checks and inbound webhook handlers. In isolation, the implementation passed 12 tests with 55 assertions, including phone-bound invitation replay, private document erasure, reply threading and attachment access. Apply the changes to the patched application and run all six gates before pushing.
+Phase C passed all six gates. Private buyback IDs, signed partner invitations, moderated reviews and authenticated Mailgun and Twilio support intake are included. Live inbound service requires provider credentials and provider-side webhook setup.

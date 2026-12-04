@@ -6,7 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Models\AmcContract;
 use App\Models\NotificationLog;
 use App\Models\Product;
-use App\Models\Review;
+use App\Services\ProductReviews;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Carbon;
@@ -34,25 +34,9 @@ class ExtrasController extends Controller
 
     public function reviews(Request $request): JsonResponse
     {
-        $data = $request->validate([
-            'product_slug' => ['required', 'string', 'exists:products,slug'],
-            'rating' => ['required', 'integer', 'min:1', 'max:5'],
-            'title' => ['nullable', 'string', 'max:120'],
-            'comment' => ['nullable', 'string', 'max:2000'],
-        ]);
-
+        $data = $request->validate(['product_slug' => 'required|string|exists:products,slug']);
         $product = Product::where('slug', $data['product_slug'])->firstOrFail();
-
-        $review = Review::create([
-            'user_id' => $request->user()->id,
-            'author_name' => $request->user()->name,
-            'reviewable_type' => Product::class,
-            'reviewable_id' => $product->id,
-            'rating' => $data['rating'],
-            'title' => $data['title'] ?? null,
-            'comment' => $data['comment'] ?? null,
-            'is_approved' => false,
-        ]);
+        $review = app(ProductReviews::class)->submit($request->user(), $product, $request->only(['rating', 'title', 'comment']));
 
         return response()->json(['data' => ['id' => $review->id, 'status' => 'pending']], 201);
     }

@@ -7,10 +7,12 @@ use App\Http\Controllers\Admin\ReportController;
 use App\Http\Controllers\AmcController;
 use App\Http\Controllers\Auth\LogoutController;
 use App\Http\Controllers\BlogController;
+use App\Http\Controllers\BuybackIdentityController;
 use App\Http\Controllers\CertificateController;
 use App\Http\Controllers\ChatHistoryController;
 use App\Http\Controllers\ContactController;
 use App\Http\Controllers\HomeController;
+use App\Http\Controllers\InboundSupportController;
 use App\Http\Controllers\LocationController;
 use App\Http\Controllers\PageController;
 use App\Http\Controllers\PartnerController;
@@ -134,6 +136,9 @@ Route::get('/reviews', [PageController::class, 'reviews'])->name('reviews');
 Route::get('/contact', [ContactController::class, 'index'])->name('contact');
 Route::post('/contact', [ContactController::class, 'store'])->middleware('throttle:forms')->name('contact.store');
 Route::post('/newsletter', [ContactController::class, 'newsletter'])->middleware('throttle:forms')->name('newsletter.store');
+Route::match(['get', 'post'], '/partner/invitations/{application}', [PartnerController::class, 'invitation'])
+    ->middleware(['signed', 'auth', 'throttle:forms'])->name('partner.invite.accept');
+
 Route::get('/become-a-partner', [PartnerController::class, 'index'])->name('partner');
 Route::post('/become-a-partner', [PartnerController::class, 'store'])->middleware('throttle:forms')->name('partner.store');
 
@@ -147,6 +152,14 @@ Route::get('/login', Login::class)->middleware('guest')->name('login');
 Route::post('/logout', LogoutController::class)->middleware('auth')->name('logout');
 
 /* ------------------------------- Account ------------------------------- */
+Route::post('/laptops/{product:slug}/reviews', [ShopController::class, 'review'])
+    ->middleware(['auth', 'throttle:forms'])->name('laptops.reviews.store');
+
+Route::middleware('auth')->prefix('staff/buybacks/{record:code}')->group(function () {
+    Route::post('identity', [BuybackIdentityController::class, 'store'])->name('buyback.identity.store');
+    Route::get('identity', [BuybackIdentityController::class, 'download'])->name('buyback.identity.download');
+});
+
 Route::prefix('account')->name('account.')->middleware('auth')->group(function () {
     Route::get('/', [AccountController::class, 'dashboard'])->name('dashboard');
     Route::get('/tickets', [AccountTicketController::class, 'index'])->name('tickets');
@@ -180,6 +193,11 @@ Route::prefix('account')->name('account.')->middleware('auth')->group(function (
 });
 
 /* ------------------------------- Webhooks ------------------------------ */
+Route::post('/webhooks/support/{channel}', [InboundSupportController::class, 'receive'])
+    ->whereIn('channel', ['email', 'whatsapp'])->withoutMiddleware([VerifyCsrfToken::class])->middleware('throttle:webhooks');
+Route::get('/staff/support/attachments/{id}', [InboundSupportController::class, 'attachment'])
+    ->whereNumber('id')->middleware('auth')->name('support.attachment');
+
 Route::post('/webhooks/razorpay', [WebhookController::class, 'razorpay'])
     ->withoutMiddleware([VerifyCsrfToken::class])
     ->middleware('throttle:webhooks')

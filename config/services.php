@@ -5,6 +5,13 @@ return [
         'key' => env('POSTMARK_API_KEY'),
     ],
 
+    'inbound' => [
+        'mailgun_key' => env('MAILGUN_INBOUND_SIGNING_KEY'),
+        'twilio_account' => env('TWILIO_INBOUND_ACCOUNT_SID'),
+        'twilio_token' => env('TWILIO_INBOUND_AUTH_TOKEN'),
+        'twilio_url' => env('TWILIO_INBOUND_WEBHOOK_URL'),
+    ],
+
     'ses' => [
         'key' => env('AWS_ACCESS_KEY_ID'),
         'secret' => env('AWS_SECRET_ACCESS_KEY'),

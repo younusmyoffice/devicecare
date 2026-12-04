@@ -20,3 +20,5 @@ Schedule::call(fn () => app(LeadCapture::class)->scan())->hourly()->name('crm-le
 
 Schedule::command('ai:prune')->dailyAt('03:30')->withoutOverlapping();
 Schedule::command('tickets:prune')->dailyAt('03:45')->withoutOverlapping();
+
+Schedule::command('buyback:prune-proofs')->dailyAt('03:55')->withoutOverlapping();

@@ -5,12 +5,15 @@ namespace App\Filament\Admin\Actions;
 use App\Enums\BuybackStatus;
 use App\Enums\PayoutMethod;
 use App\Models\BuybackRequest;
+use App\Services\BuybackIdentity;
 use App\Services\BuybackService;
 use Filament\Actions\Action;
+use Filament\Forms\Components\FileUpload;
 use Filament\Forms\Components\Select;
 use Filament\Forms\Components\Textarea;
 use Filament\Forms\Components\TextInput;
 use Filament\Notifications\Notification;
+use Illuminate\Support\Facades\Gate;
 use Illuminate\Validation\ValidationException;
 
 class BuybackActions
@@ -21,6 +24,18 @@ class BuybackActions
     public static function make(): array
     {
         return [
+            Action::make('uploadIdentity')->label('Upload ID proof')
+                ->visible(fn (BuybackRequest $record) => auth()->user()?->can('identity', $record))
+                ->schema([FileUpload::make('proof')->required()->storeFiles(false)
+                    ->acceptedFileTypes(['image/jpeg', 'image/png', 'application/pdf'])->maxSize(4096)])
+                ->action(function (BuybackRequest $record, array $data) {
+                    Gate::authorize('identity', $record);
+                    validator($data, ['proof' => 'required|file|mimes:jpg,jpeg,png,pdf|max:4096'])->validate();
+                    app(BuybackIdentity::class)->put($record, $data['proof']);
+                }),
+            Action::make('downloadIdentity')->label('View ID proof')
+                ->visible(fn (BuybackRequest $record) => $record->id_proof_path && auth()->user()?->can('identity', $record))
+                ->url(fn (BuybackRequest $record) => route('buyback.identity.download', $record)),
             Action::make('recordInspection')
                 ->label('Final offer')
                 ->icon('heroicon-o-clipboard-document-check')

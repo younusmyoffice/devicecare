@@ -2,6 +2,8 @@
 
 namespace App\Filament\Admin\Resources\PartnerApplications\Tables;
 
+use App\Services\PartnerApproval;
+use Filament\Actions\Action;
 use Filament\Actions\BulkActionGroup;
 use Filament\Actions\DeleteBulkAction;
 use Filament\Actions\EditAction;
@@ -44,6 +46,12 @@ class PartnerApplicationsTable
                 //
             ])
             ->recordActions([
+                Action::make('approve')->requiresConfirmation()
+                    ->visible(fn ($record) => auth()->user()?->can('users.manage') && $record->status === 'pending')
+                    ->action(fn ($record) => app(PartnerApproval::class)->approve($record)),
+                Action::make('reject')->requiresConfirmation()
+                    ->visible(fn ($record) => auth()->user()?->can('users.manage') && in_array($record->status, ['pending', 'invited'], true))
+                    ->action(fn ($record) => app(PartnerApproval::class)->reject($record)),
                 EditAction::make(),
             ])
             ->toolbarActions([
