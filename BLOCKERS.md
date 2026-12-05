@@ -14,6 +14,12 @@
 | **Native iPhone QA.** Provide access to a trusted iPhone or approved iOS device lab. | Run native Safari navigation, consent, support, booking and checkout. Desktop Safari and emulated iPhone checks are recorded in FINAL_REPORT.md. |
 | **Production release.** Confirm the production domain, authorized launch staff and account owners, the backup destination and access for off-host recovery, and who signs off the staff trial. Separately authorize production cutover and any live payment/refund test. | Start production with approved accounts and new credentials, verify no demo identities or default passwords, run the production preflight and complete the staff trial. |
 
+## Staging deployment access
+
+**Owner action needed (recorded 5 December 2026).** The staging deploy cannot run from this machine: SSH connections to `digiscrap.mytechpark.com` time out on ports 22, 65002, 2222 and 2200, so a fresh database backup, the shared-storage release switch, migrations and the authenticated smoke tests cannot be performed. The site itself still serves `4910869` over HTTPS (`/up` 200, `/sitemap.xml` 200, `/` and the storefront behind Basic Auth). No staging database or files were changed in this attempt and nothing was seeded.
+
+**Exact action:** re-enable Hostinger SSH for this account or whitelist the current public IP, then provide the SSH host and port (the deploy uses the read-only GitHub key in `releases/dev`). Alternatively supply a Hostinger hPanel API token with file, database and cron access. With access restored, run the procedure in `docs/HOSTINGER-STAGING.md`: verify a fresh dump, point `public` and the scheduler/worker at the new release, keep `.env` and uploads, never seed, then smoke-test checkout, refunds, support chat, tickets, Customer 360, the scheduler heartbeat, queue, nightly backup and sitemap.
+
 ## Staging evidence
 
 Both a fresh private dump and the scheduled nightly archive passed an isolated restore. Each contained 95 tables. Every restored table's row count matched its own dump and all table integrity checks passed. See FINAL_REPORT.md for the measured preflight and archive details.

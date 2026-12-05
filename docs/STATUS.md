@@ -4,9 +4,11 @@
 
 5 December 2026 · dev
 
-The six local gates passed after the browser QA and admin repair-search fixes. Desktop WebKit passed 71 tests and emulated iPhone 13 passed all three release scenarios. Native macOS Safari rendered all 22 public QA routes, and the visual review covered 75 captures. Native iPhone verification and hosted CI require owner action. See FINAL_REPORT.md and BLOCKERS.md.
+Final dependency remediation and the six release gates passed on 5 December. `web-token/jwt-library` is 4.3.1 (required by `minishlink/web-push`) and `minimatch` is 11.0.10; Composer and npm audits report zero advisories. Pest passed 602 tests with 2,919 assertions on a loaded machine, Pint and PHPStan are clean, the Vite build passed, Chromium E2E passed 73 desktop and 71 mobile (2 screenshot skips), and Lighthouse cleared its targets. See FINAL_REPORT.md and BLOCKERS.md.
 
-Staging serves 4910869. Both staging backups passed an isolated restore of all 95 tables. The deployed go-live check recorded 17 passes and 15 failures. All three staff panels enforce staging authentication. See FINAL_REPORT.md for the checks and BLOCKERS.md for owner inputs.
+Staging still serves 4910869 and responds over HTTPS (`/up` 200, `/sitemap.xml` 200, storefront behind Basic Auth), but the 5 December deploy attempt could not start: SSH to the account times out on every standard port, so the fresh verified backup, release switch and authenticated smoke tests were not run. Staging is unchanged and was not seeded. See BLOCKERS.md for the exact owner action.
+
+The engineering work through Phase D and AI/support/CRM is complete. Native iPhone verification and hosted CI require owner action.
 
 Coverage verification passed all six gates on dev. PCOV measured 86.86% (11,650/13,412 executable lines). See FINAL_REPORT.md for gate counts and staging status.
 

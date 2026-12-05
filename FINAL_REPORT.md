@@ -1,5 +1,53 @@
 # DeviceCare launch hardening
 
+## Security remediation and release gates, 5 December 2026
+
+`composer audit --locked` reported three advisories in `web-token/jwt-library`
+(installed 4.2.7). The package is required by `minishlink/web-push`
+(`^3.4.9|^4.0.6`), so the patched 4.3.1 line is compatible. `composer update
+web-token/jwt-library --with-dependencies` installed 4.3.1 and its new
+`jwt-rsa15`/`jwt-unsecured` requirements; `composer audit --locked` now reports
+zero. `npm audit fix` moved `minimatch` from 11.0.9 to 11.0.10 without
+`--force`; `npm audit` reports zero. CI already runs both audits on dev pushes.
+
+| Gate | Command | Result |
+| --- | --- | --- |
+| PHP tests | `./bin/php vendor/bin/pest` | ✅ **602 passed, 2,919 assertions** |
+| Code style | `./bin/php vendor/bin/pint --test` | ✅ clean |
+| Static analysis | `./bin/php -d memory_limit=1G vendor/bin/phpstan analyse` | ✅ level 5, no errors |
+| Assets | `npm run build` | ✅ Vite build |
+| Browser E2E | `npm run test:e2e` | ✅ **73 passed** desktop; **71 passed, 2 skipped** mobile |
+| Lighthouse | `npm run lighthouse` | ✅ all targets met |
+
+The first Chromium run on the loaded host hit two navigation timeouts
+(customer OTP hand-off and a refund-page reload). Both passed in isolation and
+the clean full rerun passed all 73 desktop and 71 mobile tests. No test was
+changed, skipped or weakened.
+
+### Lighthouse (mobile preset, medians of three runs)
+
+| Page | Performance | Accessibility | Best practices | SEO |
+| --- | --- | --- | --- | --- |
+| Home | **99** | 100 | 100 | 100 |
+| Laptop listing | **99** | 100 | 100 | 100 |
+| Product detail | **99** | 100 | 100 | 100 |
+| Repair booking | **95** | 100 | 100 | 66 (noindex) |
+| Scrap rates | **100** | 99 | 100 | 100 |
+
+Performance ranges across the three runs were 99, 97–100, 91–100, 86–99 and 100.
+The transactional repair booking page is deliberately `noindex`, so its SEO score
+is not a target.
+
+### Staging
+
+The deploy could not start. SSH to `digiscrap.mytechpark.com` timed out on ports
+22, 65002, 2222 and 2200, so the required fresh verified backup, shared-storage
+release switch, migrations and authenticated smoke tests were not run. Staging is
+unchanged at 4910869 and was not seeded; `/up` and `/sitemap.xml` still return 200
+and the storefront remains behind Basic Auth. Re-enabling or IP-whitelisting SSH
+(or supplying an hPanel API token) is recorded as the owner action in
+`BLOCKERS.md`.
+
 ## Restore drill and go-live preflight, 5 December 2026
 
 Two staging backups were restored independently into an isolated MariaDB 11.4 instance with networking disabled. Both transfers matched the remote SHA-256 digest. The nightly ZIP also passed its archive integrity test. For each restore, the database contained all 95 expected tables, every table's row count matched the INSERT records in that dump, and MariaDB integrity checks passed for every table. Each contained 3,257 products, 42 migration records, six users, three repair jobs and one order. The temporary databases, container and local backup copies were removed.
@@ -332,6 +380,7 @@ server log. That boot is what caught the missing policy pages (fix 11).
 | B15 | Staging deploy on Hostinger (no SSH from here) |
 | B16 | Lawyer review of policy pages; the admin-only `needs_legal_review` flag stays until signed off |
 | B17 | Coverage driver absent on this machine |
+| Staging SSH | SSH to the staging account times out on every standard port, so the 5 December release and its smoke tests could not run. Re-enable or IP-whitelist SSH, or supply an hPanel API token. |
 
 All are recorded in `BLOCKERS.md` with the exact action needed.
 

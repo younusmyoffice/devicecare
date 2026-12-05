@@ -406,3 +406,26 @@ Fresh and nightly restores each matched all 95 table counts and passed MariaDB i
 The six release gates passed after fixing the archive check and staff panel staging guard. Both restores passed independent row-count and integrity checks. The staging deployment uses a fresh verified backup and keeps the shared environment and uploads.
 
 Verified staging release 4910869, the corrected go-live result (17 passes, 15 failures) and all three staff login access guards. FINAL_REPORT.md and docs/STATUS.md contain the final evidence. Owner actions for the production launch are recorded in BLOCKERS.md.
+
+## Final security, gates and staging attempt, 5 December 2026
+
+Baseline dev `a2a3601`. Upgraded `web-token/jwt-library` 4.2.7 → 4.3.1 (required
+by `minishlink/web-push`; adds `jwt-rsa15` and `jwt-unsecured`) and ran
+`npm audit fix` (minimatch 11.0.9 → 11.0.10). Both audits report zero.
+
+All six gates passed: Pest 602 tests / 2,919 assertions, Pint, PHPStan level 5,
+Vite build, Chromium E2E 73 desktop and 71 mobile with 2 screenshot skips, and
+Lighthouse 99/99/99/95/100 performance. The first E2E run hit two navigation
+timeouts under host load; both passed in isolation and the clean full rerun was
+green without changing tests. Logs are in `storage/logs/final-20261205/`.
+
+The staging deploy could not start: SSH to `digiscrap.mytechpark.com` times out on
+ports 22, 65002, 2222 and 2200. No backup could be taken and nothing on the server
+was changed or seeded; staging remains at 4910869 and `/up` plus `/sitemap.xml`
+return 200. The exact owner action is in `BLOCKERS.md`.
+
+**If interrupted, the next step is:** confirm the dependency commit is pushed,
+then, once SSH or an hPanel token is available, take and verify a fresh staging
+dump and follow `docs/HOSTINGER-STAGING.md` (keep `.env` and uploads, never seed),
+then smoke-test checkout, refunds, support chat, tickets, Customer 360, the
+scheduler heartbeat, queue, nightly backup and sitemap.

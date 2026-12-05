@@ -64,3 +64,13 @@ The last verified dump before migration was `digiscrap-20261203T144948Z.sql.gz` 
 Launch hardening deployed to staging at d278190. A fresh database backup passed compression, table and checksum checks. The new staging workflow, heartbeat, scheduled worker, nightly archive and sitemap passed verification. See FINAL_REPORT.md.
 
 On 5 December 2026 the public and scheduler pointers moved from 53654dc to a97d005 after a verified database dump. The previous release was retained. See FINAL_REPORT.md for backup and staging smoke results.
+
+## Deploy attempt blocked, 5 December 2026
+
+The release after `a97d005` could not be deployed. SSH to
+`digiscrap.mytechpark.com` timed out on ports 22, 65002, 2222 and 2200, so the
+required fresh backup, shared-storage release switch, migration and authenticated
+smoke tests could not run. No server file or database was changed and nothing was
+seeded. Staging still serves the previous release; `/up` and `/sitemap.xml` return
+200. Re-enable or IP-whitelist SSH (or supply an hPanel API token), then repeat
+this document's procedure with a verified dump.

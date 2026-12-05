@@ -1,5 +1,5 @@
 {
-  "measuredAt": "2026-12-03T14:41:03.393Z",
+  "measuredAt": "2026-12-05T19:52:44.064Z",
   "targets": {
     "performance": 90,
     "accessibility": 95,
@@ -8,14 +8,14 @@
   },
   "pages": {
     "home": {
-      "performance": 100,
+      "performance": 99,
       "accessibility": 100,
       "best-practices": 100,
       "seo": 100,
       "range": {
         "performance": [
-          96,
-          100
+          99,
+          99
         ],
         "accessibility": [
           100,
@@ -32,13 +32,13 @@
       }
     },
     "laptop-listing": {
-      "performance": 100,
+      "performance": 99,
       "accessibility": 100,
       "best-practices": 100,
       "seo": 100,
       "range": {
         "performance": [
-          100,
+          97,
           100
         ],
         "accessibility": [
@@ -56,13 +56,13 @@
       }
     },
     "product-detail": {
-      "performance": 100,
+      "performance": 99,
       "accessibility": 100,
       "best-practices": 100,
       "seo": 100,
       "range": {
         "performance": [
-          96,
+          91,
           100
         ],
         "accessibility": [
@@ -80,14 +80,14 @@
       }
     },
     "repair-booking": {
-      "performance": 99,
+      "performance": 95,
       "accessibility": 100,
       "best-practices": 100,
       "seo": 66,
       "range": {
         "performance": [
-          99,
-          100
+          86,
+          99
         ],
         "accessibility": [
           100,
@@ -110,7 +110,7 @@
       "seo": 100,
       "range": {
         "performance": [
-          99,
+          100,
           100
         ],
         "accessibility": [
