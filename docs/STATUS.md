@@ -6,7 +6,7 @@
 
 Final dependency remediation and the six release gates passed on 5 December. `web-token/jwt-library` is 4.3.1 (required by `minishlink/web-push`) and `minimatch` is 11.0.10; Composer and npm audits report zero advisories. Pest passed 602 tests with 2,919 assertions on a loaded machine, Pint and PHPStan are clean, the Vite build passed, Chromium E2E passed 73 desktop and 71 mobile (2 screenshot skips), and Lighthouse cleared its targets. See FINAL_REPORT.md and BLOCKERS.md.
 
-Staging still serves 4910869 and responds over HTTPS (`/up` 200, `/sitemap.xml` 200, storefront behind Basic Auth), but the 5 December deploy attempt could not start: SSH to the account times out on every standard port, so the fresh verified backup, release switch and authenticated smoke tests were not run. Staging is unchanged and was not seeded. See BLOCKERS.md for the exact owner action.
+Staging now serves `4dbb653` from both the public and scheduler pointers. A fresh 349 KB dump (SHA-256 `2e2aae86f3be1f3220fd3992bc4bd4f61ace06ecb95972c9201c6af1c644502e`) passed ZIP integrity and table checks before the switch; `.env`, storage and uploads were preserved, no migrations were pending and nothing was seeded. `/up`, `/robots.txt` and `/sitemap.xml` return 200 behind Basic Auth, cron advances the scheduler heartbeat, the queue has 0 failed jobs, the nightly archive passed integrity and the sitemap lists 3,341 URLs. Staging smoke covered support chat, online checkout, a ticket with a staff reply, a refund and Customer 360; every flow passed at least once, with intermittent host-load timeouts during repeated full runs. See FINAL_REPORT.md.
 
 The engineering work through Phase D and AI/support/CRM is complete. Native iPhone verification and hosted CI require owner action.
 

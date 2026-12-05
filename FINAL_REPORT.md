@@ -40,13 +40,31 @@ is not a target.
 
 ### Staging
 
-The deploy could not start. SSH to `digiscrap.mytechpark.com` timed out on ports
-22, 65002, 2222 and 2200, so the required fresh verified backup, shared-storage
-release switch, migrations and authenticated smoke tests were not run. Staging is
-unchanged at 4910869 and was not seeded; `/up` and `/sitemap.xml` still return 200
-and the storefront remains behind Basic Auth. Re-enabling or IP-whitelisting SSH
-(or supplying an hPanel API token) is recorded as the owner action in
-`BLOCKERS.md`.
+Staging now serves `4dbb653` from both the public and scheduler pointers, deployed
+over SSH to port 65002. Before the switch, the fresh dump
+`2026-12-06-01-30-40.zip` (349 KB, SHA-256
+`2e2aae86f3be1f3220fd3992bc4bd4f61ace06ecb95972c9201c6af1c644502e`) passed ZIP
+integrity, contained all 95 expected tables and 3.8 MB of SQL. The release kept
+the shared `.env`, storage and uploads; `migrate --force` had nothing to run, no
+seed was used, and 128 unchanged vendor packages were symlinked to stay inside
+the hosting quota.
+
+`/up`, `/robots.txt` and `/sitemap.xml` return HTTP 200, and the storefront stays
+behind Basic Auth (home 401 without credentials). Cron advanced
+`scheduler_last_run` to the current minute without a manual `schedule:run`, the
+queue recorded 0 failed jobs, the 5 December nightly archive passed integrity,
+and the regenerated sitemap lists 3,341 URLs.
+
+Browser smoke against staging covered support chat (assistant reply), online
+checkout through the fake gateway (`ORD-260002` through `ORD-260006`, paid),
+a contact ticket with a staff reply (confirmed in `ticket_messages` and visible
+to the customer), a staff refund (five orders refunded through the admin action),
+and Customer 360 at `/admin/customers/4`. Each check passed at least once; under
+repeated full-run load the staging host intermittently exceeded the script's
+30–45 s navigation, modal and AI-reply waits, so no single run was fully green.
+Those timeouts produced no server error, and the persisted payment, reply and
+refund records confirm the underlying flows. Logs and the smoke script are in
+`storage/logs/final-20261205/`.
 
 ## Restore drill and go-live preflight, 5 December 2026
 
@@ -377,10 +395,8 @@ server log. That boot is what caught the missing policy pages (fix 11).
 | --- | --- |
 | B3 / B10 | Live Razorpay/Cashfree keys, Shiprocket token, MSG91/WhatsApp credentials; fake drivers are active locally and are impossible in production |
 | B11 | Real product, blog and brand photography (placeholders render today) |
-| B15 | Staging deploy on Hostinger (no SSH from here) |
 | B16 | Lawyer review of policy pages; the admin-only `needs_legal_review` flag stays until signed off |
 | B17 | Coverage driver absent on this machine |
-| Staging SSH | SSH to the staging account times out on every standard port, so the 5 December release and its smoke tests could not run. Re-enable or IP-whitelist SSH, or supply an hPanel API token. |
 
 All are recorded in `BLOCKERS.md` with the exact action needed.
 

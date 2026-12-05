@@ -429,3 +429,37 @@ then, once SSH or an hPanel token is available, take and verify a fresh staging
 dump and follow `docs/HOSTINGER-STAGING.md` (keep `.env` and uploads, never seed),
 then smoke-test checkout, refunds, support chat, tickets, Customer 360, the
 scheduler heartbeat, queue, nightly backup and sitemap.
+
+## Staging release and smoke, 6 December 2026
+
+The previous note's "could not start" state is superseded. SSH on port 65002 with
+`~/.ssh/digipark_deploy` works, and staging now serves `4dbb653` from both the
+public and scheduler pointers.
+
+Before switching, the dump `2026-12-06-01-30-40.zip` (349 KB, SHA-256
+`2e2aae86f3be1f3220fd3992bc4bd4f61ace06ecb95972c9201c6af1c644502e`) passed ZIP
+integrity, contained 95 tables and 3.8 MB of SQL. The release preserved shared
+`.env`, storage and uploads, had no pending migrations and did not seed. Unchanged
+vendor packages are symlinked to the root vendor to stay inside the quota.
+
+Staging checks: `/up`, `/robots.txt` and `/sitemap.xml` return 200 (storefront
+behind Basic Auth); cron advanced `scheduler_last_run` to the current minute; the
+queue has 0 failed jobs; the 5 December nightly archive passed integrity; the
+regenerated sitemap lists 3,341 URLs.
+
+Browser smoke (`storage/logs/final-20261205/staging-smoke.mjs`) covered support
+chat, online checkout through the fake gateway (ORD-260002–ORD-260006, paid), a
+contact ticket with a staff reply persisted and visible to the customer, a staff
+refund (five orders refunded) and Customer 360. Each flow passed at least once;
+repeated full runs intermittently exceeded navigation, modal and AI-reply waits on
+the loaded host, without server errors. Evidence is in
+`storage/logs/final-20261205/staging-smoke*.log`.
+
+Docs updated (FINAL_REPORT, STATUS, HOSTINGER-STAGING, BLOCKERS). Open owner
+actions are the launch inventory, identity/GST and policy approvals, gateway,
+mail, OTP, messaging, WhatsApp and Shiprocket credentials, live AI approval,
+GitHub billing, native iPhone QA, and the production cutover with off-host backup.
+
+**If interrupted, the next step is:** confirm `dev` equals `origin/dev`, then
+rerun `bash scripts/check-ai-docs.sh` and the staging smoke if a fully green run is
+required.

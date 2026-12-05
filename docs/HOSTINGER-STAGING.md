@@ -65,12 +65,24 @@ Launch hardening deployed to staging at d278190. A fresh database backup passed 
 
 On 5 December 2026 the public and scheduler pointers moved from 53654dc to a97d005 after a verified database dump. The previous release was retained. See FINAL_REPORT.md for backup and staging smoke results.
 
-## Deploy attempt blocked, 5 December 2026
+## Release 4dbb653, 6 December 2026
 
-The release after `a97d005` could not be deployed. SSH to
-`digiscrap.mytechpark.com` timed out on ports 22, 65002, 2222 and 2200, so the
-required fresh backup, shared-storage release switch, migration and authenticated
-smoke tests could not run. No server file or database was changed and nothing was
-seeded. Staging still serves the previous release; `/up` and `/sitemap.xml` return
-200. Re-enable or IP-whitelist SSH (or supply an hPanel API token), then repeat
-this document's procedure with a verified dump.
+SSH on port 65002 works with the deploy key, so the release published. The fresh
+dump `2026-12-06-01-30-40.zip` (349 KB, SHA-256
+`2e2aae86f3be1f3220fd3992bc4bd4f61ace06ecb95972c9201c6af1c644502e`) passed ZIP
+integrity, all 95 tables were present and the SQL was 3.8 MB. The new release was
+built locally with `git archive`, uploaded and its dependencies installed on the
+server; unchanged packages are symlinked to the shared vendor directory. `.env`,
+storage and uploads stayed shared, `migrate --force` had nothing to run and no
+seed was used. The public and scheduler pointers now both serve
+`releases/4dbb653a8a2b`.
+
+HTTP checks returned 200 for `/up`, `/robots.txt` and `/sitemap.xml`; the
+storefront stayed behind Basic Auth. Cron advanced the scheduler heartbeat to the
+current minute, the queue reported 0 failed jobs, the 5 December nightly archive
+passed integrity and the regenerated sitemap lists 3,341 URLs. Browser smoke
+covered support chat, online checkout (fake gateway), a contact ticket answered by
+staff and visible to the customer, a staff refund and Customer 360. Each passed at
+least once; repeated full runs hit host-load timeouts on navigation, the ticket
+modal and AI replies, with no server errors and with the resulting payments,
+replies and refunds persisted. Details are in `FINAL_REPORT.md`.
