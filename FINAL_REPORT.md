@@ -1,5 +1,18 @@
 # DeviceCare launch hardening
 
+## Restore drill and go-live preflight, 5 December 2026
+
+Two staging backups were restored independently into an isolated MariaDB 11.4 instance with networking disabled. Both transfers matched the remote SHA-256 digest. The nightly ZIP also passed its archive integrity test. For each restore, the database contained all 95 expected tables, every table's row count matched the INSERT records in that dump, and MariaDB integrity checks passed for every table. Each contained 3,257 products, 42 migration records, six users, three repair jobs and one order. The temporary databases, container and local backup copies were removed.
+
+| Staging backup | Total restored rows | SHA-256 |
+|---|---:|---|
+| Fresh private dump `digiscrap-20261205T081635Z.sql.gz` | 4,148 | `d8f801d445327cecf5e7e1b7f0822d6240e5d59a51a60d051c2339caf5ae9e3e` |
+| Scheduled nightly archive `2026-12-05-02-00-03.zip` | 4,145 | `a9e20a5f9d354b431ec3504637e416b6e7f56a4f2ba5af080d11443d01958dfc` |
+
+The unmodified go-live check on a97d005 returned exit 1 with 16 passes and 16 failures. Its local file glob missed the scheduled archive on the configured private backup disk. The corrected checker uses the backup package to look up the newest archive on the configured destinations. The staging check now recognizes the 02:00 backup. A separate check of the three staff login pages exposed missing staging middleware. Regression tests cover an expired archive, a recent archive, unrelated files, and denied and authorized staging access for each panel.
+
+The remaining 15 failed checks comprise the staging environment (1), log mail (1), simulated payments and missing Razorpay settings (4), messaging and shipping drivers and credentials (6), the aggregate fake-driver check (1), demo accounts (1) and accounts with default passwords (1). Manual payouts passed. The scheduler heartbeat, database connection, backup freshness, sitemap and writable storage passed. The readiness command does not make live provider transactions. See BLOCKERS.md for the owner inputs required for launch.
+
 ## Staging release, 5 December 2026
 
 The Hostinger storefront and scheduler both serve `a97d005`. Before deploying, the private 367,017-byte dump `digiscrap-20261205T075350Z.sql.gz` passed gzip integrity, application table and SHA-256 checks. Shared environment and uploads were preserved. There were no pending migrations and no seed ran. Staging uses the fake AI driver.

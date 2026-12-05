@@ -88,7 +88,7 @@ On shared hosting the scheduler also runs `queue:work --stop-when-empty` every m
 ## 6. Backups
 - [ ] Set a backup disk (S3-compatible or Cloudflare R2) in `.env`. Backups run daily and keep 7 daily and 4 weekly copies.
 - [ ] Enable Hostinger's own daily backups as well.
-- [ ] Do one **test restore** on staging before launch.
+- [x] Restore both a staging nightly backup and a fresh staging dump into an isolated database. Verified 5 December 2026. See FINAL_REPORT.md.
 
 ## 7. Final check
 ```bash

@@ -396,3 +396,11 @@ Verification complete. All six gates passed after the repair-search correction. 
 Staging serves 53654dc. Prepare a97d005 from origin/dev, verify a fresh private database backup, preserve shared configuration and uploads, then check the deployed repair search and storefront consent controls.
 
 Staging release a97d005 verified. Backup integrity, shared paths, fake AI configuration, repair search and the HTTPS storefront checks passed. FINAL_REPORT.md records the evidence. Hosted CI billing and native iPhone access remain owner actions in BLOCKERS.md.
+
+## Staging restore drill and launch check
+
+Restore a verified staging dump into a disposable database, verify the recovered schema and rows, run the deployed go-live command, and update the owner action list with the measured results.
+
+Fresh and nightly restores each matched all 95 table counts and passed MariaDB integrity checks. The corrected preflight found 17 passes and 15 expected launch failures on staging. Three staff panel guard regressions failed before the fix and passed after it. Final work is running locally in /tmp/dc-drill-gates.sh and /tmp/dc-drill-php-final.sh. The gate-checked staging release sequence is /tmp/dc-drill-publish.sh. Check storage/logs/restore-drill/publish.log, deployed-check.log and http.log, then update docs/STATUS.md and FINAL_REPORT.md with the staging revision and push the documentation to dev.
+
+The six release gates passed after fixing the archive check and staff panel staging guard. Both restores passed independent row-count and integrity checks. The staging deployment uses a fresh verified backup and keeps the shared environment and uploads.

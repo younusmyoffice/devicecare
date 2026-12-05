@@ -1,23 +1,21 @@
 # DeviceCare launch blockers
 
-## Business and legal approval
+## Decisions and access the owner still needs to provide
 
-The imported catalog includes 3,245 source previews. DeviceCare stock, selling prices, condition and warranties require owner confirmation. There are 720 listings without a usable source photo. Confirm brand identity, service coverage, staff capacity and customer-facing contact details.
+| Owner input | What engineering will do with it |
+|---|---|
+| **Launch inventory.** Supply the day-one SKUs with DeviceCare quantities, condition, selling price, warranty and approved photos. Of 3,245 imported previews, 720 have no usable source photo. Identify which products may be sold and which stay as previews. | Publish the approved subset and repeat the storefront visual and checkout checks against that inventory. |
+| **Services and identity.** Approve repair prices, scrap buy rates, service cities and pincodes, appointment hours, staff capacity, logo, public phone, email, address and GST details. | Configure bookings and quotes and check customer-facing details. |
+| **Policies and support.** Provide reviewed privacy, returns, e-waste and grievance wording, the grievance contact and recycler authorization or agreement applicable to the services offered. Approve support hours, response targets and retention periods (currently 180 days for inactive chats, 365 for completed tickets and 90 for closed buyback proofs). | Publish the approved policies and configure support and retention. |
+| **Collections and email.** Confirm the activated payment gateway and authorized sender mailbox. Supply gateway keys, webhook signing secret and mail transport credentials through the deployment secret store. Staging currently selects Razorpay in test configuration and logs mail. | Configure the production gateway, signed callbacks and email. Manual payouts already pass the check. Automatic payouts need a separately approved payout account only if requested. |
+| **OTP, messaging and shipping.** Supply the approved MSG91 account, DLT sender and templates. Confirm whether WhatsApp, inbound support email and courier shipping are offered at launch. For enabled channels provide the approved sender or route, signed webhook settings and provider credentials (including the Shiprocket token for courier shipping). | Configure and verify the selected channels. The current production checker requires real outbound WhatsApp and shipping settings. If either is deferred, engineering must implement and verify an explicit disabled configuration before claiming a passing production check. |
+| **Live AI, if enabled.** Confirm model, pricing, credentials and daily spend limit. | Keep the staging driver fake and activate live AI only with approval. |
+| **GitHub Actions.** Resolve the failed payment or spending limit under the repository owner's Billing & plans. | Rerun the hosted workflow and verify it starts. Local gates run separately. [GitHub check](https://github.com/younusmyoffice/devicecare/actions/runs/47496505656) |
+| **Native iPhone QA.** Provide access to a trusted iPhone or approved iOS device lab. | Run native Safari navigation, consent, support, booking and checkout. Desktop Safari and emulated iPhone checks are recorded in FINAL_REPORT.md. |
+| **Production release.** Confirm the production domain, authorized launch staff and account owners, the backup destination and access for off-host recovery, and who signs off the staff trial. Separately authorize production cutover and any live payment/refund test. | Start production with approved accounts and new credentials, verify no demo identities or default passwords, run the production preflight and complete the staff trial. |
 
-Legal review is outstanding for privacy, e-waste, returns and grievance details. Confirm support business hours and SLA targets, the 180-day inactive-chat and 365-day completed-ticket retention periods, and the 90-day closed-buyback proof retention default.
+## Staging evidence
 
-## External services
+Both a fresh private dump and the scheduled nightly archive passed an isolated restore. Each contained 95 tables. Every restored table's row count matched its own dump and all table integrity checks passed. See FINAL_REPORT.md for the measured preflight and archive details.
 
-Live collection and payout require approved provider accounts and credentials. SMS requires sender registration and approved templates. Confirm the inbound Mailgun route, Twilio WhatsApp sender and exact signed webhook URL. Shipping requires the intended carrier credentials. Configure approved AI pricing, credentials and daily spend before enabling a live model.
-
-## Verification and hosting
-
-A native iPhone test still needs a trusted iPhone or access to an iOS device lab. This Mac has no usable iOS target or Simulator runtime. On the device, check Safari navigation, consent and chat, booking, and checkout with fake payments. Desktop Safari rendered all 22 public QA routes. To run automated interactions in the installed desktop Safari, enable Allow Remote Automation in Safari’s developer settings. See FINAL_REPORT.md for the separate WebKit results.
-
-Hostinger disk and inode quotas constrain release packaging. Reuse only byte-identical dependencies and keep shared environment and upload data. A Git push alone does not switch the staging release. The staging runbook and final report record the deployment evidence.
-
-GitHub accepted the dev push at fe3fb97 but did not start a runner. The annotation cites failed account payments or an Actions spending limit. The account owner must check Billing & plans, resolve the restriction and rerun the latest dev workflow. [Blocked CI run](https://github.com/younusmyoffice/devicecare/actions/runs/47404843289)
-
-Firefox previously passed an offline check against a stopped test server. Its Playwright offline-emulation case remains an expected failure. The current screenshot review covers the seeded QA catalog. Repeat it when the owner approves the live inventory and photos.
-
-Local verification uses the PHP wrapper and isolated MySQL database. PCOV is available as a locally compiled extension for the measured coverage run.
+The staging preflight identifies four demo accounts and six accounts with the known default password. Preserve these staging fixtures behind the staging access guard. Production must use separate credentials and data. Engineering owns the final checks on the production environment after authorization.

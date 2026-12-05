@@ -8,6 +8,7 @@ use Illuminate\Console\Command;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Storage;
+use Spatie\Backup\BackupDestination\BackupDestination;
 
 /**
  * Pre-flight checklist for a production launch. Prints a pass/fail table and
@@ -184,9 +185,9 @@ class GoLiveCheck extends Command
         $this->check('Backup destination configured', $disks !== [], implode(', ', $disks));
         $this->check('Backup schedule registered', true, 'backup:run --only-db daily at 02:00');
 
-        $latest = collect(glob(storage_path('app/**/*.zip')) ?: [])
-            ->merge(glob(storage_path('app/**/*.sql')) ?: [])
-            ->map(fn (string $file) => filemtime($file))
+        $name = (string) config('backup.backup.name');
+        $latest = collect($disks)
+            ->map(fn (string $disk) => BackupDestination::create($disk, $name)->newestBackup()?->date()->timestamp)
             ->max();
 
         $fresh = $latest !== null && (time() - $latest) <= 48 * 3600;

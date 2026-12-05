@@ -6,6 +6,7 @@ use App\Services\Ai\FakeAiClient;
 use App\Services\WebPushService;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Artisan;
+use Illuminate\Support\Facades\Storage;
 
 uses(RefreshDatabase::class);
 
@@ -112,3 +113,27 @@ it('prevents the fake assistant from replying in production', function () {
     expect(fn () => (new FakeAiClient)->complete([], [], [], []))
         ->toThrow(RuntimeException::class);
 });
+
+it('checks archive freshness on the configured backup disk and folder', function (int $hours, string $status) {
+    $disk = Storage::fake('drill');
+    config(['backup.backup.destination.disks' => ['drill'], 'backup.backup.name' => 'DeviceCare']);
+    $disk->put('DeviceCare/'.now()->subHours($hours)->format('Y-m-d-H-i-s').'.zip', 'fixture');
+    $disk->put('unrelated/'.now()->format('Y-m-d-H-i-s').'.zip', 'fixture');
+
+    Artisan::call('app:go-live-check');
+
+    expect(Artisan::output())->toMatch('/A backup exists from the last 48 hours\s*\|\s*'.$status.'/');
+})->with([[1, 'PASS'], [49, 'FAIL']]);
+
+it('applies staging access to staff login pages', function (string $panel) {
+    config([
+        'app.staging_noindex' => true,
+        'app.staging_basic_auth' => true,
+        'app.staging_basic_auth_user' => 'stage',
+        'app.staging_basic_auth_password' => 'secret',
+    ]);
+
+    $this->get("/$panel/login")->assertUnauthorized();
+    $this->withBasicAuth('stage', 'secret')->get("/$panel/login")
+        ->assertOk()->assertHeader('X-Robots-Tag', 'noindex, nofollow, noarchive');
+})->with(['admin', 'technician', 'agent']);
