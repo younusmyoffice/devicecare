@@ -1,5 +1,11 @@
 # DeviceCare launch hardening
 
+## Staging release, 5 December 2026
+
+The Hostinger storefront and scheduler both serve `a97d005`. Before deploying, the private 367,017-byte dump `digiscrap-20261205T075350Z.sql.gz` passed gzip integrity, application table and SHA-256 checks. Shared environment and uploads were preserved. There were no pending migrations and no seed ran. Staging uses the fake AI driver.
+
+A browser at 768 px dismissed the cookie notice with support enabled and verified the footer logo loaded with its original colors. The health endpoint, laptop listing, blog article and regenerated sitemap returned HTTP 200 over staging HTTPS. A read-only probe of the deployed Filament repair search query found an existing repair by code, customer name and phone. The scheduler heartbeat was current at deployment and the most recent nightly backup was dated 5 December.
+
 ## Browser and visual QA, 4–5 December 2026
 
 Native Safari 27.2 on macOS opened all 22 public routes in the screenshot suite. Each route matched its expected URL, document title and rendered heading. Playwright WebKit passed seven public routes and a FAQ interaction with desktop Safari and emulated iPhone 13 profiles. Both profiles checked for horizontal overflow. Native Safari WebDriver was disabled and no iOS device or Simulator was available.

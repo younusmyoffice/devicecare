@@ -390,3 +390,9 @@ All three release scenarios now pass together on emulated iPhone 13 WebKit. The 
 Desktop WebKit pointer events started hitting the document root while the Mac display was asleep. A minimal support-button click reproduced this at both 1x and 2x and passed at both scales after waking the display. The full Pest result is 597 passed with 2,905 assertions. Chromium and standalone Lighthouse are running via /tmp/dc-remaining-gates.sh. After Lighthouse, /tmp/dc-webkit-awake.sh keeps the display awake for a fresh full WebKit run, validates the completed logs, and publishes the report and fix. See published.log and verify the final GitHub run.
 
 Verification complete. All six gates passed after the repair-search correction. Pest passed 597 tests, Chromium passed 73 desktop and 71 mobile, WebKit passed 71 and the iPhone profile passed three release scenarios. Remaining external QA requires a native iPhone and an Actions billing resolution. See FINAL_REPORT.md for results and BLOCKERS.md for owner actions.
+
+## Staging QA release, 5 December 2026
+
+Staging serves 53654dc. Prepare a97d005 from origin/dev, verify a fresh private database backup, preserve shared configuration and uploads, then check the deployed repair search and storefront consent controls.
+
+Staging release a97d005 verified. Backup integrity, shared paths, fake AI configuration, repair search and the HTTPS storefront checks passed. FINAL_REPORT.md records the evidence. Hosted CI billing and native iPhone access remain owner actions in BLOCKERS.md.

@@ -62,3 +62,5 @@ The full dependency copy exceeded the hosting quota before migration. The releas
 The last verified dump before migration was `digiscrap-20261203T144948Z.sql.gz` in the account-private `devicecare-staging-backups` directory. The catalog count was 3,257 before and after deployment. Browser checks passed for the widget, support inbox and Customer 360. The temporary support-agent account used for these checks was removed.
 
 Launch hardening deployed to staging at d278190. A fresh database backup passed compression, table and checksum checks. The new staging workflow, heartbeat, scheduled worker, nightly archive and sitemap passed verification. See FINAL_REPORT.md.
+
+On 5 December 2026 the public and scheduler pointers moved from 53654dc to a97d005 after a verified database dump. The previous release was retained. See FINAL_REPORT.md for backup and staging smoke results.
