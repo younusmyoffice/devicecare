@@ -6,7 +6,7 @@
 
 The six local gates passed after the browser QA and admin repair-search fixes. Desktop WebKit passed 71 tests and emulated iPhone 13 passed all three release scenarios. Native macOS Safari rendered all 22 public QA routes, and the visual review covered 75 captures. Native iPhone verification and hosted CI require owner action. See FINAL_REPORT.md and BLOCKERS.md.
 
-Staging serves a97d005. A verified database backup preceded the release. The storefront consent controls, footer logo, repair search and sitemap passed staging checks. See FINAL_REPORT.md.
+Staging serves 4910869. Both staging backups passed an isolated restore of all 95 tables. The deployed go-live check recorded 17 passes and 15 failures. All three staff panels enforce staging authentication. See FINAL_REPORT.md for the checks and BLOCKERS.md for owner inputs.
 
 Coverage verification passed all six gates on dev. PCOV measured 86.86% (11,650/13,412 executable lines). See FINAL_REPORT.md for gate counts and staging status.
 

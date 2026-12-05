@@ -13,6 +13,10 @@ The unmodified go-live check on a97d005 returned exit 1 with 16 passes and 16 fa
 
 The remaining 15 failed checks comprise the staging environment (1), log mail (1), simulated payments and missing Razorpay settings (4), messaging and shipping drivers and credentials (6), the aggregate fake-driver check (1), demo accounts (1) and accounts with default passwords (1). Manual payouts passed. The scheduler heartbeat, database connection, backup freshness, sitemap and writable storage passed. The readiness command does not make live provider transactions. See BLOCKERS.md for the owner inputs required for launch.
 
+Staging now serves `4910869` from both the public and scheduler pointers. The deployed go-live command returned exit 1 with **17 passes and 15 failures**. All three staff login pages returned HTTP 401 without staging credentials and HTTP 200 with the noindex header when authenticated. The health endpoint, catalog, article, sitemap, tablet consent, footer logo and repair search passed their staging smoke checks. The release preserved the shared environment and uploads and applied no seed.
+
+Local gates passed. Pest recorded 602 tests and 2,919 assertions. Pint, PHPStan and the frontend build passed. Chromium passed 73 desktop and 71 mobile cases. The initial mobile partial-refund case reached its 90-second timeout. The complete mobile rerun passed with the original timeout and assertions. Standalone Lighthouse passed all configured thresholds. Performance medians were home 97, laptop-listing 100, product-detail 99, repair-booking 99, scrap-rates 100.
+
 ## Staging release, 5 December 2026
 
 The Hostinger storefront and scheduler both serve `a97d005`. Before deploying, the private 367,017-byte dump `digiscrap-20261205T075350Z.sql.gz` passed gzip integrity, application table and SHA-256 checks. Shared environment and uploads were preserved. There were no pending migrations and no seed ran. Staging uses the fake AI driver.
