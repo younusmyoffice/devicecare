@@ -549,3 +549,11 @@ archive and a disposable production-seed rehearsal with zero users and
 products, eight roles and 42 migrations.
 
 On the public staging origin the synthetic order `ORD-260016` has a 100-paise fake capture, one equal refund and no catalog allocation. Staff replied once to `TKT-260023`. All six gates passed. Pest recorded 602 passes with 2,919 assertions. Chromium recorded 73 desktop and 71 mobile passes. Standalone Lighthouse met the configured targets on five pages, including the existing transactional-page SEO exception. The extracted release ZIP passed its clean database rehearsal with disposable credentials. FINAL_REPORT.md records the results. The next action is owner delivery of the inventory, business and policy files, provider sandbox references, production target and backup destination listed in BLOCKERS.md. Production cutover remains on hold.
+
+## Draft launch approval files — 6 December 2026
+
+Created the [inventory](docs/day-one/inventory.md), [business details](docs/day-one/business-details.md) and [policy](docs/day-one/policies.md) drafts from a read-only transaction on staging release `4dbb653a8a2b`. The checklist and BLOCKERS.md now point to the approval fields.
+
+Verified all 12 candidate rows, 120 city scrap rates, 156 repair price overrides, 34 buyback model/variant prices, three AMC plans, 50 pincodes and 42 slot templates against the snapshot. Compared the title, excerpt, complete body text, hash and review flag for each of the eight policy pages. The documentation check passed. All 3,257 products were unpublished, including all 3,245 imported previews. The privacy review flag was set.
+
+Next action is owner review of the three drafts. Reconcile eight SKU counts, provide approved photos or SKU-specific exceptions, resolve service and policy terms, and record approvers and dates. Production remains on hold.

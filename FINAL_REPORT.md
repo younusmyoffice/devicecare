@@ -1,5 +1,7 @@
 # DeviceCare launch hardening
 
+The owner-review drafts are ready. The [day-one checklist](docs/DAY-ONE-CHECKLIST.md#files-to-approve) links the inventory, business details and policy wording to approve. Publication and production cutover remain on hold.
+
 ## Release readiness recheck, 6 December 2026
 
 Production cutover is on hold. The request still has placeholders for the three source files, production target and enabled providers. The day-one checklist contains staging references and pending approvals. The public catalog holds 3,257 drafts, including 3,245 imported previews. The review flag on `/privacy-policy` awaits the reviewed wording. BLOCKERS.md lists the exact inputs.

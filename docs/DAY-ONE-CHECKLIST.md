@@ -2,6 +2,18 @@
 
 **Prepared 5 December 2026** from a read-only inspection of Hostinger staging revision `4910869`, the deployed configuration and the launch report. All amounts below are INR. **Pending** means DeviceCare still needs an owner decision. To approve a section, tick its box and enter the approver, date and any row-level exceptions. No approval or stock count has been inferred.
 
+## Files to approve
+
+Use these three drafts for the current sign-off. Each includes the staging values and space for corrections, approval and effective date.
+
+| File | What needs your decision |
+| --- | --- |
+| [Inventory](day-one/inventory.md) | Include or hold each candidate SKU. Confirm counted quantity, grade, price, warranty and photos. |
+| [Business details](day-one/business-details.md) | Confirm identity, services, rates, locations, hours, staffing and provider choices. |
+| [Policies](day-one/policies.md) | Review the wording of all eight pages. Record the reviewer and decision, or supply replacement text. |
+
+The source previews remain unpublished. Production cutover has a separate approval.
+
 ## 1. Business identity
 
 | Field | Current staging value | Owner decision |

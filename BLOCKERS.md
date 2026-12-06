@@ -1,18 +1,18 @@
 # DeviceCare launch blockers
 
-## Missing day-one release inputs, 6 December 2026
+## Day-one approvals and deployment inputs, 6 December 2026
 
-The release request names three files as `[file path]`, the production target as `[domain]` and the providers as `[list of services]`. The repository checklist still shows pending approvals. To resume, supply these inputs:
+The three review files are ready. Complete the sign-off fields in these drafts or provide an approved replacement for the affected rows or policy.
 
-1. The approved inventory file, including SKU, counted stock, sale price, warranty and photos.
-2. The approved business and service file, including prices, scrap rates, cities, pincodes, hours and capacity.
-3. The reviewed legal text and the corresponding page slugs. Review flags stay set until that text is loaded and checked.
-4. The production domain and isolated hosting/database target, off-site backup destination and access owner. Existing staging identities must remain separate.
-5. The names of the enabled services and the locations of their **test/sandbox** credentials and signed webhook settings. Keep secret values in the server secret store. A claim that live credentials exist does not establish a safe sandbox endpoint.
+1. [Inventory](docs/day-one/inventory.md) — choose included SKUs and confirm counted stock, condition, price, warranty and photos. Eight candidates need catalog quantities reconciled with available serials. All imported previews stay unpublished.
+2. [Business details](docs/day-one/business-details.md) — confirm identity and invoice details, service and city rate cards, coverage, working hours and slot capacity. Resolve the inspection charge and AMC visit counts.
+3. [Policies](docs/day-one/policies.md) — review each page and record approval or replacement wording, reviewer and effective date. The privacy review flag remains set.
+4. Provide the production domain, isolated hosting and database target, off-site backup destination and access owner.
+5. Name the enabled services and identify their sandbox accounts, test recipients and server-side credential and webhook references.
 
 The owner authorized standard staging defaults on 6 December. Staging uses INR, Asia/Kolkata, manual payouts, fake payments and AI, and log transports for OTP and messaging. Existing rates, service areas, capacity and policies in the checklist remain staging references. The default publication rule is draft until an approved SKU is supplied. The remaining legal-review flag on `/privacy-policy` requires reviewed wording or explicit approval of the identified policy version. A production host and provider-owned sandbox accounts require specific identifiers.
 
-A second staging inspection on 6 December found 3,257 drafts, including all 3,245 source previews. The flagged page is still `/privacy-policy`. The configured Razorpay and Cashfree collections credentials, MSG91 auth key, WhatsApp token, Shiprocket token and inbound Mailgun/Twilio signing credentials were absent on staging. To run provider end-to-end checks, identify each launch provider, its sandbox account or test recipient, and its server-side secret references. Supply the three approved files and the production target and backup destination from the list above.
+A second staging inspection on 6 December found 3,257 drafts, including all 3,245 source previews. The flagged page is still `/privacy-policy`. The configured Razorpay and Cashfree collections credentials, MSG91 auth key, WhatsApp token, Shiprocket token and inbound Mailgun/Twilio signing credentials were absent on staging. To run provider end-to-end checks, identify each launch provider, its sandbox account or test recipient, and its server-side secret references. Enter the owner decisions in the three linked drafts and identify the production target and backup destination.
 
 Production cutover is held until the owner explicitly replies **go live**. Live payments require separate approval.
 
