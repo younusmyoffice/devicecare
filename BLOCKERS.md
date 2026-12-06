@@ -12,6 +12,8 @@ The release request names three files as `[file path]`, the production target as
 
 The owner authorized standard staging defaults on 6 December. Staging uses INR, Asia/Kolkata, manual payouts, fake payments and AI, and log transports for OTP and messaging. Existing rates, service areas, capacity and policies in the checklist remain staging references. The default publication rule is draft until an approved SKU is supplied. The remaining legal-review flag on `/privacy-policy` requires reviewed wording or explicit approval of the identified policy version. A production host and provider-owned sandbox accounts require specific identifiers.
 
+A second staging inspection on 6 December found 3,257 drafts, including all 3,245 source previews. The flagged page is still `/privacy-policy`. The configured Razorpay and Cashfree collections credentials, MSG91 auth key, WhatsApp token, Shiprocket token and inbound Mailgun/Twilio signing credentials were absent on staging. To run provider end-to-end checks, identify each launch provider, its sandbox account or test recipient, and its server-side secret references. Supply the three approved files and the production target and backup destination from the list above.
+
 Production cutover is held until the owner explicitly replies **go live**. Live payments require separate approval.
 
 ## Decisions and access the owner still needs to provide

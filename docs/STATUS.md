@@ -2,6 +2,8 @@
 
 ## Current
 
+6 December 2026 · Launch recheck on dev `f1e1349`. All six local gates and the simulated staging journeys passed. Staging kept all 3,257 products in draft, and `/privacy-policy` awaits sign-off. The production-oriented staging check recorded 17 passes and 15 failures. The release ZIP passed a fresh database rehearsal with zero users. Cutover remains on hold pending the inputs in BLOCKERS.md. See FINAL_REPORT.md for measurements.
+
 6 December 2026 · All five consecutive staging browser smokes passed on `4dbb653a8a2b`. Chat, simulated checkout, a ticket with a customer-visible staff reply, full refund and Customer 360 passed in every run. Staging retained five matched capture/refund pairs and five public staff replies. No observed flow timed out or produced an HTTP error or Laravel log entry. The demo catalog is hidden again. Per-run timings and background request cancellations are in FINAL_REPORT.md.
 
 6 December 2026 · Day-one intake. Staging has zero published products pending owner files. The complete simulated browser smoke and six local gates passed. One legal-review flag remains. Staging preflight is 17 pass / 15 fail. A clean production package and disposable database rehearsal are complete. Production provisioning is blocked and cutover is on hold. See FINAL_REPORT.md and BLOCKERS.md.

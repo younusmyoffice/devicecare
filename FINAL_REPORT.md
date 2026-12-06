@@ -1,5 +1,23 @@
 # DeviceCare launch hardening
 
+## Release readiness recheck, 6 December 2026
+
+Production cutover is on hold. The request still has placeholders for the three source files, production target and enabled providers. The day-one checklist contains staging references and pending approvals. The public catalog holds 3,257 drafts, including 3,245 imported previews. The review flag on `/privacy-policy` awaits the reviewed wording. BLOCKERS.md lists the exact inputs.
+
+| Check | Evidence |
+| --- | --- |
+| Published staging site | Nine public, admin and asset checks returned HTTP 200 with staging access. The sitemap listed 84 URLs. Representative preview and demo product URLs returned 404. Guest support handled an empty catalog, empty-cart checkout redirected to the cart, the customer saw the staff reply on `TKT-260023`, and the staff Customer 360 view loaded. |
+| Checkout with sample inventory | All six original browser assertions passed on the deployed PHP application on the staging host. An SSH-only fixture used a separate SQLite database and storage, with fake AI, fake payments and logged messages. It included product discovery, cart checkout, ticket submission, customer-visible staff reply, refund and Customer 360. An independent read verified one matching capture/refund pair and one public reply before the temporary environment was removed. |
+| Published staging payment and refund | A synthetic pending order with a 100-paise line and no catalog allocation exercised the actual staging payment URL and staff refund. The first direct probe omitted the simulated checkout SDK and timed out before capture. The rerun used the project's SDK test-double pattern. The database showed exactly one 100-paise fake capture and one equal refund on `ORD-260016`. The synthetic order was then closed. |
+| Provider sandboxes | Staging uses fake AI and collections, manual payouts and log delivery. The configured credentials for Razorpay, Cashfree, MSG91, WhatsApp, Shiprocket and inbound Mailgun/Twilio were absent. Vendor round trips require named sandbox accounts and test recipients. |
+| Staging preflight | `app:go-live-check` exited 1 with 17 passes and 15 failures covering the staging environment, log mail, fake payments, absent gateway/messaging/shipping settings, four demo accounts and six accounts with the default password. The scheduler heartbeat was current, the queue used the database, failed jobs were zero and the recent-backup check passed. |
+| Private backup | `digiscrap-20261206T151902Z.sql.gz`, 380,153 bytes, passed gzip, users/products table-presence and SHA-256 checks before the smoke. |
+| Local gates on dev `f1e1349` | Pest 602 passed (2,919 assertions). Pint, PHPStan and Vite passed. Chromium passed 73 desktop and 71 mobile tests. The 2 existing mobile exclusions capture all three widths in the desktop project. Standalone Lighthouse passed the configured targets on all five pages. Repair booking intentionally carries `noindex` and scored 66 for SEO, which the existing gate exempts for this page. Performance medians were home 97, laptop-listing 95, product-detail 95, repair-booking 100, scrap-rates 100. |
+| Production package | A clean dev release archive passed ZIP and content checks. SHA-256 `f7275c43db749cb83a00a9088a500c2874fc433e4622f4bf648bb90fb00f9d51`. The extracted package bootstrapped against a disposable MySQL database with newly generated, database-scoped credentials. ProductionSeeder yielded 42 migrations, 8 roles, zero users and zero products. The temporary credentials and database were removed after the rehearsal. |
+| Production infrastructure | Provisioning new credentials, off-site backup and restore, cron, queue and the production preflight require an identified, isolated host and backup destination. The owner's **go live** reply remains the separate cutover gate. |
+
+Detailed logs and the local release archive are under `storage/logs/release-intake-repeat/`.
+
 ## Staging reliability, 6 December 2026
 
 All five consecutive Chromium runs passed on [DeviceCare staging](https://digiscrap.mytechpark.com/). The table shows elapsed seconds for each passing flow. Ticket timing includes creation, the staff reply and the customer opening the reply. Total time starts when the browser begins the chat check and ends when Customer 360 displays the demo customer's orders, repairs and tickets.

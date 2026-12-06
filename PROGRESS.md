@@ -531,3 +531,21 @@ had failed. These five orders and tickets were retained for audit.
 The documentation check passed. There was no application change or deployment.
 The five-run QA request is complete. The next launch step is the owner intake
 listed in BLOCKERS.md.
+
+## Launch input and environment recheck, 6 December 2026
+
+Dev started at `f1e1349`. Rechecked the project checklist and staging for
+approved inventory, terms and provider settings. All 3,257 products remain
+drafts. The privacy review and owner inputs in BLOCKERS.md are open.
+
+The published staging origin passed the empty-catalog checks, customer ticket,
+public staff reply and Customer 360. The full smoke on the deployed PHP code,
+using an SSH-only fixture database, also passed checkout and refund. A separate
+read verified a single equal capture/refund pair and one public reply before
+removing the private fixture, credentials and temporary database. Staging
+preflight returned 17 passes and 15 failures. A fresh backup passed integrity
+and checksum verification. Production preparation yielded a verified release
+archive and a disposable production-seed rehearsal with zero users and
+products, eight roles and 42 migrations.
+
+On the public staging origin the synthetic order `ORD-260016` has a 100-paise fake capture, one equal refund and no catalog allocation. Staff replied once to `TKT-260023`. All six gates passed. Pest recorded 602 passes with 2,919 assertions. Chromium recorded 73 desktop and 71 mobile passes. Standalone Lighthouse met the configured targets on five pages, including the existing transactional-page SEO exception. The extracted release ZIP passed its clean database rehearsal with disposable credentials. FINAL_REPORT.md records the results. The next action is owner delivery of the inventory, business and policy files, provider sandbox references, production target and backup destination listed in BLOCKERS.md. Production cutover remains on hold.
