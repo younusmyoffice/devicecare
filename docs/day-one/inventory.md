@@ -1,6 +1,6 @@
 # Day-one inventory for owner approval
 
-**Decision pending for all 12 candidate SKUs.** Choose **Include** or **Hold** for each row in the sign-off table. The 3,245 imported source previews are excluded from the day-one selection. All 3,257 products are drafts on staging.
+**Decision pending for all 12 candidate SKUs.** Review the four first-group candidates and eight recommended holds below. The 3,245 imported source previews are excluded from the day-one selection. All 3,257 products are drafts on staging.
 
 ## Candidate stock and selling terms
 
@@ -25,25 +25,33 @@ Amounts are INR. “Catalog qty” is the staging product quantity. “Available
 
 **Preview hold.** The imported previews have zero catalog stock. Of these listings, 2,525 have a source photo entry and 720 have none. Neither group is eligible for selection on this sheet.
 
-## Owner sign-off
+## Recommended selection and owner sign-off
 
-For each included SKU, enter the counted sellable quantity and count date. Enter the final INR price, or “as listed”, and confirm whether GST is included. Verify or correct its condition and grade. Specify warranty duration, coverage and exclusions, or cite the approved warranty policy and list any SKU exception. Supply an approved photo reference or explicitly approve listing that SKU without a photo. For a held SKU, only the decision is needed. Keep unsigned rows on hold.
+**Queue four SKUs for launch checks and hold eight for stock reconciliation.** The four in the first group each have two available serials and a catalog quantity of two. Their proposed ceiling is two per SKU, reduced to the number physically counted, tested and matched to those serials. The sellable quantity recommended **today is zero for every SKU**. None has an approved photo or a signed count.
 
-| SKU | Decision | Count / count date | Grade / condition | Final ₹ / GST | Warranty / exceptions | Photo reference or exception |
-| --- | --- | --- | --- | --- | --- | --- |
-| DCL-FM15IN2N | Pending | — | — | — | — | — |
-| DCL-GL12DKHC | Pending | — | — | — | — | — |
-| DCL-MHQOIBWJ | Pending | — | — | — | — | — |
-| DCL-WYXUK225 | Pending | — | — | — | — | — |
-| DCL-TV4LSWUV | Pending | — | — | — | — | — |
-| DCL-GF0PIHUA | Pending | — | — | — | — | — |
-| DCL-1QZ4XDCJ | Pending | — | — | — | — | — |
-| DCL-BVYTXAY9 | Pending | — | — | — | — | — |
-| DCL-TPIFNJNE | Pending | — | — | — | — | — |
-| DCL-QQ53IWST | Pending | — | — | — | — | — |
-| DCL-AX8BU46B | Pending | — | — | — | — | — |
-| DCL-VPGEBP20 | Pending | — | — | — | — | — |
+Use the existing prices as proposed GST-inclusive selling prices. They are staging figures and need your margin and tax confirmation. Recommend the listed hardware warranty for every included unit, including second-hand grades. The 12-month open-box exception needs separate confirmation. Use actual unit photos for every SKU, with close-ups of material wear. An image of an imported source listing cannot establish the condition of the unit being sold.
 
-Approver and role __________ · Approval date __________ · Effective date __________
+| SKU | Recommendation | Proposed price incl. GST | Proposed hardware warranty | Row-specific check | Owner decision |
+| --- | --- | --- | --- | --- | --- |
+| DCL-FM15IN2N | First group | ₹33,999 | 6 months | Match both units to serials | Pending |
+| DCL-GL12DKHC | Hold | ₹44,999 | 6 months | Reconcile 3 in catalog against 2 available serials | Pending |
+| DCL-MHQOIBWJ | Hold | ₹39,999 | 6 months | Reconcile 4 in catalog against 2 available serials | Pending |
+| DCL-WYXUK225 | First group | ₹24,999 | 6 months | Match both units to serials | Pending |
+| DCL-TV4LSWUV | Hold | ₹54,999 | 6 months | Reconcile 3 in catalog against 2 available serials and verify Activation Lock is removed | Pending |
+| DCL-GF0PIHUA | Hold | ₹69,999 | 6 months | Reconcile 4 in catalog against 2 available serials and verify Activation Lock is removed | Pending |
+| DCL-1QZ4XDCJ | First group | ₹54,999 | 6 months | Match both units to serials | Pending |
+| DCL-BVYTXAY9 | Hold | ₹26,999 | 6 months | Reconcile 3 in catalog against 2 available serials | Pending |
+| DCL-TPIFNJNE | Hold | ₹34,999 | 12 months | Reconcile 4 in catalog against 2 available serials and verify the 12-month warranty | Pending |
+| DCL-QQ53IWST | First group | ₹18,999 | 6 months | Match both units to serials and photograph the grade C wear | Pending |
+| DCL-AX8BU46B | Hold | ₹42,999 | 6 months | Reconcile 3 in catalog against 2 available serials | Pending |
+| DCL-VPGEBP20 | Hold | ₹22,999 | 6 months | Reconcile 4 in catalog against 2 available serials | Pending |
+
+**What you need to confirm**
+
+1. For each first-group SKU, enter **Include** or **Hold**. For an inclusion, attach one count sheet or photo folder keyed by SKU that gives the count date, sellable quantity, serial-to-unit match, tested condition and grade, and the approved photo references. Keep full serial numbers on the private stock sheet.
+2. Confirm the proposed price, GST treatment, warranty and [fault-return terms](policies.md#refund--returns-policy) for each included SKU, or write its exception. For the Acer, confirm the grade C defects shown in the photos and description.
+3. For each of the eight held SKUs, **Hold** is sufficient. To change one to **Include**, provide the same evidence and the corrected stock/serial figures. Approve only the reconciled sellable quantity.
+
+Approver and role __________ · Approval date __________ · Effective date __________ · Count sheet / photo folder __________
 
 Read-only staging snapshot, 6 December 2026 at 21:31 IST, release `4dbb653a8a2b`. Product and available unit counts come from the staging catalog. [Warranty and return wording](policies.md) · [Business pricing decisions](business-details.md)

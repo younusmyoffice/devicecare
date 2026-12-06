@@ -557,3 +557,11 @@ Created the [inventory](docs/day-one/inventory.md), [business details](docs/day-
 Verified all 12 candidate rows, 120 city scrap rates, 156 repair price overrides, 34 buyback model/variant prices, three AMC plans, 50 pincodes and 42 slot templates against the snapshot. Compared the title, excerpt, complete body text, hash and review flag for each of the eight policy pages. The documentation check passed. All 3,257 products were unpublished, including all 3,245 imported previews. The privacy review flag was set.
 
 Next action is owner review of the three drafts. Reconcile eight SKU counts, provide approved photos or SKU-specific exceptions, resolve service and policy terms, and record approvers and dates. Production remains on hold.
+
+## Recommended day-one decisions — 6 December 2026
+
+Filled the [SKU recommendations](docs/day-one/inventory.md) for all 12 candidates. Four are proposed for the first physical checks, eight are held for stock reconciliation, and the recommended publishable quantity today is zero. The [business draft](docs/day-one/business-details.md) proposes waiving the ₹299 inspection fee across all offered modes and scheduling 2, 4 and 12 preventive visits per 12-month contract for Essential, Business and Enterprise. The [policy register](docs/day-one/policies.md) lists a recommended disposition and the remaining owner confirmation for each of eight pages.
+
+A read-only check of staging release `4dbb653a8a2b` at 21:53 IST on 6 December matched the previous source snapshot. All 3,257 products were unpublished, including the 3,245 imported previews. The privacy flag was set. Verified each proposed SKU price and warranty, stock discrepancy, plan count, policy source text and fingerprint, pending status and internal link. The documentation check passed.
+
+Next action is for the owner to record the stock evidence, fee and visit decisions, and page-by-page business and reviewer sign-off. Engineering can apply approved changes to staging in a separate step. Production cutover remains on hold.

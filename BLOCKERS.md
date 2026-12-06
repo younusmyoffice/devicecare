@@ -4,9 +4,9 @@
 
 The three review files are ready. Complete the sign-off fields in these drafts or provide an approved replacement for the affected rows or policy.
 
-1. [Inventory](docs/day-one/inventory.md) — choose included SKUs and confirm counted stock, condition, price, warranty and photos. Eight candidates need catalog quantities reconciled with available serials. All imported previews stay unpublished.
-2. [Business details](docs/day-one/business-details.md) — confirm identity and invoice details, service and city rate cards, coverage, working hours and slot capacity. Resolve the inspection charge and AMC visit counts.
-3. [Policies](docs/day-one/policies.md) — review each page and record approval or replacement wording, reviewer and effective date. The privacy review flag remains set.
+1. [Inventory](docs/day-one/inventory.md) — approve or amend the four conditional candidates and eight holds. Every inclusion needs the dated physical count, serial match, tested grade, price/GST, warranty and approved unit photos. Eight candidates need catalog quantities reconciled with available serials. All imported previews stay unpublished.
+2. [Business details](docs/day-one/business-details.md) — confirm identity and invoice details, service and city rate cards, coverage, working hours and slot capacity. Confirm whether all offered diagnosis modes can be free, including declined quotes. Approve or amend 2 / 4 / 12 annual AMC visits, and confirm margins, named staffing and service-level coverage before offering each plan.
+3. [Policies](docs/day-one/policies.md) — accept, amend or defer each recommended change and record the reviewer and effective date. Confirm the fault-return remedy, refund handling and shipping area, and supply privacy contacts, record-specific retention and recycler evidence. The privacy review flag remains set.
 4. Provide the production domain, isolated hosting and database target, off-site backup destination and access owner.
 5. Name the enabled services and identify their sandbox accounts, test recipients and server-side credential and webhook references.
 

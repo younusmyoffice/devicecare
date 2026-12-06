@@ -2,27 +2,29 @@
 
 **All eight launch approvals are pending.** The quoted paragraphs below are the text currently served on staging, with their original headings and wording. Notes outside the quotations are for review. The application currently flags `/privacy-policy` for legal review. The other seven pages have no application review flag and still need a recorded day-one decision.
 
-For each page, write **Approve current text**, **Replace with attached wording**, or **Defer** in the register. Identify any replacement by filename or revision and supply the final text. Record the reviewer, owner and effective date. Each section gives a version fingerprint from the staging HTML so the reviewed wording can be matched at handoff.
+Review the proposed decision for each page. Enter **Accept proposal**, **Amend** with the replacement text, or **Defer** in the register. Record the reviewer, owner and effective date. The quoted text and its fingerprint identify the staging version reviewed. Only the proposal and confirmation paragraphs describe suggested changes.
 
 ## Approval register
 
-| Staging page | App review flag | Launch decision | Replacement / version | Reviewer / owner / effective date |
+| Staging page | App review flag | Owner decision | Recommended disposition | Reviewer / owner / effective date |
 | --- | --- | --- | --- | --- |
-| `/terms` | Clear | Pending | — | — |
-| `/privacy-policy` | Set | Pending | — | — |
-| `/refund-policy` | Clear | Pending | — | — |
-| `/cancellation-policy` | Clear | Pending | — | — |
-| `/shipping-policy` | Clear | Pending | — | — |
-| `/warranty` | Clear | Pending | — | — |
-| `/buyback-terms` | Clear | Pending | — | — |
-| `/ewaste-policy` | Clear | Pending | — | — |
+| `/terms` | Clear | Pending | Revise quote and remedies | — |
+| `/privacy-policy` | Set | Pending | Hold for privacy review | — |
+| `/refund-policy` | Clear | Pending | Revise refund and replacement terms | — |
+| `/cancellation-policy` | Clear | Pending | Remove discretionary fees | — |
+| `/shipping-policy` | Clear | Pending | Keep checkout shipping at ₹0 | — |
+| `/warranty` | Clear | Pending | Make coverage SKU-specific | — |
+| `/buyback-terms` | Clear | Pending | Revise acceptance and proof handling | — |
+| `/ewaste-policy` | Clear | Pending | Defer unsupported collection claims | — |
 
-## Wording to reconcile across pages
+## Positions shared across pages
 
-- **Diagnosis and cancellation.** Public repair pages offer free diagnosis. A repair record starts with a ₹299 inspection fee. Agree when a charge arises and carry that wording into the booking and refund terms.
-- **Returns and warranty.** The app’s return window is seven days from delivery. The terms describe replacement for a functional fault, while the refunds page also offers a full refund. Agree the choice of remedy and each SKU’s warranty term.
-- **Shipping.** Shop checkout charges ₹0 for shipping. Approve or revise the shipping page’s optional remote surcharge before publication.
-- **Retention.** Staging defaults are 180 days for inactive chats, 365 days for completed tickets and 90 days for closed buyback ID proofs. These cover different records from the eight-year booking period in the privacy text. Specify the purpose, trigger and approved period for each.
+| Conflict | Day-one recommendation |
+| --- | --- |
+| Free diagnosis versus ₹299 fee | ₹0 diagnosis in all offered modes, including a declined quote. Waive cancellation and no-show fees before work starts. |
+| Replacement versus refund | Give the customer a choice for a confirmed functional fault reported within 7 calendar days of delivery. Offer a full refund if replacement stock is unavailable. |
+| Shipping fees | Charge ₹0 outbound shipping within approved pincodes. Remove the remote surcharge from the proposed copy. |
+| Blanket retention versus record-specific periods | Keep the chat, ticket and ID-proof rules in the privacy proposal. Obtain a separate schedule for financial, booking and warranty records. |
 
 ## Terms of Service
 
@@ -30,7 +32,9 @@ For each page, write **Approve current text**, **Replace with attached wording**
 
 Staging path `/terms` · Body SHA-256 `9466cf157acc435c532ccadffe1927eb081fb4d728c1c683046058e7dfaeb550`
 
-**Pending decision.** Confirm the 7-day repair quote validity, scope of the part and workmanship warranty and damage exclusions. Agree how the 7-day replacement promise fits the refund policy’s full-refund option, and identify SKU-specific warranty exceptions.
+**Recommended decision.** Keep quotes valid for 7 calendar days from issue and start repairs only after customer acceptance. Apply free diagnosis across offered modes. For an inspected functional fault reported within 7 days of delivery, give the customer a choice of a full refund or an available equivalent replacement. Show the hardware warranty on each SKU and invoice.
+
+**You still need to confirm.** Approve the quote period, scope of free diagnosis and customer choice of remedy. Confirm the final terms use the same windows and exclusions as the returns and warranty pages.
 
 **Current staging wording**
 
@@ -48,7 +52,9 @@ Staging path `/terms` · Body SHA-256 `9466cf157acc435c532ccadffe1927eb081fb4d72
 
 Staging path `/privacy-policy` · Body SHA-256 `e0ddb99164bd3e231d091992ca1a0c2c38f13ec58a13f5e1aa9e7546a9e43775`
 
-**Pending decision.** Identify the legal entity, monitored privacy mailbox and named grievance officer. Have the reviewer verify the DPDP wording, rights, escalation route, 30-day response promise and stated eight-year booking retention. Reconcile the payment-data statement with the selected processor and the payment references, amounts and statuses DeviceCare stores. Confirm how private buyback ID proofs, chat, ticket records and any selected AI or messaging providers are described. Supply final public wording in place of the template review note.
+**Recommended decision.** Describe the device, contact, chat, ticket, ID-proof and payment data actually handled. State that the selected processor handles payment credentials and DeviceCare retains transaction references, amounts and statuses. Use the configured rules of 180 days for inactive chats, with open tickets protected, and 365 days for closed or resolved tickets after their last activity. Private buyback proofs become eligible for deletion 90 days after the last update of a received, paid, rejected or cancelled request. List invoice, booking and warranty records separately and retire the blanket eight-year booking claim pending a documented schedule.
+
+**You still need to confirm.** Supply the legal entity, named grievance officer, monitored contacts, actual processors and a record-by-record retention schedule. Confirm access, correction, deletion and escalation handling with the privacy reviewer, including the applicable rights and response deadlines on the launch date. Keep this page flagged until that reviewer approves the final wording.
 
 **Current staging wording**
 
@@ -80,7 +86,9 @@ Staging path `/privacy-policy` · Body SHA-256 `e0ddb99164bd3e231d091992ca1a0c2c
 
 Staging path `/refund-policy` · Body SHA-256 `382920d6446a391057befab9937b9fd8e19f3263b5fc15f2d91a3dbcef5fa1ba`
 
-**Pending decision.** Confirm which grades and conditions qualify, the 7-day window from delivery, exclusions, inspection process and whether the customer may choose replacement or full refund. Specify diagnostic-fee treatment, the refund destination for each payment method including COD, and whether 5–7 working days means initiation or receipt.
+**Recommended decision.** For any included launch laptop, accept a functional-fault request within 7 calendar days of delivery. After inspection confirms the fault, let the customer choose a full refund or an in-stock equivalent replacement. Offer the full refund if an equivalent is unavailable. Recommend DeviceCare cover return freight for a confirmed fault. Initiate an approved refund within 5 working days of approval, with bank posting time shown separately. Refund online payments to the original method. For COD, use a verified bank or UPI destination agreed with the customer. If a paid repair cannot be completed, refund the unperformed work. Diagnosis carries a ₹0 fee.
+
+**You still need to confirm.** Approve coverage across the sale conditions, who inspects and pays return freight, the refund initiation target and COD payout process. Confirm that exclusions apply only to faults caused by subsequent damage or tampering. Have the reviewer check customer rights and the final wording.
 
 **Current staging wording**
 
@@ -98,7 +106,9 @@ Staging path `/refund-policy` · Body SHA-256 `382920d6446a391057befab9937b9fd8e
 
 Staging path `/cancellation-policy` · Body SHA-256 `a9f351e3084dba0cef95ad2955d8664624859ae84585fa02ab8e17db51506b39`
 
-**Pending decision.** Confirm the cut-offs for shop dispatch, technician dispatch and agent arrival, and the refund process after payment. Resolve the ₹299 inspection setting and the free-diagnosis promise. Supply any no-show fee, when it applies and how the customer accepts it, or remove the fee statement.
+**Recommended decision.** Offer free shop cancellation before dispatch. Route a captured payment into a refund, and give the customer the return route after dispatch. For repair bookings, allow free cancellation before work starts, including after diagnosis if the quote is declined. If approved work has begun, ask staff to agree and document any charge for work actually performed. Allow free scrap and buyback cancellation or rescheduling before collection. Waive missed-visit fees at launch.
+
+**You still need to confirm.** Approve these cut-offs and the ₹0 fees. Confirm how a customer contacts staff after technician dispatch or after repair work starts, and who authorises any adjustment or refund.
 
 **Current staging wording**
 
@@ -116,7 +126,9 @@ Staging path `/cancellation-policy` · Body SHA-256 `a9f351e3084dba0cef95ad2955d
 
 Staging path `/shipping-policy` · Body SHA-256 `6b96704fb611d0c67db8b4a5dd9f241c29fe4b3d747edd6a787fe4b4b965e053`
 
-**Pending decision.** Confirm the warehouse and pickup address, 2–6 working day delivery promise, insurance, OTP/signature and 4-working-hour pickup. Identify remote pincodes, any 2–3 day extension and the actual surcharge or free-shipping rule. Staging checkout currently charges ₹0 for shipping.
+**Recommended decision.** Offer free shipping to approved serviceable pincodes. Show delivery availability and an estimate before payment. Omit the discretionary remote surcharge. Treat 2–6 working days as a proposed estimate where the courier can support it. Defer claims of universal insurance, signature or OTP delivery, a remote extension or four-hour Bengaluru pickup until the actual arrangements support them.
+
+**You still need to confirm.** Name the dispatch and pickup premises. Confirm the pincode list, ₹0 shipping, delivery estimates, courier and insurance terms, proof of delivery and staffed pickup window. Mark unsupported services as deferred.
 
 **Current staging wording**
 
@@ -134,7 +146,9 @@ Staging path `/shipping-policy` · Body SHA-256 `6b96704fb611d0c67db8b4a5dd9f241
 
 Staging path `/warranty` · Body SHA-256 `1d575de26f66c45ad045a23cf1d894906ad64b4d49d13c05c059fc3b21293fe1`
 
-**Pending decision.** Confirm repair periods by service (30, 90 or 180 days), coverage of parts and labour, exclusions and the claim route. State terms by sale condition and SKU, including the 12-month open-box Lenovo IdeaPad Slim 5. Confirm costs and the repair-or-replace remedy.
+**Recommended decision.** Offer 6 months of hardware cover from delivery on the proposed launch laptops, including second-hand units. For the held open-box IdeaPad Slim 5, propose 12 months only once DeviceCare confirms it can honour that term. Honour the listed 30-, 90- or 180-day repair warranty on the replaced part and workmanship from completed service. For a covered warranty claim, inspect and repair or replace the failed part free of charge. Preserve the separate seven-day fault-return remedy. Disclose existing cosmetic wear on the listing.
+
+**You still need to confirm.** Confirm the periods, who pays parts, labour and transport, the claim contact, and any battery or accessory exceptions disclosed before sale. For the Lenovo, identify whether DeviceCare or the manufacturer provides cover and document the 12-month commitment.
 
 **Current staging wording**
 
@@ -150,7 +164,9 @@ Staging path `/warranty` · Body SHA-256 `1d575de26f66c45ad045a23cf1d894906ad64b
 
 Staging path `/buyback-terms` · Body SHA-256 `e4b999119a1ac6da6cbc3f2a17287f92fc9f4e7235889554f3d1e5d7c3483cb0`
 
-**Pending decision.** Confirm ownership and lock checks, when ID proof is required, which staff may view it, payout timing and method, how revised offers are accepted, when title transfers and how suspected stolen devices are handled.
+**Recommended decision.** Keep indicative quotes subject to physical inspection. Explain any deduction and obtain the seller’s acceptance of the revised amount before payout. Recommend manual bank or UPI payment after acceptance, with a receipt and transfer of title on successful payment. If the seller declines, arrange return of the device. Use private ID-proof upload only under a documented verification rule, with access limited to authorised staff.
+
+**You still need to confirm.** Confirm ownership and activation-lock checks, the ID-proof trigger and authorised roles, payout timing, and who covers a declined device’s return. Approve the retention and suspected-stolen-device procedure with the reviewer. Defer any operation that depends on an unapproved procedure.
 
 **Current staging wording**
 
@@ -170,7 +186,9 @@ Staging path `/buyback-terms` · Body SHA-256 `e4b999119a1ac6da6cbc3f2a17287f92f
 
 Staging path `/ewaste-policy` · Body SHA-256 `27f4d6749eee0e6ef7c781fc43a9ac1b592c34a5469e2a13dd91cec90e090285`
 
-**Pending decision.** Name the collection and recycling partners. Supply their applicable authorisations, validity dates and accepted materials. Verify the wiping procedure, certificate issuer and records supporting the stated disposal, no-landfill and certificate promises. Approve exceptions for devices that cannot be wiped or provide revised wording.
+**Recommended decision.** Defer e-waste collections that depend on an unverified recycler. For approved collections, issue a handover receipt. Offer a recycling or destruction certificate only for a consignment the named partner can trace and evidence. Describe the actual wiping method and procedure for failed or unwipeable media. Omit blanket purge, landfill and certification claims until supported.
+
+**You still need to confirm.** Supply the partner’s registration and agreement, accepted materials, service territory, certificate issuer and sample, and the procedure for media that cannot be wiped. Confirm which household and business collections the partner covers and name the owner of the handover records.
 
 **Current staging wording**
 
@@ -181,5 +199,7 @@ Staging path `/ewaste-policy` · Body SHA-256 `27f4d6749eee0e6ef7c781fc43a9ac1b5
 > Devices are wiped to NIST 800-88 purge standards before refurbishment or dismantling. Batteries, toner and CRTs are routed to CPCB-authorised recyclers; nothing is sent to landfill or informal dismantlers.
 >
 > We do not accept radioactive, biomedical or explosive waste. Customers confirm lawful ownership of every item handed over.
+
+The privacy reviewer can check commencement dates against the Ministry’s published materials. [DPDP Rules and enforcement timeline](https://www.meity.gov.in/documents/act-and-policies/digital-personal-data-protection-rules-2025-gDOxUjMtQWa)
 
 Read-only staging snapshot, 6 December 2026 at 21:31 IST, release `4dbb653a8a2b`. The database body of each page is the version used for the fingerprint. [Business details](business-details.md) · [Inventory decisions](inventory.md)

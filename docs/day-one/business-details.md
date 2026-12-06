@@ -11,7 +11,13 @@
 | Address and tax | Bengaluru, Karnataka · configured GSTIN `29ABCDE1234F1Z5` | Supply the invoice entity, registered address and verified GSTIN. The configured value is a sample. |
 | Shop totals | The cart includes GST via the 18/118 calculation and applies ₹0 shipping. COD ceiling ₹30,000. | Approve inclusive prices, tax treatment, COD cap and delivery fees. The shipping policy also mentions a possible remote-area surcharge. |
 | Public and staff hours | Contact page Mon–Sat 09:00–20:00. Staff SLA clock Mon–Fri 09:00–18:00. | Confirm the advertised hours and who covers evenings, Saturdays and escalations. |
-| Inspection and quotes | Inspection fee ₹299. Repair pages advertise free diagnosis, including when a quote is declined. The terms say quotes last 7 days. | Specify when diagnosis is free, when the fee applies, whether it is credited or refunded, and how long a quote is valid. |
+| Inspection and quotes | Inspection fee ₹299. Repair pages advertise free diagnosis, including when a quote is declined. The terms say quotes last 7 days. | Pending. Approve the ₹0 day-one inspection and 7-calendar-day quote described below, or give the exact exception. |
+
+### Recommended day-one inspection charge
+
+**Waive the ₹299 fee for workshop, pickup/drop and doorstep diagnosis.** The booking pages promise free diagnosis even when the customer declines the quote. A single ₹0 rule keeps that promise across all three modes. Send an itemised repair quote valid for 7 calendar days. Charge for approved work only. A declined quote, cancellation before work starts or missed visit carries a ₹0 fee. If an inspection fee is collected in error, refund it in full. No deposit or credit is needed under this proposal.
+
+**Owner confirmation pending.** Can you cover the technician and travel cost in the cities you offer? Record **Approve ₹0 in all offered modes** or state the exact mode, amount, trigger and refund treatment you want instead. Supply the effective date. After sign-off, verify a newly booked job, declined quote and invoice all show the agreed fee. Staging currently assigns ₹299 to new repair jobs.
 
 ## Launch offerings
 
@@ -123,13 +129,25 @@ Each reference rate is per stated unit. The six city columns cover the 20 active
 
 ## AMC plans
 
-All three plans run for 12 months. Essential advertises two preventive visits, while Enterprise advertises monthly visits. Both have four visits per year configured. **Select a visit count for each before offering either plan.** Confirm response coverage, loaner availability and discount exclusions.
+All three plans run for 12 months. Essential advertises two preventive visits, while Enterprise advertises monthly visits. Both have four visits per year configured. Business advertises four and is configured for four. The table records the current settings.
 
 | Plan | ₹ per device | Minimum devices | Configured visits/year | Staging offer |
 | --- | --- | --- | --- | --- |
 | Essential AMC | 1,499 | 5 | 4 | 2 preventive visits · Priority scheduling · 10% off parts |
 | Business AMC | 2,499 | 10 | 4 | 4 preventive visits · On-site response in 24h · 15% off parts · Loaner device |
 | Enterprise AMC | 3,999 | 25 | 4 | Monthly visits · 8h on-site SLA · 20% off parts · Quarterly asset audit |
+
+### Recommended preventive visits per 12-month contract
+
+The scheduler creates appointments per contract. The price is per device. Count one scheduled attendance covering the devices on that contract. Count incident response separately from preventive visits.
+
+| Plan | Proposed visits per year | Reason and owner confirmation | Owner decision |
+| --- | ---: | --- | --- |
+| Essential | 2, every six months | Matches the two preventive visits in the offer. Confirm staffing and margin at ₹1,499 per device. | Pending |
+| Business | 4, quarterly | Matches the offer and scheduler. Confirm staffing, the 24-hour on-site response and loaner availability at ₹2,499 per device. | Pending |
+| Enterprise | 12, monthly | Matches the monthly offer. Confirm staffing for all 12 visits, the 8-hour response and quarterly asset audit at ₹3,999 per device. Recommend deferring sales until that capacity is confirmed. | Pending |
+
+**Owner confirmation pending.** Approve or defer each plan at its listed price and minimum device count. Name the service lead, coverage hours and cities for any promised response time, and confirm which parts qualify for each advertised discount. If a plan is too costly to fulfil, specify the revised count or price before offering it. After sign-off, align plan settings and sales copy, then verify a new 12-month contract schedules the approved number of visits.
 
 ## Service coverage and appointments
 
@@ -188,12 +206,12 @@ Enter **Approve as shown**, **Approve with listed changes**, or **Defer** for ea
 | Section | Decision | Corrections / exceptions | Approver / date |
 | --- | --- | --- | --- |
 | Identity, invoice details and contacts | Pending | — | — |
-| Shop charges, inspection fee and quote validity | Pending | — | — |
+| Shop charges, inspection fee and quote validity | Pending | Recommend ₹0 diagnosis in all offered modes and a 7-calendar-day quote. Confirm any exception and effective date. | — |
 | Six launch offerings | Pending | — | — |
 | Repair prices and warranty | Pending | — | — |
 | Buyback base, floor and deductions | Pending | — | — |
 | Scrap rates and business e-waste terms | Pending | — | — |
-| AMC prices, visits and entitlements | Pending | — | — |
+| AMC prices, visits and entitlements | Pending | Recommend Essential 2, Business 4, Enterprise 12 per year. Confirm staffing, prices and response commitments per plan. | — |
 | City coverage, slots and capacity | Pending | — | — |
 | Support hours, SLA and roster | Pending | — | — |
 | Provider decisions and sandbox references | Pending | — | — |

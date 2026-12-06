@@ -4,13 +4,13 @@
 
 ## Files to approve
 
-Use these three drafts for the current sign-off. Each includes the staging values and space for corrections, approval and effective date.
+The proposals below are ready for your decision. Each draft records the staging values separately. Enter your name, decision and effective date in the relevant register.
 
 | File | What needs your decision |
 | --- | --- |
-| [Inventory](day-one/inventory.md) | Include or hold each candidate SKU. Confirm counted quantity, grade, price, warranty and photos. |
-| [Business details](day-one/business-details.md) | Confirm identity, services, rates, locations, hours, staffing and provider choices. |
-| [Policies](day-one/policies.md) | Review the wording of all eight pages. Record the reviewer and decision, or supply replacement text. |
+| [Inventory](day-one/inventory.md) | Confirm or amend the four conditional candidates and eight holds. For each inclusion, attach the dated serial-matched count, grade and actual photos, then approve the listed price, GST and warranty. |
+| [Business details](day-one/business-details.md) | Approve or amend ₹0 diagnosis for all offered modes and 2 / 4 / 12 annual AMC visits for Essential / Business / Enterprise. Identify the effective date, staffing and supported response commitments. Other commercial and provider decisions remain pending in that file. |
+| [Policies](day-one/policies.md) | Accept, amend or defer the proposal for each of the eight pages. Supply the requested contact, processor, fulfilment and recycler details where applicable, with reviewer, owner and effective date. |
 
 The source previews remain unpublished. Production cutover has a separate approval.
 

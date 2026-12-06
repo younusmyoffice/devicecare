@@ -2,7 +2,7 @@
 
 ## Current
 
-6 December 2026 · Three owner-review drafts are ready in [the day-one checklist](DAY-ONE-CHECKLIST.md#files-to-approve). They cover 12 candidate SKUs, the service rate cards and six-city schedule, and the current wording of eight policies. Eight SKU quantities need reconciliation with available serials. All 3,257 staging products are drafts, including the 3,245 imported previews. Each launch approval is pending and production cutover remains on hold.
+6 December 2026 · The [day-one approval files](DAY-ONE-CHECKLIST.md#files-to-approve) now contain a recommendation for each of the 12 SKUs, the inspection fee, the three AMC plans and all eight policy pages. Four SKUs have matching stock and available serial counts. Eight need reconciliation. Owner decisions and legal sign-off are pending. A read-only staging check found zero published products and the privacy review flag set. Production cutover remains on hold.
 
 6 December 2026 · Launch recheck on dev `f1e1349`. All six local gates and the simulated staging journeys passed. Staging kept all 3,257 products in draft, and `/privacy-policy` awaits sign-off. The production-oriented staging check recorded 17 passes and 15 failures. The release ZIP passed a fresh database rehearsal with zero users. Cutover remains on hold pending the inputs in BLOCKERS.md. See FINAL_REPORT.md for measurements.
 
