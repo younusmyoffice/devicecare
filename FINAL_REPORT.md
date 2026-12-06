@@ -1,5 +1,15 @@
 # DeviceCare launch hardening
 
+## Day-one release intake, 6 December 2026
+
+The owner directed that only approved products may be published. The request still contains placeholder paths, domain and service list. No approval file was identified. Staging release `4dbb653` retains all 3,257 catalog records as drafts and the legal-review flag is intact. Business data and policy text await the approved files. The verified private pre-change dump was `digiscrap-20261206T014441Z.sql.gz` (380,013 bytes). The public release and upload symlinks were corrected and validated.
+
+The six-scenario staging browser smoke passed on one complete run using sample data before hiding the remaining fixtures. Both test orders were independently verified as refunded using the simulated gateway. After unpublishing the fixtures, the catalog, health endpoint, admin login with staging credentials, sitemap, blog article and assets returned HTTP 200. A source product and a sample SKU returned HTTP 404. The regenerated sitemap contains 84 URLs. The deployed go-live command returned exit 1 with **17 passes and 15 failures**. It reported staging environment, log mail, fake payments, missing payment/messaging/shipping settings, aggregate fake drivers, demo users and default passwords. Scheduler heartbeat was fresh, the queue uses the database and failed jobs were zero at inspection.
+
+**Local gates:** Pest 602 passed (2919 assertions), Pint passed, PHPStan passed, build passed, Chromium passed 73 desktop and 71 mobile cases (two mobile screenshot cases covered in the desktop run). Standalone Lighthouse cleared the configured thresholds. Performance medians were home 99, laptop-listing 100, product-detail 99, repair-booking 98, scrap-rates 100.
+
+A production-dependency ZIP was built from dev `7d7c812` in a clean worktree and verified locally. SHA-256 `028d985e2b2676afeeff4ed254034ed26820892e61e40de08d7b953a78592fd5`. A disposable database rehearsal using migrations and ProductionSeeder recorded 42 migrations, eight roles, zero users and zero products. No production target has been provisioned or switched. Production credentials, off-site backup/restore, cron and queue verification require a real target. Provider sandbox verification requires the selected services and sandbox-specific settings. The production cutover hold requires the owner's explicit **go live** instruction.
+
 ## Security remediation and release gates, 5 December 2026
 
 `composer audit --locked` reported three advisories in `web-token/jwt-library`

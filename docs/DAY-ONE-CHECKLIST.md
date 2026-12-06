@@ -36,7 +36,8 @@ The other 12 staging products are listed below so you can select individual SKUs
 | DCL-VPGEBP20 | Dell Inspiron 15 3511 · Intel Core i5 11th Gen, 8GB DDR4, 512GB | second_hand / B | 4 | 22,999 | 6 |
 
 - [ ] **Pending** — list approved SKUs, counted quantities and count date, final prices and tax treatment, verified grades and warranty coverage. Attach the approved photo folder or stock sheet: __________
-- [ ] **Pending** — choose whether other imported listings stay visible as previews or are hidden, and whether a selected product lacking a photo stays on hold or uses the placeholder: __________
+- [x] **Owner direction, 6 December 2026** — keep previews unpublished. All 3,245 previews and all 12 sample listings are now drafts on staging.
+- [ ] **Pending** — approved day-one inventory and the treatment of any approved SKU without a photo: __________
 
 ## 3. Services, rates and capacity
 

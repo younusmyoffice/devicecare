@@ -86,3 +86,18 @@ staff and visible to the customer, a staff refund and Customer 360. Each passed 
 least once; repeated full runs hit host-load timeouts on navigation, the ticket
 modal and AI replies, with no server errors and with the resulting payments,
 replies and refunds persisted. Details are in `FINAL_REPORT.md`.
+
+### Public path verification
+
+On 6 December 2026 the public pointer was found targeting the release root and the release's upload symlink was dangling. The runtime preflight caught the missing upload path. After a verified backup, both links were corrected on staging. Run these assertions over SSH after preparing a release and after switching the pointers. A healthy HTTP response alone does not verify the document root.
+
+```sh
+site="$HOME/domains/mytechpark.com/public_html/digiscrap"
+release=$(readlink -f "$site/releases/dev")
+test "$(readlink -f "$site/public")" = "$release/public" &&
+test "$(readlink -f "$release/.env")" = "$site/.env" &&
+test "$(readlink -f "$release/storage")" = "$site/storage" &&
+test "$(readlink -f "$release/public/storage")" = "$site/storage/app/public" &&
+test -d "$release/public/storage" &&
+test -s "$release/public/index.php"
+```

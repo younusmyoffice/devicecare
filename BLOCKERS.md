@@ -1,10 +1,24 @@
 # DeviceCare launch blockers
 
+## Missing day-one release inputs, 6 December 2026
+
+The release request names three files as `[file path]`, the production target as `[domain]` and the providers as `[list of services]`. The repository checklist still shows pending approvals. To resume, supply these inputs:
+
+1. The approved inventory file, including SKU, counted stock, sale price, warranty and photos.
+2. The approved business and service file, including prices, scrap rates, cities, pincodes, hours and capacity.
+3. The reviewed legal text and the corresponding page slugs. Review flags stay set until that text is loaded and checked.
+4. The production domain and isolated hosting/database target, off-site backup destination and access owner. Existing staging identities must remain separate.
+5. The names of the enabled services and the locations of their **test/sandbox** credentials and signed webhook settings. Keep secret values in the server secret store. A claim that live credentials exist does not establish a safe sandbox endpoint.
+
+The owner authorized standard staging defaults on 6 December. Staging uses INR, Asia/Kolkata, manual payouts, fake payments and AI, and log transports for OTP and messaging. Existing rates, service areas, capacity and policies in the checklist remain staging references. The default publication rule is draft until an approved SKU is supplied. The remaining legal-review flag on `/privacy-policy` requires reviewed wording or explicit approval of the identified policy version. A production host and provider-owned sandbox accounts require specific identifiers.
+
+Production cutover is held until the owner explicitly replies **go live**. Live payments require separate approval.
+
 ## Decisions and access the owner still needs to provide
 
 | Owner input | What engineering will do with it |
 |---|---|
-| **Launch inventory.** Supply the day-one SKUs with DeviceCare quantities, condition, selling price, warranty and approved photos. Of 3,245 imported previews, 720 have no usable source photo. Identify which products may be sold and which stay as previews. | Publish the approved subset and repeat the storefront visual and checkout checks against that inventory. |
+| **Launch inventory.** Supply the day-one SKUs with DeviceCare quantities, condition, selling price, warranty and approved photos. Of 3,245 imported previews, 720 have no usable source photo. The owner directed that previews stay unpublished. Identify the approved SKUs to publish. | Publish the approved subset and repeat the storefront visual and checkout checks against that inventory. |
 | **Services and identity.** Approve repair prices, scrap buy rates, service cities and pincodes, appointment hours, staff capacity, logo, public phone, email, address and GST details. | Configure bookings and quotes and check customer-facing details. |
 | **Policies and support.** Provide reviewed privacy, returns, e-waste and grievance wording, the grievance contact and recycler authorization or agreement applicable to the services offered. Approve support hours, response targets and retention periods (currently 180 days for inactive chats, 365 for completed tickets and 90 for closed buyback proofs). | Publish the approved policies and configure support and retention. |
 | **Collections and email.** Confirm the activated payment gateway and authorized sender mailbox. Supply gateway keys, webhook signing secret and mail transport credentials through the deployment secret store. Staging currently selects Razorpay in test configuration and logs mail. | Configure the production gateway, signed callbacks and email. Manual payouts already pass the check. Automatic payouts need a separately approved payout account only if requested. |

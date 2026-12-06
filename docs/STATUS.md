@@ -2,6 +2,9 @@
 
 ## Current
 
+6 December 2026 · Day-one intake. Staging has zero published products pending owner files. The complete simulated browser smoke and six local gates passed. One legal-review flag remains. Staging preflight is 17 pass / 15 fail. A clean production package and disposable database rehearsal are complete. Production provisioning is blocked and cutover is on hold. See FINAL_REPORT.md and BLOCKERS.md.
+
+
 5 December 2026 · dev
 
 Final dependency remediation and the six release gates passed on 5 December. `web-token/jwt-library` is 4.3.1 (required by `minishlink/web-push`) and `minimatch` is 11.0.10; Composer and npm audits report zero advisories. Pest passed 602 tests with 2,919 assertions on a loaded machine, Pint and PHPStan are clean, the Vite build passed, Chromium E2E passed 73 desktop and 71 mobile (2 screenshot skips), and Lighthouse cleared its targets. See FINAL_REPORT.md and BLOCKERS.md.

@@ -463,3 +463,15 @@ GitHub billing, native iPhone QA, and the production cutover with off-host backu
 **If interrupted, the next step is:** confirm `dev` equals `origin/dev`, then
 rerun `bash scripts/check-ai-docs.sh` and the staging smoke if a fully green run is
 required.
+
+## Day-one staging intake, 6 December 2026
+
+Verify launch input paths, keep unapproved previews unpublished on staging, run the release gates and staging preflight, and record any missing owner inputs. Production cutover is on hold.
+
+The staging release 4dbb653 had 3,245 active previews and 12 active sample products. The intake contained placeholder paths. A fresh private database dump passed gzip, table and SHA-256 verification. Staging preflight exposed a dangling public upload link. Both documented public paths were corrected to target the release public directory and shared uploads.
+
+Staging intake verified. Both sample checkout orders used the fake gateway and were refunded. The complete browser smoke passed chat, checkout, contact ticket, staff reply visible to customer, staff refund and Customer 360 in one rerun after waiting for Livewire initialization. After the fixture run, all 3,245 previews and all 12 unapproved sample products were drafts. Representative product URLs returned 404 and the sitemap contained 84 URLs. The preflight now passes storage with 17 passes and 15 outstanding checks. One legal-review flag is preserved. Production dependencies and frontend assets were packaged from a clean worktree. A disposable migration and ProductionSeeder rehearsal populated eight roles, 42 migrations, zero users and zero products. Production continues to require the real target and owner inputs.
+
+Owner authorized standard defaults for staging. Retain existing reference settings and test drivers. Provider sandbox access, verifiable inventory, legal approval and the production target are still missing.
+
+All six local gates passed. Pest 602 tests / 2919 assertions, Chromium desktop/mobile 73/71 and standalone Lighthouse thresholds passed. See FINAL_REPORT.md for measured scores. Resume only with the three approved files, actual production target, service list and sandbox/off-site references. Cutover remains on hold.
