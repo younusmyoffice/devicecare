@@ -1,5 +1,33 @@
 # DeviceCare launch hardening
 
+## Staging reliability, 6 December 2026
+
+All five consecutive Chromium runs passed on [DeviceCare staging](https://digiscrap.mytechpark.com/). The table shows elapsed seconds for each passing flow. Ticket timing includes creation, the staff reply and the customer opening the reply. Total time starts when the browser begins the chat check and ends when Customer 360 displays the demo customer's orders, repairs and tickets.
+
+| Run | Start (UTC) | Chat | Checkout | Ticket and staff reply | Refund | Customer 360 | Total | Order / ticket |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | --- |
+| 1 | 15:01:06 | 2.00 | 4.86 | 5.73 | 1.85 | 0.42 | 14.85 | `ORD-260011` / `TKT-260018` |
+| 2 | 15:01:28 | 1.14 | 3.66 | 6.66 | 3.78 | 1.93 | 17.18 | `ORD-260012` / `TKT-260019` |
+| 3 | 15:01:51 | 1.23 | 4.41 | 5.80 | 3.17 | 0.93 | 15.53 | `ORD-260013` / `TKT-260020` |
+| 4 | 15:11:13 | 1.59 | 4.04 | 8.06 | 3.99 | 0.85 | 18.53 | `ORD-260014` / `TKT-260021` |
+| 5 | 15:11:39 | 1.66 | 4.04 | 4.68 | 2.60 | 0.42 | 13.40 | `ORD-260015` / `TKT-260022` |
+
+Each run used fresh guest, customer and staff browser sessions, checked for a catalog link in the assistant's reply, and refunded only its own order. A separate database read found exactly one capture and one full refund for the same amount on each order, plus one public staff reply on each ticket. Payment and AI drivers were fake. Outbound messaging used log drivers. Before run 4 the runner waited 538 seconds for the demo phone's three-per-ten-minute OTP allowance. That interval is outside the flow timings.
+
+**HTTP and Laravel logs.** Same-origin document, fetch and XHR responses contained zero HTTP 4xx/5xx statuses. During staff navigation to the ticket list, Chromium cancelled background POSTs to `https://digiscrap.mytechpark.com/livewire/update` before receiving an HTTP status. The browser reported `net::ERR_ABORTED`. The staff reply and customer readback succeeded in each case. File identity and byte length for `storage/logs/laravel.log` and every daily Laravel log matched at the start and end of each run. No new daily file appeared. There was no corresponding Laravel entry. Detailed request timings are retained locally under `storage/logs/reliability-dec06/`.
+
+| Run | Cancelled POST start times (UTC) | Elapsed (ms) |
+| --- | --- | --- |
+| 1 | 15:01:16.417, 15:01:16.418 | 158, 157 |
+| 2 | 15:01:36.093, 15:01:36.093 | 177, 177 |
+| 3 | 15:02:00.239 | 211 |
+| 4 | None | — |
+| 5 | 15:11:47.849, 15:11:47.849 | 148, 149 |
+
+The previous navigation, modal and assistant timeouts did not recur. This series provides no evidence for an application fix or a hosting-plan change. Staging stayed on `4dbb653a8a2b`. The difference between that release and the starting dev revision `662f36d` consisted of documentation.
+
+The private pre-smoke dump `digiscrap-20261206T145926Z.sql.gz` (373,926 bytes) passed gzip, table-presence and SHA-256 checks. After each refund the normal cancellation workflow returned the demo unit to stock. The order, refund and ticket records remain on staging for audit. Final inventory matched the baseline of two available demo units and zero published products.
+
 ## Day-one release intake, 6 December 2026
 
 The owner directed that only approved products may be published. The request still contains placeholder paths, domain and service list. No approval file was identified. Staging release `4dbb653` retains all 3,257 catalog records as drafts and the legal-review flag is intact. Business data and policy text await the approved files. The verified private pre-change dump was `digiscrap-20261206T014441Z.sql.gz` (380,013 bytes). The public release and upload symlinks were corrected and validated.
@@ -69,9 +97,9 @@ Browser smoke against staging covered support chat (assistant reply), online
 checkout through the fake gateway (`ORD-260002` through `ORD-260006`, paid),
 a contact ticket with a staff reply (confirmed in `ticket_messages` and visible
 to the customer), a staff refund (five orders refunded through the admin action),
-and Customer 360 at `/admin/customers/4`. Each check passed at least once; under
-repeated full-run load the staging host intermittently exceeded the script's
-30–45 s navigation, modal and AI-reply waits, so no single run was fully green.
+and Customer 360 at `/admin/customers/4`. Each check passed at least once in that series. Some navigation, modal and
+AI-reply assertions hit the 30–45 s browser timeout. The recorded timings did
+not establish a hosting resource limit.
 Those timeouts produced no server error, and the persisted payment, reply and
 refund records confirm the underlying flows. Logs and the smoke script are in
 `storage/logs/final-20261205/`.

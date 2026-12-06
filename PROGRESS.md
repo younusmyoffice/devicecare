@@ -475,3 +475,59 @@ Staging intake verified. Both sample checkout orders used the fake gateway and w
 Owner authorized standard defaults for staging. Retain existing reference settings and test drivers. Provider sandbox access, verifiable inventory, legal approval and the production target are still missing.
 
 All six local gates passed. Pest 602 tests / 2919 assertions, Chromium desktop/mobile 73/71 and standalone Lighthouse thresholds passed. See FINAL_REPORT.md for measured scores. Resume only with the three approved files, actual production target, service list and sandbox/off-site references. Cutover remains on hold.
+
+## Staging smoke stabilisation and cleanup, 6 December 2026
+
+The staging browser smoke now completes in one green run: 6/6 steps passed and the
+process exited 0 (`storage/logs/final-20261205/staging-smoke-final6.log`). The
+hardening keeps every assertion and fixes four sources of flakiness: the support
+iframe submitted before Livewire hydrated (now waits for the component and for its
+own posted message), the customer OTP was sent twice per run against a 3-per-10-minute
+limit (customer, staff and guest now use separate contexts, so one send per run),
+the ticket reply waited on an ambiguous dialog role (now uses the Filament modal
+container and retries one lost click), and the refund fell back to any refundable
+order (now refunds only the order created by the run and asserts its refunded state).
+The chat and checkout waits also tolerate the shared host's slow responses.
+
+Staging is on a publication hold with zero active products, so the script snapshots
+one demo product (`acer-aspire-5`), enables it only for the run and restores its
+previous `is_active` flag in a `finally` block. A preflight also force-releases a
+stale assistant turn lock and clears the demo phone's OTP limiter, both runtime
+residue from aborted earlier attempts.
+
+Cleanup removed every record the smoke had created: 9 fake-gateway orders
+(ORD-260002–ORD-260010), 17 "Staging smoke" tickets with their messages, 18 guest
+support-chat transcripts and 101 queued smoke notification jobs. Serial units were
+returned to stock and product quantities incremented, leaving zero reserved units.
+The seeded ORD-260001 remains intact; no orphaned payments, order items,
+notifications or activity rows remain, and no catalogue product is published.
+`/up`, `/`, `/admin/login` and `/sitemap.xml` returned 200 after cleanup. The
+reusable cleanup is `storage/logs/final-20261205/staging-cleanup.php`.
+
+**If interrupted, the next step is:** recreate the untracked `/tmp/dc-staging.env`
+(`APP_URL`, `APP_STAGING_BASIC_AUTH_USER/PASSWORD`, `STAGING_SSH_KEY`, `STAGING_SSH_PORT`,
+`STAGING_SSH_TARGET`, `STAGING_APP_ROOT`, `STAGING_PHP`), rerun
+`node storage/logs/final-20261205/staging-smoke.mjs` (one pass, exit 0) and then the
+cleanup script if a second cleanup is needed.
+
+## Staging reliability measurement — 6 December 2026
+
+The local and remote dev refs both began at `662f36d`. Staging served
+`4dbb653a8a2b`. All six browser assertions passed in each of five consecutive
+runs. End-to-end times were 14.85, 17.18, 15.53, 18.53 and 13.40 seconds.
+Run 4 started after the test phone's OTP window expired. The runner preserved
+the OTP counters and assistant lock. Browser traces recorded seven background
+Livewire requests cancelled during staff navigation. Every staff reply was
+visible to its customer. Both the single and daily Laravel logs were unchanged
+across each run. FINAL_REPORT.md contains the flow timings and request details.
+
+The pre-smoke database backup passed verification. On staging,
+`ORD-260011`–`ORD-260015` each had one simulated capture and one equal full
+refund. `TKT-260018`–`TKT-260022` each had one public staff reply. Scoped
+order-service cancellations returned the two available demo units to their
+baseline count. Zero products were published at handoff and zero queue jobs
+had failed. These five orders and tickets were retained for audit.
+
+The documentation check passed. There was no application change or deployment.
+The five-run QA request is complete. The next launch step is the owner intake
+listed in BLOCKERS.md.

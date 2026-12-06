@@ -2,6 +2,8 @@
 
 ## Current
 
+6 December 2026 · All five consecutive staging browser smokes passed on `4dbb653a8a2b`. Chat, simulated checkout, a ticket with a customer-visible staff reply, full refund and Customer 360 passed in every run. Staging retained five matched capture/refund pairs and five public staff replies. No observed flow timed out or produced an HTTP error or Laravel log entry. The demo catalog is hidden again. Per-run timings and background request cancellations are in FINAL_REPORT.md.
+
 6 December 2026 · Day-one intake. Staging has zero published products pending owner files. The complete simulated browser smoke and six local gates passed. One legal-review flag remains. Staging preflight is 17 pass / 15 fail. A clean production package and disposable database rehearsal are complete. Production provisioning is blocked and cutover is on hold. See FINAL_REPORT.md and BLOCKERS.md.
 
 
@@ -9,7 +11,7 @@
 
 Final dependency remediation and the six release gates passed on 5 December. `web-token/jwt-library` is 4.3.1 (required by `minishlink/web-push`) and `minimatch` is 11.0.10; Composer and npm audits report zero advisories. Pest passed 602 tests with 2,919 assertions on a loaded machine, Pint and PHPStan are clean, the Vite build passed, Chromium E2E passed 73 desktop and 71 mobile (2 screenshot skips), and Lighthouse cleared its targets. See FINAL_REPORT.md and BLOCKERS.md.
 
-Staging now serves `4dbb653` from both the public and scheduler pointers. A fresh 349 KB dump (SHA-256 `2e2aae86f3be1f3220fd3992bc4bd4f61ace06ecb95972c9201c6af1c644502e`) passed ZIP integrity and table checks before the switch; `.env`, storage and uploads were preserved, no migrations were pending and nothing was seeded. `/up`, `/robots.txt` and `/sitemap.xml` return 200 behind Basic Auth, cron advances the scheduler heartbeat, the queue has 0 failed jobs, the nightly archive passed integrity and the sitemap lists 3,341 URLs. Staging smoke covered support chat, online checkout, a ticket with a staff reply, a refund and Customer 360; every flow passed at least once, with intermittent host-load timeouts during repeated full runs. See FINAL_REPORT.md.
+Staging now serves `4dbb653` from both the public and scheduler pointers. A fresh 349 KB dump (SHA-256 `2e2aae86f3be1f3220fd3992bc4bd4f61ace06ecb95972c9201c6af1c644502e`) passed ZIP integrity and table checks before the switch; `.env`, storage and uploads were preserved, no migrations were pending and nothing was seeded. `/up`, `/robots.txt` and `/sitemap.xml` return 200 behind Basic Auth, cron advances the scheduler heartbeat, the queue has 0 failed jobs, the nightly archive passed integrity and the sitemap lists 3,341 URLs. Staging smoke covered support chat, online checkout, a ticket with a staff reply, a refund and Customer 360; every flow passed at least once, with intermittent browser timeouts during the earlier runs. See FINAL_REPORT.md.
 
 The engineering work through Phase D and AI/support/CRM is complete. Native iPhone verification and hosted CI require owner action.
 
