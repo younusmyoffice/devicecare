@@ -9,7 +9,7 @@ The proposals below are ready for your decision. Each draft records the staging 
 | File | What needs your decision |
 | --- | --- |
 | [Inventory](day-one/inventory.md) | Confirm or amend the four conditional candidates and eight holds. For each inclusion, attach the dated serial-matched count, grade and actual photos, then approve the listed price, GST and warranty. |
-| [Business details](day-one/business-details.md) | Approve or amend ₹0 diagnosis for all offered modes and 2 / 4 / 12 annual AMC visits for Essential / Business / Enterprise. Identify the effective date, staffing and supported response commitments. Other commercial and provider decisions remain pending in that file. |
+| [Business details](day-one/business-details.md) | Staging approval covers ₹0 diagnosis for all modes and 2 / 4 / 12 annual AMC visits for Essential / Business / Enterprise. Identify the production effective date, staffing and supported response commitments. Other commercial and provider decisions remain pending in that file. |
 | [Policies](day-one/policies.md) | Accept, amend or defer the proposal for each of the eight pages. Supply the requested contact, processor, fulfilment and recycler details where applicable, with reviewer, owner and effective date. |
 
 The source previews remain unpublished. Production cutover has a separate approval.
@@ -57,7 +57,7 @@ The other 12 staging products are listed below so you can select individual SKUs
 
 ### Repair
 
-Configured inspection fee ₹299. The range column spans recorded model/city overrides. A dash means no override found for that service.
+The approved inspection fee for new staging bookings is ₹0. The range column spans recorded model/city overrides. A dash means no override found for that service.
 
 | Service | Base ₹ | Recorded range ₹ | Warranty days |
 |---|---|---|---|
@@ -138,13 +138,13 @@ Buyback uses base and floor amounts per model/variant, subject to condition asse
 | UPS battery | kg | 59–65 |
 | Washing machine | kg | 25–28 |
 
-| AMC plan | ₹ per device | Minimum devices | Months |
-|---|---|---|---|
-| Essential AMC | 1,499 | 5 | 12 |
-| Business AMC | 2,499 | 10 | 12 |
-| Enterprise AMC | 3,999 | 25 | 12 |
+| AMC plan | ₹ per device | Minimum devices | Months | Approved staging visits |
+|---|---|---|---|---|
+| Essential AMC | 1,499 | 5 | 12 | 2 |
+| Business AMC | 2,499 | 10 | 12 | 4 |
+| Enterprise AMC | 3,999 | 25 | 12 | 12 |
 
-- [ ] **Pending** — approve the rate card or attach changes, inspection/visit fees, deductions, quote conditions, business pickup minimums, repair warranty and AMC coverage: __________
+- [ ] **Pending** — approve the rate card or attach changes, production fees, deductions, quote conditions, business pickup minimums, repair warranty and AMC coverage: __________
 
 ### Service areas and appointments
 

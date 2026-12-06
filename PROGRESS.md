@@ -565,3 +565,7 @@ Filled the [SKU recommendations](docs/day-one/inventory.md) for all 12 candidate
 A read-only check of staging release `4dbb653a8a2b` at 21:53 IST on 6 December matched the previous source snapshot. All 3,257 products were unpublished, including the 3,245 imported previews. The privacy flag was set. Verified each proposed SKU price and warranty, stock discrepancy, plan count, policy source text and fingerprint, pending status and internal link. The documentation check passed.
 
 Next action is for the owner to record the stock evidence, fee and visit decisions, and page-by-page business and reviewer sign-off. Engineering can apply approved changes to staging in a separate step. Production cutover remains on hold.
+
+## Apply approved staging inspection fee and AMC visits — 6 December 2026
+
+Owner approved a ₹0 staging inspection fee and 2 / 4 / 12 annual preventive visits. Check the current release and contracts, verify a fresh database backup, test the normal booking and scheduling paths, and compare the catalog and policy state at handoff.

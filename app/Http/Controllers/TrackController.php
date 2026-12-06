@@ -68,6 +68,7 @@ class TrackController extends Controller
         if ($record instanceof Order) {
             $invoice = $invoices->forOrder($record);
         } elseif ($record instanceof RepairJob) {
+            abort_unless($record->canBill(), 404);
             $invoice = $invoices->forRepair($record);
         } else {
             abort(404);

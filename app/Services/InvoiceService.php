@@ -63,7 +63,7 @@ class InvoiceService
 
         $state = $job->address_snapshot['state'] ?? config('brand.state');
         $intraState = $this->normaliseState($state) === $this->normaliseState(config('brand.state'));
-        $total = max($job->total, (int) $job->quote_amount);
+        $total = $job->invoiceTotal();
         $tax = (int) round($total * 18 / 118);
 
         $invoice = Invoice::create([

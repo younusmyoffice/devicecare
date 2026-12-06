@@ -29,7 +29,7 @@
                         <button type="button" wire:click="selectCategory({{ $item->id }})"
                                 class="rounded-2xl border border-slate-200 p-4 text-left transition hover:border-brand-600 hover:bg-brand-50">
                             <span class="block text-sm font-semibold text-slate-900">{{ $item->name }}</span>
-                            <span class="mt-1 block text-xs text-slate-500">{{ $item->models_count ?? '' }} Starting {{ money(29900) }}</span>
+                            <span class="mt-1 block text-xs text-slate-500">{{ __("Inspection fee") }} {{ money(\App\Services\RepairService::inspectionFee()) }}</span>
                         </button>
                     @endforeach
                 </div>

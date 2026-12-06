@@ -41,7 +41,7 @@ use Illuminate\Support\Carbon;
  * @property Carbon $warranty_until
  * @property Carbon $quote_sent_at
  * @property Carbon $approved_at
- * @property Carbon $rejected_at
+ * @property Carbon|null $rejected_at
  * @property Carbon $assigned_at
  * @property Carbon $completed_at
  * @property string|null $delivery_otp
@@ -207,6 +207,21 @@ class RepairJob extends Model
         return $this->warranty_until !== null && $this->warranty_until->isFuture();
     }
 
+    public function quoteWasDeclined(): bool
+    {
+        return $this->rejected_at !== null || $this->status === RepairStatus::Rejected;
+    }
+
+    public function canBill(): bool
+    {
+        return ! in_array($this->status, [RepairStatus::Booked, RepairStatus::TechnicianAssigned, RepairStatus::PickedUp, RepairStatus::Diagnosed, RepairStatus::QuoteSent], true);
+    }
+
+    public function invoiceTotal(): int
+    {
+        return $this->quoteWasDeclined() ? $this->inspection_fee : max($this->total, (int) $this->quote_amount);
+    }
+
     public function recalculateTotals(): void
     {
         $services = $this->services()->sum('price');
@@ -216,7 +231,9 @@ class RepairJob extends Model
         $this->parts_total = (int) $parts;
         $this->total = (int) $services + (int) $parts;
 
-        if ($this->payment_status === PaymentStatus::Pending && $this->status === RepairStatus::Booked) {
+        if ($this->quoteWasDeclined()) {
+            $this->total = $this->inspection_fee;
+        } elseif ($this->payment_status === PaymentStatus::Pending && $this->status === RepairStatus::Booked) {
             $this->total = max($this->total, (int) $this->inspection_fee);
         }
 

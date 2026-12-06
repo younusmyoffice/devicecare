@@ -48,12 +48,16 @@
             @endforeach
         @endisset
         @isset($job)
-            @foreach ($job->services as $line)
-                <tr><td>{{ $line->name ?? $line->service?->name }}</td><td class="right">1</td><td class="right">{{ money($line->total ?? $line->price) }}</td></tr>
-            @endforeach
-            @foreach ($job->parts as $part)
-                <tr><td>{{ $part->name }}</td><td class="right">{{ $part->qty }}</td><td class="right">{{ money($part->total ?? $part->price) }}</td></tr>
-            @endforeach
+            @if ($job->quoteWasDeclined())
+                <tr><td>Inspection fee</td><td class="right">1</td><td class="right">{{ money($job->inspection_fee) }}</td></tr>
+            @else
+                @foreach ($job->services as $line)
+                    <tr><td>{{ $line->name ?? $line->service?->name }}</td><td class="right">1</td><td class="right">{{ money($line->total ?? $line->price) }}</td></tr>
+                @endforeach
+                @foreach ($job->parts as $part)
+                    <tr><td>{{ $part->name }}</td><td class="right">{{ $part->qty }}</td><td class="right">{{ money($part->total ?? $part->price) }}</td></tr>
+                @endforeach
+            @endif
         @endisset
         </tbody>
     </table>

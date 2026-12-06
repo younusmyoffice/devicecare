@@ -74,7 +74,9 @@
                 </div>
                 @if ($record instanceof \App\Models\Order || $record instanceof \App\Models\RepairJob)
                     <div class="mt-4 flex gap-3">
-                        <a href="{{ route('track.invoice', $code) }}" class="btn-outline btn-sm">{{ __("Download invoice") }}</a>
+                        @if ($record instanceof \App\Models\Order || $record->canBill())
+                            <a href="{{ route('track.invoice', $code) }}" class="btn-outline btn-sm">{{ __("Download invoice") }}</a>
+                        @endif
                         <a href="{{ route('contact') }}" class="btn-ghost btn-sm">{{ __("Need help?") }}</a>
                     </div>
                 @endif

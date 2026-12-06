@@ -37,8 +37,12 @@ class PayablePaymentController extends Controller
 
         abort_unless(auth()->check() && ($owner === auth()->id() || auth()->user()->hasAnyRole(['super_admin', 'admin'])), 403);
 
+        if ($payable instanceof RepairJob) {
+            abort_unless($payable->canBill(), 404);
+        }
+
         $amount = match ($type) {
-            'repair' => (int) ($payable->quote_amount ?: $payable->total),
+            'repair' => $payable->quoteWasDeclined() ? $payable->inspection_fee : (int) ($payable->quote_amount ?: $payable->total),
             'amc' => (int) $payable->amount,
             default => (int) $payable->quoted_amount,
         };
@@ -53,7 +57,7 @@ class PayablePaymentController extends Controller
         [$payable, $amount] = $this->resolve($type, $code);
 
         $payment = Payment::where('payable_type', $payable::class)->where('payable_id', $payable->getKey())
-            ->where('status', PaymentStatus::Pending)->latest('id')->first();
+            ->where('status', PaymentStatus::Pending)->where('amount', $amount)->latest('id')->first();
 
         if (! $payment) {
             $gateway = $gateways->default();
@@ -114,7 +118,7 @@ class PayablePaymentController extends Controller
         [$payable, $amount] = $this->resolve($type, $code);
 
         $payment = Payment::where('payable_type', $payable::class)->where('payable_id', $payable->getKey())
-            ->where('status', PaymentStatus::Pending)->latest('id')->first();
+            ->where('status', PaymentStatus::Pending)->where('amount', $amount)->latest('id')->first();
 
         if (! $payment) {
             $payment = Payment::create([

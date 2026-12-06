@@ -110,7 +110,7 @@ class RepairController extends Controller
         }
 
         return redirect()->route('repair.quote.show', [$job->code, $token])
-            ->with('status', 'You have declined the quote. Our team will contact you about return or inspection charges.');
+            ->with('status', 'You have declined the quote. Your booked inspection fee is '.money($job->inspection_fee).'.');
     }
 
     public function jobCard(RepairJob $job): Response

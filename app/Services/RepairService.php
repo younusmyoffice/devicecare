@@ -10,6 +10,7 @@ use App\Models\Address;
 use App\Models\City;
 use App\Models\RepairJob;
 use App\Models\Service;
+use App\Models\Setting;
 use App\Models\User;
 use App\Support\CodeGenerator;
 use Illuminate\Support\Facades\DB;
@@ -19,6 +20,11 @@ use Illuminate\Validation\ValidationException;
 class RepairService
 {
     public function __construct(protected PricingService $pricing) {}
+
+    public static function inspectionFee(): int
+    {
+        return (int) Setting::get('brand.inspection_fee', config('brand.inspection_fee'));
+    }
 
     /**
      * Create a repair booking with priced services and an address snapshot.
@@ -56,7 +62,7 @@ class RepairService
                 'slot_date' => $data['slot_date'] ?? null,
                 'time_slot_id' => $data['time_slot_id'] ?? null,
                 'status' => RepairStatus::Booked,
-                'inspection_fee' => (int) config('brand.inspection_fee', 29900),
+                'inspection_fee' => self::inspectionFee(),
                 'warranty_days' => 90,
                 'approval_token' => Str::random(48),
                 'notes' => $data['notes'] ?? null,
@@ -184,7 +190,11 @@ class RepairService
     {
         return DB::transaction(function () use ($job, $method, $amountPaise, $actor) {
             $paid = $job->amount_paid + $amountPaise;
-            $total = max($job->total, $job->quote_amount ?? 0);
+            $total = $job->invoiceTotal();
+
+            if ($job->quoteWasDeclined() && $paid > $total) {
+                throw ValidationException::withMessages(['amount' => 'Payment exceeds the booked inspection fee.']);
+            }
 
             $job->update([
                 'payment_method' => $method,
@@ -219,7 +229,7 @@ class RepairService
 
             $attributes += match ($next) {
                 RepairStatus::Approved => ['approved_at' => now()],
-                RepairStatus::Rejected => ['rejected_at' => now()],
+                RepairStatus::Rejected => ['rejected_at' => now(), 'total' => $job->inspection_fee],
                 RepairStatus::Delivered => ['completed_at' => now(), 'warranty_until' => now()->addDays($job->warranty_days)->toDateString()],
                 RepairStatus::Completed => ['completed_at' => now(), 'warranty_until' => now()->addDays($job->warranty_days)->toDateString()],
                 RepairStatus::Cancelled => ['cancelled_reason' => $note],

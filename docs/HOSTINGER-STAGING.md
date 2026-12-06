@@ -101,3 +101,13 @@ test "$(readlink -f "$release/public/storage")" = "$site/storage/app/public" &&
 test -d "$release/public/storage" &&
 test -s "$release/public/index.php"
 ```
+
+### Applying the approved repair and AMC settings
+
+After verifying a fresh private database backup, run the following from the staged release with Hostinger PHP 8.3. The script updates the inspection fee and annual visits in one database transaction. It refuses a visit-count change for a plan with existing contracts, since the scheduler uses the plan when revisiting those contracts.
+
+```sh
+/opt/alt/php83/usr/bin/php deploy/staging-service-terms.php
+```
+
+Verify a new repair booking, a declined quote and its invoice. Purchase a test contract for each tier and run the scheduler a second time. The expected annual counts are 2, 4 and 12, with zero additional visits on the second run. Use a rolled-back transaction for these checks. Compare catalog publication counts and policy content and flags before and after.

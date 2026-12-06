@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\Api\V1;
 
+use App\Enums\ServiceMode;
 use App\Http\Controllers\Controller;
 use App\Http\Resources\RepairJobResource;
 use App\Models\RepairJob;
@@ -9,18 +10,25 @@ use App\Services\OtpService;
 use App\Services\RepairService;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
+use Illuminate\Validation\Rule;
 
 class RepairBookingController extends Controller
 {
     public function store(Request $request, RepairService $repairs): JsonResponse
     {
+        $request->merge(['service_mode' => match ($request->input('service_mode')) {
+            'pickup' => ServiceMode::PickupDrop->value,
+            'walkin' => ServiceMode::WalkIn->value,
+            default => $request->input('service_mode'),
+        }]);
+
         $data = $request->validate([
             'device_category_id' => ['required', 'integer', 'exists:device_categories,id'],
             'brand_id' => ['required', 'integer', 'exists:brands,id'],
             'device_model_id' => ['nullable', 'integer', 'exists:device_models,id'],
             'service_ids' => ['required', 'array', 'min:1'],
             'service_ids.*' => ['integer', 'exists:services,id'],
-            'service_mode' => ['required', 'string', 'in:doorstep,pickup,walkin'],
+            'service_mode' => ['required', 'string', Rule::enum(ServiceMode::class)],
             'customer_name' => ['required', 'string', 'max:120'],
             'customer_phone' => ['required', 'string', 'max:20'],
             'address' => ['required', 'array'],
