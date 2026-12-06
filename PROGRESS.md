@@ -569,3 +569,8 @@ Next action is for the owner to record the stock evidence, fee and visit decisio
 ## Apply approved staging inspection fee and AMC visits — 6 December 2026
 
 Owner approved a ₹0 staging inspection fee and 2 / 4 / 12 annual preventive visits. Check the current release and contracts, verify a fresh database backup, test the normal booking and scheduling paths, and compare the catalog and policy state at handoff.
+
+
+Staging application commit `21790a2` passed the six local gates, including 609 Pest tests, 73 desktop and 71 mobile browser cases. Verified the private digiscrap-20261206T170553Z.sql.gz backup before switching the public and scheduler pointers. Shared configuration and uploads passed path checks. The staging repair, declined-quote invoice, AMC purchase, scheduler retry and eight HTTP checks passed. Compared all product publication states, eight policy records and the original repair fees before and after. See [FINAL_REPORT.md](FINAL_REPORT.md) for the evidence.
+
+Next action is owner review of launch stock, remaining commercial terms and policies in the day-one checklist. Production cutover remains on hold.

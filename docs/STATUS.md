@@ -2,6 +2,8 @@
 
 ## Current
 
+6 December 2026 · Staging serves `21790a2`. New inspections cost ₹0 in all three modes. The three annual AMC plans schedule 2, 4 and 12 visits. All six local gates and the staging booking, billing and scheduling checks passed. All 3,257 SKUs are unpublished. The eight policies await owner review and production cutover is on hold. See [the release evidence](../FINAL_REPORT.md).
+
 6 December 2026 · The [day-one approval files](DAY-ONE-CHECKLIST.md#files-to-approve) now contain a recommendation for each of the 12 SKUs, the inspection fee, the three AMC plans and all eight policy pages. Four SKUs have matching stock and available serial counts. Eight need reconciliation. Owner decisions and legal sign-off are pending. A read-only staging check found zero published products and the privacy review flag set. Production cutover remains on hold.
 
 6 December 2026 · Launch recheck on dev `f1e1349`. All six local gates and the simulated staging journeys passed. Staging kept all 3,257 products in draft, and `/privacy-policy` awaits sign-off. The production-oriented staging check recorded 17 passes and 15 failures. The release ZIP passed a fresh database rehearsal with zero users. Cutover remains on hold pending the inputs in BLOCKERS.md. See FINAL_REPORT.md for measurements.

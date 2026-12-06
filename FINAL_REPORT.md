@@ -2,6 +2,19 @@
 
 The owner-review drafts are ready. The [day-one checklist](docs/DAY-ONE-CHECKLIST.md#files-to-approve) links the inventory, business details and policy wording to approve. Publication and production cutover remain on hold.
 
+## Approved staging service terms, 6 December 2026
+
+Staging serves application commit `21790a2`. A new workshop, pickup/drop or doorstep booking records a ₹0 inspection fee. Essential schedules two visits per annual contract, Business four and Enterprise twelve.
+
+| Check | Measured result |
+| --- | --- |
+| Local gates | Pest 609 passed (2968 assertions). Pint, PHPStan and Vite passed. Chromium passed 73 desktop and 71 mobile cases. The two screenshot cases assigned to desktop exercised all three widths there. Standalone Lighthouse passed the existing targets on five pages. Performance medians were home 100, laptop-listing 99, product-detail 96, repair-booking 98, scrap-rates 100. |
+| Regression checks | Reproduced the hard-coded booking fee, premature repair billing and the pickup API error. Added coverage for all booking modes, historical fees, declined quotes, zero-payment handling, invoice totals, API aliases and AMC purchase dates. The full suite caught a missing Hindi label. It passed after the translation was added. |
+| Fresh staging backup | `digiscrap-20261206T170553Z.sql.gz`, 388,009 bytes. Gzip integrity and SHA-256 passed. The dump contained 95 tables including settings, AMC plans, repair jobs, products and pages. SHA-256 `716301915c36c1431d8dc0e1ad876df27356d754d99c5f777fcd3da10ff29b61`. |
+| Staging repairs | All three booking modes recorded ₹0. Declining a ₹1,500 quote in each mode produced a ₹0 PDF invoice and blocked online payment. Existing jobs retained their recorded fees. |
+| Staging AMC purchases | The purchase controller scheduled 2, 4 and 12 dates at six-month, three-month and one-month intervals respectively. A second scheduling pass added zero visits in each case. The test transactions rolled back. |
+| Access and holds at 22:36 IST | Eight protected HTTP probes returned 200, including repair booking, all three plan pages and the catalog. All 3,257 SKUs stayed unpublished, including 3,245 imported previews. All eight policy records and review flags matched the pre-deploy digest. Production cutover is on hold. |
+
 ## Release readiness recheck, 6 December 2026
 
 Production cutover is on hold. The request still has placeholders for the three source files, production target and enabled providers. The day-one checklist contains staging references and pending approvals. The public catalog holds 3,257 drafts, including 3,245 imported previews. The review flag on `/privacy-policy` awaits the reviewed wording. BLOCKERS.md lists the exact inputs.
