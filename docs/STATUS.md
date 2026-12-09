@@ -2,6 +2,8 @@
 
 ## Current
 
+10 December 2026 · Launch preparation on dev is complete for the work that needs no owner input. Added the lawyer pack and DOCX, owner intake forms with a validator, staff-trial and phone-test scripts, the production cutover plan, a complete `.env.production.example`, and health, backup, queue, scheduler and weekly-audit monitoring with tests. All six gates pass: 619 Pest tests, clean Pint and PHPStan, the Vite build, 73 desktop and 71 mobile Playwright cases (2 intentional screenshot skips), and Lighthouse medians of 96 home, 100 listing, 99 product, 99 repair booking and 97 scrap rates. Production cutover remains on hold pending the owner inputs in [BLOCKERS.md](../BLOCKERS.md).
+
 6 December 2026 · Staging serves `21790a2`. New inspections cost ₹0 in all three modes. The three annual AMC plans schedule 2, 4 and 12 visits. All six local gates and the staging booking, billing and scheduling checks passed. All 3,257 SKUs are unpublished. The eight policies await owner review and production cutover is on hold. See [the release evidence](../FINAL_REPORT.md).
 
 6 December 2026 · The [day-one approval files](DAY-ONE-CHECKLIST.md#files-to-approve) now contain a recommendation for each of the 12 SKUs, the inspection fee, the three AMC plans and all eight policy pages. Four SKUs have matching stock and available serial counts. Eight need reconciliation. Owner decisions and legal sign-off are pending. A read-only staging check found zero published products and the privacy review flag set. Production cutover remains on hold.

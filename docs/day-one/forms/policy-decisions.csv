@@ -1,0 +1,9 @@
+page,path,app_review_flag,staging_body_sha256,recommended_disposition,decision,notes,replacement_wording_reference,reviewer,owner,effective_date,decision_date
+Terms of Service,/terms,Clear,9466cf157acc435c532ccadffe1927eb081fb4d728c1c683046058e7dfaeb550,Revise quote and remedies,,,docs/day-one/policies.md#terms-of-service,,,,
+Privacy Policy,/privacy-policy,Set,e0ddb99164bd3e231d091992ca1a0c2c38f13ec58a13f5e1aa9e7546a9e43775,Hold for privacy review,,,docs/day-one/policies.md#privacy-policy,,,,
+Refund and Returns Policy,/refund-policy,Clear,382920d6446a391057befab9937b9fd8e19f3263b5fc15f2d91a3dbcef5fa1ba,Revise refund and replacement terms,,,docs/day-one/policies.md#refund--returns-policy,,,,
+Cancellation Policy,/cancellation-policy,Clear,a9f351e3084dba0cef95ad2955d8664624859ae84585fa02ab8e17db51506b39,Remove discretionary fees,,,docs/day-one/policies.md#cancellation-policy,,,,
+Shipping and Delivery Policy,/shipping-policy,Clear,6b96704fb611d0c67db8b4a5dd9f241c29fe4b3d747edd6a787fe4b4b965e053,Keep checkout shipping at ₹0,,,docs/day-one/policies.md#shipping--delivery-policy,,,,
+Warranty Policy,/warranty,Clear,1d575de26f66c45ad045a23cf1d894906ad64b4d49d13c05c059fc3b21293fe1,Make coverage SKU-specific,,,docs/day-one/policies.md#warranty-policy,,,,
+Buyback Terms and Conditions,/buyback-terms,Clear,e4b999119a1ac6da6cbc3f2a17287f92fc9f4e7235889554f3d1e5d7c3483cb0,Revise acceptance and proof handling,,,docs/day-one/policies.md#buyback-terms--conditions,,,,
+E-Waste Policy,/ewaste-policy,Clear,27f4d6749eee0e6ef7c781fc43a9ac1b592c34a5469e2a13dd91cec90e090285,Defer unsupported collection claims,,,docs/day-one/policies.md#e-waste-policy,,,,

@@ -1,5 +1,12 @@
 # DeviceCare launch blockers
 
+## Launch preparation handoff, 10 December 2026
+
+- **Staging staff trial accounts were not created.** Staging shell and Filament access were unavailable in this environment. [STAFF-TRIAL.md](docs/STAFF-TRIAL.md) lists the five accounts, provisioning steps, role scripts and sign-off table. A staging super admin must create them and store the generated passwords in the staging owner's password manager and in a `chmod 600` file outside the deployed repository. Remove the accounts and the file after sign-off.
+- **The legal pack needs a lawyer and the entity facts.** [DeviceCare-policies-for-legal-review.docx](docs/legal/DeviceCare-policies-for-legal-review.docx) and its [Markdown source](docs/legal/DeviceCare-policies-draft.md) are ready for review. The lawyer must replace `[COMPANY LEGAL NAME]`, `[GSTIN]`, `[GRIEVANCE OFFICER NAME/EMAIL]`, `[RECYCLER NAME/REGISTRATION]` and the processor, address and retention details with verified facts. The document is a draft, not legal advice.
+- **Owner intake files need real inputs.** Complete [inventory.csv](docs/day-one/forms/inventory.csv) against a dated physical count with approved photos, the [business-details.xlsx](docs/day-one/forms/business-details.xlsx) decisions, and the [policy-decisions.csv](docs/day-one/forms/policy-decisions.csv) Accept/Amend/Defer entries. Application steps are in the [forms README](docs/day-one/forms/README.md).
+- **Human execution still required.** Run the role scripts in [STAFF-TRIAL.md](docs/STAFF-TRIAL.md), the 15-minute [phone test](docs/PHONE-TEST.md) on a real Android phone and iPhone, and the [production cutover](docs/PRODUCTION-PLAN.md) only after the owner authorizes it. Do not use live payments, messages or customer data for any of these.
+
 ## Day-one approvals and deployment inputs, 6 December 2026
 
 The three review files are ready. Complete the sign-off fields in these drafts or provide an approved replacement for the affected rows or policy.

@@ -1,0 +1,153 @@
+<?php
+
+use App\Mail\OperationsAlert;
+use Illuminate\Support\Facades\Http;
+use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Facades\Mail;
+use Illuminate\Support\Facades\Process;
+use Illuminate\Support\Facades\Storage;
+
+function healthyBackup(string $disk = 'drill'): void
+{
+    Storage::fake($disk);
+    config(['backup.backup.destination.disks' => [$disk], 'backup.backup.name' => 'DeviceCare']);
+    Storage::disk($disk)->put('DeviceCare/'.now()->format('Y-m-d-H-i-s').'.zip', 'fixture');
+}
+
+function healthySignals(int $status = 200): void
+{
+    Storage::fake('local');
+    Storage::fake('public');
+    Storage::disk('local')->makeDirectory('logs');
+    config([
+        'monitoring.health_url' => 'https://devicecare.test/up',
+        'monitoring.alert_email' => null,
+        'monitoring.log_path' => Storage::disk('local')->path('logs'),
+    ]);
+    Http::fake(['https://devicecare.test/up' => Http::response($status === 200 ? 'ok' : 'down', $status)]);
+    cache()->put('scheduler_last_run', now());
+    healthyBackup();
+}
+
+it('passes when the app, database, queue, scheduler and backup are healthy', function () {
+    healthySignals();
+    Mail::fake();
+
+    $this->artisan('app:health-check')->assertSuccessful();
+
+    Mail::assertNothingSent();
+});
+
+it('emails the configured address when a check fails', function () {
+    healthySignals(500);
+    config(['monitoring.alert_email' => 'ops@devicecare.test']);
+    Mail::fake();
+
+    $this->artisan('app:health-check')->assertFailed();
+
+    Mail::assertSent(OperationsAlert::class, fn (OperationsAlert $mail) => str_contains($mail->subjectLine, 'DeviceCare health alert'));
+});
+
+it('logs instead of emailing when no alert address is configured', function () {
+    healthySignals(503);
+    Mail::fake();
+    Log::spy();
+
+    $this->artisan('app:health-check')
+        ->expectsOutputToContain('Alert logged locally')
+        ->assertFailed();
+
+    Mail::assertNothingSent();
+    Log::shouldHaveReceived('warning')->withArgs(fn (string $message) => $message === 'DeviceCare health check failed')->once();
+});
+
+it('fails when recent errors exceed the configured threshold', function () {
+    healthySignals();
+    config([
+        'monitoring.alert_email' => 'ops@devicecare.test',
+        'monitoring.error_threshold' => 2,
+        'monitoring.error_window_minutes' => 15,
+    ]);
+    $stamp = now()->format('Y-m-d H:i:s');
+    Storage::disk('local')->put('logs/laravel.log', implode("\n", [
+        "[{$stamp}] production.ERROR: first failure",
+        "[{$stamp}] production.CRITICAL: second failure",
+        "[{$stamp}] production.ERROR: third failure",
+    ])."\n");
+    Mail::fake();
+
+    $this->artisan('app:health-check')->assertFailed();
+
+    Mail::assertSent(OperationsAlert::class, fn (OperationsAlert $mail) => str_contains($mail->subjectLine, 'DeviceCare health alert'));
+});
+
+it('produces a composer and npm audit report and emails it', function () {
+    config([
+        'monitoring.alert_email' => 'ops@devicecare.test',
+        'monitoring.composer_bin' => 'composer',
+        'monitoring.npm_bin' => 'npm',
+    ]);
+    Storage::fake('local');
+    Mail::fake();
+    Process::fake([
+        '*composer*audit*' => Process::result(json_encode([
+            'advisories' => ['vendor/pkg' => [['advisoryId' => 'CVE-2026-1']]],
+            'abandoned' => [],
+        ])),
+        '*npm*audit*' => Process::result(json_encode([
+            'metadata' => ['vulnerabilities' => ['total' => 2]],
+            'vulnerabilities' => ['left-pad' => ['severity' => 'high']],
+        ])),
+    ]);
+
+    $this->artisan('app:audit-report')->assertSuccessful();
+
+    $path = config('monitoring.audit_report_path').'/audit-'.now()->format('Y-m-d').'.json';
+    expect(Storage::disk('local')->exists($path))->toBeTrue();
+
+    $report = json_decode(Storage::disk('local')->get($path), true);
+    expect($report['composer']['advisories'])->toBe(1)
+        ->and($report['npm']['advisories'])->toBe(2);
+
+    Mail::assertSent(OperationsAlert::class, fn (OperationsAlert $mail) => str_contains($mail->subjectLine, '3 advisories'));
+});
+
+it('logs the audit report when no address is configured', function () {
+    config([
+        'monitoring.alert_email' => null,
+        'monitoring.composer_bin' => 'composer',
+        'monitoring.npm_bin' => 'npm',
+    ]);
+    Storage::fake('local');
+    Mail::fake();
+    Log::spy();
+    Process::fake([
+        '*composer*audit*' => Process::result(json_encode(['advisories' => []])),
+        '*npm*audit*' => Process::result(json_encode(['metadata' => ['vulnerabilities' => ['total' => 0]]])),
+    ]);
+
+    $this->artisan('app:audit-report')
+        ->expectsOutputToContain('Report logged locally')
+        ->assertSuccessful();
+
+    Mail::assertNothingSent();
+    Log::shouldHaveReceived('info')->withArgs(fn (string $message) => $message === 'DeviceCare weekly dependency audit')->once();
+});
+
+it('marks the audit report incomplete when a tool cannot run', function () {
+    config([
+        'monitoring.alert_email' => 'ops@devicecare.test',
+        'monitoring.composer_bin' => 'composer',
+        'monitoring.npm_bin' => 'npm',
+    ]);
+    Storage::fake('local');
+    Mail::fake();
+    Process::fake([
+        '*composer*audit*' => Process::result('', 'composer: command not found', 127),
+        '*npm*audit*' => Process::result(json_encode(['metadata' => ['vulnerabilities' => ['total' => 0]]])),
+    ]);
+
+    $this->artisan('app:audit-report')->assertFailed();
+
+    Mail::assertSent(OperationsAlert::class, fn (OperationsAlert $mail) => str_contains($mail->subjectLine, 'incomplete'));
+});

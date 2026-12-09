@@ -22,3 +22,6 @@ Schedule::command('ai:prune')->dailyAt('03:30')->withoutOverlapping();
 Schedule::command('tickets:prune')->dailyAt('03:45')->withoutOverlapping();
 
 Schedule::command('buyback:prune-proofs')->dailyAt('03:55')->withoutOverlapping();
+
+Schedule::command('app:health-check')->everyFiveMinutes()->withoutOverlapping();
+Schedule::command('app:audit-report')->weeklyOn(1, '04:30')->withoutOverlapping();
