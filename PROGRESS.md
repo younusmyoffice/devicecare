@@ -595,3 +595,16 @@ Final gate run:
 - Lighthouse medians: home 96, laptop listing 100, product detail 99, repair booking 99, scrap rates 97. The repair-booking SEO score remains the documented noindex exception.
 
 Staging trial accounts were not created because staging shell and Filament access were unavailable in this environment; they are recorded as a blocker with exact provisioning and credential-storage steps. Production was not deployed, no live payment or message was sent, and no credential was committed.
+
+## Day-one staging review publication — 10 December 2026
+
+Published the 12 owner-approved candidate laptops on staging only and left the 3,245 imported previews unpublished. Every SKU now has stock 2, matching its two available serial units; each also keeps one sold serial record. All 12 carry the internal note **staging review — not yet approved for production**. Prices and warranties come from `docs/day-one/forms/inventory.csv`; no photo folder was supplied, so every listing uses the photo-unavailable placeholder and is recorded as photo-needed in BLOCKERS.md.
+
+- **Backup.** Verified `storage/app/private/DeviceCare/2026-12-10-17-03-31.zip` (371.25 KB, SHA-256 `d85d0da93461b0dead56e3ae6ddfdeb3130f7b8bece8038337736c8466cedbf6`) with ZIP integrity, 95 `CREATE TABLE` statements and 60 `INSERT` statements. No seed was run.
+- **Catalog.** 12 active, 3,245 inactive, 3,257 total products. Supplier count remains zero. All 12 product pages, the listing filter results, GST-inclusive prices, warranty text, delivery estimate, stock badge and sitemap entries passed. Two COD orders on DCL-WYXUK225 reduced stock 2 → 1 → 0, showed **Out of stock**, and cancellation restored stock 2 and both available serials. All test orders are cancelled.
+- **Mobile and images.** The listing and product pages had no horizontal overflow and no broken images at 390 px; the listing showed 12 tiles. Placeholder images are expected until real unit photos are supplied.
+- **Staff workflow.** Confirmed on staging: create a supplier, create a product with photo upload, add a serial unit with purchase cost and supplier, sync stock to 1, publish, unpublish and delete. Temporary records, units, suppliers and photos were removed; counts returned to 12 active / 3,245 inactive / 0 suppliers.
+- **Code fix.** Product CSV export failed on enum columns; `BulkDataService` now converts backed and unit enums, covered by a regression test. The serial-unit supplier field now tells staff to create missing suppliers under Repairs & Service → Suppliers.
+- **Deployment.** Release `fb1f3dc` was built with `git archive`, hard-linked to the previous release's unchanged files and switched for both the public and scheduler pointers. Shared `.env`, storage and uploads were preserved, `migrate --force` had nothing to run, and the export endpoint returns 200 with 12 DCL rows.
+
+Final gates: Pest 625 passed / 3,041 assertions; Pint clean (815 files); PHPStan clean; Vite build passed; Playwright 73 desktop and 71 mobile passed with two screenshot skips; Lighthouse medians home 99, laptop listing 94, product detail 94, repair booking 90 (isolated retry; repair SEO remains the documented noindex exception) and scrap rates 94. The documentation check passed. Owner approval for photos, physical counts, supplier setup, and final price/warranty terms remains outstanding.

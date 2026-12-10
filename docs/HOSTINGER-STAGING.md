@@ -111,3 +111,29 @@ After verifying a fresh private database backup, run the following from the stag
 ```
 
 Verify a new repair booking, a declined quote and its invoice. Purchase a test contract for each tier and run the scheduler a second time. The expected annual counts are 2, 4 and 12, with zero additional visits on the second run. Use a rolled-back transaction for these checks. Compare catalog publication counts and policy content and flags before and after.
+
+## Day-one review release fb1f3dc, 10 December 2026
+
+A verified 371.25 KB database dump (`2026-12-10-17-03-31.zip`, SHA-256
+`d85d0da93461b0dead56e3ae6ddfdeb3130f7b8bece8038337736c8466cedbf6`) was taken
+before the switch. It passed ZIP integrity, contained 95 tables and 60 INSERT
+statements, and nothing was seeded.
+
+Release `fb1f3dc` was built with `git archive`. The new directory hard-links the
+unchanged previous release files, reuses the existing vendor tree and keeps the
+shared `.env`, storage and uploads links. `migrate --force` had nothing to run.
+The public and scheduler pointers now serve `releases/fb1f3dc/public`. The
+public path, environment, storage and upload assertions above passed.
+
+The 12 day-one candidates are published with stock 2 each, matching two
+available serial units per SKU; the other 3,245 imported previews remain
+unpublished. All 12 use the photo-unavailable placeholder. The product CSV
+export now returns 200 with 12 DCL rows after the enum-conversion fix. The
+staging check created two COD orders, drove stock to zero, observed **Out of
+stock**, and cancelled both orders to restore stock 2. Admin staff also created,
+photographed, stocked, published, unpublished and deleted a temporary product;
+all temporary records, suppliers and images were removed.
+
+Temporary staging scripts and the release archive were removed from the account.
+This remains a staging preview: photos, physical counts, supplier setup and final
+price/warranty terms need owner approval before production.
