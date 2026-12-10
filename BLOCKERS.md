@@ -1,5 +1,13 @@
 # DeviceCare launch blockers
 
+## Staging day-one review, 10 December 2026
+
+- **All 12 published SKUs need real unit photos.** The owner supplied no photo folder, so every product uses the photo-unavailable placeholder. DCL-FM15IN2N, DCL-GL12DKHC, DCL-MHQOIBWJ, DCL-WYXUK225, DCL-TV4LSWUV, DCL-GF0PIHUA, DCL-1QZ4XDCJ, DCL-BVYTXAY9, DCL-TPIFNJNE, DCL-QQ53IWST, DCL-AX8BU46B and DCL-VPGEBP20 each need SKU-prefixed, real unit photos before production approval. Imported source-listing images are not evidence of the unit for sale.
+- **The physical stock count is still outstanding.** Staging publishes stock 2 for every SKU, because that is the count of available serial units. Eight SKUs previously showed a higher catalog quantity (3 or 4); those figures are superseded on staging but not physically reconciled. A dated count sheet must match units to serials before any SKU is sold.
+- **Staging has no suppliers.** The admin serial-unit form lists only active suppliers and the supplier field is optional, so staff must create a supplier under **Repairs & Service → Suppliers** before recording purchase costs. No production supplier list has been approved.
+- **Prices and warranties remain proposals.** All values match `docs/day-one/forms/inventory.csv` (GST-inclusive, 6 months except DCL-TPIFNJNE at 12 months). Owner confirmation is required, including the 12-month open-box exception and grade C condition for DCL-QQ53IWST.
+- **Staging publication is not production approval.** The 12 products carry the admin note **staging review — not yet approved for production**. The other 3,245 imported previews remain unpublished.
+
 ## Launch preparation handoff, 10 December 2026
 
 - **Staging staff trial accounts were not created.** Staging shell and Filament access were unavailable in this environment. [STAFF-TRIAL.md](docs/STAFF-TRIAL.md) lists the five accounts, provisioning steps, role scripts and sign-off table. A staging super admin must create them and store the generated passwords in the staging owner's password manager and in a `chmod 600` file outside the deployed repository. Remove the accounts and the file after sign-off.

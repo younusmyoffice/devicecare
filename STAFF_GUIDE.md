@@ -55,7 +55,7 @@ Only staff with the `catalog.manage` permission see **Shop → Products**.
 
 1. Open **Shop → Products → New** and enter the title, slug, brand, model, condition, grade, specs, warranty and description. Price and MRP are entered in **paise** (₹33,999 = 3399900). Leave stock at 0 for now.
 2. Upload real photos of the actual unit under **Product photos**. The first is the main picture; drag to reorder. Do not use a supplier or source-catalogue image as the unit photo.
-3. Save. On the Products list, use **Add serial unit** for every physical unit. Enter the serial number, purchase cost in paise, supplier and acquired date. A duplicate serial is rejected.
+3. Save. On the Products list, use **Add serial unit** for every physical unit. Enter the serial number, purchase cost in paise, supplier and acquired date. A duplicate serial is rejected. If the supplier is not listed, add it first under **Repairs & Service → Suppliers**; only active suppliers appear.
 4. Click **Sync stock** to set stock to the number of available serial units. Repeat after a return is received or a serial status changes.
 5. Click **Publish** when the details, photos, serials, price and warranty are ready. Use **Unpublish** to remove it from the shop; a published sold-out unit shows **Out of stock**.
 6. Put stock discrepancies or review notes in **Internal note (not shown on the site)**. It never appears on the customer website.

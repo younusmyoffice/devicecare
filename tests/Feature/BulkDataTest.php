@@ -3,6 +3,7 @@
 use App\Models\Area;
 use App\Models\Brand;
 use App\Models\City;
+use App\Models\Product;
 use App\Models\User;
 use App\Services\BulkDataService;
 use Illuminate\Http\UploadedFile;
@@ -69,4 +70,20 @@ it('downloads templates and CSV/XLSX exports', function () {
     $this->actingAs($admin)->get('/admin/bulk/brands/export.xlsx')->assertOk();
 
     $this->actingAs($admin)->get('/admin/bulk/unknown/export.csv')->assertNotFound();
+});
+
+it('exports enum-backed product columns as readable values', function () {
+    $admin = User::where('phone', '9000000001')->firstOrFail();
+    $product = Product::factory()->create([
+        'sku' => 'DCL-EXPORT-1',
+        'condition_type' => 'second_hand',
+        'grade' => 'b',
+    ]);
+
+    $csv = $this->actingAs($admin)->get('/admin/bulk/products/export.csv')->assertOk()->streamedContent();
+
+    expect($csv)
+        ->toContain('DCL-EXPORT-1')
+        ->toContain('second_hand')
+        ->toContain(',b,');
 });

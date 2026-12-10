@@ -245,6 +245,12 @@ class BulkDataService
                     $value = $value->toDateTimeString();
                 }
 
+                if ($value instanceof \BackedEnum) {
+                    $value = $value->value;
+                } elseif ($value instanceof \UnitEnum) {
+                    $value = $value->name;
+                }
+
                 if (is_array($value)) {
                     $value = json_encode($value);
                 }

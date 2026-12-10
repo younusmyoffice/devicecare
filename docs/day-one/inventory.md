@@ -55,3 +55,30 @@ Use the existing prices as proposed GST-inclusive selling prices. They are stagi
 Approver and role __________ · Approval date __________ · Effective date __________ · Count sheet / photo folder __________
 
 Read-only staging snapshot, 6 December 2026 at 21:31 IST, release `4dbb653a8a2b`. Product and available unit counts come from the staging catalog. [Warranty and return wording](policies.md) · [Business pricing decisions](business-details.md)
+
+## Staging review publication — 10 December 2026
+
+The owner approved loading and publishing the 12 candidates on staging only. All 12 are now published at `https://digiscrap.mytechpark.com` behind the staging access guard. The 3,245 imported source previews remain unpublished. Each published product carries the internal note **staging review — not yet approved for production** and this remains a review preview, not production stock approval.
+
+Stock is the count of **available serial units**, not the staging catalog quantity. The eight rows that previously disagreed now hold 2 available serials and stock 2; the catalog quantities below are retained only as the superseded staging figure.
+
+| SKU | Staging catalog qty | Available serials | Published stock | Photos | Staging URL |
+| --- | --- | --- | --- | --- | --- |
+| DCL-FM15IN2N | 2 | 2 | 2 | Placeholder — photo needed | `/laptops/dell-latitude-5420` |
+| DCL-GL12DKHC | 3 | 2 | 2 | Placeholder — photo needed | `/laptops/hp-elitebook-840-g8` |
+| DCL-MHQOIBWJ | 4 | 2 | 2 | Placeholder — photo needed | `/laptops/lenovo-thinkpad-t14-gen-2` |
+| DCL-WYXUK225 | 2 | 2 | 2 | Placeholder — photo needed | `/laptops/asus-vivobook-15` |
+| DCL-TV4LSWUV | 3 | 2 | 2 | Placeholder — photo needed | `/laptops/macbook-air-m1` |
+| DCL-GF0PIHUA | 4 | 2 | 2 | Placeholder — photo needed | `/laptops/macbook-pro-13-m1` |
+| DCL-1QZ4XDCJ | 2 | 2 | 2 | Placeholder — photo needed | `/laptops/dell-xps-13-9310` |
+| DCL-BVYTXAY9 | 3 | 2 | 2 | Placeholder — photo needed | `/laptops/hp-pavilion-15` |
+| DCL-TPIFNJNE | 4 | 2 | 2 | Placeholder — photo needed | `/laptops/lenovo-ideapad-slim-5` |
+| DCL-QQ53IWST | 2 | 2 | 2 | Placeholder — photo needed | `/laptops/acer-aspire-5` |
+| DCL-AX8BU46B | 3 | 2 | 2 | Placeholder — photo needed | `/laptops/asus-zenbook-14` |
+| DCL-VPGEBP20 | 4 | 2 | 2 | Placeholder — photo needed | `/laptops/dell-inspiron-15-3511` |
+
+The eight reconciled SKUs are DCL-GL12DKHC, DCL-MHQOIBWJ, DCL-TV4LSWUV, DCL-GF0PIHUA, DCL-BVYTXAY9, DCL-TPIFNJNE, DCL-AX8BU46B and DCL-VPGEBP20. Their published stock is 2 each, matching the available serial records. The catalog quantities shown above are not sellable until a dated physical count reconciles them.
+
+Prices and warranty terms come from `docs/day-one/forms/inventory.csv`; they remain proposed, GST-inclusive staging figures. No SKU has an approved unit photo, so every product shows the photo-unavailable placeholder. Do not treat this staging publication as approval to sell; production acceptance still needs the count sheet, serial match, tested grade, price/warranty confirmation and approved photos.
+
+The staging checkout check used two COD orders on DCL-WYXUK225. Stock fell 2 → 1 → 0, the last unit showed **Out of stock**, and cancelling both orders restored stock 2 and two available serials. All temporary orders were cancelled; no test order remains open.

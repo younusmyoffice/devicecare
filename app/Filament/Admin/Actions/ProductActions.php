@@ -39,6 +39,7 @@ class ProductActions
                         ->minValue(0),
                     Select::make('supplier_id')
                         ->label('Supplier')
+                        ->helperText('Add missing suppliers under Repairs & Service → Suppliers first.')
                         ->options(fn () => Supplier::query()->where('is_active', true)->orderBy('name')->pluck('name', 'id'))
                         ->searchable()
                         ->preload(),
