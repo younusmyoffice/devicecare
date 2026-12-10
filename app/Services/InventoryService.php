@@ -96,6 +96,69 @@ class InventoryService
     }
 
     /**
+     * Add a sellable serial unit to an existing product from the admin panel.
+     *
+     * @param  array<string, mixed>  $data
+     */
+    public function addSellableUnit(Product $product, array $data): ProductUnit
+    {
+        $serial = trim((string) $data['serial_no']);
+
+        if ($serial === '') {
+            throw ValidationException::withMessages(['serial_no' => 'Enter the unit serial number.']);
+        }
+
+        if ($product->units()->where('serial_no', $serial)->exists()) {
+            throw ValidationException::withMessages(['serial_no' => 'This serial number is already recorded for the product.']);
+        }
+
+        return DB::transaction(function () use ($product, $data, $serial) {
+            $unit = InventoryUnit::create([
+                'code' => CodeGenerator::next('INV'),
+                'source_type' => 'manual',
+                'name' => $product->title,
+                'serial_no' => $serial,
+                'brand_id' => $product->brand_id,
+                'device_model_id' => $product->device_model_id,
+                'grade' => $product->grade?->value,
+                'purchase_cost' => (int) ($data['purchase_cost'] ?? 0),
+                'supplier_id' => $data['supplier_id'] ?? null,
+                'stage' => InventoryStage::Listed,
+                'acquired_at' => $data['acquired_at'] ?? now(),
+                'listed_at' => now(),
+                'notes' => $data['notes'] ?? 'Added from the admin product form.',
+            ]);
+
+            $productUnit = ProductUnit::create([
+                'product_id' => $product->id,
+                'inventory_unit_id' => $unit->id,
+                'serial_no' => $serial,
+                'status' => 'available',
+            ]);
+
+            $unit->update(['product_unit_id' => $productUnit->id]);
+
+            $unit->stageLogs()->create([
+                'stage' => InventoryStage::Listed,
+                'note' => 'Serial unit added to '.$product->title,
+            ]);
+
+            $this->syncStock($product);
+
+            return $productUnit->fresh();
+        });
+    }
+
+    public function syncStock(Product $product): int
+    {
+        $available = $product->units()->where('status', 'available')->count();
+
+        $product->update(['stock_qty' => $available]);
+
+        return $available;
+    }
+
+    /**
      * Create a sellable product from a refurbished unit and link them.
      *
      * @param  array<string, mixed>  $data

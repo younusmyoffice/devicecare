@@ -25,6 +25,8 @@ use Laravel\Scout\Searchable;
  * @property array $usage_tags
  * @property array $condition_report
  * @property array $photos
+ * @property array $photo_alts
+ * @property string|null $admin_note
  * @property int $price
  * @property int $mrp
  * @property int $stock_qty
@@ -46,8 +48,29 @@ class Product extends Model
         'ram', 'storage', 'storage_type', 'screen_size', 'resolution', 'gpu', 'os', 'battery_health',
         'warranty_months', 'accessories', 'cosmetic_notes', 'description', 'usage_tags',
         'condition_report', 'photos', 'photo_alts', 'price', 'mrp', 'stock_qty', 'sku', 'is_active', 'is_featured',
-        'seo_title', 'seo_description',
+        'seo_title', 'seo_description', 'admin_note',
     ];
+
+    protected static function booted(): void
+    {
+        static::saving(function (Product $product): void {
+            $photos = array_values($product->photos ?? []);
+
+            if ($photos === []) {
+                return;
+            }
+
+            $alts = $product->photo_alts ?? [];
+
+            foreach ($photos as $index => $photo) {
+                if (blank($alts[$photo] ?? null)) {
+                    $alts[$photo] = trim(($product->title ?: 'Laptop').($index === 0 ? ' — product photo' : ' — photo '.($index + 1)));
+                }
+            }
+
+            $product->photo_alts = array_intersect_key($alts, array_flip($photos));
+        });
+    }
 
     protected function casts(): array
     {
@@ -117,6 +140,15 @@ class Product extends Model
     public function primaryPhoto(): ?string
     {
         return $this->photos[0] ?? null;
+    }
+
+    public function photoAlt(string $photo, int $index = 0): string
+    {
+        $alt = $this->photo_alts[$photo] ?? null;
+
+        return filled($alt)
+            ? $alt
+            : trim(($this->title ?: 'Laptop').($index === 0 ? ' — product photo' : ' — photo '.($index + 1)));
     }
 
     public function discountPercent(): ?int

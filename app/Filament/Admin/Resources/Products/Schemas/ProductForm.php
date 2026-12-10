@@ -4,6 +4,7 @@ namespace App\Filament\Admin\Resources\Products\Schemas;
 
 use App\Enums\ProductCondition;
 use App\Enums\ProductGrade;
+use Filament\Forms\Components\FileUpload;
 use Filament\Forms\Components\Select;
 use Filament\Forms\Components\Textarea;
 use Filament\Forms\Components\TextInput;
@@ -69,6 +70,19 @@ class ProductForm
                 Textarea::make('description')
                     ->default(null)
                     ->columnSpanFull(),
+                FileUpload::make('photos')
+                    ->label('Product photos')
+                    ->helperText('The first photo is the primary image. Alt text is generated from the title; use Settings → Bulk media when you need WebP conversion.')
+                    ->image()
+                    ->multiple()
+                    ->reorderable()
+                    ->disk('public')
+                    ->directory('products')
+                    ->visibility('public')
+                    ->imageResizeTargetWidth(1600)
+                    ->maxFiles(8)
+                    ->maxSize(8192)
+                    ->columnSpanFull(),
                 Textarea::make('usage_tags')
                     ->default(null)
                     ->columnSpanFull(),
@@ -76,15 +90,18 @@ class ProductForm
                     ->default(null)
                     ->columnSpanFull(),
                 TextInput::make('price')
+                    ->label('Price (paise)')
                     ->required()
                     ->numeric()
-                    ->prefix('₹'),
+                    ->helperText('Example: ₹33,999 is 3399900 paise.'),
                 TextInput::make('mrp')
+                    ->label('MRP (paise)')
                     ->numeric()
                     ->default(null),
                 TextInput::make('stock_qty')
                     ->required()
                     ->numeric()
+                    ->helperText('Must match the available serial units. Use “Sync stock” after adding or removing units.')
                     ->default(0),
                 TextInput::make('sku')
                     ->label('SKU')
@@ -93,6 +110,11 @@ class ProductForm
                     ->required(),
                 Toggle::make('is_featured')
                     ->required(),
+                Textarea::make('admin_note')
+                    ->label('Internal note (not shown on the site)')
+                    ->helperText('Use this for review status, stock discrepancies or other staff-only notes.')
+                    ->default(null)
+                    ->columnSpanFull(),
                 TextInput::make('seo_title')
                     ->default(null),
                 TextInput::make('seo_description')

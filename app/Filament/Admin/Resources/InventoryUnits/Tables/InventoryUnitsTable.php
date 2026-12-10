@@ -25,6 +25,9 @@ class InventoryUnitsTable
                     ->searchable(),
                 TextColumn::make('brand.name')
                     ->searchable(),
+                TextColumn::make('supplier.name')
+                    ->label('Supplier')
+                    ->searchable(),
                 TextColumn::make('name')
                     ->searchable(),
                 TextColumn::make('serial_no')

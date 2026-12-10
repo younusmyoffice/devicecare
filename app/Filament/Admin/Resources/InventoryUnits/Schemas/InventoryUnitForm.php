@@ -33,6 +33,11 @@ class InventoryUnitForm
                     ->searchable()
                     ->preload()
                     ->default(null),
+                Select::make('supplier_id')
+                    ->relationship('supplier', 'name')
+                    ->searchable()
+                    ->preload()
+                    ->default(null),
                 TextInput::make('name')
                     ->required(),
                 TextInput::make('serial_no')
@@ -42,15 +47,15 @@ class InventoryUnitForm
                 TextInput::make('grade')
                     ->default(null),
                 TextInput::make('purchase_cost')
+                    ->label('Purchase cost (paise)')
                     ->required()
                     ->numeric()
-                    ->default(0)
-                    ->prefix('₹'),
+                    ->default(0),
                 TextInput::make('refurb_cost')
+                    ->label('Refurbishment cost (paise)')
                     ->required()
                     ->numeric()
-                    ->default(0)
-                    ->prefix('₹'),
+                    ->default(0),
                 Select::make('stage')
                     ->options(InventoryStage::class)
                     ->default('acquired')
@@ -61,9 +66,9 @@ class InventoryUnitForm
                     ->preload()
                     ->default(null),
                 TextInput::make('sold_price')
+                    ->label('Sold price (paise)')
                     ->numeric()
-                    ->default(null)
-                    ->prefix('₹'),
+                    ->default(null),
                 Textarea::make('notes')
                     ->default(null)
                     ->columnSpanFull(),

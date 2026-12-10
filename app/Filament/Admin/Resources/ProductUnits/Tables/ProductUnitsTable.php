@@ -18,6 +18,16 @@ class ProductUnitsTable
                     ->searchable(),
                 TextColumn::make('inventoryUnit.name')
                     ->searchable(),
+                TextColumn::make('inventoryUnit.code')
+                    ->label('Inventory unit')
+                    ->searchable(),
+                TextColumn::make('inventoryUnit.purchase_cost')
+                    ->label('Purchase cost')
+                    ->money()
+                    ->sortable(),
+                TextColumn::make('inventoryUnit.supplier.name')
+                    ->label('Supplier')
+                    ->searchable(),
                 TextColumn::make('serial_no')
                     ->searchable(),
                 TextColumn::make('status')

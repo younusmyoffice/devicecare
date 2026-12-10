@@ -56,6 +56,17 @@ Each list page also has an **Export CSV** button. Orders, repairs, pickups, payo
 - **From a buyback or purchase:** Buyback & Scrap → **Inventory units**. Move the unit through Testing → Refurbishing → QC, then click **List for sale**. That creates or attaches the product, and profit per unit is tracked.
 - **Directly:** Shop → **Products → New**. Fill in the specs, grade, battery health, warranty and price, and upload real photos.
 
+#### How to add a laptop step by step
+
+1. Open **Shop → Products → New**. Enter the title, slug, brand, model, condition, grade, specs, warranty and description. Price and MRP are entered in **paise** (₹33,999 = 3399900). Start `stock_qty` at 0; it is recalculated from serial units.
+2. In **Product photos**, upload up to eight real unit photos. The first photo is the primary image; drag to reorder. Images are stored on the public disk and resized to 1600px wide. Alt text is generated from the title. Use **Settings → Bulk media** when you need WebP conversion or many photos at once.
+3. Save the product. In the Products list, use **Add serial unit** on that row (or the same action on the edit page). Enter the serial number, **purchase cost in paise**, supplier and acquired date. Repeat once for every physical unit. Each available serial unit increases stock; duplicate serials are rejected.
+4. Use **Sync stock** after adding units, after a return is received, or whenever the count looks wrong. It sets stock to the number of serial units marked available. Never publish a stock number that is higher than the units you can actually ship.
+5. Use **Publish** or **Unpublish** on the product row. The `is_active` switch on the edit form does the same thing. A sold-out product can stay published to show **Out of stock**; unpublish it if it should disappear from the catalogue.
+6. Use **Internal note (not shown on the site)** for stock discrepancies, review status or staff instructions. It is visible only in the admin panel. Products loaded for staging review carry the note **staging review — not yet approved for production**.
+
+To load many products at once, fill [docs/day-one/forms/inventory.csv](docs/day-one/forms/inventory.csv), run `./bin/php artisan catalog:validate-inventory`, then use **Settings → Bulk data → Products**. Upload with **Dry run** first, then import. Prices in the CSV are rupees; the validator converts them to paise. Add photos through **Bulk media**, then publish only rows with a counted quantity and approved photos.
+
 ### Buyback (Buyback & Scrap → Buyback requests)
 Assign a pickup agent. The agent inspects the device, sets the final offer, and pays the customer when they accept. The device then appears in Inventory units.
 

@@ -14,6 +14,7 @@ use Illuminate\Support\Carbon;
  * @property-read Model|null $source
  * @property-read DeviceModel|null $deviceModel
  * @property-read Brand|null $brand
+ * @property-read Supplier|null $supplier
  * @property-read ProductUnit|null $productUnit
  * @property-read Collection<int, InventoryStageLog> $stageLogs
  * @property InventoryStage $stage
@@ -27,7 +28,7 @@ use Illuminate\Support\Carbon;
 class InventoryUnit extends Model
 {
     protected $fillable = [
-        'code', 'source_type', 'source_id', 'device_model_id', 'brand_id', 'name', 'serial_no', 'imei',
+        'code', 'source_type', 'source_id', 'device_model_id', 'brand_id', 'supplier_id', 'name', 'serial_no', 'imei',
         'grade', 'purchase_cost', 'refurb_cost', 'stage', 'product_unit_id', 'sold_price', 'notes',
         'acquired_at', 'listed_at', 'sold_at',
     ];
@@ -61,6 +62,12 @@ class InventoryUnit extends Model
     public function brand(): BelongsTo
     {
         return $this->belongsTo(Brand::class);
+    }
+
+    /** @return BelongsTo<Supplier, $this> */
+    public function supplier(): BelongsTo
+    {
+        return $this->belongsTo(Supplier::class);
     }
 
     /** @return BelongsTo<ProductUnit, $this> */

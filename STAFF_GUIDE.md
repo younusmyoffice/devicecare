@@ -49,7 +49,20 @@ Open **AMC visits**, then **Check in** on arrival, complete the checklist and no
 
 ---
 
-## Rules
+## Office — adding a laptop for sale
+
+Only staff with the `catalog.manage` permission see **Shop → Products**.
+
+1. Open **Shop → Products → New** and enter the title, slug, brand, model, condition, grade, specs, warranty and description. Price and MRP are entered in **paise** (₹33,999 = 3399900). Leave stock at 0 for now.
+2. Upload real photos of the actual unit under **Product photos**. The first is the main picture; drag to reorder. Do not use a supplier or source-catalogue image as the unit photo.
+3. Save. On the Products list, use **Add serial unit** for every physical unit. Enter the serial number, purchase cost in paise, supplier and acquired date. A duplicate serial is rejected.
+4. Click **Sync stock** to set stock to the number of available serial units. Repeat after a return is received or a serial status changes.
+5. Click **Publish** when the details, photos, serials, price and warranty are ready. Use **Unpublish** to remove it from the shop; a published sold-out unit shows **Out of stock**.
+6. Put stock discrepancies or review notes in **Internal note (not shown on the site)**. It never appears on the customer website.
+
+For many products, fill [docs/day-one/forms/inventory.csv](docs/day-one/forms/inventory.csv), run `./bin/php artisan catalog:validate-inventory`, and upload the result at **Settings → Bulk data → Products**. Use **Dry run** first. Prices in the CSV are rupees and are converted to paise by the validator. Add photos with **Settings → Bulk media**, then publish only counted, photographed units.
+
+---
 - Always be polite, wear your ID, and arrive within the booked slot. Call the customer if you are late.
 - Never buy a device without ID proof and the serial number or IMEI.
 - Every rupee you collect or pay must be recorded in the panel the same day.

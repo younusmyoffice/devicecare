@@ -2,6 +2,7 @@
 
 namespace App\Filament\Admin\Resources\Products\Tables;
 
+use App\Filament\Admin\Actions\ProductActions;
 use Filament\Actions\Action;
 use Filament\Actions\BulkActionGroup;
 use Filament\Actions\DeleteBulkAction;
@@ -68,6 +69,9 @@ class ProductsTable
                 TextColumn::make('stock_qty')
                     ->numeric()
                     ->sortable(),
+                TextColumn::make('units_count')
+                    ->counts('units')
+                    ->label('Serial units'),
                 TextColumn::make('sku')
                     ->label('SKU')
                     ->searchable(),
@@ -79,6 +83,10 @@ class ProductsTable
                     ->searchable(),
                 TextColumn::make('seo_description')
                     ->searchable(),
+                TextColumn::make('admin_note')
+                    ->label('Internal note')
+                    ->limit(50)
+                    ->toggleable(),
                 TextColumn::make('created_at')
                     ->dateTime()
                     ->sortable()
@@ -105,6 +113,7 @@ class ProductsTable
             ])
             ->recordActions([
                 EditAction::make(),
+                ...ProductActions::make(),
             ])
             ->toolbarActions([
                 BulkActionGroup::make([

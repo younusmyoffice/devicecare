@@ -21,7 +21,7 @@
             <div>
                 <div class="overflow-hidden rounded-2xl border border-slate-200 bg-slate-100">
                     @if ($product->primaryPhoto())
-                        <img src="{{ asset('storage/'.$product->primaryPhoto()) }}" alt="{{ $product->title }}" loading="eager" decoding="async" width="800" height="600" class="aspect-[4/3] w-full object-cover">
+                        <img src="{{ asset('storage/'.$product->primaryPhoto()) }}" alt="{{ $product->photoAlt($product->primaryPhoto()) }}" loading="eager" decoding="async" width="800" height="600" class="aspect-[4/3] w-full object-cover">
                     @else
                         <div class="flex aspect-[4/3] items-center justify-center text-sm font-semibold text-brand-800">Photo unavailable · {{ $product->brand?->name }}</div>
                     @endif
@@ -29,7 +29,7 @@
                 @if (count($product->photos ?? []) > 1)
                     <div class="mt-3 grid grid-cols-4 gap-2">
                         @foreach (array_slice($product->photos, 1, 4) as $photo)
-                            <img src="{{ asset('storage/'.$photo) }}" alt="{{ $product->title }} photo" loading="lazy" decoding="async" width="200" height="200" class="aspect-square w-full rounded-lg object-cover ring-1 ring-slate-200">
+                            <img src="{{ asset('storage/'.$photo) }}" alt="{{ $product->photoAlt($photo, $loop->index + 1) }}" loading="lazy" decoding="async" width="200" height="200" class="aspect-square w-full rounded-lg object-cover ring-1 ring-slate-200">
                         @endforeach
                     </div>
                 @endif
