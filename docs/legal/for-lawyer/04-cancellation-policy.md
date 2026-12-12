@@ -4,27 +4,27 @@
 
 **Path:** `/cancellation-policy`
 
-You can cancel or reschedule a repair booking from your account or by contacting **care@mydeviceservice.com** / **+91 85530 92000 / +91 78995 63568**. Keep the acknowledgement.
+You can cancel or reschedule a repair booking from your account or by contacting **support@mydeviceservice.com** / **+91 85530 92000 / +91 78995 63568**. Keep the acknowledgement.
 
 **Before work starts**
 
-Cancel free of charge. This includes cancelling after diagnosis when you decline the quote. You pay nothing for diagnosis or a missed visit before work starts. We return your device under the Service Delivery Policy.
+Cancel free of charge. This includes cancelling after diagnosis when you decline the quote. You pay nothing for diagnosis or a missed pickup before work starts. We return your device under the Service Delivery Policy.
 
 **After work starts**
 
 Contact staff. We will stop work where possible and charge only for work actually performed, agreed with you and recorded on the job. Parts ordered specifically for your device may be charged only if we told you before ordering and you agreed.
 
-**Missed visits and pickups**
+**Missed pickups**
 
-Missed-visit and missed-pickup fees are waived at launch. If that changes, we will publish the fee and tell you before you book.
+Missed-pickup fees are waived at launch. If that changes, we will publish the fee and tell you before you book.
 
 **If we cancel**
 
-We may cancel a booking if the device cannot be repaired, a part is unavailable, or the address is outside our service area. We will tell you why, return the device and refund any amount paid for work not performed.
+We may cancel a booking if the device cannot be repaired, a part is unavailable, or the address is outside our pickup area. We will tell you why, return the device and return any advance paid for work not performed.
 
-**Refunds after cancellation**
+**Money paid in advance**
 
-Approved refunds follow the Refund Policy: initiated within five working days of approval, to the original payment method for online payments. Bank posting time is separate.
+If you cancel before the work is done, any advance for work not performed is returned under the Refund Policy. Charges for work already done are not refundable.
 
 **Who can authorise an exception**
 

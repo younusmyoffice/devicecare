@@ -4,7 +4,7 @@
 
 ## 1. What we need reviewed
 
-Mydeviceservice.com is a sole proprietorship in Bengaluru, not registered for GST. At launch it offers **one service: repair of laptops, MacBooks and desktop computers**, through walk-in, pickup and drop, and doorstep visits. Customers book online, receive a free diagnosis and a written quote, and approve it before work starts. Online payments go through **Cashfree**.
+Mydeviceservice.com is a sole proprietorship in Bengaluru, not registered for GST. At launch it offers **one service: repair of laptops, MacBooks and desktop computers**, at our shop, with pickup and drop on request. We do not use couriers. Customers book online, receive a free diagnosis and a written quote, and approve it before work starts. Online payments go through **Cashfree**.
 
 Please review these six pages. The website must publish them before Cashfree approves the account.
 
@@ -49,7 +49,7 @@ The website also supports mobile repair, AMC, refurbished sales, buyback and e-w
 5. **Unclaimed devices:** how long must we keep an uncollected device, and what notice is needed before charging storage or disposing of it?
 6. **Devices in our custody:** what liability should we accept for damage or loss during pickup, drop or repair? Is a cap allowed?
 7. **Warranty:** approve 30, 90 or 180 days by repair type. Who pays transport for a warranty claim?
-8. **Refunds:** approve refunds initiated within five working days. When a repeat repair fails, should the refund cover the full charge or only the failed part and labour?
+8. **No refunds on completed repairs:** the owner wants no refunds once approved work is done; a failed repair is fixed again free under warranty. Money is returned only for duplicate or wrong payments and advances for work not done. Is this enforceable under the Consumer Protection Act, 2019, and acceptable to Cashfree?
 9. **Privacy:** confirm the DPDP Act wording, response deadlines, grievance officer details, and the wording for backups stored in the Netherlands.
 10. **Retention:** set retention periods for repair, payment, invoice and warranty records.
 11. **Grievances:** set acknowledgement and resolution deadlines and an escalation contact.

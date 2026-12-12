@@ -4,31 +4,36 @@
 
 **Path:** `/refund-policy`
 
-This policy explains refunds for repair work booked with Mydeviceservice.com. It does not reduce your statutory consumer rights.
+This policy explains how payments for repair work are handled. It does not reduce your statutory consumer rights.
+
+**Repair charges are not refundable**
+
+We start chargeable work only after you approve a written quote. Once the approved work is done, the repair charge is **not refundable**. If the repair fails, we fix it again free of charge under the Warranty Policy. We do not refund the charge.
 
 **Diagnosis**
 
-Diagnosis is free. If you decline the quote, you pay nothing for diagnosis, and we return your device under the Service Delivery Policy. Any diagnosis or inspection charge collected in error is refunded in full.
+Diagnosis is free. If you decline the quote, you pay nothing and we return your device.
 
-**Advance payments and work not done**
+**When we do return money**
 
-If you paid in advance and we cannot complete the approved work, for example because a part is unavailable or the fault cannot be repaired economically, we refund the amount paid for the work not performed. If work has begun and you cancel, we may charge only for work actually performed, agreed with you and recorded on the job. Parts ordered specifically for your device may be charged only if we told you before ordering and you agreed.
+We return money only in these cases:
 
-**Repair that does not fix the fault**
+- **Duplicate or wrong payment:** you were charged twice, or more than the approved quote.
+- **Advance for work not done:** you paid in advance and we did not carry out the work. For example, a part was unavailable or the fault could not be repaired.
 
-If the fault we repaired returns within the repair warranty period, we will inspect it and repair it again free of charge under the Warranty Policy. If we cannot fix it, we refund the charge for that repair. **[CONFIRM: REFUND OF THE FULL REPAIR CHARGE OR ONLY THE LABOUR AND FAILED PART.]**
+**[LAWYER: CONFIRM THAT A NO-REFUND RULE FOR COMPLETED REPAIRS, WITH FREE RE-REPAIR UNDER WARRANTY, IS ENFORCEABLE UNDER THE CONSUMER PROTECTION ACT, 2019 AND ACCEPTABLE TO CASHFREE.]**
 
-**Refund timing and method**
+**Timing and method**
 
-We initiate an approved refund within **five working days of approval**. Your bank or payment provider then takes its own time to post the credit; that posting time is outside our control. Online payments are refunded to the original payment method through Cashfree. Cash payments made at our shop are refunded in cash at the shop or to a bank or UPI account in your name, verified with you, and we give you a receipt. **[CONFIRM WHETHER CASH OR UPI-AT-SHOP PAYMENTS ARE ACCEPTED.]** If a payment was captured twice or in error, we refund the excess.
+When one of these cases applies, we initiate the return within **five working days**. Online payments go back to the original payment method through Cashfree. Your bank then takes its own time to post the credit. Payments made at our shop go back the same way they were paid.
 
-**How to request**
+**How to contact us**
 
-Use **My repairs** in your account, or contact **care@mydeviceservice.com** / **+91 85530 92000 / +91 78995 63568** with your job code. Keep the acknowledgement. We will tell you the outcome and the refund amount. If you disagree, ask for a review by **[ESCALATION CONTACT]**.
+Contact **support@mydeviceservice.com** / **+91 85530 92000 / +91 78995 63568** with your job code. If you disagree with our decision, ask for a review by **[ESCALATION CONTACT]**.
 
-**Chargebacks and disputes**
+**Chargebacks**
 
-Please contact us before raising a chargeback so we can resolve the issue. We may provide the payment provider with the booking, quote, approval and job records. Nothing here prevents you from using a statutory remedy.
+Please contact us before raising a chargeback. We may give the payment provider the booking, quote, approval and job records. Nothing here prevents you from using a statutory remedy.
 
 *Effective date: [EFFECTIVE DATE]. Draft for legal review — not legal advice.*
 

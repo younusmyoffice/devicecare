@@ -44,7 +44,7 @@ Back up and erase your data before handover where you can. We wipe or destroy st
 
 **Changes and contact**
 
-We may update these terms and will post the effective date. The terms in force when you accept the final offer apply to that sale. Questions: **care@mydeviceservice.com** / **+91 85530 92000 / +91 78995 63568**. Grievance: **[GRIEVANCE OFFICER NAME/EMAIL]**.
+We may update these terms and will post the effective date. The terms in force when you accept the final offer apply to that sale. Questions: **support@mydeviceservice.com** / **+91 85530 92000 / +91 78995 63568**. Grievance: **[GRIEVANCE OFFICER NAME/EMAIL]**.
 
 *Effective date: [EFFECTIVE DATE]. Draft for legal review — not legal advice.*
 

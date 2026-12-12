@@ -21,11 +21,11 @@ Repair cover is **30, 90 or 180 days** for the service shown on the quote and in
 
 **Transport for claims**
 
-Bring the device to our shop, or book pickup where offered. **[CONFIRM WHO PAYS PICKUP AND DROP FOR A WARRANTY CLAIM.]**
+Bring the device to our shop, or ask for pickup and drop where offered. A covered failure is repaired again free of charge; repair charges are not refunded (see the Refund Policy). **[CONFIRM WHO PAYS PICKUP AND DROP FOR A WARRANTY CLAIM.]**
 
 **How to claim**
 
-Raise a claim from **My repairs**, or contact **care@mydeviceservice.com** / **+91 85530 92000 / +91 78995 63568** with the job code, serial number, a description and photos where possible. Keep the invoice and any repair report. A claim is accepted only after we inspect the device and confirm cover.
+Raise a claim from **My repairs**, or contact **support@mydeviceservice.com** / **+91 85530 92000 / +91 78995 63568** with the job code, serial number, a description and photos where possible. Keep the invoice and any repair report. A claim is accepted only after we inspect the device and confirm cover.
 
 **Your rights**
 

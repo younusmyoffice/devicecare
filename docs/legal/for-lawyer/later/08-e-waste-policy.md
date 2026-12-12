@@ -36,6 +36,6 @@ Household pickup covers the items and quantities shown at booking. Business e-wa
 
 **Contact**
 
-Questions or a copy of a certificate: **care@mydeviceservice.com** / **+91 85530 92000 / +91 78995 63568**. Recycler: **[RECYCLER NAME/REGISTRATION]**. Grievance: **[GRIEVANCE OFFICER NAME/EMAIL]**.
+Questions or a copy of a certificate: **support@mydeviceservice.com** / **+91 85530 92000 / +91 78995 63568**. Recycler: **[RECYCLER NAME/REGISTRATION]**. Grievance: **[GRIEVANCE OFFICER NAME/EMAIL]**.
 
 *Effective date: [EFFECTIVE DATE]. Draft for legal review — not legal advice.*

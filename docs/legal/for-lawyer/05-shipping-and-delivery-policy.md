@@ -4,35 +4,27 @@
 
 **Path:** `/shipping-policy`
 
-We repair devices; we do not ship products. This policy explains how your device reaches us and how it comes back. Payment gateways require a published delivery policy, and this is ours.
+We repair devices; we do not sell or ship products, and we do not use couriers. This policy explains how your device reaches us and how you get it back.
 
-**How we receive your device**
+**Option 1: Visit our shop**
 
-- **Walk-in:** bring the device to our shop at Coles Road, Frazer Town, Bengaluru 560005 during opening hours. **[CONFIRM OPENING HOURS.]**
-- **Pickup and drop:** where offered for your pincode, our staff collect the device from your address in the booked slot and return it after the repair. **[CONFIRM PINCODES AND WHETHER PICKUP IS OFFERED AT LAUNCH.]**
-- **Doorstep repair:** where offered, a technician repairs the device at your address. Some repairs still need the device to come to the shop; we will tell you first.
+Bring your device to our shop at **Coles Road, Frazer Town, Bengaluru, Karnataka 560005** and collect it there when the repair is done. Opening hours: **[CONFIRM OPENING HOURS]**.
 
-We do not use couriers at launch and do not accept devices sent by post.
+**Option 2: Pickup and drop (on request)**
 
-**Handover records**
+If you ask for it when you book, our own staff collect the device from your address and bring it back after the repair. Pickup and drop is available only in the areas shown when you book. **[CONFIRM AREAS/PINCODES AND ANY CHARGE; ₹0 AT LAUNCH UNLESS STATED.]**
 
-When we receive your device, we record its make, model, serial number, visible condition and the accessories handed over. You receive a job code. When we return it, we ask you to check the device and confirm the handover. **[CONFIRM: OTP, SIGNATURE OR PHOTO AT HANDOVER.]**
+**Handover**
 
-**Charges**
+When we receive your device, we record the make, model, serial number, visible condition and the accessories you hand over, and give you a job code. When you get the device back, please check it before you sign or confirm the handover.
 
-Pickup and drop is **₹0** at launch for serviceable pincodes. If we introduce a charge, it will be shown before you book and will not apply to existing bookings.
+**When your device is ready**
 
-**Turnaround**
+We tell you by phone or email. Please collect it, or accept the drop, within **[COLLECTION DAYS]** days. If it stays uncollected after repeated reminders, we may handle it as the law permits, after written notice. **[CONFIRM UNCLAIMED-DEVICE PERIOD AND PROCESS.]**
 
-We give an estimated completion time with the quote. It is an estimate, not a guarantee; parts availability and the actual fault can change it. We will tell you if the estimate changes.
+**Your device in our care**
 
-**Collecting your device**
-
-We tell you when the device is ready. Please collect it, or accept the return delivery, within **[COLLECTION DAYS]** days. If a device is not collected after repeated reminders, we may charge reasonable storage or handle it as permitted by law, after written notice. **[CONFIRM UNCLAIMED-DEVICE PERIOD AND PROCESS.]**
-
-**Damage or loss in our care**
-
-We take reasonable care of devices in our custody, including during pickup and drop. If a device is damaged or lost while in our care, contact us at once; we will investigate and repair, replace or compensate in line with the law. **[CONFIRM INSURANCE OR LIABILITY CAP FOR DEVICES IN CUSTODY.]**
+We take reasonable care of your device while we hold it, including during pickup and drop. If it is damaged or lost in our care, tell us at once and we will put it right as the law requires. **[CONFIRM LIABILITY FOR DEVICES IN CUSTODY.]**
 
 *Effective date: [EFFECTIVE DATE]. Draft for legal review — not legal advice.*
 
