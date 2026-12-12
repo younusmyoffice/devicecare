@@ -62,7 +62,7 @@ The website also supports mobile repair, AMC, refurbished sales, buyback and e-w
 | Uncollected devices | Kept at the shop until the customer collects them; no storage charge | Service Delivery Policy |
 | Liability cap or insurance for devices in custody | None | Service Delivery Policy |
 | Privacy request deadline | No specific answer; the notice keeps "within 30 days" | Privacy Policy |
-| Backup location | Backups must be stored in India (Backblaze Netherlands not used) | Privacy Policy |
+| Backup location | Overseas backups allowed; Backblaze B2 in the Netherlands is used | Privacy Policy |
 | Cookie consent banner | Required | Privacy Policy; website change pending |
 | Record retention | 10 years | Privacy Policy |
 | Recycler for replaced parts | Any local licensed (authorised) e-waste recycler | Terms of Service |

@@ -34,9 +34,9 @@ We share data with processors who help us run the service:
 | Hostinger | Website hosting, database and file storage | India |
 | Cashfree Payments | Online payments and refunds | India |
 | Zoho Mail (zoho.in) | Sending and receiving email, including login codes | India |
-| Cloud backup storage provider | Encrypted off-site backups | India |
+| Backblaze B2 | Encrypted off-site backups | Netherlands (EU) |
 
-We also share data with our professional advisers, and with authorities where the law requires. Staff access is role-based and logged. We do not use SMS, WhatsApp, courier, AI, address-lookup or analytics providers at launch; if we add one, we will update this notice first.
+We also share data with our professional advisers, and with authorities where the law requires. Staff access is role-based and logged. We do not use SMS, WhatsApp, courier, AI, address-lookup or analytics providers at launch; if we add one, we will update this notice first. Our encrypted backups are stored outside India, in the Netherlands, as permitted by law.
 
 We do not sell personal data. We do not use your data for third-party advertising.
 
