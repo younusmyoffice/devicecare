@@ -38,5 +38,13 @@
         <env name="PULSE_ENABLED" value="false"/>
         <env name="TELESCOPE_ENABLED" value="false"/>
         <env name="NIGHTWATCH_ENABLED" value="false"/>
+        <env name="FEATURE_REPAIRS" value="true"/>
+        <env name="FEATURE_AMC" value="true"/>
+        <env name="FEATURE_SHOP" value="true"/>
+        <env name="FEATURE_BUYBACK" value="true"/>
+        <env name="FEATURE_SCRAP" value="true"/>
+        <env name="BUSINESS_GST_REGISTERED" value="true"/>
+        <env name="PAYMENT_MODE" value="fake"/>
+        <env name="ACTIVE_PAYMENT_GATEWAYS" value="cashfree"/>
     </php>
 </phpunit>

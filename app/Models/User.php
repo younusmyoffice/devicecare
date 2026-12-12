@@ -46,7 +46,7 @@ class User extends Authenticatable implements FilamentUser, HasName
     protected $fillable = [
         'name', 'phone', 'email', 'password', 'type', 'company_name', 'gstin',
         'city_id', 'avatar_path', 'is_active', 'reward_points', 'referral_code',
-        'referred_by_id', 'phone_verified_at', 'two_factor_secret',
+        'referred_by_id', 'phone_verified_at', 'email_verified_at', 'two_factor_secret',
         'two_factor_recovery_codes', 'two_factor_confirmed_at',
         'deletion_requested_at', 'deletion_reason',
     ];

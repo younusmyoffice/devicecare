@@ -130,17 +130,23 @@ class AppServiceProvider extends ServiceProvider
     {
         $missing = [];
 
-        if (config('services.razorpay.driver') !== 'razorpay') {
-            $missing[] = 'PAYMENT_DRIVER=razorpay';
-        }
-
-        foreach (['RAZORPAY_KEY' => 'services.razorpay.key', 'RAZORPAY_SECRET' => 'services.razorpay.secret', 'RAZORPAY_WEBHOOK_SECRET' => 'services.razorpay.webhook_secret'] as $env => $key) {
-            if (! config($key)) {
-                $missing[] = $env;
-            }
+        if (config('payments.mode') !== 'live') {
+            $missing[] = 'PAYMENT_MODE=live';
         }
 
         $active = $this->app->make(PaymentManager::class)->active();
+
+        if ($active === []) {
+            $missing[] = 'ACTIVE_PAYMENT_GATEWAYS';
+        }
+
+        if (in_array('razorpay', $active, true)) {
+            foreach (['RAZORPAY_KEY' => 'services.razorpay.key', 'RAZORPAY_SECRET' => 'services.razorpay.secret', 'RAZORPAY_WEBHOOK_SECRET' => 'services.razorpay.webhook_secret'] as $env => $key) {
+                if (! config($key)) {
+                    $missing[] = $env;
+                }
+            }
+        }
 
         if (in_array('cashfree', $active, true)) {
             foreach (['CASHFREE_CLIENT_ID' => 'payments.cashfree.client_id', 'CASHFREE_CLIENT_SECRET' => 'payments.cashfree.client_secret', 'CASHFREE_WEBHOOK_SECRET' => 'payments.cashfree.webhook_secret'] as $env => $key) {
@@ -169,24 +175,24 @@ class AppServiceProvider extends ServiceProvider
         }
 
         if (config('services.otp.driver') === 'log') {
-            $missing[] = 'OTP_DRIVER (a real SMS provider)';
+            $missing[] = 'OTP_DRIVER (email or a real SMS provider)';
         }
 
         if (config('services.sms.driver') === 'log') {
-            $missing[] = 'SMS_DRIVER (msg91 or http)';
-        } elseif (! config('services.sms.auth_key')) {
+            $missing[] = 'SMS_DRIVER (msg91, http or disabled)';
+        } elseif (config('services.sms.driver') !== 'disabled' && ! config('services.sms.auth_key')) {
             $missing[] = 'MSG91_AUTH_KEY';
         }
 
         if (config('services.whatsapp.driver') === 'log') {
-            $missing[] = 'WHATSAPP_DRIVER';
-        } elseif (! config('services.whatsapp.token')) {
+            $missing[] = 'WHATSAPP_DRIVER (http or disabled)';
+        } elseif (config('services.whatsapp.driver') !== 'disabled' && ! config('services.whatsapp.token')) {
             $missing[] = 'WHATSAPP_API_TOKEN';
         }
 
         if (config('services.shiprocket.driver') === 'log') {
-            $missing[] = 'SHIPPING_DRIVER=shiprocket';
-        } elseif (! config('services.shiprocket.token')) {
+            $missing[] = 'SHIPPING_DRIVER (shiprocket or disabled)';
+        } elseif (config('services.shiprocket.driver') !== 'disabled' && ! config('services.shiprocket.token')) {
             $missing[] = 'SHIPROCKET_TOKEN';
         }
 

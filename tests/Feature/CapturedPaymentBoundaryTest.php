@@ -8,7 +8,7 @@ use Illuminate\Support\Facades\Http;
 use Laravel\Sanctum\Sanctum;
 
 it('verifies the Cashfree captured status and exact amount through the customer API', function () {
-    config(['services.razorpay.driver' => 'razorpay', 'payments.cashfree.client_id' => 'fixture',
+    config(['payments.mode' => 'live', 'payments.cashfree.client_id' => 'fixture',
         'payments.cashfree.client_secret' => 'fixture', 'payments.cashfree.base_url' => 'https://gateway.test']);
     $order = Order::factory()->create([
         'payment_gateway' => 'cashfree', 'payment_method' => 'cashfree', 'gateway_order_id' => 'cf_boundary', 'total' => 150000,
@@ -36,7 +36,7 @@ it('ignores an order-only Razorpay notice without a payment reference', function
 });
 
 it('keeps a mismatched web capture amount out of the paid ledger', function () {
-    config(['services.razorpay.driver' => 'razorpay', 'payments.cashfree.client_id' => 'fixture',
+    config(['payments.mode' => 'live', 'payments.cashfree.client_id' => 'fixture',
         'payments.cashfree.client_secret' => 'fixture', 'payments.cashfree.base_url' => 'https://gateway.test']);
     $order = Order::factory()->create(['payment_method' => 'cashfree', 'payment_gateway' => 'cashfree', 'gateway_order_id' => 'cf_boundary', 'total' => 10000]);
     Http::preventStrayRequests();

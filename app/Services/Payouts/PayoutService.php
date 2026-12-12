@@ -264,7 +264,7 @@ class PayoutService
                 'phone' => brand('phone'),
                 'email' => brand('email'),
                 'address' => brand('address'),
-                'gstin' => brand('gstin'),
+                'gstin' => gst_registered() ? brand('gstin') : null,
             ],
         ])->setPaper('a4')->output();
     }

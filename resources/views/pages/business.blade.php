@@ -1,19 +1,36 @@
-<x-layouts.site title="Laptop rental, AMC & bulk IT buyback for business" description="Laptop rental, AMC, bulk buyback and compliant e-waste disposal for businesses across India.">
+<x-layouts.site title="{{ feature_enabled('scrap') ? 'IT AMC & bulk IT recycling for business' : 'Annual maintenance contracts for business' }}" description="Annual maintenance contracts and priority repairs for business devices across India.">
     <section class="bg-brand-900 py-12 text-white">
         <div class="container-page">
             <p class="text-xs font-semibold uppercase tracking-wide text-accent-300">{{ __("Business solutions") }}</p>
-            <h1 class="mt-2 text-3xl font-extrabold sm:text-4xl">{{ __("IT hardware, managed") }}</h1>
-            <p class="mt-3 max-w-2xl text-sm text-white/80">Laptop rentals for teams, annual maintenance contracts, bulk buyback of old fleets and certified e-waste recycling — under one vendor with GST invoicing.</p>
+            <h1 class="mt-2 text-3xl font-extrabold sm:text-4xl">{{ feature_enabled('scrap') ? __("IT hardware, managed") : __("Keep your team's devices working") }}</h1>
+            <p class="mt-3 max-w-2xl text-sm text-white/80">
+                @if (feature_enabled('amc'))
+                    Annual maintenance contracts with preventive visits and priority repair support for your office devices.
+                @endif
+                @if (feature_enabled('scrap'))
+                    {{ feature_enabled('amc') ? 'We also handle bulk buyback of old fleets and certified e-waste recycling under one vendor.' : 'Bulk buyback of old fleets and certified e-waste recycling.' }}
+                @endif
+            </p>
             <div class="mt-6 flex flex-wrap gap-3">
                 <a href="#enquiry" class="btn-accent">{{ __("Talk to sales") }}</a>
-                <a href="{{ route('ewaste.business') }}" class="btn border border-white/30 text-white hover:bg-white/10">{{ __("Bulk disposal") }}</a>
+                @if (feature_enabled('scrap'))
+                    <a href="{{ route('ewaste.business') }}" class="btn border border-white/30 text-white hover:bg-white/10">{{ __("Bulk disposal") }}</a>
+                @endif
             </div>
         </div>
     </section>
 
     <section class="container-page py-10">
         <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            @foreach ([['Rental', 'Managed laptop fleets with replacement SLA.'], ['AMC', 'Preventive maintenance and priority repairs.'], ['Buyback', 'Market-linked buyback for retiring fleets.'], ['Recycling', 'EPR-aligned disposal with certificates.']] as $item)
+            @php
+                $solutions = [];
+                if (feature_enabled('amc')) { $solutions[] = ['AMC', 'Preventive maintenance and priority repairs for office devices.']; }
+                if (feature_enabled('scrap')) {
+                    $solutions[] = ['Buyback', 'Market-linked buyback for retiring fleets.'];
+                    $solutions[] = ['Recycling', 'EPR-aligned disposal with certificates.'];
+                }
+            @endphp
+            @foreach ($solutions as $item)
                 <div class="card p-5"><h2 class="text-base font-semibold">{{ $item[0] }}</h2><p class="mt-1 text-sm text-slate-600">{{ $item[1] }}</p></div>
             @endforeach
         </div>

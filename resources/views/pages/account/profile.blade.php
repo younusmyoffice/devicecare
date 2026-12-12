@@ -12,7 +12,9 @@
                     <div><label class="label" for="p-phone">{{ __("Mobile") }}</label><input id="p-phone" class="input bg-slate-50" value="{{ $user->phone }}" disabled></div>
                     <div><label class="label" for="p-email">{{ __("Email") }}</label><input id="p-email" type="email" name="email" class="input" value="{{ old('email', $user->email) }}">@error('email')<p class="error">{{ $message }}</p>@enderror</div>
                     <div><label class="label" for="p-company">{{ __("Company") }}</label><input id="p-company" name="company_name" class="input" value="{{ old('company_name', $user->company_name) }}"></div>
-                    <div class="sm:col-span-2"><label class="label" for="p-gstin">{{ __("GSTIN (for business invoices)") }}</label><input id="p-gstin" name="gstin" class="input" value="{{ old('gstin', $user->gstin) }}"></div>
+                    @if (gst_registered())
+                        <div class="sm:col-span-2"><label class="label" for="p-gstin">{{ __("GSTIN (for business invoices)") }}</label><input id="p-gstin" name="gstin" class="input" value="{{ old('gstin', $user->gstin) }}"></div>
+                    @endif
                 </div>
                 <input type="hidden" name="cart_followup" value="0">
                 <label class="mt-4 block"><input type="checkbox" name="cart_followup" value="1" @checked($user->cart_followup_consent_at)> {{ __('Contact me about unfinished carts') }}</label>

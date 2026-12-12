@@ -28,7 +28,15 @@
     <p role="status">{{ $notice }}</p>
     @if ($chat->status === 'active')
         <div class="flex flex-wrap gap-2">
-            @foreach ([__('Track repair'), __('Sell my laptop'), __('Scrap pickup')] as $chip)
+            @php
+                $chips = [];
+                if (feature_enabled('repairs')) { $chips[] = __('Track repair'); }
+                if (feature_enabled('buyback')) { $chips[] = __('Sell my laptop'); }
+                if (feature_enabled('scrap')) { $chips[] = __('Scrap pickup'); }
+                if (feature_enabled('amc')) { $chips[] = __('AMC plans'); }
+                if (feature_enabled('shop')) { $chips[] = __('Find a laptop'); }
+            @endphp
+            @foreach ($chips as $chip)
                 <button type="button" class="rounded border px-2 py-1" wire:click="$set('message', '{{ $chip }}')">{{ $chip }}</button>
             @endforeach
             <button type="button" class="rounded border px-2 py-1" wire:click="handoff">{{ __('Talk to a person') }}</button>

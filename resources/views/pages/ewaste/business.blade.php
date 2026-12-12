@@ -1,9 +1,9 @@
-<x-layouts.site title="Business e-waste recycling & IT asset disposal" description="Compliant bulk IT asset disposal with GST invoicing, data destruction certificates and AMC options.">
+<x-layouts.site title="Business e-waste recycling & IT asset disposal" :description="gst_registered() ? 'Compliant bulk IT asset disposal with GST invoicing, data destruction certificates and AMC options.' : 'Compliant bulk IT asset disposal with invoicing, data destruction certificates and AMC options.'">
     <section class="bg-brand-900 py-12 text-white">
         <div class="container-page">
             <p class="text-xs font-semibold uppercase tracking-wide text-accent-300">{{ __("Business") }}</p>
             <h1 class="mt-2 text-3xl font-extrabold">{{ __("Compliant IT asset disposal") }}</h1>
-            <p class="mt-3 max-w-2xl text-sm text-white/80">Bulk buyback or recycling for offices, schools and factories. GST invoicing, asset registers, pickup logistics and data-destruction certificates included.</p>
+            <p class="mt-3 max-w-2xl text-sm text-white/80">Bulk buyback or recycling for offices, schools and factories. {{ gst_registered() ? 'GST invoicing, ' : 'Invoicing, ' }}asset registers, pickup logistics and data-destruction certificates included.</p>
         </div>
     </section>
 
@@ -41,7 +41,9 @@
                 @endif
                 <div class="mt-4 grid gap-3 sm:grid-cols-2">
                     <div><label class="label" for="b-company">{{ __("Company name") }}</label><input id="b-company" name="company_name" class="input" required value="{{ old('company_name') }}">@error('company_name')<p class="error">{{ $message }}</p>@enderror</div>
-                    <div><label class="label" for="b-gstin">{{ __("GSTIN") }}</label><input id="b-gstin" name="gstin" class="input" value="{{ old('gstin') }}"></div>
+                    @if (gst_registered())
+                        <div><label class="label" for="b-gstin">{{ __("GSTIN") }}</label><input id="b-gstin" name="gstin" class="input" value="{{ old('gstin') }}"></div>
+                    @endif
                     <div><label class="label" for="b-contact">{{ __("Contact name") }}</label><input id="b-contact" name="contact_name" class="input" required value="{{ old('contact_name') }}">@error('contact_name')<p class="error">{{ $message }}</p>@enderror</div>
                     <div><label class="label" for="b-phone">{{ __("Phone") }}</label><input id="b-phone" name="phone" maxlength="10" class="input" required value="{{ old('phone') }}">@error('phone')<p class="error">{{ $message }}</p>@enderror</div>
                     <div><label class="label" for="b-email">{{ __("Email") }}</label><input id="b-email" type="email" name="email" class="input" value="{{ old('email') }}"></div>
@@ -69,7 +71,7 @@
             <ul class="mt-3 space-y-2 text-sm text-slate-700">
                 <li>{{ __("✓ EPR-aligned recycling partners") }}</li>
                 <li>{{ __("✓ Serial-wise asset register and certificates") }}</li>
-                <li>{{ __("✓ GST invoicing and reverse pickup") }}</li>
+                <li>{{ gst_registered() ? __("✓ GST invoicing and reverse pickup") : __("✓ Invoicing and reverse pickup") }}</li>
                 <li>{{ __("✓ Market-linked buyback valuation") }}</li>
             </ul>
             <p class="mt-4 text-xs text-slate-500">{{ __("Response within one working day. For urgent requirements call") }} <a href="{{ tel_link() }}" class="font-semibold text-brand-700">{{ brand('phone') }}</a>.</p>

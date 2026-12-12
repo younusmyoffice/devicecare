@@ -34,7 +34,9 @@ final class SearchHelp implements AssistantTool
             'faqs' => Faq::where('is_active', true)->where('question', 'like', $term)->orderBy('sort_order')->limit(4)->get()
                 ->map(fn (Faq $faq) => ['question' => $faq->question, 'answer' => Str::limit(strip_tags($faq->answer), 450)])->all(),
             'pages' => Page::where('is_published', true)->where('title', 'like', $term)->limit(4)->get(['title', 'slug', 'excerpt'])->toArray(),
-            'services' => Service::active()->where('name', 'like', $term)->limit(4)->get(['name', 'slug'])->toArray(),
+            'services' => feature_enabled('repairs')
+                ? Service::active()->where('name', 'like', $term)->limit(4)->get(['name', 'slug'])->toArray()
+                : [],
         ];
     }
 }

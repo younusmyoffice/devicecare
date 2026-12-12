@@ -36,15 +36,15 @@ class AccountController extends Controller
 
         return view('pages.account.dashboard', [
             'user' => $user,
-            'activeRepairs' => $user->repairJobs()->active()->with('deviceModel.brand')->latest()->take(3)->get(),
-            'recentOrders' => $user->orders()->with('items')->latest()->take(3)->get(),
-            'buybacks' => $user->buybackRequests()->with('deviceModel.brand')->latest()->take(3)->get(),
-            'pickups' => $user->scrapPickups()->latest()->take(3)->get(),
+            'activeRepairs' => feature_enabled('repairs') ? $user->repairJobs()->active()->with('deviceModel.brand')->latest()->take(3)->get() : collect(),
+            'recentOrders' => feature_enabled('shop') ? $user->orders()->with('items')->latest()->take(3)->get() : collect(),
+            'buybacks' => feature_enabled('buyback') ? $user->buybackRequests()->with('deviceModel.brand')->latest()->take(3)->get() : collect(),
+            'pickups' => feature_enabled('scrap') ? $user->scrapPickups()->latest()->take(3)->get() : collect(),
             'counts' => [
-                'repairs' => $user->repairJobs()->count(),
-                'orders' => $user->orders()->count(),
-                'buybacks' => $user->buybackRequests()->count(),
-                'pickups' => $user->scrapPickups()->count(),
+                'repairs' => feature_enabled('repairs') ? $user->repairJobs()->count() : 0,
+                'orders' => feature_enabled('shop') ? $user->orders()->count() : 0,
+                'buybacks' => feature_enabled('buyback') ? $user->buybackRequests()->count() : 0,
+                'pickups' => feature_enabled('scrap') ? $user->scrapPickups()->count() : 0,
                 'points' => $user->reward_points,
             ],
         ]);

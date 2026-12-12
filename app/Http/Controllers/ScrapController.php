@@ -87,8 +87,10 @@ class ScrapController extends Controller
     public function businessLanding(): View
     {
         return view('pages.business', [
-            'plans' => AmcPlan::where('is_active', true)->get(),
-            'types' => EnquiryType::cases(),
+            'plans' => feature_enabled('amc') ? AmcPlan::where('is_active', true)->get() : collect(),
+            'types' => collect(EnquiryType::cases())
+                ->when(! feature_enabled('scrap'), fn ($types) => $types->reject(fn (EnquiryType $type) => $type !== EnquiryType::Amc))
+                ->values(),
         ]);
     }
 
@@ -141,6 +143,9 @@ class ScrapController extends Controller
             'email' => ['nullable', 'email'],
             'message' => ['nullable', 'string', 'max:2000'],
         ]);
+
+        abort_if($data['type'] !== EnquiryType::Amc->value && ! feature_enabled('scrap'), 404);
+        abort_if($data['type'] === EnquiryType::Amc->value && ! feature_enabled('amc'), 404);
 
         $enquiry = Enquiry::create($data + ['city_id' => current_city()?->id, 'status' => 'new']);
 

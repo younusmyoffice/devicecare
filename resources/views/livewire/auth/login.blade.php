@@ -2,7 +2,7 @@
     <div class="mx-auto max-w-md">
         <div class="text-center">
             <h1 class="text-2xl font-bold">{{ __("Login or create your account") }}</h1>
-            <p class="mt-2 text-sm text-slate-600">{{ __("One OTP for repairs, orders, buyback and pickups.") }}</p>
+            <p class="mt-2 text-sm text-slate-600">{{ __("Sign in with email or mobile. One code for repairs, orders, AMC and support.") }}</p>
         </div>
 
         <div class="card-pad mt-6">
@@ -11,19 +11,32 @@
             @endif
 
             @if (! $otpSent)
-                <div>
-                    <label class="label" for="phone">{{ __("Mobile number") }}</label>
-                    <input id="phone" type="tel" inputmode="numeric" maxlength="10" wire:model="phone" class="input" placeholder="10-digit mobile number" autofocus>
-                    @error('phone') <p class="error">{{ $message }}</p> @enderror
+                <div class="space-y-4">
+                    <div>
+                        <label class="label" for="email">{{ __("Email address") }}</label>
+                        <input id="email" type="email" wire:model="email" class="input" placeholder="you@example.com" autocomplete="email" autofocus>
+                        @error('email') <p class="error">{{ $message }}</p> @enderror
+                    </div>
 
-                    <button type="button" wire:click="sendOtp" class="btn-primary mt-4 w-full" wire:loading.attr="disabled">
+                    <p class="text-center text-xs text-slate-500">{{ __("or") }}</p>
+
+                    <div>
+                        <label class="label" for="phone">{{ __("Mobile number (optional if you use email)") }}</label>
+                        <input id="phone" type="tel" inputmode="numeric" maxlength="10" wire:model="phone" class="input" placeholder="10-digit mobile number" autocomplete="tel">
+                        @error('phone') <p class="error">{{ $message }}</p> @enderror
+                    </div>
+
+                    <button type="button" wire:click="sendOtp" class="btn-primary w-full" wire:loading.attr="disabled">
                         <span wire:loading.remove>{{ __("Send OTP") }}</span>
                         <span wire:loading>{{ __("Sending…") }}</span>
                     </button>
                 </div>
             @else
                 <div>
-                    <p class="text-sm text-slate-600">{{ __("Enter the 6-digit OTP sent to") }} <strong>+91 {{ $phone }}</strong>.</p>
+                    <p class="text-sm text-slate-600">
+                        {{ __("Enter the 6-digit OTP sent to") }}
+                        <strong>{{ $channel === 'email' ? $email : '+91 '.$phone }}</strong>.
+                    </p>
 
                     <label class="label mt-4" for="otp">{{ __("OTP") }}</label>
                     <input id="otp" type="text" inputmode="numeric" maxlength="6" wire:model="otp" class="input tracking-[0.4em]" autofocus>
@@ -37,7 +50,7 @@
                         <span wire:loading>{{ __("Verifying…") }}</span>
                     </button>
 
-                    <button type="button" wire:click="$set('otpSent', false)" class="btn-ghost btn-sm mt-2 w-full">{{ __("Change number") }}</button>
+                    <button type="button" wire:click="$set('otpSent', false)" class="btn-ghost btn-sm mt-2 w-full">{{ __("Change email or number") }}</button>
                 </div>
             @endif
 

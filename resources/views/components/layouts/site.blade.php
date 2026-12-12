@@ -9,8 +9,18 @@
 
 @php
     $brand = brand('name');
-    $metaTitle = $title ? $title.' | '.$brand : $brand.' — '.brand('tagline');
-    $metaDescription = $description ?? 'Repair, buy, sell or recycle your laptop, MacBook, mobile and tablet. Doorstep service across India with upfront pricing, warranty and free pickups.';
+    $available = collect([
+        'repairs' => 'Repair',
+        'shop' => 'Buy',
+        'buyback' => 'Sell',
+        'scrap' => 'Recycle',
+        'amc' => 'Maintain',
+    ])->filter(fn (string $label, string $feature) => feature_enabled($feature))->values()->implode('. ');
+    $tagline = $available !== '' ? $available.'.' : brand('tagline');
+    $metaTitle = $title ? $title.' | '.$brand : $brand.' — '.$tagline;
+    $metaDescription = $description ?? (feature_enabled('repairs')
+        ? 'Laptop, MacBook, mobile and tablet repair with doorstep service across India, upfront pricing and a written warranty.'
+        : 'Device maintenance and support for homes and businesses across India.');
     $metaImage = $image ?? (setting('brand.og_image') ? asset('storage/'.setting('brand.og_image')) : asset('images/logo.svg'));
 
     // Livewire ships ~160 KB of JavaScript. Only pages that mount a Livewire

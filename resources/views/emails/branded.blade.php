@@ -38,7 +38,7 @@
                             <strong style="color:#334155;">{{ brand('name') }}</strong><br>
                             {{ brand('address') }}<br>
                             {{ brand('phone') }} · {{ brand('email') }}
-                            @if (brand('gstin'))<br>GSTIN {{ brand('gstin') }}@endif
+                            @if (gst_registered() && brand('gstin'))<br>GSTIN {{ brand('gstin') }}@endif
                             @if (brand('social_instagram'))
                                 <br><a href="{{ brand('social_instagram') }}" style="color:{{ brand('primary_color', '#0F766E') }};">Instagram</a>
                             @endif

@@ -57,7 +57,7 @@
                 @if ($product->isSourcePreview())
                     <p class="mt-2 text-sm text-amber-800">Catalog preview · Reference price only. DeviceCare stock, condition and warranty are unconfirmed. Source photos do not show an inspected DeviceCare unit.</p>
                 @else
-                <p class="mt-1 text-xs text-slate-500">Inclusive of GST · {{ $deliveryEstimate['estimate'] ?? 'Delivery in 2–4 days' }}</p>
+                <p class="mt-1 text-xs text-slate-500">{{ gst_registered() ? 'Inclusive of GST · ' : '' }}{{ $deliveryEstimate['estimate'] ?? 'Delivery in 2–4 days' }}</p>
                 @endif
 
                 <dl class="mt-5 grid grid-cols-2 gap-x-4 gap-y-2 text-sm">
@@ -89,7 +89,7 @@
 
                 <div class="mt-6 grid gap-2 text-xs text-slate-600 sm:grid-cols-3">
                     <p class="rounded-lg bg-slate-50 px-3 py-2">{{ __("7-day replacement") }}</p>
-                    <p class="rounded-lg bg-slate-50 px-3 py-2">{{ __("GST invoice") }}</p>
+                    <p class="rounded-lg bg-slate-50 px-3 py-2">{{ gst_registered() ? __("GST invoice") : __("Invoice") }}</p>
                     <p class="rounded-lg bg-slate-50 px-3 py-2">{{ __("Free delivery") }}</p>
                 </div>
                 @endif

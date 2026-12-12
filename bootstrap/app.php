@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Middleware\EnsureApiEnabled;
+use App\Http\Middleware\EnsureFeatureEnabled;
 use App\Http\Middleware\RecordVisit;
 use App\Http\Middleware\SecurityHeaders;
 use App\Http\Middleware\SetLocale;
@@ -40,6 +41,7 @@ return Application::configure(basePath: dirname(__DIR__))
             'permission' => PermissionMiddleware::class,
             'role_or_permission' => RoleOrPermissionMiddleware::class,
             'api.enabled' => EnsureApiEnabled::class,
+            'feature' => EnsureFeatureEnabled::class,
         ]);
     })
     ->withExceptions(function (Exceptions $exceptions): void {

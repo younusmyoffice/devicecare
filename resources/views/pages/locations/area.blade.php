@@ -8,8 +8,12 @@
             @foreach ($categories as $category)
                 <a href="{{ route('repair.category', $category) }}" class="card p-4 text-sm font-medium hover:border-brand-500">{{ $category->name }} repair</a>
             @endforeach
-            <a href="{{ route('sell.index') }}" class="card p-4 text-sm font-medium hover:border-brand-500">{{ __("Sell your device") }}</a>
-            <a href="{{ route('ewaste.schedule') }}" class="card p-4 text-sm font-medium hover:border-brand-500">{{ __("Scrap pickup") }}</a>
+            @if (feature_enabled('buyback'))
+                <a href="{{ route('sell.index') }}" class="card p-4 text-sm font-medium hover:border-brand-500">{{ __("Sell your device") }}</a>
+            @endif
+            @if (feature_enabled('scrap'))
+                <a href="{{ route('ewaste.schedule') }}" class="card p-4 text-sm font-medium hover:border-brand-500">{{ __("Scrap pickup") }}</a>
+            @endif
         </div>
 
         <div class="mt-8 flex flex-wrap gap-3">

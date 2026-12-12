@@ -56,7 +56,9 @@
                         <div class="flex justify-between text-emerald-700"><dt>{{ __("Reward points") }}</dt><dd>− {{ money($totals['points_discount']) }}</dd></div>
                     @endif
                     <div class="flex justify-between"><dt class="text-slate-600">{{ __("Delivery") }}</dt><dd class="font-medium">{{ $totals['shipping'] === 0 ? 'Free' : money($totals['shipping']) }}</dd></div>
-                    <div class="flex justify-between text-xs text-slate-500"><dt>{{ __("Includes GST") }}</dt><dd>{{ money($totals['tax']) }}</dd></div>
+                    @if (gst_registered() && $totals['tax'] > 0)
+                        <div class="flex justify-between text-xs text-slate-500"><dt>{{ __("Includes GST") }}</dt><dd>{{ money($totals['tax']) }}</dd></div>
+                    @endif
                     <div class="mt-2 flex justify-between border-t border-slate-200 pt-3 text-base"><dt class="font-semibold">{{ __("Total") }}</dt><dd class="font-bold">{{ money($totals['total']) }}</dd></div>
                 </dl>
 
@@ -96,7 +98,7 @@
                 </div>
 
                 <a href="{{ route('checkout') }}" class="btn-accent mt-5 w-full">{{ __("Proceed to checkout") }}</a>
-                <p class="mt-3 text-center text-[11px] text-slate-500">{{ __("7-day replacement · GST invoice · Secure Razorpay payment") }}</p>
+                <p class="mt-3 text-center text-[11px] text-slate-500">{{ __("7-day replacement · :invoice · Secure Cashfree payment", ['invoice' => gst_registered() ? 'GST invoice' : 'Invoice']) }}</p>
             </aside>
         </div>
     @endif

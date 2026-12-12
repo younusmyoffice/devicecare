@@ -31,6 +31,20 @@ if (! function_exists('brand')) {
     }
 }
 
+if (! function_exists('feature_enabled')) {
+    function feature_enabled(string $feature): bool
+    {
+        return (bool) config('features.'.$feature, false);
+    }
+}
+
+if (! function_exists('gst_registered')) {
+    function gst_registered(): bool
+    {
+        return (bool) config('brand.gst_registered', true);
+    }
+}
+
 if (! function_exists('whatsapp_link')) {
     function whatsapp_link(?string $message = null): string
     {

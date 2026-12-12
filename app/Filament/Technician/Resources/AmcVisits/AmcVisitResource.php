@@ -30,6 +30,11 @@ class AmcVisitResource extends Resource
 
     protected static ?string $modelLabel = 'AMC visit';
 
+    public static function canViewAny(): bool
+    {
+        return feature_enabled('amc');
+    }
+
     public static function getEloquentQuery(): Builder
     {
         return parent::getEloquentQuery()

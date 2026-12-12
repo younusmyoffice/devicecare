@@ -2,6 +2,12 @@
 
 return [
     /*
+    | PAYMENT_MODE is the single live/fake switch. PAYMENT_DRIVER is retained
+    | only as a backwards-compatible default for older environments.
+    */
+    'mode' => env('PAYMENT_MODE', env('PAYMENT_DRIVER', 'fake') === 'fake' ? 'fake' : 'live'),
+
+    /*
     |--------------------------------------------------------------------------
     | Payment gateways
     |--------------------------------------------------------------------------
@@ -11,7 +17,7 @@ return [
     | Settings → Payments (stored as the `payments.active_gateways` setting).
     |
     */
-    'active' => array_values(array_filter(array_map('trim', explode(',', (string) env('ACTIVE_PAYMENT_GATEWAYS', 'razorpay'))))),
+    'active' => array_values(array_filter(array_map('trim', explode(',', (string) env('ACTIVE_PAYMENT_GATEWAYS', 'cashfree'))))),
 
     'razorpay' => [
         'key' => env('RAZORPAY_KEY'),

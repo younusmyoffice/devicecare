@@ -124,7 +124,7 @@ class OrderService
                 'customer_name' => $data['customer_name'] ?? $user->name,
                 'customer_phone' => $data['customer_phone'] ?? $user->phone,
                 'customer_email' => $data['customer_email'] ?? $user->email,
-                'gstin' => $data['gstin'] ?? $user->gstin,
+                'gstin' => gst_registered() ? ($data['gstin'] ?? $user->gstin) : null,
                 'delivery_type' => $data['delivery_type'] ?? 'shipping',
                 'notes' => $data['notes'] ?? null,
             ]);
@@ -144,7 +144,7 @@ class OrderService
                     'title' => $item->product->title,
                     'price' => $item->price,
                     'qty' => $item->qty,
-                    'tax' => (int) round($item->lineTotal() * 18 / 118),
+                    'tax' => gst_registered() ? (int) round($item->lineTotal() * 18 / 118) : 0,
                     'total' => $item->lineTotal(),
                 ]);
             }

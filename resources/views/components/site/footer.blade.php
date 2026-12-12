@@ -1,27 +1,38 @@
 @php
     $footerCities = cache()->remember('nav.cities', 3600, fn () => \App\Models\City::active()->get());
-    $footerCategories = cache()->remember('nav.categories', 3600, fn () => \App\Models\DeviceCategory::active()->get());
+    $footerCategories = feature_enabled('repairs')
+        ? cache()->remember('nav.categories', 3600, fn () => \App\Models\DeviceCategory::active()->get())
+        : collect();
 @endphp
 <footer class="mt-10 bg-slate-900 text-slate-300">
     <div class="container-page grid gap-8 py-12 sm:grid-cols-2 lg:grid-cols-4">
         <div>
             <img src="{{ asset('images/logo.svg') }}" alt="{{ brand('name') }}" class="mb-4 h-9 w-auto rounded bg-white px-2" width="180" height="36">
             <p class="text-sm leading-relaxed text-slate-400">
-                {{ __('Doorstep laptop, MacBook, mobile and tablet repair. Refurbished laptops with warranty, instant buyback and authorised e-waste recycling across India.') }}
+                {{ __('Doorstep laptop, MacBook, mobile and tablet repair, plus AMC and preventive maintenance for businesses across India.') }}
             </p>
-            <p class="mt-4 text-sm text-slate-400">GSTIN: {{ brand('gstin') }}</p>
-            <p class="text-sm text-slate-400">{{ brand('address') }}</p>
+            <p class="mt-4 text-sm text-slate-400">{{ brand('address') }}</p>
         </div>
         <div>
             <h3 class="mb-3 text-sm font-semibold uppercase tracking-wide text-white">{{ __('Services') }}</h3>
             <ul class="space-y-2 text-sm">
-                @foreach ($footerCategories as $category)
-                    <li><a href="{{ route('repair.category', $category) }}" class="hover:text-white">{{ $category->name }} repair</a></li>
-                @endforeach
-                <li><a href="{{ route('laptops.index') }}" class="hover:text-white">{{ __('Refurbished laptops') }}</a></li>
-                <li><a href="{{ route('sell.index') }}" class="hover:text-white">{{ __('Sell old device') }}</a></li>
-                <li><a href="{{ route('scrap.rates') }}" class="hover:text-white">{{ __('Scrap rates') }}</a></li>
-                <li><a href="{{ route('business') }}" class="hover:text-white">{{ __('AMC & business') }}</a></li>
+                @if (feature_enabled('repairs'))
+                    @foreach ($footerCategories as $category)
+                        <li><a href="{{ route('repair.category', $category) }}" class="hover:text-white">{{ $category->name }} repair</a></li>
+                    @endforeach
+                @endif
+                @if (feature_enabled('amc') || feature_enabled('scrap'))
+                    <li><a href="{{ route('business') }}" class="hover:text-white">{{ feature_enabled('amc') ? __('AMC & business') : __('Business recycling') }}</a></li>
+                @endif
+                @if (feature_enabled('shop'))
+                    <li><a href="{{ route('laptops.index') }}" class="hover:text-white">{{ __('Refurbished laptops') }}</a></li>
+                @endif
+                @if (feature_enabled('buyback'))
+                    <li><a href="{{ route('sell.index') }}" class="hover:text-white">{{ __('Sell old device') }}</a></li>
+                @endif
+                @if (feature_enabled('scrap'))
+                    <li><a href="{{ route('scrap.rates') }}" class="hover:text-white">{{ __('Scrap rates') }}</a></li>
+                @endif
             </ul>
         </div>
         <div>
@@ -58,7 +69,7 @@
     <div class="border-t border-slate-800">
         <div class="container-page flex flex-col items-center justify-between gap-2 py-5 text-xs text-slate-400 sm:flex-row">
             <p>© {{ date('Y') }} {{ brand('name') }}. All rights reserved.</p>
-            <p>{{ __("Payments secured by Razorpay · UPI · Cards · Netbanking · COD") }}</p>
+            <p>{{ __("Payments secured by Cashfree · UPI · Cards · Netbanking") }}</p>
         </div>
     </div>
 </footer>

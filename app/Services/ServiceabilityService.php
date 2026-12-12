@@ -54,8 +54,16 @@ class ServiceabilityService
             return [];
         }
 
+        $features = [
+            'repair' => 'repairs',
+            'pickup_drop' => 'repairs',
+            'scrap' => 'scrap',
+            'buyback' => 'buyback',
+            'delivery' => 'shop',
+        ];
+
         return collect(self::SERVICES)
-            ->filter(fn (string $column) => (bool) $record->{$column})
+            ->filter(fn (string $column, string $service) => (bool) $record->{$column} && feature_enabled($features[$service] ?? 'repairs'))
             ->keys()
             ->all();
     }

@@ -19,7 +19,7 @@
     <div class="header">
         <h1>{{ $brand['name'] }}</h1>
         <div class="muted">{{ $brand['address'] }}</div>
-        <div class="muted">{{ $brand['phone'] }} · {{ $brand['email'] }} @if($brand['gstin']) · GSTIN {{ $brand['gstin'] }} @endif</div>
+        <div class="muted">{{ $brand['phone'] }} · {{ $brand['email'] }} @if(gst_registered() && $brand['gstin']) · GSTIN {{ $brand['gstin'] }} @endif</div>
     </div>
 
     <h2 style="font-size:16px;margin:0;">Payout receipt</h2>

@@ -162,7 +162,7 @@ class CartService
 
         $shipping = 0;
         $taxable = max(0, $subtotal - $discount);
-        $tax = (int) round($taxable * 18 / 118);
+        $tax = gst_registered() ? (int) round($taxable * 18 / 118) : 0;
 
         // Reward redemption: 1 point = ₹1, capped at 50% of the payable amount.
         $pointsUsed = 0;

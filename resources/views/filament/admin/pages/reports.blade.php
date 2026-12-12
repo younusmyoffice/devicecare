@@ -5,7 +5,7 @@
         <div class="fi-section rounded-xl bg-white p-5 shadow-sm ring-1 ring-gray-950/5 dark:bg-gray-900 dark:ring-white/10">
             <p class="text-sm text-gray-500 dark:text-gray-400">Shop revenue</p>
             <p class="mt-1 text-2xl font-semibold text-gray-950 dark:text-white">{{ money($summary['order_revenue']) }}</p>
-            <p class="text-xs text-gray-500">{{ $summary['order_count'] }} orders · GST {{ money($summary['tax_collected']) }}</p>
+            <p class="text-xs text-gray-500">{{ $summary['order_count'] }} orders @if (gst_registered())· GST {{ money($summary['tax_collected']) }}@endif</p>
         </div>
         <div class="fi-section rounded-xl bg-white p-5 shadow-sm ring-1 ring-gray-950/5 dark:bg-gray-900 dark:ring-white/10">
             <p class="text-sm text-gray-500 dark:text-gray-400">Repair revenue</p>
@@ -43,7 +43,7 @@
         </label>
         <a href="{{ route('admin.reports.gst', ['month' => $month, 'year' => $year]) }}"
            class="fi-btn rounded-lg bg-primary-600 px-4 py-2 text-sm font-semibold text-white hover:bg-primary-500">
-            Download GST CSV
+            {{ gst_registered() ? 'Download GST CSV' : 'Download sales CSV' }}
         </a>
         <span class="text-xs text-gray-500">{{ $summary['from']->format('d M Y') }} – {{ $summary['to']->format('d M Y') }}</span>
     </div>

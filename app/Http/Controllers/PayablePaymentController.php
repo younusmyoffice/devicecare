@@ -26,6 +26,8 @@ class PayablePaymentController extends Controller
     /** @return array{0: Model, 1: int} */
     protected function resolve(string $type, string $code): array
     {
+        abort_unless(feature_enabled(['repair' => 'repairs', 'amc' => 'amc', 'business' => 'scrap'][$type] ?? ''), 404);
+
         $payable = match ($type) {
             'repair' => RepairJob::where('code', $code)->firstOrFail(),
             'amc' => AmcContract::where('code', $code)->firstOrFail(),

@@ -20,6 +20,11 @@ class PartResource extends Resource
 
     protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedRectangleStack;
 
+    public static function canViewAny(): bool
+    {
+        return feature_enabled('repairs');
+    }
+
     public static function form(Schema $schema): Schema
     {
         return PartForm::configure($schema);

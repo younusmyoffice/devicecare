@@ -145,7 +145,7 @@ class AmcService
             'visit' => $visit->load('contract.user', 'contract.plan', 'technician'),
             'brand' => [
                 'name' => brand('name'), 'phone' => brand('phone'), 'email' => brand('email'),
-                'address' => brand('address'), 'gstin' => brand('gstin'),
+                'address' => brand('address'), 'gstin' => gst_registered() ? brand('gstin') : null,
             ],
         ])->setPaper('a4')->output();
     }

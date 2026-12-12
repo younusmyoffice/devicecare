@@ -1,0 +1,151 @@
+<?php
+
+use App\Filament\Admin\Resources\Products\ProductResource;
+use App\Models\User;
+use App\Services\Ai\ToolRegistry;
+
+beforeEach(function () {
+    $this->seed();
+});
+
+function featureUser(string $role = 'store_manager'): User
+{
+    $user = User::factory()->create(['is_active' => true]);
+    $user->assignRole($role);
+
+    return $user;
+}
+
+it('serves every public service route when its flag is on', function () {
+    config([
+        'features.repairs' => true,
+        'features.amc' => true,
+        'features.shop' => true,
+        'features.buyback' => true,
+        'features.scrap' => true,
+    ]);
+
+    $this->get('/repair')->assertOk();
+    $this->get('/laptops')->assertOk();
+    $this->get('/cart')->assertOk();
+    $this->get('/sell')->assertOk();
+    $this->get('/e-waste')->assertOk();
+    $this->get('/scrap-rates')->assertOk();
+    $this->get('/business')->assertOk();
+});
+
+it('returns 404 for hidden services while repairs stay live', function () {
+    config([
+        'features.repairs' => true,
+        'features.amc' => true,
+        'features.shop' => false,
+        'features.buyback' => false,
+        'features.scrap' => false,
+    ]);
+
+    $this->get('/laptops')->assertNotFound();
+    $this->get('/cart')->assertNotFound();
+    $this->actingAs(User::factory()->create())->get('/checkout')->assertNotFound();
+    $this->get('/sell')->assertNotFound();
+    $this->get('/e-waste')->assertNotFound();
+    $this->get('/scrap-rates')->assertNotFound();
+    $this->get('/business')->assertOk();
+    $this->get('/repair')->assertOk();
+});
+
+it('returns 404 for repairs and AMC when those flags are off', function () {
+    config([
+        'features.repairs' => false,
+        'features.amc' => false,
+        'features.shop' => true,
+        'features.buyback' => false,
+        'features.scrap' => false,
+    ]);
+
+    $this->get('/repair')->assertNotFound();
+    $this->get('/business')->assertNotFound();
+    $this->get('/laptops')->assertOk();
+});
+
+it('removes disabled services from navigation, the home page and the sitemap', function () {
+    config([
+        'features.repairs' => true,
+        'features.amc' => true,
+        'features.shop' => false,
+        'features.buyback' => false,
+        'features.scrap' => false,
+    ]);
+
+    $this->get('/')
+        ->assertOk()
+        ->assertSee('Repair')
+        ->assertSee('Business &amp; AMC', false)
+        ->assertDontSee('Buy Laptops')
+        ->assertDontSee('Sell Device')
+        ->assertDontSee('Scrap Rates')
+        ->assertDontSee('E-waste Pickup');
+
+    $sitemap = $this->get('/sitemap.xml')->assertOk()->getContent();
+
+    expect($sitemap)->toContain('/repair')
+        ->and($sitemap)->not->toContain('/laptops')
+        ->and($sitemap)->not->toContain('/sell')
+        ->and($sitemap)->not->toContain('/e-waste')
+        ->and($sitemap)->not->toContain('/scrap-rates');
+});
+
+it('hides disabled service links in the customer account area', function () {
+    config([
+        'features.repairs' => true,
+        'features.amc' => false,
+        'features.shop' => false,
+        'features.buyback' => false,
+        'features.scrap' => false,
+    ]);
+
+    $user = User::factory()->create();
+
+    $this->actingAs($user)->get('/account')
+        ->assertOk()
+        ->assertSee('/account/repairs', false)
+        ->assertDontSee('/account/orders', false)
+        ->assertDontSee('/account/sell', false)
+        ->assertDontSee('/account/pickups', false)
+        ->assertDontSee('/account/amc', false)
+        ->assertDontSee('/account/wishlist', false);
+});
+
+it('withholds AI tools for disabled services', function () {
+    config([
+        'features.repairs' => true,
+        'features.amc' => true,
+        'features.shop' => false,
+        'features.buyback' => false,
+        'features.scrap' => false,
+    ]);
+
+    $names = collect(app(ToolRegistry::class)->schemas())->pluck('name');
+
+    expect($names)->toContain('repair_price_estimate', 'track_repair')
+        ->not->toContain('product_search', 'track_order', 'buyback_estimate', 'scrap_rates', 'create_pickup_request');
+});
+
+it('hides disabled service resources from non-super-admin staff', function () {
+    $user = featureUser('store_manager');
+
+    config(['features.shop' => false]);
+    $this->actingAs($user);
+    expect(ProductResource::canViewAny())->toBeFalse();
+
+    config(['features.shop' => true]);
+    expect(ProductResource::canViewAny())->toBeTrue();
+});
+
+it('keeps every resource visible to super admins when a service is off', function () {
+    $admin = featureUser('super_admin');
+
+    config(['features.shop' => false]);
+
+    $this->actingAs($admin);
+    expect(ProductResource::canViewAny())->toBeTrue();
+});

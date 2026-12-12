@@ -2,7 +2,7 @@
     <div class="container-page grid gap-8 py-10 lg:grid-cols-2">
         <div>
             <h1 class="text-3xl font-bold">{{ __("Talk to us") }}</h1>
-            <p class="mt-2 text-sm text-slate-600">{{ __("Repair questions, buyback offers, business disposal — our team replies within one working day.") }}</p>
+            <p class="mt-2 text-sm text-slate-600">{{ __("Repair questions, AMC plans and business support — our team replies within one working day.") }}</p>
 
             <div class="mt-6 space-y-2 text-sm">
                 <p><a href="{{ tel_link() }}" class="font-semibold text-brand-700">{{ brand('phone') }}</a> <span class="text-slate-500">{{ __("· Mon–Sat, 9am–8pm") }}</span></p>
@@ -14,9 +14,18 @@
             <div class="card-pad mt-6">
                 <h2 class="text-sm font-semibold">{{ __("Quick links") }}</h2>
                 <div class="mt-2 flex flex-wrap gap-2 text-xs">
-                    <a href="{{ route('repair.book') }}" class="rounded-full bg-slate-100 px-3 py-1.5 hover:bg-brand-50">{{ __("Book repair") }}</a>
-                    <a href="{{ route('sell.quote') }}" class="rounded-full bg-slate-100 px-3 py-1.5 hover:bg-brand-50">{{ __("Get buyback quote") }}</a>
-                    <a href="{{ route('ewaste.schedule') }}" class="rounded-full bg-slate-100 px-3 py-1.5 hover:bg-brand-50">{{ __("Scrap pickup") }}</a>
+                    @if (feature_enabled('repairs'))
+                        <a href="{{ route('repair.book') }}" class="rounded-full bg-slate-100 px-3 py-1.5 hover:bg-brand-50">{{ __("Book repair") }}</a>
+                    @endif
+                    @if (feature_enabled('amc'))
+                        <a href="{{ route('business') }}" class="rounded-full bg-slate-100 px-3 py-1.5 hover:bg-brand-50">{{ __("AMC enquiry") }}</a>
+                    @endif
+                    @if (feature_enabled('buyback'))
+                        <a href="{{ route('sell.quote') }}" class="rounded-full bg-slate-100 px-3 py-1.5 hover:bg-brand-50">{{ __("Get buyback quote") }}</a>
+                    @endif
+                    @if (feature_enabled('scrap'))
+                        <a href="{{ route('ewaste.schedule') }}" class="rounded-full bg-slate-100 px-3 py-1.5 hover:bg-brand-50">{{ __("Scrap pickup") }}</a>
+                    @endif
                     <a href="{{ route('track.form') }}" class="rounded-full bg-slate-100 px-3 py-1.5 hover:bg-brand-50">{{ __("Track booking") }}</a>
                 </div>
             </div>

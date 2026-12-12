@@ -141,6 +141,36 @@ abstract class PermissionAwareResource extends Resource
         NotificationTemplate::class => 'settings.manage',
     ];
 
+    /** @var array<class-string<Model>, string> */
+    protected const FEATURES = [
+        Order::class => 'shop',
+        Payment::class => 'shop',
+        Product::class => 'shop',
+        ProductUnit::class => 'shop',
+        InventoryUnit::class => 'shop',
+        Coupon::class => 'shop',
+        Review::class => 'shop',
+        BuybackRequest::class => 'buyback',
+        BuybackBasePrice::class => 'buyback',
+        BuybackQuestion::class => 'buyback',
+        BuybackQuestionOption::class => 'buyback',
+        ScrapPickup::class => 'scrap',
+        BusinessQuote::class => 'scrap',
+        Certificate::class => 'scrap',
+        ScrapItem::class => 'scrap',
+        ScrapRate::class => 'scrap',
+        RepairJob::class => 'repairs',
+        WarrantyClaim::class => 'repairs',
+        Part::class => 'repairs',
+        Service::class => 'repairs',
+        ServicePrice::class => 'repairs',
+        Purchase::class => 'repairs',
+        StockMovement::class => 'repairs',
+        Supplier::class => 'repairs',
+        AmcContract::class => 'amc',
+        AmcPlan::class => 'amc',
+    ];
+
     public static function permission(): string
     {
         return static::PERMISSIONS[static::getModel()] ?? 'settings.manage';
@@ -156,6 +186,11 @@ abstract class PermissionAwareResource extends Resource
 
         if ($user->hasRole('super_admin')) {
             return true;
+        }
+
+        $feature = static::FEATURES[static::getModel()] ?? null;
+        if ($feature !== null && ! feature_enabled($feature)) {
+            return false;
         }
 
         return $user->can(static::permission());

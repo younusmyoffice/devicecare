@@ -115,7 +115,7 @@
                 <span wire:loading>{{ __("Placing order…") }}</span>
             </button>
 
-            <p class="mt-3 text-center text-[11px] text-slate-500">{{ __("GST invoice · 7-day replacement · 6-month warranty") }}</p>
+            <p class="mt-3 text-center text-[11px] text-slate-500">{{ __(":invoice · 7-day replacement · 6-month warranty", ['invoice' => gst_registered() ? 'GST invoice' : 'Invoice']) }}</p>
         </aside>
     </div>
 </div>

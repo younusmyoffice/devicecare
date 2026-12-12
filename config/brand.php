@@ -7,6 +7,7 @@ return [
     'phone' => env('BRAND_PHONE', '+918000000000'),
     'whatsapp' => env('BRAND_WHATSAPP', '918000000000'),
     'email' => env('BRAND_EMAIL', 'hello@devicecare.in'),
+    'gst_registered' => (bool) env('BUSINESS_GST_REGISTERED', true),
     'gstin' => env('BRAND_GSTIN', '29ABCDE1234F1Z5'),
     'address' => env('BRAND_ADDRESS', 'Bengaluru, Karnataka'),
     'state' => env('BRAND_STATE', 'Karnataka'),

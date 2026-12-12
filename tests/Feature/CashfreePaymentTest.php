@@ -14,7 +14,7 @@ beforeEach(function () {
     $this->seed();
 
     config([
-        'services.razorpay.driver' => 'razorpay',
+        'payments.mode' => 'live',
         'payments.cashfree.client_id' => 'cf_test_client',
         'payments.cashfree.client_secret' => 'cf_test_secret',
         'payments.cashfree.webhook_secret' => 'cf_webhook_secret',

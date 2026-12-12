@@ -17,17 +17,24 @@ class AuthController extends Controller
     public function sendOtp(Request $request, OtpService $otp): JsonResponse
     {
         $data = $request->validate([
-            'phone' => ['required', 'string', 'max:20'],
+            'phone' => ['nullable', 'string', 'max:20', 'required_without:email'],
+            'email' => ['nullable', 'email', 'max:190', 'required_without:phone'],
         ]);
 
-        if (! $otp->isValidIndianMobile($data['phone'])) {
-            throw ValidationException::withMessages(['phone' => 'Enter a valid 10-digit Indian mobile number.']);
+        if (! empty($data['email'])) {
+            $code = $otp->sendEmail($data['email'], OtpPurpose::Login);
+            $message = 'OTP sent to your email address.';
+        } else {
+            if (! $otp->isValidIndianMobile($data['phone'])) {
+                throw ValidationException::withMessages(['phone' => 'Enter a valid 10-digit Indian mobile number.']);
+            }
+
+            $code = $otp->send($data['phone'], OtpPurpose::Login);
+            $message = 'OTP sent to your mobile number.';
         }
 
-        $code = $otp->send($data['phone'], OtpPurpose::Login);
-
         return response()->json([
-            'message' => 'OTP sent to your mobile number.',
+            'message' => $message,
             'expires_in' => 600,
             // Local/testing only: the fake driver always accepts 123456.
             'debug_code' => app()->environment(['local', 'testing']) ? $code : null,
@@ -37,32 +44,61 @@ class AuthController extends Controller
     public function verify(Request $request, OtpService $otp): JsonResponse
     {
         $data = $request->validate([
-            'phone' => ['required', 'string', 'max:20'],
+            'phone' => ['nullable', 'string', 'max:20', 'required_without:email'],
+            'email' => ['nullable', 'email', 'max:190', 'required_without:phone'],
             'code' => ['required', 'digits:6'],
             'name' => ['nullable', 'string', 'max:120'],
-            'email' => ['nullable', 'email', 'max:190'],
             'referral_code' => ['nullable', 'string', 'max:20'],
         ]);
 
-        $phone = $otp->normalise($data['phone']);
+        $isEmail = $request->input('channel') === 'email'
+            || ($request->input('channel') !== 'phone' && empty($data['phone']) && ! empty($data['email']));
 
-        if (! $otp->verify($phone, $data['code'], OtpPurpose::Login)) {
-            throw ValidationException::withMessages(['code' => 'That OTP is incorrect or expired.']);
-        }
+        if ($isEmail) {
+            $email = $otp->normaliseEmail($data['email']);
 
-        $user = User::firstOrCreate(
-            ['phone' => $phone],
-            [
-                'name' => $data['name'] ?? 'DeviceCare customer',
-                'email' => $data['email'] ?? null,
-                'type' => UserType::Customer,
-                'is_active' => true,
-                'referral_code' => $this->referralCode($phone),
-            ]
-        );
+            if (! $otp->verifyEmail($email, $data['code'], OtpPurpose::Login)) {
+                throw ValidationException::withMessages(['code' => 'That OTP is incorrect or expired.']);
+            }
 
-        if ($user->phone_verified_at === null) {
-            $user->update(['phone_verified_at' => now()]);
+            $phone = ! empty($data['phone']) && $otp->isValidIndianMobile($data['phone']) ? $otp->normalise($data['phone']) : null;
+
+            $user = User::firstOrCreate(
+                ['email' => $email],
+                [
+                    'phone' => $phone,
+                    'name' => $data['name'] ?? 'DeviceCare customer',
+                    'type' => UserType::Customer,
+                    'is_active' => true,
+                    'email_verified_at' => now(),
+                    'referral_code' => $this->referralCode($email),
+                ]
+            );
+
+            if ($user->email_verified_at === null) {
+                $user->update(['email_verified_at' => now()]);
+            }
+        } else {
+            $phone = $otp->normalise($data['phone']);
+
+            if (! $otp->verify($phone, $data['code'], OtpPurpose::Login)) {
+                throw ValidationException::withMessages(['code' => 'That OTP is incorrect or expired.']);
+            }
+
+            $user = User::firstOrCreate(
+                ['phone' => $phone],
+                [
+                    'name' => $data['name'] ?? 'DeviceCare customer',
+                    'email' => $data['email'] ?? null,
+                    'type' => UserType::Customer,
+                    'is_active' => true,
+                    'referral_code' => $this->referralCode($phone),
+                ]
+            );
+
+            if ($user->phone_verified_at === null) {
+                $user->update(['phone_verified_at' => now()]);
+            }
         }
 
         if ($user->wasRecentlyCreated && ! empty($data['referral_code'])) {

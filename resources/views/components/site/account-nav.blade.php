@@ -3,17 +3,33 @@
         ['account.dashboard', 'Overview'],
         ['account.tickets', __('My tickets')],
         ['account.chats', __('My chats')],
-        ['account.repairs', 'Repairs'],
-        ['account.orders', 'Orders'],
-        ['account.sell', 'Buyback'],
-        ['account.pickups', 'Pickups'],
-        ['account.invoices', 'Invoices & certificates'],
-        ['account.amc', 'AMC contracts'],
+    ];
+    if (feature_enabled('repairs')) {
+        $links[] = ['account.repairs', 'Repairs'];
+    }
+    if (feature_enabled('shop')) {
+        $links[] = ['account.orders', 'Orders'];
+    }
+    if (feature_enabled('buyback')) {
+        $links[] = ['account.sell', 'Buyback'];
+    }
+    if (feature_enabled('scrap')) {
+        $links[] = ['account.pickups', 'Pickups'];
+    }
+    if (feature_enabled('repairs') || feature_enabled('shop') || feature_enabled('scrap')) {
+        $links[] = ['account.invoices', 'Invoices & certificates'];
+    }
+    if (feature_enabled('amc')) {
+        $links[] = ['account.amc', 'AMC contracts'];
+    }
+    $links = array_merge($links, [
         ['account.referrals', 'Referrals & rewards'],
         ['account.addresses', 'Addresses'],
-        ['account.wishlist', 'Wishlist'],
-        ['account.profile', 'Profile'],
-    ];
+    ]);
+    if (feature_enabled('shop')) {
+        $links[] = ['account.wishlist', 'Wishlist'];
+    }
+    $links[] = ['account.profile', 'Profile'];
 @endphp
 <aside class="card h-fit p-2">
     <nav class="grid gap-0.5 text-sm">

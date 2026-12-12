@@ -59,7 +59,7 @@ Route::post('/city', function (Request $request) {
 })->name('city.switch');
 
 /* ------------------------------- Repair -------------------------------- */
-Route::prefix('repair')->name('repair.')->group(function () {
+Route::prefix('repair')->name('repair.')->middleware('feature:repairs')->group(function () {
     Route::get('/', [RepairController::class, 'index'])->name('index');
     Route::get('/book', [RepairController::class, 'book'])->name('book');
     Route::get('/job-card/{job:code}', [RepairController::class, 'jobCard'])->middleware('auth')->name('jobcard');
@@ -72,37 +72,39 @@ Route::prefix('repair')->name('repair.')->group(function () {
     Route::get('/{category}/{brand}/{model}', [RepairController::class, 'model'])->name('model');
 });
 
-Route::get('/compare', [ShopController::class, 'compare'])->name('compare');
-
-/* -------------------------------- Shop --------------------------------- */
-Route::prefix('laptops')->name('laptops.')->group(function () {
-    Route::get('/', [ShopController::class, 'index'])->name('index');
-    Route::get('/refurbished', [ShopController::class, 'refurbished'])->name('refurbished');
-    Route::get('/second-hand', [ShopController::class, 'secondHand'])->name('second-hand');
-    Route::get('/brand/{brand}', [ShopController::class, 'brand'])->name('brand');
-    Route::get('/under-{price}', [ShopController::class, 'underPrice'])->name('under-price');
+Route::middleware('feature:shop')->group(function () {
     Route::get('/compare', [ShopController::class, 'compare'])->name('compare');
-    Route::get('/{product:slug}', [ShopController::class, 'show'])->name('show');
+
+    /* -------------------------------- Shop --------------------------------- */
+    Route::prefix('laptops')->name('laptops.')->group(function () {
+        Route::get('/', [ShopController::class, 'index'])->name('index');
+        Route::get('/refurbished', [ShopController::class, 'refurbished'])->name('refurbished');
+        Route::get('/second-hand', [ShopController::class, 'secondHand'])->name('second-hand');
+        Route::get('/brand/{brand}', [ShopController::class, 'brand'])->name('brand');
+        Route::get('/under-{price}', [ShopController::class, 'underPrice'])->name('under-price');
+        Route::get('/compare', [ShopController::class, 'compare'])->name('compare');
+        Route::get('/{product:slug}', [ShopController::class, 'show'])->name('show');
+    });
+
+    Route::post('/wishlist/{product}', [ShopController::class, 'toggleWishlist'])->name('wishlist.toggle');
+    Route::post('/compare/{product}', [ShopController::class, 'toggleCompare'])->name('compare.toggle');
+    Route::post('/cart/add/{product}', [ShopController::class, 'addToCart'])->name('cart.add');
+    Route::get('/cart', CartPage::class)->name('cart.index');
+    Route::get('/checkout', CheckoutPage::class)->middleware('auth')->name('checkout');
+    Route::get('/checkout/pay/{order:code}', [ShopController::class, 'pay'])->middleware('auth')->name('checkout.pay');
+    Route::post('/checkout/pay/{order:code}', [ShopController::class, 'verifyPayment'])->middleware('auth')->name('checkout.verify');
+    Route::get('/order/{order:code}/thank-you', [ShopController::class, 'thankYou'])->middleware('auth')->name('orders.thank-you');
 });
 
-Route::post('/wishlist/{product}', [ShopController::class, 'toggleWishlist'])->name('wishlist.toggle');
-Route::post('/compare/{product}', [ShopController::class, 'toggleCompare'])->name('compare.toggle');
-Route::post('/cart/add/{product}', [ShopController::class, 'addToCart'])->name('cart.add');
-Route::get('/cart', CartPage::class)->name('cart.index');
-Route::get('/checkout', CheckoutPage::class)->middleware('auth')->name('checkout');
-Route::get('/checkout/pay/{order:code}', [ShopController::class, 'pay'])->middleware('auth')->name('checkout.pay');
-Route::post('/checkout/pay/{order:code}', [ShopController::class, 'verifyPayment'])->middleware('auth')->name('checkout.verify');
-Route::get('/order/{order:code}/thank-you', [ShopController::class, 'thankYou'])->middleware('auth')->name('orders.thank-you');
-
 /* ------------------------------ Buyback -------------------------------- */
-Route::prefix('sell')->name('sell.')->group(function () {
+Route::prefix('sell')->name('sell.')->middleware('feature:buyback')->group(function () {
     Route::get('/', [ScrapController::class, 'sellIndex'])->name('index');
     Route::get('/quote', QuoteWizard::class)->name('quote');
     Route::get('/{category}/{brand}/{model}', [ScrapController::class, 'sellModel'])->name('model');
 });
 
 /* ------------------------------- E-waste ------------------------------- */
-Route::prefix('e-waste')->name('ewaste.')->group(function () {
+Route::prefix('e-waste')->name('ewaste.')->middleware('feature:scrap')->group(function () {
     Route::get('/', [ScrapController::class, 'index'])->name('index');
     Route::get('/household', [ScrapController::class, 'household'])->name('household');
     Route::get('/business', [ScrapController::class, 'business'])->name('business');
@@ -111,11 +113,11 @@ Route::prefix('e-waste')->name('ewaste.')->group(function () {
     Route::post('/business', [ScrapController::class, 'storeBusinessQuote'])->middleware('throttle:forms')->name('business.store');
 });
 
-Route::get('/scrap-rates', [ScrapController::class, 'rates'])->name('scrap.rates');
+Route::get('/scrap-rates', [ScrapController::class, 'rates'])->middleware('feature:scrap')->name('scrap.rates');
 
 /* ------------------------------- Business ------------------------------ */
-Route::get('/business', [ScrapController::class, 'businessLanding'])->name('business');
-Route::post('/business/enquiry', [ScrapController::class, 'storeEnquiry'])->middleware('throttle:forms')->name('business.enquiry');
+Route::get('/business', [ScrapController::class, 'businessLanding'])->middleware('feature:scrap,amc')->name('business');
+Route::post('/business/enquiry', [ScrapController::class, 'storeEnquiry'])->middleware(['feature:scrap,amc', 'throttle:forms'])->name('business.enquiry');
 
 /* -------------------------------- Track -------------------------------- */
 Route::get('/track', [TrackController::class, 'form'])->name('track.form');
@@ -153,9 +155,9 @@ Route::post('/logout', LogoutController::class)->middleware('auth')->name('logou
 
 /* ------------------------------- Account ------------------------------- */
 Route::post('/laptops/{product:slug}/reviews', [ShopController::class, 'review'])
-    ->middleware(['auth', 'throttle:forms'])->name('laptops.reviews.store');
+    ->middleware(['feature:shop', 'auth', 'throttle:forms'])->name('laptops.reviews.store');
 
-Route::middleware('auth')->prefix('staff/buybacks/{record:code}')->group(function () {
+Route::middleware(['feature:buyback', 'auth'])->prefix('staff/buybacks/{record:code}')->group(function () {
     Route::post('identity', [BuybackIdentityController::class, 'store'])->name('buyback.identity.store');
     Route::get('identity', [BuybackIdentityController::class, 'download'])->name('buyback.identity.download');
 });
@@ -169,23 +171,23 @@ Route::prefix('account')->name('account.')->middleware('auth')->group(function (
     Route::post('/tickets/{code}/rate', [AccountTicketController::class, 'rate'])->name('tickets.rate');
     Route::get('/chats', [ChatHistoryController::class, 'index'])->name('chats');
     Route::get('/chats/{uuid}', [ChatHistoryController::class, 'show'])->name('chats.show');
-    Route::get('/repairs', [AccountController::class, 'repairs'])->name('repairs');
-    Route::get('/repairs/{job:code}', [AccountController::class, 'repair'])->name('repairs.show');
-    Route::post('/repairs/{job:code}/rate', [AccountController::class, 'rateRepair'])->name('repairs.rate');
-    Route::post('/repairs/{job:code}/warranty', [AccountController::class, 'warrantyClaim'])->name('repairs.warranty');
-    Route::get('/orders', [AccountController::class, 'orders'])->name('orders');
-    Route::get('/orders/{order:code}', [AccountController::class, 'order'])->name('orders.show');
-    Route::post('/orders/{order:code}/return', [AccountController::class, 'requestReturn'])->name('orders.return');
-    Route::get('/orders/{order:code}/invoice', [AccountController::class, 'orderInvoice'])->name('orders.invoice');
-    Route::get('/sell', [AccountController::class, 'buybacks'])->name('sell');
-    Route::post('/sell/{request:code}/accept', [AccountController::class, 'acceptBuyback'])->name('sell.accept');
-    Route::post('/sell/{request:code}/reject', [AccountController::class, 'rejectBuyback'])->name('sell.reject');
-    Route::get('/pickups', [AccountController::class, 'pickups'])->name('pickups');
+    Route::get('/repairs', [AccountController::class, 'repairs'])->middleware('feature:repairs')->name('repairs');
+    Route::get('/repairs/{job:code}', [AccountController::class, 'repair'])->middleware('feature:repairs')->name('repairs.show');
+    Route::post('/repairs/{job:code}/rate', [AccountController::class, 'rateRepair'])->middleware('feature:repairs')->name('repairs.rate');
+    Route::post('/repairs/{job:code}/warranty', [AccountController::class, 'warrantyClaim'])->middleware('feature:repairs')->name('repairs.warranty');
+    Route::get('/orders', [AccountController::class, 'orders'])->middleware('feature:shop')->name('orders');
+    Route::get('/orders/{order:code}', [AccountController::class, 'order'])->middleware('feature:shop')->name('orders.show');
+    Route::post('/orders/{order:code}/return', [AccountController::class, 'requestReturn'])->middleware('feature:shop')->name('orders.return');
+    Route::get('/orders/{order:code}/invoice', [AccountController::class, 'orderInvoice'])->middleware('feature:shop')->name('orders.invoice');
+    Route::get('/sell', [AccountController::class, 'buybacks'])->middleware('feature:buyback')->name('sell');
+    Route::post('/sell/{request:code}/accept', [AccountController::class, 'acceptBuyback'])->middleware('feature:buyback')->name('sell.accept');
+    Route::post('/sell/{request:code}/reject', [AccountController::class, 'rejectBuyback'])->middleware('feature:buyback')->name('sell.reject');
+    Route::get('/pickups', [AccountController::class, 'pickups'])->middleware('feature:scrap')->name('pickups');
     Route::get('/invoices', [AccountController::class, 'invoices'])->name('invoices');
     Route::get('/addresses', [AccountController::class, 'addresses'])->name('addresses');
     Route::post('/addresses', [AccountController::class, 'storeAddress'])->name('addresses.store');
     Route::post('/addresses/{address}/delete', [AccountController::class, 'deleteAddress'])->name('addresses.delete');
-    Route::get('/wishlist', [AccountController::class, 'wishlist'])->name('wishlist');
+    Route::get('/wishlist', [AccountController::class, 'wishlist'])->middleware('feature:shop')->name('wishlist');
     Route::get('/profile', [AccountController::class, 'profile'])->name('profile');
     Route::get('/data-export', [AccountController::class, 'exportData'])->name('data.export');
     Route::post('/delete-request', [AccountController::class, 'requestDeletion'])->name('delete-request');
@@ -209,11 +211,11 @@ Route::post('/webhooks/cashfree', [WebhookController::class, 'cashfree'])
     ->name('webhooks.cashfree');
 
 Route::get('/amc-visits/{visit}/report', [AmcController::class, 'report'])
-    ->middleware('auth')
+    ->middleware(['feature:amc', 'auth'])
     ->name('amc.visits.report');
 
 Route::post('/account/amc/{contract:code}/renew', [AmcController::class, 'renew'])
-    ->middleware('auth')
+    ->middleware(['feature:amc', 'auth'])
     ->name('account.amc.renew');
 
 Route::get('/pay/{type}/{code}', [PayablePaymentController::class, 'pay'])
@@ -250,9 +252,9 @@ Route::get('/admin/reports/gst.csv', [ReportController::class, 'gstCsv'])
     ->middleware(['auth', 'role:super_admin|admin'])
     ->name('admin.reports.gst');
 
-Route::get('/business/amc/{plan:slug}', [AmcController::class, 'show'])->name('business.amc');
-Route::post('/business/amc/{plan:slug}', [AmcController::class, 'store'])->middleware(['auth', 'throttle:forms'])->name('business.amc.store');
-Route::get('/account/amc', [AccountController::class, 'amc'])->middleware('auth')->name('account.amc');
+Route::get('/business/amc/{plan:slug}', [AmcController::class, 'show'])->middleware('feature:amc')->name('business.amc');
+Route::post('/business/amc/{plan:slug}', [AmcController::class, 'store'])->middleware(['feature:amc', 'auth', 'throttle:forms'])->name('business.amc.store');
+Route::get('/account/amc', [AccountController::class, 'amc'])->middleware(['feature:amc', 'auth'])->name('account.amc');
 Route::get('/account/referrals', [AccountController::class, 'referrals'])->middleware('auth')->name('account.referrals');
 
 Route::get('/language/{locale}', function (string $locale) {

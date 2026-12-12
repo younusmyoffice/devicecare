@@ -13,13 +13,14 @@
 <body>
     <table style="margin-top:0"><tr>
         <td style="border:none">
-            <h1>TAX INVOICE</h1>
-            <p class="muted" style="margin:4px 0 0">{{ brand('name') }}<br>{{ brand('address') }}<br>GSTIN: {{ brand('gstin') }}</p>
+            @php($taxInvoice = ($invoice->cgst + $invoice->sgst + $invoice->igst) > 0)
+            <h1>{{ $taxInvoice ? 'TAX INVOICE' : 'INVOICE' }}</h1>
+            <p class="muted" style="margin:4px 0 0">{{ brand('name') }}<br>{{ brand('address') }}@if ($taxInvoice && brand('gstin'))<br>GSTIN: {{ brand('gstin') }}@endif</p>
         </td>
         <td style="border:none" class="right">
             <p style="margin:0"><strong>{{ $invoice->number }}</strong></p>
             <p class="muted" style="margin:2px 0 0">Date: {{ $invoice->issued_at?->format('d M Y') }}</p>
-            <p class="muted" style="margin:2px 0 0">Place of supply: {{ $invoice->state }}</p>
+            @if ($taxInvoice)<p class="muted" style="margin:2px 0 0">Place of supply: {{ $invoice->state }}</p>@endif
         </td>
     </tr></table>
 
@@ -63,15 +64,17 @@
     </table>
 
     <table class="totals" style="width:45%; margin-left:auto">
-        <tr><td class="muted">Taxable value</td><td class="right">{{ money($invoice->taxable_amount) }}</td></tr>
-        @if ($intraState)
-            <tr><td class="muted">CGST @ 9%</td><td class="right">{{ money($invoice->cgst) }}</td></tr>
-            <tr><td class="muted">SGST @ 9%</td><td class="right">{{ money($invoice->sgst) }}</td></tr>
-        @else
-            <tr><td class="muted">IGST @ 18%</td><td class="right">{{ money($invoice->igst) }}</td></tr>
+        @if ($taxInvoice)
+            <tr><td class="muted">Taxable value</td><td class="right">{{ money($invoice->taxable_amount) }}</td></tr>
+            @if ($invoice->cgst + $invoice->sgst > 0)
+                <tr><td class="muted">CGST @ 9%</td><td class="right">{{ money($invoice->cgst) }}</td></tr>
+                <tr><td class="muted">SGST @ 9%</td><td class="right">{{ money($invoice->sgst) }}</td></tr>
+            @else
+                <tr><td class="muted">IGST @ 18%</td><td class="right">{{ money($invoice->igst) }}</td></tr>
+            @endif
         @endif
         <tr><td><strong>Total</strong></td><td class="right"><strong>{{ money($invoice->total) }}</strong></td></tr>
     </table>
 
-    <p class="muted" style="margin-top:24px">This is a computer-generated invoice. Prices are inclusive of GST. Goods once sold are subject to our warranty and returns policy.</p>
+    <p class="muted" style="margin-top:24px">This is a computer-generated invoice.@if ($taxInvoice) Prices are inclusive of GST.@endif Goods once sold are subject to our warranty and returns policy.</p>
 </body></html>

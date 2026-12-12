@@ -59,6 +59,16 @@ class NotificationService
 
     public function sendOtp(string $phone, string $code): void
     {
+        if (config('services.otp.driver') === 'email') {
+            $email = User::where('phone', $phone)->value('email');
+
+            if ($email) {
+                $this->sendOtpEmail($email, $code);
+
+                return;
+            }
+        }
+
         $templates = NotificationTemplate::where('key', 'otp')->where('is_active', true)->get();
 
         foreach ($templates as $template) {
@@ -75,5 +85,22 @@ class NotificationService
 
             SendNotificationJob::dispatch($log->id);
         }
+    }
+
+    public function sendOtpEmail(string $email, string $code): void
+    {
+        $subject = brand('name').' sign-in code';
+        $body = "Your {$subject} is {$code}. It expires in 10 minutes. If you did not request it, ignore this email.";
+
+        $log = NotificationLog::create([
+            'channel' => NotificationChannel::Email->value,
+            'template_key' => 'otp',
+            'recipient' => $email,
+            'subject' => $subject,
+            'body' => $body,
+            'status' => 'queued',
+        ]);
+
+        SendNotificationJob::dispatch($log->id);
     }
 }

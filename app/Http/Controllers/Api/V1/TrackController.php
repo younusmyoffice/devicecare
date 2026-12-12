@@ -17,7 +17,7 @@ class TrackController extends Controller
     {
         $code = strtoupper($code);
 
-        if (str_starts_with($code, 'RPR-')) {
+        if (str_starts_with($code, 'RPR-') && feature_enabled('repairs')) {
             $job = RepairJob::where('code', $code)->with('services')->firstOrFail();
 
             return response()->json([
@@ -35,7 +35,7 @@ class TrackController extends Controller
             ]);
         }
 
-        if (str_starts_with($code, 'ORD-')) {
+        if (str_starts_with($code, 'ORD-') && feature_enabled('shop')) {
             $order = Order::where('code', $code)->firstOrFail();
 
             return response()->json([
@@ -55,7 +55,7 @@ class TrackController extends Controller
             ]);
         }
 
-        if (str_starts_with($code, 'SEL-')) {
+        if (str_starts_with($code, 'SEL-') && feature_enabled('buyback')) {
             $request = BuybackRequest::where('code', $code)->firstOrFail();
 
             return response()->json([
@@ -67,7 +67,7 @@ class TrackController extends Controller
             ]);
         }
 
-        if (str_starts_with($code, 'SCR-')) {
+        if (str_starts_with($code, 'SCR-') && feature_enabled('scrap')) {
             $pickup = ScrapPickup::where('code', $code)->firstOrFail();
 
             return response()->json([

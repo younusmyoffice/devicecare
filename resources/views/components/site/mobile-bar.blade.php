@@ -8,9 +8,9 @@
             <svg viewBox="0 0 24 24" fill="currentColor" class="h-5 w-5 text-[#25D366]" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2z"/></svg>
             {{ __('WhatsApp') }}
         </a>
-        <a href="{{ route('repair.book') }}" class="flex flex-col items-center justify-center gap-1 bg-brand-700 py-3 text-xs font-semibold text-white">
+        <a href="{{ feature_enabled('repairs') ? route('repair.book') : route('contact') }}" class="flex flex-col items-center justify-center gap-1 bg-brand-700 py-3 text-xs font-semibold text-white">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" class="h-5 w-5" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
-            {{ __('Book') }}
+            {{ feature_enabled('repairs') ? __('Book') : __('Help') }}
         </a>
     </div>
 </div>

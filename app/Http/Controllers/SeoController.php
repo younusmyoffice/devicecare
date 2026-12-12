@@ -16,23 +16,44 @@ class SeoController extends Controller
         $urls = collect();
 
         $urls->push(['loc' => route('home'), 'priority' => '1.0']);
-        foreach (['repair.index' => '0.9', 'laptops.index' => '0.9', 'sell.index' => '0.8', 'scrap.rates' => '0.8', 'ewaste.index' => '0.8', 'business' => '0.7', 'about' => '0.5', 'contact' => '0.5', 'faq' => '0.6', 'reviews' => '0.6', 'blog.index' => '0.7'] as $name => $priority) {
+
+        $static = ['about' => '0.5', 'contact' => '0.5', 'faq' => '0.6', 'reviews' => '0.6', 'blog.index' => '0.7'];
+        if (feature_enabled('repairs')) {
+            $static = ['repair.index' => '0.9'] + $static;
+        }
+        if (feature_enabled('shop')) {
+            $static = ['laptops.index' => '0.9'] + $static;
+        }
+        if (feature_enabled('buyback')) {
+            $static = ['sell.index' => '0.8'] + $static;
+        }
+        if (feature_enabled('scrap')) {
+            $static = ['scrap.rates' => '0.8', 'ewaste.index' => '0.8'] + $static;
+        }
+        if (feature_enabled('scrap') || feature_enabled('amc')) {
+            $static = ['business' => '0.7'] + $static;
+        }
+        foreach ($static as $name => $priority) {
             $urls->push(['loc' => route($name), 'priority' => $priority]);
         }
 
-        foreach (DeviceCategory::active()->get() as $category) {
-            $urls->push(['loc' => route('repair.category', $category), 'priority' => '0.8']);
+        if (feature_enabled('repairs')) {
+            foreach (DeviceCategory::active()->get() as $category) {
+                $urls->push(['loc' => route('repair.category', $category), 'priority' => '0.8']);
 
-            foreach ($category->models()->active()->with('brand')->get() as $model) {
-                $urls->push([
-                    'loc' => route('repair.model', [$category, $model->brand, $model]),
-                    'priority' => '0.7',
-                ]);
+                foreach ($category->models()->active()->with('brand')->get() as $model) {
+                    $urls->push([
+                        'loc' => route('repair.model', [$category, $model->brand, $model]),
+                        'priority' => '0.7',
+                    ]);
+                }
             }
         }
 
-        foreach (Product::active()->get() as $product) {
-            $urls->push(['loc' => route('laptops.show', $product), 'priority' => '0.8']);
+        if (feature_enabled('shop')) {
+            foreach (Product::active()->get() as $product) {
+                $urls->push(['loc' => route('laptops.show', $product), 'priority' => '0.8']);
+            }
         }
 
         foreach (Post::published()->get() as $post) {

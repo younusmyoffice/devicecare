@@ -8,6 +8,19 @@ use InvalidArgumentException;
 
 class ToolRegistry
 {
+    /** @var array<string, string> */
+    private const FEATURES = [
+        'buyback_estimate' => 'buyback',
+        'create_pickup_request' => 'scrap',
+        'product_search' => 'shop',
+        'repair_price_estimate' => 'repairs',
+        'scrap_rates' => 'scrap',
+        'track_buyback' => 'buyback',
+        'track_order' => 'shop',
+        'track_pickup' => 'scrap',
+        'track_repair' => 'repairs',
+    ];
+
     /** @var array<string, AssistantTool> */
     private array $tools = [];
 
@@ -23,6 +36,9 @@ class ToolRegistry
     {
         $schemas = [];
         foreach ($this->tools as $name => $tool) {
+            if (! $this->available($name)) {
+                continue;
+            }
             $properties = [];
             foreach ($tool->rules() as $field => $rules) {
                 $properties[$field] = ['type' => in_array('integer', explode('|', $rules), true) ? 'integer' : 'string'];
@@ -37,6 +53,9 @@ class ToolRegistry
     public function execute(AiConversation $conversation, string $name, mixed $input): array
     {
         $tool = $this->tools[$name] ?? throw new InvalidArgumentException;
+        if (! $this->available($name)) {
+            throw new InvalidArgumentException;
+        }
         if (is_string($input)) {
             $input = json_decode($input, true, flags: JSON_THROW_ON_ERROR);
         }
@@ -45,5 +64,12 @@ class ToolRegistry
         }
 
         return $tool->execute($conversation, Validator::make($input, $tool->rules())->validate());
+    }
+
+    private function available(string $name): bool
+    {
+        $feature = self::FEATURES[$name] ?? null;
+
+        return $feature === null || feature_enabled($feature);
     }
 }

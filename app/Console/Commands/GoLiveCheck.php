@@ -108,7 +108,7 @@ class GoLiveCheck extends Command
     {
         $active = app(PaymentManager::class)->active();
 
-        $this->check('Payment driver is real', config('services.razorpay.driver') === 'razorpay', 'PAYMENT_DRIVER='.config('services.razorpay.driver'));
+        $this->check('Payment mode is live', config('payments.mode') === 'live', 'PAYMENT_MODE='.config('payments.mode'));
         $this->check('At least one gateway enabled', $active !== [], implode(', ', $active));
 
         if (in_array('razorpay', $active, true)) {
@@ -129,12 +129,16 @@ class GoLiveCheck extends Command
 
     protected function checkMessaging(): void
     {
-        $this->check('SMS driver is real', config('services.sms.driver') !== 'log', 'SMS_DRIVER='.config('services.sms.driver'));
-        $this->check('MSG91 auth key', filled(config('services.sms.auth_key')), 'MSG91_AUTH_KEY');
-        $this->check('WhatsApp driver is real', config('services.whatsapp.driver') !== 'log', 'WHATSAPP_DRIVER='.config('services.whatsapp.driver'));
-        $this->check('WhatsApp token', filled(config('services.whatsapp.token')), 'WHATSAPP_API_TOKEN');
-        $this->check('Shipping driver is real', config('services.shiprocket.driver') !== 'log', 'SHIPPING_DRIVER='.config('services.shiprocket.driver'));
-        $this->check('Shiprocket token', filled(config('services.shiprocket.token')), 'SHIPROCKET_TOKEN');
+        $this->check('OTP driver is real or disabled', ! in_array(config('services.otp.driver'), ['log', null, ''], true), 'OTP_DRIVER='.config('services.otp.driver'));
+
+        $sms = (string) config('services.sms.driver');
+        $this->check('SMS ready or disabled', $sms === 'disabled' || ($sms !== 'log' && filled(config('services.sms.auth_key'))), $sms === 'disabled' ? 'disabled (owner decision)' : 'SMS_DRIVER='.$sms);
+
+        $whatsapp = (string) config('services.whatsapp.driver');
+        $this->check('WhatsApp ready or disabled', $whatsapp === 'disabled' || ($whatsapp !== 'log' && filled(config('services.whatsapp.token'))), $whatsapp === 'disabled' ? 'disabled (owner decision)' : 'WHATSAPP_DRIVER='.$whatsapp);
+
+        $shipping = (string) config('services.shiprocket.driver');
+        $this->check('Shipping ready or disabled', $shipping === 'disabled' || ($shipping !== 'log' && filled(config('services.shiprocket.token'))), $shipping === 'disabled' ? 'disabled (owner decision)' : 'SHIPPING_DRIVER='.$shipping);
     }
 
     protected function checkFakeDrivers(): void
@@ -144,7 +148,7 @@ class GoLiveCheck extends Command
             'SMS' => config('services.sms.driver'),
             'WhatsApp' => config('services.whatsapp.driver'),
             'Shipping' => config('services.shiprocket.driver'),
-            'Payment' => config('services.razorpay.driver'),
+            'Payment' => config('payments.mode'),
             'Payout' => config('payments.payouts.driver'),
         ];
 

@@ -51,7 +51,25 @@ class AssistantService
             $history = $conversation->messages()->orderBy('id')->get()->map(fn ($row) => ['role' => $row->role, 'content' => $row->content])->all();
             $conversation->messages()->create(['role' => 'user', 'content' => $message]);
             $history[] = ['role' => 'user', 'content' => $message];
-            $system = [['type' => 'text', 'text' => file_get_contents(resource_path('prompts/assistant.md')), 'cacheControl' => ['type' => 'ephemeral']]];
+            $available = collect([
+                'repairs' => 'doorstep and walk-in device repair',
+                'amc' => 'annual maintenance contracts for businesses',
+                'shop' => 'refurbished laptop sales',
+                'buyback' => 'selling an old device to DeviceCare',
+                'scrap' => 'e-waste recycling and scrap pickup',
+            ])->filter(fn (string $label, string $feature) => feature_enabled($feature))->values();
+            $unavailable = collect([
+                'repairs' => 'device repair',
+                'amc' => 'annual maintenance contracts',
+                'shop' => 'refurbished laptop sales',
+                'buyback' => 'device buyback',
+                'scrap' => 'e-waste recycling and scrap pickup',
+            ])->reject(fn (string $label, string $feature) => feature_enabled($feature))->values();
+            $serviceNote = 'Services currently offered: '.($available->isEmpty() ? 'none' : $available->implode('; ')).'.';
+            if ($unavailable->isNotEmpty()) {
+                $serviceNote .= ' Not offered: '.$unavailable->implode(', ').'. Do not offer these.';
+            }
+            $system = [['type' => 'text', 'text' => file_get_contents(resource_path('prompts/assistant.md'))."\n\n".$serviceNote, 'cacheControl' => ['type' => 'ephemeral']]];
             for ($round = 0; ; $round++) {
                 if ($this->overBudget($options)) {
                     return new AssistantReply(self::BUSY, 'budget');

@@ -8,6 +8,7 @@ use App\Models\Payout;
 use App\Services\OrderRefunds;
 use App\Services\OrderService;
 use App\Services\Payments\CashfreePaymentGateway;
+use App\Services\Payments\PaymentManager;
 use App\Services\Payments\RazorpayPaymentGateway;
 use App\Services\Payouts\PayoutManager;
 use App\Services\Payouts\PayoutService;
@@ -22,7 +23,7 @@ class WebhookController extends Controller
         $body = $request->getContent();
         $signature = (string) $request->header('X-Razorpay-Signature', '');
 
-        if (config('services.razorpay.driver') === 'razorpay') {
+        if (! app(PaymentManager::class)->isFakeMode()) {
             $gateway = app(RazorpayPaymentGateway::class);
 
             if (! $gateway->verifyWebhook($body, $signature)) {
@@ -125,7 +126,7 @@ class WebhookController extends Controller
         $signature = (string) $request->header('x-webhook-signature', '');
         $timestamp = $request->header('x-webhook-timestamp');
 
-        if (config('services.razorpay.driver') === 'razorpay') {
+        if (! app(PaymentManager::class)->isFakeMode()) {
             if (! app(CashfreePaymentGateway::class)->verifyWebhook($body, $signature, $timestamp)) {
                 Log::warning('Cashfree webhook signature mismatch');
 

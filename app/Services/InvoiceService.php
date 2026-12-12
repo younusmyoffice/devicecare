@@ -26,7 +26,7 @@ class InvoiceService
         $state = $order->shipping_address['state'] ?? config('brand.state');
         $intraState = $this->normaliseState($state) === $this->normaliseState(config('brand.state'));
 
-        $tax = (int) round(($order->subtotal - $order->discount) * 18 / 118);
+        $tax = gst_registered() ? (int) round(($order->subtotal - $order->discount) * 18 / 118) : 0;
         $taxable = $order->total - $tax;
 
         $invoice = Invoice::create([
@@ -34,7 +34,7 @@ class InvoiceService
             'invoiceable_type' => Order::class,
             'invoiceable_id' => $order->id,
             'customer_name' => $order->customer_name,
-            'customer_gstin' => $order->gstin,
+            'customer_gstin' => gst_registered() ? $order->gstin : null,
             'state' => $state,
             'taxable_amount' => $taxable,
             'cgst' => $intraState ? (int) round($tax / 2) : 0,
@@ -64,14 +64,14 @@ class InvoiceService
         $state = $job->address_snapshot['state'] ?? config('brand.state');
         $intraState = $this->normaliseState($state) === $this->normaliseState(config('brand.state'));
         $total = $job->invoiceTotal();
-        $tax = (int) round($total * 18 / 118);
+        $tax = gst_registered() ? (int) round($total * 18 / 118) : 0;
 
         $invoice = Invoice::create([
             'number' => $this->nextNumber(),
             'invoiceable_type' => RepairJob::class,
             'invoiceable_id' => $job->id,
             'customer_name' => $job->user?->name ?? 'Customer',
-            'customer_gstin' => $job->user?->gstin,
+            'customer_gstin' => gst_registered() ? $job->user?->gstin : null,
             'state' => $state,
             'taxable_amount' => $total - $tax,
             'cgst' => $intraState ? (int) round($tax / 2) : 0,

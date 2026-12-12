@@ -2,7 +2,7 @@
     <div class="container-page py-12">
         <div class="mx-auto max-w-md">
             <h1 class="text-2xl font-bold">{{ __("Track your booking") }}</h1>
-            <p class="mt-2 text-sm text-slate-600">{{ __("Enter your code (RPR-, ORD-, SEL- or SCR-) and the mobile number used while booking.") }}</p>
+            <p class="mt-2 text-sm text-slate-600">{{ __("Enter your booking code and the mobile number used while booking.") }}</p>
             <form method="POST" action="{{ route('track.lookup') }}" class="card-pad mt-5 space-y-3">
                 @csrf
                 <div><label class="label" for="t-code">{{ __("Booking code") }}</label><input id="t-code" name="code" class="input uppercase" required value="{{ old('code') }}" placeholder="RPR-2026-000123">@error('code')<p class="error">{{ $message }}</p>@enderror</div>

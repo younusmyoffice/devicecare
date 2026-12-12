@@ -10,7 +10,7 @@ use Illuminate\Support\Carbon;
  */
 class OtpCode extends Model
 {
-    protected $fillable = ['phone', 'code', 'purpose', 'attempts', 'expires_at', 'consumed_at', 'ip'];
+    protected $fillable = ['phone', 'email', 'code', 'purpose', 'attempts', 'expires_at', 'consumed_at', 'ip'];
 
     protected function casts(): array
     {

@@ -10,10 +10,14 @@
             <div class="prose prose-slate mt-6 max-w-none text-slate-700">{!! $post->body !!}</div>
 
             <div class="mt-8 rounded-2xl bg-brand-50 p-5">
-                <p class="text-sm font-semibold text-brand-900">{{ __("Need a repair or a buyback quote?") }}</p>
+                <p class="text-sm font-semibold text-brand-900">{{ feature_enabled('buyback') ? __("Need a repair or a buyback quote?") : __("Need a repair?") }}</p>
                 <div class="mt-3 flex flex-wrap gap-2">
-                    <a href="{{ route('repair.book') }}" class="btn-primary btn-sm">{{ __("Book repair") }}</a>
-                    <a href="{{ route('sell.quote') }}" class="btn-outline btn-sm">{{ __("Get buyback price") }}</a>
+                    @if (feature_enabled('repairs'))
+                        <a href="{{ route('repair.book') }}" class="btn-primary btn-sm">{{ __("Book repair") }}</a>
+                    @endif
+                    @if (feature_enabled('buyback'))
+                        <a href="{{ route('sell.quote') }}" class="btn-outline btn-sm">{{ __("Get buyback price") }}</a>
+                    @endif
                 </div>
             </div>
         </div>

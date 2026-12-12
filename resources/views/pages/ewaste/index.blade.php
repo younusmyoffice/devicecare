@@ -13,7 +13,7 @@
 
     <section class="container-page py-10">
         <div class="grid gap-4 sm:grid-cols-3">
-            @foreach ([['Household pickup', 'Old laptops, phones, chargers, batteries and appliances.', route('ewaste.household')], ['Business recycling', 'Bulk IT asset disposal with GST invoicing and certificates.', route('ewaste.business')], ['Data destruction', 'NAPSI-style certified data wipe with audit documentation.', route('ewaste.data-destruction')]] as [$title, $copy, $link])
+            @foreach ([['Household pickup', 'Old laptops, phones, chargers, batteries and appliances.', route('ewaste.household')], ['Business recycling', 'Bulk IT asset disposal with '.(gst_registered() ? 'GST invoicing' : 'invoicing').' and certificates.', route('ewaste.business')], ['Data destruction', 'NAPSI-style certified data wipe with audit documentation.', route('ewaste.data-destruction')]] as [$title, $copy, $link])
                 <a href="{{ $link }}" class="card p-5 hover:border-brand-500">
                     <h2 class="text-base font-semibold">{{ $title }}</h2>
                     <p class="mt-1 text-sm text-slate-600">{{ $copy }}</p>

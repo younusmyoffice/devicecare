@@ -23,10 +23,14 @@ class ReportController extends Controller
             ->orderBy('id')
             ->cursor();
 
-        return response()->streamDownload(function () use ($orders, $homeState) {
+        $gst = gst_registered();
+
+        return response()->streamDownload(function () use ($orders, $homeState, $gst) {
             $out = fopen('php://output', 'w');
 
-            fputcsv($out, ['Order', 'Date', 'Customer', 'State', 'Taxable value', 'CGST', 'SGST', 'IGST', 'Total', 'Payment']);
+            fputcsv($out, $gst
+                ? ['Order', 'Date', 'Customer', 'State', 'Taxable value', 'CGST', 'SGST', 'IGST', 'Total', 'Payment']
+                : ['Order', 'Date', 'Customer', 'Total', 'Payment']);
 
             foreach ($orders as $order) {
                 $total = (int) $order->total;
@@ -35,7 +39,7 @@ class ReportController extends Controller
                 $state = (string) ($order->shipping_address['state'] ?? $homeState);
                 $interState = strcasecmp($state, $homeState) !== 0;
 
-                fputcsv($out, [
+                fputcsv($out, $gst ? [
                     $order->code,
                     $order->created_at?->format('Y-m-d'),
                     $order->customer_name,
@@ -46,10 +50,16 @@ class ReportController extends Controller
                     $interState ? number_format($tax / 100, 2, '.', '') : '0.00',
                     number_format($total / 100, 2, '.', ''),
                     strtoupper($order->payment_method->value),
+                ] : [
+                    $order->code,
+                    $order->created_at?->format('Y-m-d'),
+                    $order->customer_name,
+                    number_format($total / 100, 2, '.', ''),
+                    strtoupper($order->payment_method->value),
                 ]);
             }
 
             fclose($out);
-        }, "devicecare-gst-{$year}-{$month}.csv", ['Content-Type' => 'text/csv']);
+        }, ($gst ? "devicecare-gst-{$year}-{$month}.csv" : "devicecare-sales-{$year}-{$month}.csv"), ['Content-Type' => 'text/csv']);
     }
 }

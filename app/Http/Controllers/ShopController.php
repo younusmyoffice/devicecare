@@ -30,7 +30,7 @@ class ShopController extends Controller
             'seo' => $seo + [
                 'title' => 'Buy refurbished & second-hand laptops',
                 'heading' => 'Refurbished & second-hand laptops',
-                'description' => 'Tested refurbished laptops with 6-month warranty, GST invoice and free delivery. Filter by brand, budget and condition.',
+                'description' => 'Tested refurbished laptops with 6-month warranty, invoice and free delivery. Filter by brand, budget and condition.',
             ],
         ] + app(ProductCatalog::class)->browse($request));
     }
@@ -40,7 +40,7 @@ class ShopController extends Controller
         return $this->index(request()->merge(['condition' => 'refurbished']), [
             'title' => 'Refurbished laptops with warranty',
             'heading' => 'Refurbished laptops',
-            'description' => 'Certified refurbished laptops from Dell, HP, Lenovo and Apple — 40-point tested, graded A+ to B, with 6-month warranty and GST invoice.',
+            'description' => 'Certified refurbished laptops from Dell, HP, Lenovo and Apple — 40-point tested, graded A+ to B, with 6-month warranty and invoice.',
         ]);
     }
 
@@ -58,7 +58,7 @@ class ShopController extends Controller
         return $this->index(request()->merge(['brand' => $brand->slug]), [
             'title' => "Refurbished {$brand->name} laptops",
             'heading' => "{$brand->name} laptops",
-            'description' => "Refurbished and second-hand {$brand->name} laptops, tested and graded, with warranty, GST invoice and free delivery.",
+            'description' => "Refurbished and second-hand {$brand->name} laptops, tested and graded, with warranty, invoice and free delivery.",
         ]);
     }
 

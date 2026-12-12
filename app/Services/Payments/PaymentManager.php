@@ -21,18 +21,10 @@ class PaymentManager
     {
         $configured = setting('payments.active_gateways');
 
-        $names = is_array($configured) ? $configured : config('payments.active', ['razorpay']);
+        $names = is_array($configured) ? $configured : config('payments.active', ['cashfree']);
         $names = array_values(array_intersect(array_map('strval', $names), ['razorpay', 'cashfree']));
 
-        if ($names === []) {
-            $names = ['razorpay'];
-        }
-
-        if ($this->isFakeMode()) {
-            return ['razorpay'];
-        }
-
-        return $names;
+        return $names === [] ? ['cashfree'] : $names;
     }
 
     public function default(): string
@@ -47,7 +39,7 @@ class PaymentManager
 
     public function isFakeMode(): bool
     {
-        return config('services.razorpay.driver') !== 'razorpay';
+        return config('payments.mode', 'fake') !== 'live';
     }
 
     public function gateway(?string $name = null): PaymentGateway

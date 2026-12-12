@@ -24,10 +24,12 @@
                     <label class="label" for="company">{{ __("Company name") }}</label>
                     <input id="company" name="company_name" class="input" required value="{{ old('company_name', auth()->user()?->company_name) }}">
                 </div>
-                <div>
-                    <label class="label" for="gstin">{{ __("GSTIN (optional)") }}</label>
-                    <input id="gstin" name="gstin" class="input uppercase" maxlength="20" value="{{ old('gstin', auth()->user()?->gstin) }}">
-                </div>
+                @if (gst_registered())
+                    <div>
+                        <label class="label" for="gstin">{{ __("GSTIN (optional)") }}</label>
+                        <input id="gstin" name="gstin" class="input uppercase" maxlength="20" value="{{ old('gstin', auth()->user()?->gstin) }}">
+                    </div>
+                @endif
                 <div>
                     <label class="label" for="devices">{{ __("Number of devices") }}</label>
                     <input id="devices" name="devices_count" type="number" min="{{ max(1, $plan->min_devices) }}" max="500" class="input" required value="{{ old('devices_count', max(1, $plan->min_devices)) }}">
@@ -43,7 +45,7 @@
                     @else
                         <a href="{{ route('login') }}" class="btn btn-primary">{{ __("Sign in to purchase") }}</a>
                     @endauth
-                    <p class="mt-2 text-xs text-slate-500">Billed per device for {{ $plan->duration_months }} months. GST extra as applicable.</p>
+                    <p class="mt-2 text-xs text-slate-500">Billed per device for {{ $plan->duration_months }} months.@if (gst_registered()) GST extra as applicable.@endif</p>
                 </div>
             </form>
         </div>

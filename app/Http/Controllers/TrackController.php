@@ -81,19 +81,19 @@ class TrackController extends Controller
     {
         $code = strtoupper(trim($code));
 
-        if (str_starts_with($code, 'RPR')) {
+        if (str_starts_with($code, 'RPR') && feature_enabled('repairs')) {
             return RepairJob::with('statusLogs', 'technician')->where('code', $code)->first();
         }
 
-        if (str_starts_with($code, 'ORD')) {
+        if (str_starts_with($code, 'ORD') && feature_enabled('shop')) {
             return Order::with('items')->where('code', $code)->first();
         }
 
-        if (str_starts_with($code, 'SEL')) {
+        if (str_starts_with($code, 'SEL') && feature_enabled('buyback')) {
             return BuybackRequest::with('deviceModel', 'agent')->where('code', $code)->first();
         }
 
-        if (str_starts_with($code, 'SCR')) {
+        if (str_starts_with($code, 'SCR') && feature_enabled('scrap')) {
             return ScrapPickup::with('items.scrapItem', 'agent')->where('code', $code)->first();
         }
 

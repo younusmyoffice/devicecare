@@ -40,6 +40,7 @@ it('accepts a review for a product and keeps it unapproved', function () {
 });
 
 it('initialises and verifies an order payment without leaking another order', function () {
+    config(['payments.active' => ['razorpay']]);
     $user = User::where('phone', '9000000001')->firstOrFail();
     $other = User::where('phone', '9000000002')->firstOrFail();
     $order = Order::create([
@@ -79,7 +80,7 @@ it('rejects unverified razorpay callbacks', function () {
         'shipping_address' => ['name' => $user->name, 'phone' => $user->phone, 'line1' => 'Road', 'pincode' => '560038'],
     ]);
 
-    config(['payments.driver' => 'razorpay', 'services.razorpay.driver' => 'razorpay', 'services.razorpay.key' => 'rzp_test_x', 'services.razorpay.secret' => 'secret']);
+    config(['payments.mode' => 'live', 'services.razorpay.key' => 'rzp_test_x', 'services.razorpay.secret' => 'secret']);
     Sanctum::actingAs($user);
 
     $this->postJson('/api/v1/orders/'.$order->code.'/payments/verify', [
