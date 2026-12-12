@@ -30,6 +30,9 @@ class ServiceForm
                     ->required()
                     ->numeric()
                     ->default(30),
+                TextInput::make('turnaround')
+                    ->maxLength(60)
+                    ->placeholder('e.g. 2–4 days'),
                 TextInput::make('base_price')
                     ->required()
                     ->numeric()

@@ -52,7 +52,9 @@ class AssistantService
             $conversation->messages()->create(['role' => 'user', 'content' => $message]);
             $history[] = ['role' => 'user', 'content' => $message];
             $available = collect([
-                'repairs' => 'doorstep and walk-in device repair',
+                'repairs' => feature_enabled('doorstep_repair')
+                    ? 'doorstep, shop visit and pickup/drop device repair'
+                    : 'shop visit and pickup/drop device repair',
                 'amc' => 'annual maintenance contracts for businesses',
                 'shop' => 'refurbished laptop sales',
                 'buyback' => 'selling an old device to DeviceCare',

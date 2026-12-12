@@ -25,10 +25,6 @@ class PricingService
         ];
 
         foreach ($candidates as $match) {
-            if ($match['device_model_id'] === null && $match['city_id'] === null) {
-                continue;
-            }
-
             $price = ServicePrice::query()
                 ->where('service_id', $service->id)
                 ->where('device_model_id', $match['device_model_id'])
@@ -41,8 +37,7 @@ class PricingService
             }
         }
 
-        // Category-wide default price rows (device_model_id null, city null) are
-        // already covered above; fall back to the service base price.
+        // No price row at all; fall back to the service base price.
         $base = $service->base_price;
         $min = $base > 0 ? (int) round($base * 0.8) : 0;
 

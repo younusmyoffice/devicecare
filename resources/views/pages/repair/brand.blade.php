@@ -1,4 +1,4 @@
-<x-layouts.site :title="$brand->name.' '.$category->name.' repair'" :description="'Model-wise '.$brand->name.' repair prices. Doorstep pickup and warranty included.'">
+<x-layouts.site :title="$brand->name.' '.$category->name.' repair'" :description="'Model-wise '.$brand->name.' repair prices. '.ucfirst(repair_service_modes_label()).' and written warranty.'">
     <div class="container-page py-8">
         <nav class="text-xs text-slate-500"><a href="{{ route('repair.index') }}" class="hover:underline">{{ __("Repair") }}</a> / <a href="{{ route('repair.category', $category) }}" class="hover:underline">{{ $category->name }}</a> / <span>{{ $brand->name }}</span></nav>
         <h1 class="mt-2 text-3xl font-bold">{{ $brand->name }} {{ strtolower($category->name) }} repair</h1>
@@ -15,8 +15,8 @@
 
         <div class="card-pad mt-8">
             <h2 class="text-lg font-semibold">{{ __("Don't see your model?") }}</h2>
-            <p class="mt-1 text-sm text-slate-600">We repair most {{ $brand->name }} devices. Book a free diagnosis and we'll confirm the price.</p>
-            <a href="{{ route('repair.book') }}" class="btn-primary mt-4">{{ __("Book free diagnosis") }}</a>
+            <p class="mt-1 text-sm text-slate-600">We repair most {{ $brand->name }} devices. Book a diagnosis and we will confirm the price in writing.</p>
+            <a href="{{ route('repair.book') }}" class="btn-primary mt-4">{{ __("Book a diagnosis") }}</a>
         </div>
     </div>
 </x-layouts.site>

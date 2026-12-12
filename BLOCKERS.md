@@ -1,5 +1,26 @@
 # DeviceCare launch blockers
 
+## Production repair catalogue, 13 December 2026
+
+- **Every catalogue price is owner-to-confirm.** The 53 service ranges in
+  [docs/REPAIR-CATALOGUE.md](docs/REPAIR-CATALOGUE.md) and
+  `database/data/repair-catalogue.php` are planning figures, not approved prices.
+  The owner must approve or amend them before the real
+  `php artisan app:seed-repair-catalogue` run.
+- **Warranty assignment needs approval.** The catalogue uses 0, 30 or 90 days.
+  Confirm each service, especially the 90-day MacBook rows and the 30-day hinge and
+  liquid-damage rows; no service is assigned 180 days yet.
+- **Opening hours and pickup/drop coverage are unconfirmed.** The legal Service
+  Delivery Policy and booking copy need real shop hours, pickup/drop pincodes and any
+  pickup charge (₹0 at launch unless stated).
+- **Legal pages are still drafts.** `ProductionSeeder` preserves existing bodies but
+  the reviewed text in `docs/legal/for-lawyer/01`–`06` must be lawyer-approved and
+  pasted into the CMS. The refund and delivery titles are now "Refund Policy" and
+  "Service Delivery Policy".
+- **The catalogue command has not run on production.** The owner's other assistant
+  deploys. Follow [PRODUCTION-DEPLOY.md](docs/PRODUCTION-DEPLOY.md): backup,
+  `--dry-run`, then the real run. Running it does not approve the prices above.
+
 ## Repair-only launch handoff, 12 December 2026
 
 - **Production was not deployed.** Engineering prepared and tested the repair-only

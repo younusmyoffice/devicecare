@@ -6,10 +6,10 @@
                     Bengaluru · Hyderabad · Chennai · Pune · Mumbai · Delhi NCR
                 </p>
                 <h1 class="mt-5 text-3xl font-extrabold leading-tight sm:text-4xl lg:text-5xl">
-                    Expert laptop repair and maintenance — <span class="text-accent-400">{{ __("at your doorstep.") }}</span>
+                    Expert laptop repair and maintenance — <span class="text-accent-400">{{ feature_enabled('doorstep_repair') ? __("at your doorstep.") : __("at our Bengaluru workshop.") }}</span>
                 </h1>
                 <p class="mt-4 max-w-xl text-base text-white/80">
-                    Upfront pricing, certified technicians, genuine parts and a written warranty. Book a doorstep repair or keep your fleet running with an annual maintenance contract.
+                    Upfront starting prices, a written quote before work begins and a written warranty. Book by {{ repair_service_modes_label() }}.
                 </p>
                 <div class="mt-7 flex flex-wrap gap-3">
                     @if (feature_enabled('repairs'))
@@ -53,9 +53,9 @@
                         <p class="text-sm font-semibold text-accent-300">{{ __("Why book with us") }}</p>
                         <ul class="mt-3 space-y-3 text-sm text-white/85">
                             <li>{{ __("Quote approved by you before any work begins.") }}</li>
-                            <li>{{ __("Genuine parts with a written repair warranty.") }}</li>
-                            <li>{{ __("Doorstep, pickup or walk-in service.") }}</li>
-                            <li>{{ __("Certified technicians for every major brand.") }}</li>
+                            <li>{{ __("Written warranty on parts and workmanship.") }}</li>
+                            <li>{{ ucfirst(repair_service_modes_label()) }}.</li>
+                            <li>{{ __("Free diagnosis before you commit to a repair.") }}</li>
                         </ul>
                         <a href="{{ route('repair.index') }}" class="mt-4 inline-flex text-xs font-semibold text-accent-300 hover:underline">{{ __("See repair services →") }}</a>
                     </div>
@@ -67,7 +67,7 @@
     @php
         $services = [];
         if (feature_enabled('repairs')) {
-            $services[] = ['Repair', 'Screen, battery, keyboard, motherboard and data recovery by certified technicians.', route('repair.index'), 'M12 3v18M5 8h14M5 16h14'];
+            $services[] = ['Repair', 'Screen, battery, keyboard, motherboard and data recovery with a written quote and warranty.', route('repair.index'), 'M12 3v18M5 8h14M5 16h14'];
         }
         if (feature_enabled('amc')) {
             $services[] = ['AMC for business', 'Preventive maintenance and priority support for your office devices.', route('business'), 'M4 7h16v13H4zM8 7V4h8v3'];

@@ -1,8 +1,8 @@
-<x-layouts.site :title="$category->name.' repair'" :description="'Expert '.$category->name.' repair with upfront pricing and doorstep pickup. Choose your brand and model.'">
+<x-layouts.site :title="$category->name.' repair'" :description="'Expert '.$category->name.' repair with upfront pricing. '.ucfirst(repair_service_modes_label()).'. Choose your brand and model.'">
     <div class="container-page py-8">
         <nav class="text-xs text-slate-500"><a href="{{ route('home') }}" class="hover:underline">{{ __("Home") }}</a> / <a href="{{ route('repair.index') }}" class="hover:underline">{{ __("Repair") }}</a> / <span>{{ $category->name }}</span></nav>
         <h1 class="mt-2 text-3xl font-bold">{{ $category->name }} repair</h1>
-        <p class="mt-2 max-w-2xl text-sm text-slate-600">Select your brand to see model-wise pricing. Every repair includes free diagnosis, genuine parts and a written warranty.</p>
+        <p class="mt-2 max-w-2xl text-sm text-slate-600">Select your brand to see model-wise starting prices. Every repair includes diagnosis, a written quote and a written warranty.</p>
 
         <div class="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
             @foreach ($brands as $brand)

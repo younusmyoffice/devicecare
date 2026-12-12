@@ -41,8 +41,8 @@ class RepairJobForm
                     ->default(null)
                     ->columnSpanFull(),
                 Select::make('service_mode')
-                    ->options(ServiceMode::class)
-                    ->default('doorstep')
+                    ->options(fn () => collect(ServiceMode::available())->mapWithKeys(fn (ServiceMode $mode) => [$mode->value => $mode->label()])->all())
+                    ->default(fn () => ServiceMode::default()->value)
                     ->required(),
                 Select::make('address_id')
                     ->relationship('address', 'name')

@@ -23,7 +23,7 @@ class ProductionSeeder extends Seeder
         $settings = [
             ['brand.name', config('brand.name', 'DeviceCare'), 'brand', 'string'],
             ['brand.phone', '', 'brand', 'string'],
-            ['brand.email', '', 'brand', 'string'],
+            ['brand.email', config('brand.email'), 'brand', 'string'],
             ['brand.whatsapp', '', 'brand', 'string'],
             ['brand.address', '', 'brand', 'string'],
             ['brand.gstin', '', 'brand', 'string'],
@@ -50,27 +50,45 @@ class ProductionSeeder extends Seeder
         $pages = [
             ['terms', 'Terms of Service', 'The terms that govern DeviceCare services.', 'All repairs are subject to diagnosis. Quotes are valid for 7 days. Warranty covers the replaced part and workmanship, and excludes physical or liquid damage after service. Buyback offers are confirmed after physical inspection.'],
             ['privacy-policy', 'Privacy Policy', 'How DeviceCare collects, uses and protects your data.', 'We collect only the information needed to deliver repairs, buybacks, orders and pickups. We never sell personal data. You may request access, correction, portability or erasure of your data under the DPDP Act, 2023 by writing to our grievance officer.'],
-            ['refund-policy', 'Refund & Returns Policy', 'Returns, replacements and refunds at DeviceCare.', 'Refurbished laptops can be returned within 7 days of delivery for a replacement or refund if there is a functional fault. Refunds are processed to the original payment method within 5–7 working days.'],
-            ['warranty', 'Warranty Policy', 'What is covered by DeviceCare warranties.', 'Repair warranties range from 30 to 180 days depending on the service and part. Refurbished laptops include a 6-month hardware warranty. Claims can be raised from your account.'],
-            ['shipping-policy', 'Shipping & Delivery Policy', 'Delivery timelines, charges and coverage.', 'Orders ship to serviceable pincodes in 2–6 working days after payment confirmation. Every shipment requires an OTP or signature at delivery.'],
-            ['cancellation-policy', 'Cancellation Policy', 'How to cancel orders, repairs and pickups.', 'Shop orders can be cancelled free of charge before dispatch. Repair, buyback and scrap bookings can be cancelled before the technician or agent arrives.'],
+            ['refund-policy', 'Refund Policy', 'Refunds for repairs and other paid services.', 'Diagnosis is free. Once you approve a written quote and work is done, repair charges are not refundable. Refunds are limited to duplicate or wrong payments, or an advance for work that was not carried out. A failed repair is redone free under the repair warranty.'],
+            ['warranty', 'Warranty Policy', 'What is covered by DeviceCare warranties.', 'Repair warranties range from 30 to 180 days depending on the service and part. A repair that fails within its warranty period is inspected and re-done free. Claims can be raised from your account.'],
+            ['shipping-policy', 'Service Delivery Policy', 'How devices are collected and returned.', 'Customers bring devices to our Bengaluru shop or arrange pickup and drop by our own staff. We do not use couriers for repair collection. Every hand-over is recorded, and delivery requires the customer hand-over code or signature.'],
+            ['cancellation-policy', 'Cancellation Policy', 'How to cancel repair bookings and pickups.', 'Repair and pickup bookings can be cancelled before collection. If work has already been approved and completed, the repair charge remains payable.'],
             ['ewaste-policy', 'E-Waste Policy', 'Responsible recycling, data destruction and compliance.', 'We collect e-waste only through authorised channels and issue a recycling certificate for business consignments. Devices are wiped to NIST 800-88 aligned standards before refurbishment or dismantling.'],
             ['buyback-terms', 'Buyback Terms & Conditions', 'Seller declaration, ownership and payout terms.', 'By selling a device you declare lawful ownership and that any activation lock has been removed. Quotes are indicative until physical inspection; payouts are made after acceptance.'],
         ];
 
         foreach ($pages as [$slug, $title, $excerpt, $body]) {
-            DB::table('pages')->updateOrInsert(
-                ['slug' => $slug],
-                [
-                    'title' => $title,
-                    'excerpt' => $excerpt,
-                    'body' => '<h2>'.$title.'</h2><p>'.$body.'</p>'.($slug === 'privacy-policy' ? SupportPrivacy::NOTICE : ''),
-                    'is_published' => true,
-                    'needs_legal_review' => true,
-                    'created_at' => now(),
-                    'updated_at' => now(),
-                ]
-            );
+            $existing = DB::table('pages')->where('slug', $slug)->first();
+
+            if ($existing) {
+                $legacyTitles = [
+                    'refund-policy' => ['Refund & Returns Policy', 'Returns & Refunds Policy'],
+                    'shipping-policy' => ['Shipping & Delivery Policy'],
+                ];
+
+                // Correct old placeholder titles only; never overwrite an edited
+                // body, excerpt, publication state or legal-review flag.
+                if (in_array($existing->title, $legacyTitles[$slug] ?? [], true)) {
+                    DB::table('pages')->where('id', $existing->id)->update([
+                        'title' => $title,
+                        'updated_at' => now(),
+                    ]);
+                }
+
+                continue;
+            }
+
+            DB::table('pages')->insert([
+                'slug' => $slug,
+                'title' => $title,
+                'excerpt' => $excerpt,
+                'body' => '<h2>'.$title.'</h2><p>'.$body.'</p>'.($slug === 'privacy-policy' ? SupportPrivacy::NOTICE : ''),
+                'is_published' => true,
+                'needs_legal_review' => true,
+                'created_at' => now(),
+                'updated_at' => now(),
+            ]);
         }
     }
 }

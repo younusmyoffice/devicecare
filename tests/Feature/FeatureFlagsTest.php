@@ -184,5 +184,7 @@ it('keeps mobile repair wording when mobile repair is on', function () {
     config(['features.repairs' => true, 'features.amc' => true, 'features.mobile_repair' => true]);
 
     $this->get('/repair')->assertOk()->assertSee('Laptop, MacBook &amp; mobile repair', false);
-    $this->get('/')->assertOk()->assertSee('laptop, MacBook, mobile and tablet repair, plus AMC', false);
+    $this->get('/')->assertOk()
+        ->assertSee('laptop, MacBook, mobile and tablet', false)
+        ->assertSee('plus AMC and preventive maintenance', false);
 });

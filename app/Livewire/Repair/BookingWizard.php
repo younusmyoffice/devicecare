@@ -18,6 +18,7 @@ use App\Services\RepairService;
 use App\Services\ServiceabilityService;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\RateLimiter;
+use Illuminate\Validation\Rule;
 use Illuminate\Validation\ValidationException;
 use Livewire\Attributes\Url;
 use Livewire\Component;
@@ -49,7 +50,7 @@ class BookingWizard extends Component
 
     public array $serviceIds = [];
 
-    public string $serviceMode = 'doorstep';
+    public string $serviceMode = '';
 
     public string $pincode = '';
 
@@ -91,6 +92,7 @@ class BookingWizard extends Component
         }
 
         $this->slotDate = now()->addDay()->toDateString();
+        $this->serviceMode = ServiceMode::default()->value;
         $this->name = Auth::user()?->name ?? '';
         $this->phone = Auth::user()?->phone ?? '';
     }
@@ -154,7 +156,7 @@ class BookingWizard extends Component
     public function continueToAddress(): void
     {
         $this->validate([
-            'serviceMode' => ['required', 'in:doorstep,pickup_drop,walk_in'],
+            'serviceMode' => ['required', Rule::in(ServiceMode::values())],
         ]);
 
         $this->step = 6;
@@ -162,8 +164,15 @@ class BookingWizard extends Component
 
     public function checkPincode(ServiceabilityService $serviceability): void
     {
+        $mode = $this->selectedMode();
+        if (! $mode->requiresAddress()) {
+            $this->serviceable = true;
+
+            return;
+        }
+
         $this->validate(['pincode' => ['required', 'digits:6']]);
-        $this->serviceable = $serviceability->check($this->pincode, 'repair');
+        $this->serviceable = $serviceability->check($this->pincode, $mode->serviceabilityKey());
 
         if (! $this->serviceable) {
             $this->addError('pincode', 'We do not serve this pincode yet. Please call us and we will try to help.');
@@ -172,12 +181,20 @@ class BookingWizard extends Component
 
     public function continueToSlot(): void
     {
+        $mode = $this->selectedMode();
+
+        if (! $mode->requiresAddress()) {
+            $this->step = 7;
+
+            return;
+        }
+
         $this->validate([
             'pincode' => ['required', 'digits:6'],
             'addressLine1' => ['required', 'string', 'max:191'],
         ]);
 
-        $this->serviceable = app(ServiceabilityService::class)->check($this->pincode, 'repair');
+        $this->serviceable = app(ServiceabilityService::class)->check($this->pincode, $mode->serviceabilityKey());
 
         if (! $this->serviceable) {
             $this->addError('pincode', 'We do not serve this pincode yet.');
@@ -220,6 +237,14 @@ class BookingWizard extends Component
 
     public function book(OtpService $otp, RepairService $repairs, CartService $carts): void
     {
+        $mode = $this->selectedMode();
+
+        if (! in_array($mode->value, ServiceMode::values(), true)) {
+            $this->addError('serviceMode', 'That service mode is not available. Please choose another.');
+
+            return;
+        }
+
         $this->validate([
             'otp' => ['required', 'digits:6'],
         ], [], ['otp' => 'OTP']);
@@ -242,7 +267,29 @@ class BookingWizard extends Component
             $carts->mergeForUser($user);
         }
 
-        $timeSlot = TimeSlot::find($this->timeSlotId);
+        $address = $mode->requiresAddress() ? [
+            'label' => $mode === ServiceMode::PickupDrop ? 'Pickup address' : 'Service address',
+            'name' => $this->name,
+            'phone' => $otp->normalise($this->phone),
+            'line1' => $this->addressLine1,
+            'line2' => $this->addressLine2,
+            'landmark' => $this->landmark,
+            'city_id' => current_city()?->id ?? City::where('is_active', true)->value('id'),
+            'pincode' => $this->pincode,
+        ] : null;
+        $addressSnapshot = $mode->requiresAddress() ? [
+            'name' => $this->name,
+            'phone' => $otp->normalise($this->phone),
+            'line1' => $this->addressLine1,
+            'line2' => $this->addressLine2,
+            'landmark' => $this->landmark,
+            'city' => current_city()?->name,
+            'pincode' => $this->pincode,
+        ] : [
+            'name' => $this->name,
+            'phone' => $otp->normalise($this->phone),
+            'mode' => $mode->value,
+        ];
 
         try {
             $job = $repairs->book([
@@ -255,27 +302,10 @@ class BookingWizard extends Component
                     'unknown_model' => $this->unknownModel,
                 ],
                 'service_ids' => $this->serviceIds,
-                'service_mode' => $this->serviceMode,
-                'address' => [
-                    'label' => 'Service address',
-                    'name' => $this->name,
-                    'phone' => $otp->normalise($this->phone),
-                    'line1' => $this->addressLine1,
-                    'line2' => $this->addressLine2,
-                    'landmark' => $this->landmark,
-                    'city_id' => current_city()?->id ?? City::where('is_active', true)->value('id'),
-                    'pincode' => $this->pincode,
-                ],
-                'address_snapshot' => [
-                    'name' => $this->name,
-                    'phone' => $otp->normalise($this->phone),
-                    'line1' => $this->addressLine1,
-                    'line2' => $this->addressLine2,
-                    'landmark' => $this->landmark,
-                    'city' => current_city()?->name,
-                    'pincode' => $this->pincode,
-                ],
-                'pincode' => $this->pincode,
+                'service_mode' => $mode->value,
+                'address' => $address,
+                'address_snapshot' => $addressSnapshot,
+                'pincode' => $mode->requiresAddress() ? $this->pincode : null,
                 'slot_date' => $this->slotDate,
                 'time_slot_id' => $this->timeSlotId,
                 'notes' => $this->notes,
@@ -291,6 +321,11 @@ class BookingWizard extends Component
     public function back(): void
     {
         $this->step = max(1, $this->step - 1);
+    }
+
+    private function selectedMode(): ServiceMode
+    {
+        return ServiceMode::tryFrom($this->serviceMode) ?? ServiceMode::default();
     }
 
     public function render()
@@ -323,7 +358,8 @@ class BookingWizard extends Component
             'servicePrices' => $servicePrices,
             'estimate' => $estimate,
             'slots' => TimeSlot::active()->where('service_type', 'repair')->get(),
-            'modes' => ServiceMode::cases(),
+            'modes' => ServiceMode::available(),
+            'requiresAddress' => $this->selectedMode()->requiresAddress(),
             'city' => current_city(),
         ]);
     }

@@ -9,7 +9,7 @@
         <div>
             <img src="{{ asset('images/logo.svg') }}" alt="{{ brand('name') }}" class="mb-4 h-9 w-auto rounded bg-white px-2" width="180" height="36">
             <p class="text-sm leading-relaxed text-slate-400">
-                {{ feature_enabled('amc') ? __('Doorstep :devices repair, plus AMC and preventive maintenance for businesses.', ['devices' => repair_devices_label()]) : __('Doorstep :devices repair with upfront pricing and a written warranty.', ['devices' => repair_devices_label()]) }}
+                {{ feature_enabled('amc') ? __('Repair for :devices by :modes, plus AMC and preventive maintenance for businesses.', ['devices' => repair_devices_label(), 'modes' => repair_service_modes_label()]) : __('Repair for :devices by :modes, with upfront starting prices and a written warranty.', ['devices' => repair_devices_label(), 'modes' => repair_service_modes_label()]) }}
             </p>
             <p class="mt-4 text-sm text-slate-400">{{ brand('address') }}</p>
         </div>

@@ -48,6 +48,16 @@ if (! function_exists('repair_devices_label')) {
     }
 }
 
+if (! function_exists('repair_service_modes_label')) {
+    /** Public wording for how customers hand over a device for repair. */
+    function repair_service_modes_label(): string
+    {
+        return feature_enabled('doorstep_repair')
+            ? __('doorstep, shop visit or pickup/drop')
+            : __('shop visit or pickup/drop');
+    }
+}
+
 if (! function_exists('gst_registered')) {
     function gst_registered(): bool
     {

@@ -1,9 +1,9 @@
-<x-layouts.site :title="$city->name.' laptop repair, buyback & e-waste pickup'" :description="'Doorstep laptop repair, buyback and e-waste recycling in '.$city->name.'. Serving '.$pincodeCount.' pincodes.'">
+<x-layouts.site :title="$city->name.' laptop repair, buyback & e-waste pickup'" :description="'Laptop repair by '.repair_service_modes_label().', plus buyback and e-waste recycling in '.$city->name.'. Serving '.$pincodeCount.' pincodes.'">
     <section class="bg-brand-900 py-10 text-white">
         <div class="container-page">
             <p class="text-xs font-semibold uppercase tracking-wide text-accent-300">{{ __("Service area") }}</p>
             <h1 class="mt-2 text-3xl font-extrabold">DeviceCare in {{ $city->name }}</h1>
-            <p class="mt-2 max-w-2xl text-sm text-white/80">Doorstep repair, buyback and e-waste pickup across {{ $pincodeCount }} pincodes in {{ $city->name }}. Same-day slots in most areas.</p>
+            <p class="mt-2 max-w-2xl text-sm text-white/80">Repair by {{ repair_service_modes_label() }}, plus buyback and e-waste pickup across {{ $pincodeCount }} pincodes in {{ $city->name }}.</p>
             <div class="mt-5 flex flex-wrap gap-3">
                 <a href="{{ route('repair.book') }}" class="btn-accent">{{ __("Book a repair") }}</a>
                 @if (feature_enabled('scrap'))

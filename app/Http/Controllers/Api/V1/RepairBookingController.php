@@ -22,21 +22,23 @@ class RepairBookingController extends Controller
             default => $request->input('service_mode'),
         }]);
 
+        $requiresAddress = fn () => in_array($request->input('service_mode'), [ServiceMode::Doorstep->value, ServiceMode::PickupDrop->value], true);
+
         $data = $request->validate([
             'device_category_id' => ['required', 'integer', 'exists:device_categories,id'],
             'brand_id' => ['required', 'integer', 'exists:brands,id'],
             'device_model_id' => ['nullable', 'integer', 'exists:device_models,id'],
             'service_ids' => ['required', 'array', 'min:1'],
             'service_ids.*' => ['integer', 'exists:services,id'],
-            'service_mode' => ['required', 'string', Rule::enum(ServiceMode::class)],
+            'service_mode' => ['required', 'string', Rule::in(ServiceMode::values())],
             'customer_name' => ['required', 'string', 'max:120'],
             'customer_phone' => ['required', 'string', 'max:20'],
-            'address' => ['required', 'array'],
-            'address.line1' => ['required', 'string', 'max:190'],
+            'address' => [Rule::requiredIf($requiresAddress), 'array'],
+            'address.line1' => [Rule::requiredIf($requiresAddress), 'nullable', 'string', 'max:190'],
             'address.line2' => ['nullable', 'string', 'max:190'],
             'address.landmark' => ['nullable', 'string', 'max:190'],
-            'address.city_id' => ['required', 'integer', 'exists:cities,id'],
-            'address.pincode' => ['required', 'digits:6'],
+            'address.city_id' => [Rule::requiredIf($requiresAddress), 'nullable', 'integer', 'exists:cities,id'],
+            'address.pincode' => [Rule::requiredIf($requiresAddress), 'nullable', 'digits:6'],
             'pincode' => ['nullable', 'digits:6'],
             'slot_date' => ['nullable', 'date', 'after_or_equal:today'],
             'time_slot_id' => ['nullable', 'integer', 'exists:time_slots,id'],
@@ -44,21 +46,29 @@ class RepairBookingController extends Controller
             'device_details' => ['nullable', 'array'],
         ]);
 
-        $address = array_merge($data['address'], [
-            'name' => $data['customer_name'],
-            'phone' => app(OtpService::class)->normalise($data['customer_phone']),
-            'label' => 'Service address',
-        ]);
+        $mode = ServiceMode::from($data['service_mode']);
+        $phone = app(OtpService::class)->normalise($data['customer_phone']);
+        $address = null;
+        $snapshot = ['name' => $data['customer_name'], 'phone' => $phone, 'mode' => $mode->value];
+
+        if ($mode->requiresAddress()) {
+            $address = array_merge($data['address'], [
+                'name' => $data['customer_name'],
+                'phone' => $phone,
+                'label' => $mode === ServiceMode::PickupDrop ? 'Pickup address' : 'Service address',
+            ]);
+            $snapshot = $address;
+        }
 
         $job = $repairs->book([
             'device_category_id' => $data['device_category_id'],
             'brand_id' => $data['brand_id'],
             'device_model_id' => $data['device_model_id'] ?? null,
             'service_ids' => $data['service_ids'],
-            'service_mode' => $data['service_mode'],
+            'service_mode' => $mode->value,
             'address' => $address,
-            'address_snapshot' => $address,
-            'pincode' => $data['pincode'] ?? $address['pincode'],
+            'address_snapshot' => $snapshot,
+            'pincode' => $mode->requiresAddress() ? ($data['pincode'] ?? $address['pincode']) : null,
             'slot_date' => $data['slot_date'] ?? null,
             'time_slot_id' => $data['time_slot_id'] ?? null,
             'notes' => $data['notes'] ?? null,

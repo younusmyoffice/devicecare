@@ -1,8 +1,8 @@
-<x-layouts.site :title="$area->name . ', ' . $city->name . ' — laptop repair & e-waste pickup'" :description="'Doorstep laptop repair, buyback and e-waste pickup in ' . $area->name . ', ' . $city->name . '.'">
+<x-layouts.site :title="$area->name . ', ' . $city->name . ' — laptop repair & e-waste pickup'" :description="'Laptop repair by '.repair_service_modes_label().', plus buyback and e-waste pickup in ' . $area->name . ', ' . $city->name . '.'">
     <div class="container-page py-10">
         <nav class="text-xs text-slate-500"><a href="{{ route('locations.city', $city) }}" class="hover:underline">{{ $city->name }}</a> / {{ $area->name }}</nav>
         <h1 class="mt-2 text-3xl font-bold">DeviceCare in {{ $area->name }}</h1>
-        <p class="mt-2 max-w-2xl text-sm text-slate-600">Doorstep repair pickups, buyback and e-waste collection in {{ $area->name }}, {{ $city->name }}. Pincodes served: {{ $pincodes->join(', ') }}.</p>
+        <p class="mt-2 max-w-2xl text-sm text-slate-600">Repair by {{ repair_service_modes_label() }}, plus buyback and e-waste collection in {{ $area->name }}, {{ $city->name }}. Pincodes served: {{ $pincodes->join(', ') }}.</p>
 
         <div class="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
             @foreach ($categories as $category)

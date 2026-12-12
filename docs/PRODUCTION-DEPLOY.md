@@ -17,15 +17,22 @@ The database is new and separate from staging: production skeleton only
 
 ## Repair-only launch settings
 
-The launch is repairs and AMC only. Shop, buyback and scrap stay built but hidden;
-their public routes return 404 and their staff menus are absent for non-super-admins.
+The launch is laptop, MacBook and desktop computer repair only. Mobile/tablet repair,
+AMC, shop, buyback and scrap stay built but hidden; their public routes return 404 and
+their staff menus are absent for non-super-admins. Repair bookings offer only a shop
+visit or our own-staff pickup/drop; doorstep repair is off and there are no couriers.
 
 ```dotenv
 FEATURE_REPAIRS=true
-FEATURE_AMC=true
+FEATURE_AMC=false
+FEATURE_MOBILE_REPAIR=false
+FEATURE_DOORSTEP_REPAIR=false
 FEATURE_SHOP=false
 FEATURE_BUYBACK=false
 FEATURE_SCRAP=false
+
+BRAND_EMAIL=support@mydeviceservice.com
+MAIL_FROM_ADDRESS=support@mydeviceservice.com
 
 BUSINESS_GST_REGISTERED=false
 
@@ -59,6 +66,65 @@ records are not rewritten. Set it to `true` only after `BRAND_GSTIN` is issued.
 decisions; `app:go-live-check` reports them as disabled rather than failing. Email
 OTP uses the configured mailer with the same limits and expiry as SMS OTP.
 
+## Repair catalogue on production
+
+Production starts with no repair categories, brands, models or services. The catalogue
+lives in one reviewable file, `database/data/repair-catalogue.php`, so the owner can
+adjust prices before it is loaded. **Every price in that file is owner-to-confirm**;
+the table is in [REPAIR-CATALOGUE.md](REPAIR-CATALOGUE.md). Prices are GST-free rupees
+converted to paise, and the public copy states that the final price is set by a written
+quote after diagnosis.
+
+`app:seed-repair-catalogue` is idempotent and safe to re-run. It never uses
+`DatabaseSeeder`, never creates demo users, orders or products, and upserts by slug /
+natural key. Existing rows are skipped, so edits staff make in the admin panel are not
+overwritten. `--update-prices` refreshes only `base_price` and the default price row of
+existing services; names, descriptions, status and turnaround stay as staff left them.
+
+Procedure after the release is live and `migrate --force` has run:
+
+```bash
+# 1. Take and verify a database backup first.
+php artisan backup:run --only-db
+php artisan app:health-check
+
+# 2. Preview. Runs the real creation code inside a transaction and rolls it back.
+php artisan app:seed-repair-catalogue --dry-run
+
+# 3. Load for real. Re-running without flags changes nothing.
+php artisan app:seed-repair-catalogue
+
+# 4. Only if the owner approves revised prices in the data file:
+php artisan app:seed-repair-catalogue --update-prices
+```
+
+The command creates the three categories (Laptop, MacBook, Desktop / All-in-One), the
+approved brand and model families, and the repair services with prices, warranty days
+and turnaround. Mobile/tablet categories are never created. Check the output counts,
+then open `/repair` and book a shop visit and a pickup/drop job for a laptop, a MacBook
+and a desktop.
+
+## Legal pages on production
+
+`ProductionSeeder` creates the CMS pages once. Existing pages are skipped, so a
+lawyer-approved body typed into the admin panel is never overwritten by a later seed.
+New pages are inserted with `needs_legal_review=true` and its built-in placeholder body.
+
+The reviewed drafts are in `docs/legal/for-lawyer/01`–`06`. Do **not** paste them as
+final copy. After the lawyer approves the bracketed items, replace each page body in
+**Admin → Pages** and clear the review flag. Titles must be:
+
+| Path | Title |
+|---|---|
+| `/terms` | Terms of Service |
+| `/privacy-policy` | Privacy Policy |
+| `/refund-policy` | Refund Policy |
+| `/cancellation-policy` | Cancellation Policy |
+| `/shipping-policy` | Service Delivery Policy |
+| `/warranty-policy` | Warranty Policy |
+
+The seeder corrects the two older placeholder titles (`Returns & Refunds Policy`,
+`Shipping & Delivery Policy`) but it does not rewrite bodies.
 
 ## Layout (Hostinger account u972902690, SSH 145.79.58.70:65002)
 

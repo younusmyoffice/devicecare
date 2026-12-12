@@ -5,6 +5,7 @@ namespace App\Services;
 use App\Enums\PaymentMethod;
 use App\Enums\PaymentStatus;
 use App\Enums\RepairStatus;
+use App\Enums\ServiceMode;
 use App\Events\RepairStatusChanged;
 use App\Models\Address;
 use App\Models\City;
@@ -48,6 +49,9 @@ class RepairService
             $cityId = $data['city_id'] ?? City::where('slug', session('city_slug'))->value('id')
                 ?? City::where('is_active', true)->orderBy('sort_order')->value('id');
 
+            $services = Service::whereIn('id', $data['service_ids'] ?? [])->get();
+            $warrantyDays = max(30, (int) $services->max('warranty_days'));
+
             $job = RepairJob::create([
                 'code' => CodeGenerator::next('RPR'),
                 'user_id' => $user?->id,
@@ -55,7 +59,7 @@ class RepairService
                 'brand_id' => $data['brand_id'] ?? null,
                 'device_model_id' => $data['device_model_id'] ?? null,
                 'device_details' => $data['device_details'] ?? [],
-                'service_mode' => $data['service_mode'] ?? 'doorstep',
+                'service_mode' => $data['service_mode'] ?? ServiceMode::default()->value,
                 'address_id' => $addressId,
                 'address_snapshot' => $addressSnapshot,
                 'pincode' => $data['pincode'] ?? ($addressSnapshot['pincode'] ?? null),
@@ -63,13 +67,11 @@ class RepairService
                 'time_slot_id' => $data['time_slot_id'] ?? null,
                 'status' => RepairStatus::Booked,
                 'inspection_fee' => self::inspectionFee(),
-                'warranty_days' => 90,
+                'warranty_days' => $warrantyDays,
                 'approval_token' => Str::random(48),
                 'notes' => $data['notes'] ?? null,
                 'photos' => $data['photos'] ?? null,
             ]);
-
-            $services = Service::whereIn('id', $data['service_ids'] ?? [])->get();
 
             foreach ($services as $service) {
                 $price = $this->pricing->priceFor($service, $job->deviceModel, $cityId);

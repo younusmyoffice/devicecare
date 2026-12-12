@@ -1,4 +1,4 @@
-<x-layouts.site :title="$brand->name.' '.$model->name.' repair price'" :description="'Transparent repair prices for '.$brand->name.' '.$model->name.'. Doorstep pickup, genuine parts, written warranty.'">
+<x-layouts.site :title="$brand->name.' '.$model->name.' repair price'" :description="'Transparent repair prices for '.$brand->name.' '.$model->name.'. '.repair_service_modes_label().', written warranty.'">
     <div class="container-page py-8">
         <nav class="text-xs text-slate-500"><a href="{{ route('repair.index') }}" class="hover:underline">{{ __("Repair") }}</a> / <a href="{{ route('repair.category', $category) }}" class="hover:underline">{{ $category->name }}</a> / <a href="{{ route('repair.brand', [$category, $brand]) }}" class="hover:underline">{{ $brand->name }}</a> / <span>{{ $model->name }}</span></nav>
 
@@ -23,7 +23,7 @@
                                 <p class="text-xs text-slate-500">{{ $row['service']->description }}</p>
                             </td>
                             <td class="px-4 py-3 font-semibold">{{ money($row['price']['min']) }} – {{ money($row['price']['max']) }}</td>
-                            <td class="px-4 py-3 text-xs text-slate-600">{{ $row['service']->turnaround_hours ?? 24 }}–48 hrs</td>
+                            <td class="px-4 py-3 text-xs text-slate-600">{{ $row['service']->turnaround ?: '3–5 days' }}</td>
                             <td class="px-4 py-3 text-right"><a href="{{ route('repair.book', ['model' => $model->slug, 'service' => $row['service']->slug]) }}" class="text-xs font-semibold text-brand-700 hover:underline">{{ __("Book →") }}</a></td>
                         </tr>
                     @endforeach

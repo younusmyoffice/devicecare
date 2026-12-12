@@ -15,7 +15,7 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
  */
 class Service extends Model
 {
-    protected $fillable = ['category_id', 'name', 'slug', 'description', 'warranty_days', 'base_price', 'is_active', 'sort_order'];
+    protected $fillable = ['category_id', 'name', 'slug', 'description', 'warranty_days', 'turnaround', 'base_price', 'is_active', 'sort_order'];
 
     protected function casts(): array
     {

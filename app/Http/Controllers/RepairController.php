@@ -24,11 +24,18 @@ class RepairController extends Controller
 
     public function index(): View
     {
+        $services = Service::active()
+            ->whereIn('category_id', DeviceCategory::active()->pluck('id'))
+            ->get()
+            ->unique('name')
+            ->take(8)
+            ->values();
+
         return view('pages.repair.index', [
             'categories' => DeviceCategory::active()->withCount('models')->get(),
-            'services' => Service::active()->whereNull('category_id')->take(8)->get(),
+            'services' => $services,
             'faqs' => Faq::where('is_active', true)->where('page', 'repair')->orderBy('sort_order')->get(),
-            'startingPrice' => 29900,
+            'startingPrice' => (int) Service::active()->where('base_price', '>', 0)->min('base_price'),
         ]);
     }
 

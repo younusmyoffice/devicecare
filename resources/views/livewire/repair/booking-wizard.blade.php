@@ -1,5 +1,8 @@
 @php
     $stepLabels = [1 => 'Device', 2 => 'Brand', 3 => 'Model', 4 => 'Problem', 5 => 'Mode', 6 => 'Address', 7 => 'Slot', 8 => 'Verify'];
+    if (! $requiresAddress) {
+        $stepLabels[6] = 'Shop';
+    }
 @endphp
 
 <div class="container-page py-6 sm:py-10">
@@ -7,8 +10,8 @@
         @if ($step < 9)
             <div class="mb-6">
                 <p class="text-xs font-semibold uppercase tracking-wide text-brand-700">{{ __("Repair booking") }}</p>
-                <h1 class="mt-1 text-2xl font-bold sm:text-3xl">{{ __("Book a doorstep repair") }}</h1>
-                <p class="mt-1 text-sm text-slate-600">{{ __("Upfront estimates · approval before repair · 90-day service warranty.") }}</p>
+                <h1 class="mt-1 text-2xl font-bold sm:text-3xl">{{ feature_enabled('doorstep_repair') ? __('Book a doorstep repair') : __('Book a repair') }}</h1>
+                <p class="mt-1 text-sm text-slate-600">{{ __("Upfront estimates · approval before repair · written warranty.") }}</p>
             </div>
 
             <ol class="mb-6 grid grid-cols-4 gap-2 sm:grid-cols-8">
@@ -89,10 +92,13 @@
                                 class="flex items-start justify-between gap-3 rounded-xl border px-4 py-3 text-left transition {{ in_array($service->id, $serviceIds, true) ? 'border-brand-600 bg-brand-50' : 'border-slate-200 hover:border-brand-400' }}">
                             <span>
                                 <span class="block text-sm font-medium text-slate-900">{{ $service->name }}</span>
-                                <span class="mt-0.5 block text-xs text-slate-500">{{ $service->warranty_days }}-day warranty</span>
+                                <span class="mt-0.5 block text-xs text-slate-500">
+                                    {{ $service->warranty_days > 0 ? __(':days-day warranty', ['days' => $service->warranty_days]) : __('No repair charge') }}
+                                    @if ($service->turnaround) · {{ $service->turnaround }} @endif
+                                </span>
                             </span>
                             <span class="whitespace-nowrap text-xs font-semibold text-brand-700">
-                                {{ $price['min'] > 0 ? money($price['min']).'+' : 'On diagnosis' }}
+                                {{ $price['min'] > 0 ? money($price['min']).'+' : __('Free') }}
                             </span>
                         </button>
                     @endforeach
@@ -121,7 +127,7 @@
                             <span>
                                 <span class="block text-sm font-semibold text-slate-900">{{ $mode->label() }}</span>
                                 <span class="block text-xs text-slate-500">
-                                    {{ $mode->value === 'doorstep' ? 'Technician visits your home or office.' : ($mode->value === 'pickup_drop' ? 'We pick up the device and return it after repair.' : 'Visit our Bengaluru service centre.') }}
+                                    {{ $mode->value === 'doorstep' ? __('Technician visits your home or office.') : ($mode->value === 'pickup_drop' ? __('Our staff pick up the device and return it after repair.') : __('Bring the device to our Bengaluru shop.')) }}
                                 </span>
                             </span>
                         </label>
@@ -135,34 +141,43 @@
             @endif
 
             @if ($step === 6)
-                <h2 class="text-lg font-semibold">{{ __("Where should we come?") }}</h2>
+                @if ($requiresAddress)
+                    <h2 class="text-lg font-semibold">{{ __("Where should we collect the device?") }}</h2>
 
-                <div class="mt-4 grid gap-4 sm:grid-cols-2">
-                    <div>
-                        <label class="label" for="pincode">{{ __("Pincode") }}</label>
-                        <div class="flex gap-2">
-                            <input id="pincode" type="text" inputmode="numeric" maxlength="6" wire:model="pincode" class="input" placeholder="560001">
-                            <button type="button" wire:click="checkPincode" class="btn-outline btn-sm whitespace-nowrap">{{ __("Check") }}</button>
+                    <div class="mt-4 grid gap-4 sm:grid-cols-2">
+                        <div>
+                            <label class="label" for="pincode">{{ __("Pincode") }}</label>
+                            <div class="flex gap-2">
+                                <input id="pincode" type="text" inputmode="numeric" maxlength="6" wire:model="pincode" class="input" placeholder="560001">
+                                <button type="button" wire:click="checkPincode" class="btn-outline btn-sm whitespace-nowrap">{{ __("Check") }}</button>
+                            </div>
+                            @error('pincode') <p class="error">{{ $message }}</p> @enderror
+                            @if ($serviceable)
+                                <p class="mt-1 text-xs font-medium text-emerald-700">{{ __("✓ We serve this pincode") }}</p>
+                            @endif
                         </div>
-                        @error('pincode') <p class="error">{{ $message }}</p> @enderror
-                        @if ($serviceable)
-                            <p class="mt-1 text-xs font-medium text-emerald-700">{{ __("✓ We serve this pincode") }}</p>
-                        @endif
+                        <div>
+                            <label class="label" for="address1">{{ __("Address line 1") }}</label>
+                            <input id="address1" type="text" wire:model="addressLine1" class="input" placeholder="Flat / house no, street">
+                            @error('addressLine1') <p class="error">{{ $message }}</p> @enderror
+                        </div>
+                        <div>
+                            <label class="label" for="address2">{{ __("Address line 2") }}</label>
+                            <input id="address2" type="text" wire:model="addressLine2" class="input" placeholder="Area (optional)">
+                        </div>
+                        <div>
+                            <label class="label" for="landmark">{{ __("Landmark") }}</label>
+                            <input id="landmark" type="text" wire:model="landmark" class="input" placeholder="Near… (optional)">
+                        </div>
                     </div>
-                    <div>
-                        <label class="label" for="address1">{{ __("Address line 1") }}</label>
-                        <input id="address1" type="text" wire:model="addressLine1" class="input" placeholder="Flat / house no, street">
-                        @error('addressLine1') <p class="error">{{ $message }}</p> @enderror
+                @else
+                    <h2 class="text-lg font-semibold">{{ __("Visit our shop") }}</h2>
+                    <div class="mt-4 rounded-xl bg-slate-50 p-4 text-sm text-slate-700">
+                        <p class="font-semibold text-slate-900">{{ brand('address') }}</p>
+                        @if (setting('brand.hours'))<p class="mt-1">{{ setting('brand.hours') }}</p>@endif
+                        <p class="mt-3">{{ __("Bring the device and charger. We will inspect it and share a written quote before any repair starts.") }}</p>
                     </div>
-                    <div>
-                        <label class="label" for="address2">{{ __("Address line 2") }}</label>
-                        <input id="address2" type="text" wire:model="addressLine2" class="input" placeholder="Area (optional)">
-                    </div>
-                    <div>
-                        <label class="label" for="landmark">{{ __("Landmark") }}</label>
-                        <input id="landmark" type="text" wire:model="landmark" class="input" placeholder="Near… (optional)">
-                    </div>
-                </div>
+                @endif
 
                 <div class="mt-5 flex items-center gap-3">
                     <button type="button" wire:click="back" class="btn-ghost btn-sm">{{ __("← Back") }}</button>
@@ -252,7 +267,7 @@
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" class="h-7 w-7" aria-hidden="true"><path d="m5 13 4 4L19 7"/></svg>
                     </div>
                     <h2 class="mt-4 text-2xl font-bold">{{ __("Booking confirmed") }}</h2>
-                    <p class="mt-2 text-sm text-slate-600">{{ __("Your repair request") }} <strong class="text-slate-900">{{ $bookingCode }}</strong> {{ __("is in. Our team will call you shortly to confirm the visit.") }}</p>
+                    <p class="mt-2 text-sm text-slate-600">{{ __("Your repair request") }} <strong class="text-slate-900">{{ $bookingCode }}</strong> {{ __("is in. Our team will call you shortly to confirm the booking.") }}</p>
 
                     <div class="mx-auto mt-6 max-w-sm rounded-2xl bg-slate-50 p-5 text-left text-sm">
                         <p class="flex justify-between"><span class="text-slate-500">{{ __("Booking code") }}</span><span class="font-semibold">{{ $bookingCode }}</span></p>

@@ -9,4 +9,6 @@ return [
     // Off = laptop and computer repair only: public copy stops advertising mobile and tablet repair.
     // Device categories themselves are data; create only laptop/computer categories while this is off.
     'mobile_repair' => (bool) env('FEATURE_MOBILE_REPAIR', true),
+    // Off = customers book a shop visit or pickup/drop; no technician visits home or office.
+    'doorstep_repair' => (bool) env('FEATURE_DOORSTEP_REPAIR', true),
 ];
