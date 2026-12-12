@@ -1,4 +1,4 @@
-<x-layouts.site title="Laptop, MacBook & mobile repair" description="Upfront repair pricing for laptops, MacBooks, mobiles and tablets. Doorstep pickup, certified technicians and written warranty.">
+<x-layouts.site :title="feature_enabled('mobile_repair') ? 'Laptop, MacBook & mobile repair' : 'Laptop, MacBook & computer repair'" :description="(feature_enabled('mobile_repair') ? 'Upfront repair pricing for laptops, MacBooks, mobiles and tablets. ' : 'Upfront repair pricing for laptops, MacBooks and desktop computers. ').'Doorstep pickup, certified technicians and written warranty.'">
     <section class="bg-brand-900 py-12 text-white">
         <div class="container-page">
             <p class="text-xs font-semibold uppercase tracking-wide text-accent-300">{{ __("Repair services") }}</p>

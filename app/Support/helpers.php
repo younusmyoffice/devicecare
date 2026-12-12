@@ -38,6 +38,16 @@ if (! function_exists('feature_enabled')) {
     }
 }
 
+if (! function_exists('repair_devices_label')) {
+    /** Public wording for the devices the repair service accepts. */
+    function repair_devices_label(): string
+    {
+        return feature_enabled('mobile_repair')
+            ? __('laptop, MacBook, mobile and tablet')
+            : __('laptop, MacBook and desktop computer');
+    }
+}
+
 if (! function_exists('gst_registered')) {
     function gst_registered(): bool
     {

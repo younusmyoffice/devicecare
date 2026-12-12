@@ -1,10 +1,10 @@
-> **Draft for legal review — not legal advice.** Prepared 12 December 2026 for Mydeviceservice.com (sole proprietor, Coles Road, Frazer Town, Bengaluru 560005). Bracketed items still need an answer. Launch scope: **repair services only**; shop, buyback and e-waste pickup are built but hidden until later.
+> **Draft for legal review — not legal advice.** Prepared 13 December 2026 for Mydeviceservice.com (sole proprietor, Coles Road, Frazer Town, Bengaluru 560005). Bracketed items still need an answer. **Launch scope: laptop and desktop computer repair only.** Mobile and tablet repair, AMC, refurbished sales, buyback and e-waste are built but hidden; their terms will be reviewed before each one launches.
 
 # Terms of Service
 
 **Path:** `/terms`
 
-These terms govern your use of Mydeviceservice.com's website and services. Mydeviceservice.com is operated by **[PROPRIETOR FULL NAME], sole proprietor, trading as Mydeviceservice.com**, registered at **Coles Road, Frazer Town, Bengaluru, Karnataka 560005**, GSTIN **Not registered for GST (sole proprietor; exemption to be confirmed by a CA)** ("Mydeviceservice.com", "we", "us"). By placing an order or booking a service, you agree to these terms, the Privacy Policy, the Refund and Returns Policy and the policy for the service you use.
+These terms govern your use of Mydeviceservice.com's website and services. Mydeviceservice.com is operated by **[PROPRIETOR FULL NAME], sole proprietor, trading as Mydeviceservice.com**, registered at **Coles Road, Frazer Town, Bengaluru, Karnataka 560005**, GSTIN **Not registered for GST (sole proprietor; exemption to be confirmed by a CA)** ("Mydeviceservice.com", "we", "us"). We currently offer **repair of laptops, MacBooks and desktop computers**. By booking a repair, you agree to these terms, the Privacy Policy, the Refund and Returns Policy, the Cancellation Policy, the Service Delivery Policy and the Warranty Policy.
 
 **Who can use the service.** You must be at least 18 years old and able to enter a binding contract. You must give accurate contact, address and device information. You are responsible for activity under your account and for keeping your login credentials secure.
 
@@ -12,17 +12,15 @@ These terms govern your use of Mydeviceservice.com's website and services. Mydev
 
 **Parts and workmanship.** We use new or serviceable refurbished parts appropriate to the repair and tell you when a part is refurbished. Repair warranty periods are 30, 90 or 180 days as shown on the quote and invoice, measured from handover. The warranty covers the replaced part and our workmanship. It does not cover new physical or liquid damage, misuse, unauthorised repair or normal wear after the repair.
 
+**Replaced parts.** Parts we remove from your device are yours. Ask for them before handover and we will return them with the device. Otherwise, we dispose of them through an authorised e-waste recycler, as required by the E-Waste (Management) Rules. **[CONFIRM RECYCLER OR COLLECTION ARRANGEMENT FOR REPLACED PARTS.]**
+
 **Device data.** Back up your data before handing over a device. We take reasonable care but cannot guarantee recovery of data, and data recovery is not guaranteed unless we agree in writing. Where a repair requires erasure or reinstallation, we will tell you first where practicable. You confirm you are entitled to hand over the device and any data on it.
 
-**Buying a laptop.** Each listing shows the condition grade, configuration, price, warranty and material cosmetic wear. Listed prices include GST unless stated otherwise. A confirmed functional fault reported within seven calendar days of delivery gives you a choice of a full refund or an in-stock equivalent replacement, subject to inspection and the Refund and Returns Policy. If no equivalent is available, we will refund in full. Statutory consumer rights are not affected.
 
-**Buyback.** A buyback estimate is indicative until we inspect the device. The final offer may change if the condition, serial number, accessories or ownership information differs from your declaration. We explain any deduction and pay only after you accept the final amount. Buyback is also governed by the Buyback Terms.
 
-**Scrap and business e-waste.** Household scrap rates depend on the item, city and weight at collection. Business e-waste is quote-based. Collections depend on the authorised recycler's coverage. We issue a handover receipt and, only where the recycler can trace and evidence the consignment, a recycling or data-destruction certificate.
 
-**AMC.** AMC plans cover the devices, locations, scheduled visits and incident response shown in the contract. Preventive visits do not include unlimited repairs or parts. Additional work is quoted separately. Contract terms prevail over general marketing copy for the covered devices.
 
-**Payments, delivery and cancellation.** Prices, taxes, shipping, COD eligibility and delivery estimates are shown before payment. Online payments are processed by our payment gateway; we do not store card credentials. Delivery, cancellation and refunds follow the Shipping, Cancellation and Refund policies. We may refuse or cancel an order affected by a pricing error, suspected fraud, stock error or service unavailability, and will refund any captured amount.
+**Payments, collection and cancellation.** The quote shows the price of the work and parts before you accept it. We are not registered for GST, so no GST is charged. Online payments are processed by our payment gateway, Cashfree; we do not store card or UPI credentials. Return of your device, cancellation and refunds follow the Service Delivery, Cancellation and Refund policies. We may refuse or cancel a booking affected by a pricing error, suspected fraud or service unavailability, and will refund any amount captured.
 
 **Acceptable use.** Do not use the service unlawfully, interfere with the website, attempt unauthorised access, scrape personal data, submit another person's device or data without authority, or misuse support channels. We may suspend an account or refuse service for a serious or repeated breach, subject to applicable law.
 

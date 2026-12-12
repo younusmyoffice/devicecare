@@ -153,3 +153,36 @@ it('keeps every resource visible to super admins when a service is off', functio
     expect(ProductResource::canViewAny())->toBeTrue()
         ->and(BulkMedia::canAccess())->toBeTrue();
 });
+
+it('advertises laptop and computer repair only when mobile repair is off', function () {
+    config([
+        'features.repairs' => true,
+        'features.amc' => false,
+        'features.shop' => false,
+        'features.buyback' => false,
+        'features.scrap' => false,
+        'features.mobile_repair' => false,
+    ]);
+
+    foreach (['/', '/repair', '/about'] as $path) {
+        $this->get($path)
+            ->assertOk()
+            ->assertDontSee('mobile and tablet', false)
+            ->assertDontSee('mobiles and tablets', false)
+            ->assertDontSee('phones and tablets', false)
+            ->assertDontSee('AMC and preventive maintenance', false);
+    }
+
+    $this->get('/repair')->assertSee('Laptop, MacBook &amp; computer repair', false);
+    $this->get('/about')
+        ->assertSee('laptop, MacBook and desktop computer')
+        ->assertDontSee('25k+')
+        ->assertDontSee('Honest grading on refurbished devices');
+});
+
+it('keeps mobile repair wording when mobile repair is on', function () {
+    config(['features.repairs' => true, 'features.amc' => true, 'features.mobile_repair' => true]);
+
+    $this->get('/repair')->assertOk()->assertSee('Laptop, MacBook &amp; mobile repair', false);
+    $this->get('/')->assertOk()->assertSee('laptop, MacBook, mobile and tablet repair, plus AMC', false);
+});

@@ -19,7 +19,7 @@
     $tagline = $available !== '' ? $available.'.' : brand('tagline');
     $metaTitle = $title ? $title.' | '.$brand : $brand.' — '.$tagline;
     $metaDescription = $description ?? (feature_enabled('repairs')
-        ? 'Laptop, MacBook, mobile and tablet repair with doorstep service across India, upfront pricing and a written warranty.'
+        ? ucfirst(repair_devices_label()).' repair with doorstep service, upfront pricing and a written warranty.'
         : 'Device maintenance and support for homes and businesses across India.');
     $metaImage = $image ?? (setting('brand.og_image') ? asset('storage/'.setting('brand.og_image')) : asset('images/logo.svg'));
 
