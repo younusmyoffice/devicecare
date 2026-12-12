@@ -42,7 +42,7 @@ The website also supports mobile repair, AMC, refurbished sales, buyback and e-w
 
 ## 3. Questions
 
-1. **Business identity:** how should a sole proprietor not registered for GST be named on the site and invoices? Is any statement about GST exemption needed?
+1. **Business identity:** how should a sole proprietor not registered for GST be named on the site and invoices? Is any statement about GST exemption needed? Invoices show no GST line; the site now says only "GSTIN: Not registered for GST".
 2. **Quote and diagnosis:** approve a free diagnosis, a seven-day quote validity, and work starting only after written (online) approval.
 3. **Device data:** is the data-loss disclaimer in the Terms enough? Customers hand over devices with personal data on them.
 4. **Replaced parts:** we return old parts on request, otherwise dispose of them through an authorised recycler. Is this enough under the E-Waste (Management) Rules, 2022?
@@ -52,21 +52,22 @@ The website also supports mobile repair, AMC, refurbished sales, buyback and e-w
 8. **No refunds on completed repairs:** the owner wants no refunds once approved work is done; a failed repair is fixed again free under warranty. Money is returned only for duplicate or wrong payments and advances for work not done. Is this enforceable under the Consumer Protection Act, 2019, and acceptable to Cashfree?
 9. **Privacy:** confirm the DPDP Act wording, response deadlines, grievance officer details, and the wording for backups stored in the Netherlands.
 10. **Retention:** set retention periods for repair, payment, invoice and warranty records.
-11. **Grievances:** set acknowledgement and resolution deadlines and an escalation contact.
+11. **Grievances:** set acknowledgement and resolution deadlines and an escalation contact. *Owner proposal: acknowledgement within 2 working days, resolution within 30 days, grievance officer is the proprietor at support@mydeviceservice.com — please confirm.*
 
-## 4. Placeholders to fill
+## 4. Lawyer decisions (13 December 2026)
 
-| Placeholder | Used in |
-| --- | --- |
-| `[PROPRIETOR FULL NAME]` | Terms, Privacy |
-| `[GRIEVANCE OFFICER NAME/EMAIL]` | Terms, Privacy |
-| `[PRIVACY CONTACT EMAIL]` | Privacy |
-| `[ESCALATION CONTACT]` | Refund, Cancellation, Warranty |
-| `[ACKNOWLEDGEMENT DAYS]`, `[RESOLUTION DAYS]` | Terms |
-| `[COLLECTION DAYS]` | Service Delivery |
-| `[HOSTING REGION]`, `[RETENTION SCHEDULE]` | Privacy |
-| `[EFFECTIVE DATE]` | All pages |
-| Other `[CONFIRM …]` notes | As marked in each page |
+| Question | Decision | Applied in |
+| --- | --- | --- |
+| No refunds on completed repairs | Approved; enforceable and acceptable to Cashfree | Refund Policy |
+| Uncollected devices | Kept at the shop until the customer collects them; no storage charge | Service Delivery Policy |
+| Liability cap or insurance for devices in custody | None | Service Delivery Policy |
+| Privacy request deadline | No specific answer; the notice keeps "within 30 days" | Privacy Policy |
+| Backup location | Backups must be stored in India (Backblaze Netherlands not used) | Privacy Policy |
+| Cookie consent banner | Required | Privacy Policy; website change pending |
+| Record retention | 10 years | Privacy Policy |
+| Recycler for replaced parts | Any local licensed (authorised) e-waste recycler | Terms of Service |
+
+All placeholders are filled. The approved text for the website is in `docs/legal/final/`.
 
 ## 5. How to return comments
 

@@ -21,20 +21,18 @@ We return money only in these cases:
 - **Duplicate or wrong payment:** you were charged twice, or more than the approved quote.
 - **Advance for work not done:** you paid in advance and we did not carry out the work. For example, a part was unavailable or the fault could not be repaired.
 
-**[LAWYER: CONFIRM THAT A NO-REFUND RULE FOR COMPLETED REPAIRS, WITH FREE RE-REPAIR UNDER WARRANTY, IS ENFORCEABLE UNDER THE CONSUMER PROTECTION ACT, 2019 AND ACCEPTABLE TO CASHFREE.]**
-
 **Timing and method**
 
-When one of these cases applies, we initiate the return within **five working days**. Online payments go back to the original payment method through Cashfree. Your bank then takes its own time to post the credit. Payments made at our shop go back the same way they were paid.
+When one of these cases applies, we initiate the return within **five working days**. Online payments go back to the original payment method through Cashfree. Your bank then takes its own time to post the credit. Cash paid at our shop is refunded in cash, with a receipt. UPI payments made at the shop are refunded to the same UPI account.
 
 **How to contact us**
 
-Contact **support@mydeviceservice.com** / **+91 85530 92000 / +91 78995 63568** with your job code. If you disagree with our decision, ask for a review by **[ESCALATION CONTACT]**.
+Contact **support@mydeviceservice.com** / **+91 85530 92000 / +91 78995 63568** with your job code. If you disagree with our decision, ask for a review by the proprietor at **support@mydeviceservice.com**.
 
 **Chargebacks**
 
 Please contact us before raising a chargeback. We may give the payment provider the booking, quote, approval and job records. Nothing here prevents you from using a statutory remedy.
 
-*Effective date: [EFFECTIVE DATE]. Draft for legal review — not legal advice.*
+*Effective date: 13 December 2026. Draft for legal review — not legal advice.*
 
 ---

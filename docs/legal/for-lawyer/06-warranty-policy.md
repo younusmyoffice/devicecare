@@ -8,7 +8,7 @@ This policy explains the warranty on repair work by Mydeviceservice.com. It sits
 
 **Repair warranty**
 
-Repair cover is **30, 90 or 180 days** for the service shown on the quote and invoice, measured from handover. It covers the replaced part and our workmanship. If a covered repair fails, we will inspect it and repair or replace the failed part free of charge. **[CONFIRM WHICH REPAIRS CARRY 30, 90 AND 180 DAYS, AND ANY BATTERY OR ADAPTER EXCEPTION.]**
+Repair cover is **30, 90 or 180 days** for the service shown on the quote and invoice, measured from handover. It covers the replaced part and our workmanship. If a covered repair fails, we will inspect it and repair or replace the failed part free of charge. The period is set per service when you book. Batteries, adapters and other consumables carry the same period as the repair they belong to, unless the quote states a shorter period.
 
 **What is not covered**
 
@@ -21,7 +21,7 @@ Repair cover is **30, 90 or 180 days** for the service shown on the quote and in
 
 **Transport for claims**
 
-Bring the device to our shop, or ask for pickup and drop where offered. A covered failure is repaired again free of charge; repair charges are not refunded (see the Refund Policy). **[CONFIRM WHO PAYS PICKUP AND DROP FOR A WARRANTY CLAIM.]**
+Bring the device to our shop, or ask for pickup and drop where offered. Pickup and drop for a warranty claim is charged the same way as a normal booking. A covered failure is repaired again free of charge; repair charges are not refunded (see the Refund Policy).
 
 **How to claim**
 
@@ -29,8 +29,8 @@ Raise a claim from **My repairs**, or contact **support@mydeviceservice.com** / 
 
 **Your rights**
 
-This warranty is in addition to your statutory consumer rights. Nothing here excludes a right that cannot be excluded by law. If you disagree with a coverage decision, ask for a review by **[ESCALATION CONTACT]**.
+This warranty is in addition to your statutory consumer rights. Nothing here excludes a right that cannot be excluded by law. If you disagree with a coverage decision, ask for a review by the proprietor at **support@mydeviceservice.com**.
 
-*Effective date: [EFFECTIVE DATE]. Draft for legal review — not legal advice.*
+*Effective date: 13 December 2026. Draft for legal review — not legal advice.*
 
 ---

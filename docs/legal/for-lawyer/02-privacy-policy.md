@@ -4,7 +4,7 @@
 
 **Path:** `/privacy-policy`
 
-**[PROPRIETOR FULL NAME], sole proprietor, trading as Mydeviceservice.com** ("Mydeviceservice.com", "we") is the controller of personal data described in this notice. Registered address: **Coles Road, Frazer Town, Bengaluru, Karnataka 560005**. Privacy contact: **[PRIVACY CONTACT EMAIL]**. Grievance officer: **[GRIEVANCE OFFICER NAME/EMAIL]**.
+**Mydeviceservice.com, a sole proprietorship** ("Mydeviceservice.com", "we") is the controller of personal data described in this notice. Registered address: **Coles Road, Frazer Town, Bengaluru, Karnataka 560005**. Privacy contact: **support@mydeviceservice.com**. Grievance officer: **the proprietor, Mydeviceservice.com — support@mydeviceservice.com**.
 
 This notice explains what we collect, why, where it is processed, how long we keep it and the choices you have. It applies to our website, support chat, staff-assisted service and email. We currently offer laptop and desktop computer repair only.
 
@@ -35,12 +35,12 @@ We share data with processors who help us run the service:
 
 | Processor | Purpose | Location |
 | --- | --- | --- |
-| Hostinger | Website hosting, database and file storage | **[HOSTING REGION]** |
+| Hostinger | Website hosting, database and file storage | India |
 | Cashfree Payments | Online payments and refunds | India |
-| Zoho Mail (zoho.in) | Sending and receiving email, including login codes | India **[CONFIRM ZOHO DATA CENTRE]** |
-| Backblaze B2 | Encrypted off-site backups | Netherlands (EU central region) |
+| Zoho Mail (zoho.in) | Sending and receiving email, including login codes | India |
+| Cloud backup storage provider | Encrypted off-site backups | India |
 
-We also share data with our professional advisers, and with authorities where the law requires. Staff access is role-based and logged. We do not use SMS, WhatsApp, courier, AI, address-lookup or analytics providers at launch; if we add one, we will update this notice first. **[CONFIRM CROSS-BORDER TRANSFER WORDING FOR THE BACKUP REGION.]**
+We also share data with our professional advisers, and with authorities where the law requires. Staff access is role-based and logged. We do not use SMS, WhatsApp, courier, AI, address-lookup or analytics providers at launch; if we add one, we will update this notice first.
 
 We do not sell personal data. We do not use your data for third-party advertising.
 
@@ -57,7 +57,7 @@ The support chat on our website is answered by our staff. It does not use an AI 
 | OTP challenges | 10 minutes |
 | Login sessions | 120 minutes of inactivity |
 | Backups | 7 most recent, 16 daily and 8 weekly copies, then expiry under the backup schedule |
-| Financial, order, repair, warranty and tax records | Retained for the period required by applicable tax, accounting, consumer-protection and warranty law under **[RETENTION SCHEDULE]** |
+| Financial, order, repair, warranty and tax records | Retained for the period required by applicable tax, accounting, consumer-protection and warranty law for **10 years** from the end of the financial year in which the record was created |
 | Marketing consent and withdrawal records | For as long as we rely on the consent and the period needed to evidence it |
 | Security and audit logs | For the configured log period and, where linked to a record, with that record |
 
@@ -65,7 +65,7 @@ We delete or anonymise data when it is no longer needed for these purposes, when
 
 **Your choices and rights**
 
-Subject to applicable law, you may ask for access to your data, a copy in a portable format, correction, erasure, withdrawal of consent, nomination of a person to act for you, and a grievance remedy. You can export chats, public ticket replies and service activity from **My profile**, and you can submit a deletion request there. We may need to verify your identity before acting. We aim to respond within 30 days of a valid request, or the period required by the applicable rules. If we cannot fulfil a request, we will explain why, subject to legal limits. You may complain to the grievance officer and, after the applicable escalation route, to the Data Protection Board of India. **[CONFIRM DPDP COMMENCEMENT AND RESPONSE DEADLINES.]**
+Subject to applicable law, you may ask for access to your data, a copy in a portable format, correction, erasure, withdrawal of consent, nomination of a person to act for you, and a grievance remedy. You can export chats, public ticket replies and service activity from **My profile**, and you can submit a deletion request there. We may need to verify your identity before acting. We aim to respond within 30 days of a valid request, or the period required by the applicable rules. If we cannot fulfil a request, we will explain why, subject to legal limits. You may complain to the grievance officer and, after the applicable escalation route, to the Data Protection Board of India.
 
 **Security**
 
@@ -73,16 +73,18 @@ We use access controls, role-based staff permissions, TLS in transit, hashed pas
 
 **Children**
 
-Our services are for adults. We do not knowingly collect personal data from children. If you believe a child has provided data, contact **[PRIVACY CONTACT EMAIL]** and we will take appropriate steps.
+Our services are for adults. We do not knowingly collect personal data from children. If you believe a child has provided data, contact **support@mydeviceservice.com** and we will take appropriate steps.
 
 **Cookies and local storage**
 
-We use essential cookies and local storage for login sessions, security tokens and preferences. We do not use analytics or push notifications at launch. We do not use advertising cookies. You can control cookies in your browser, but blocking essential cookies may stop the service working. **[CONFIRM WHETHER A CONSENT BANNER IS REQUIRED FOR ANY OPTIONAL TOOL.]**
+When you first visit, we show a cookie notice. It explains the cookies we use, and you can accept them or choose essential cookies only. Essential cookies are needed for login and security, so they cannot be turned off on our site. You can change your choice at any time from the "Cookie settings" link at the bottom of every page.
+
+We use essential cookies and local storage for login sessions, security tokens and preferences. We do not use analytics or push notifications at launch. We do not use advertising cookies. You can control cookies in your browser, but blocking essential cookies may stop the service working.
 
 **Changes and contact**
 
-We may update this notice for legal, security or service changes and will post the effective date. Material changes will be communicated where required. Privacy requests: **[PRIVACY CONTACT EMAIL]**. Grievance officer: **[GRIEVANCE OFFICER NAME/EMAIL]**. Postal address: **Coles Road, Frazer Town, Bengaluru, Karnataka 560005**.
+We may update this notice for legal, security or service changes and will post the effective date. Material changes will be communicated where required. Privacy requests: **support@mydeviceservice.com**. Grievance officer: **the proprietor, Mydeviceservice.com — support@mydeviceservice.com**. Postal address: **Coles Road, Frazer Town, Bengaluru, Karnataka 560005**.
 
-*Effective date: [EFFECTIVE DATE]. Draft for legal review — not legal advice.*
+*Effective date: 13 December 2026. Draft for legal review — not legal advice.*
 
 ---

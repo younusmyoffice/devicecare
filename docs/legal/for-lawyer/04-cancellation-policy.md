@@ -28,8 +28,8 @@ If you cancel before the work is done, any advance for work not performed is ret
 
 **Who can authorise an exception**
 
-Staff may adjust a charge or refund only within their documented authority. If you are offered an exception, ask for it in writing. A verbal estimate is not a final decision. Escalate an unresolved cancellation to **[ESCALATION CONTACT]**.
+Staff may adjust a charge or refund only within their documented authority. If you are offered an exception, ask for it in writing. A verbal estimate is not a final decision. Escalate an unresolved cancellation to the proprietor at **support@mydeviceservice.com**.
 
-*Effective date: [EFFECTIVE DATE]. Draft for legal review — not legal advice.*
+*Effective date: 13 December 2026. Draft for legal review — not legal advice.*
 
 ---
