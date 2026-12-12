@@ -2,7 +2,7 @@
 
 Status: ✅ done and verified · 🟡 partial · ⛔ not built
 
-_Last updated: 2026-11-28_
+_Last updated: 2026-12-12_
 
 ## Phase 0 — Foundation ✅
 Git, Laravel 12, MySQL, Filament 4, Livewire 3, Tailwind 4, Pest, Pint, Larastan, state files, money/codes/settings, OTP auth, three panels, public layout and SEO components.
@@ -608,3 +608,17 @@ Published the 12 owner-approved candidate laptops on staging only and left the 3
 - **Deployment.** Release `fb1f3dc` was built with `git archive`, hard-linked to the previous release's unchanged files and switched for both the public and scheduler pointers. Shared `.env`, storage and uploads were preserved, `migrate --force` had nothing to run, and the export endpoint returns 200 with 12 DCL rows.
 
 Final gates: Pest 625 passed / 3,041 assertions; Pint clean (815 files); PHPStan clean; Vite build passed; Playwright 73 desktop and 71 mobile passed with two screenshot skips; Lighthouse medians home 99, laptop listing 94, product detail 94, repair booking 90 (isolated retry; repair SEO remains the documented noindex exception) and scrap rates 94. The documentation check passed. Owner approval for photos, physical counts, supplier setup, and final price/warranty terms remains outstanding.
+
+## Repair-only launch mode and staff trial — 12 December 2026
+
+Implemented the owner's launch mode in `ad892bd`: repairs and AMC on, shop, buyback and scrap built but hidden. When a flag is off, its public routes (including cart, checkout and product pages) return 404, and it is removed from navigation, home, footer, search, sitemap, structured data and account pages. AI tools and staff menus no longer offer disabled services to non-super-admins. Data and code remain intact, and re-enabling a flag restores the service. `tests/Feature/FeatureFlagsTest.php` covers on and off.
+
+Payments are Cashfree-only. `PAYMENT_MODE=live|fake` is independent of Razorpay; production requires keys only for active gateways, refuses fake mode, and loads no Razorpay configuration. Cashfree callbacks are always re-queried server-side, webhooks are signature-checked and idempotent, and refunds reconcile through the same payment record. GST can be switched off with `BUSINESS_GST_REGISTERED=false`, which removes GSTIN, HSN/SAC, tax breakup and inclusive labels from new repairs, AMC, shop, quotes, invoices, credit notes and exports without changing existing records. Sign-in supports email OTP; SMS, WhatsApp and shipping drivers accept `disabled` as explicit owner decisions, and `MAIL_SCHEME` follows port 465 (`smtps`) or other ports (`smtp`).
+
+The four-account staging trial ran on release `ad892bd` with the three role fixes applied. A verified pre-release dump was taken and nothing was seeded. Admin, store manager, technician and support agent completed RPR-260004 (₹4,500 quote, delivered, INV-2697196 with zero tax and no GSTIN, open warranty claim), RPR-260005 (declined, no charge), AMC-260001 (one completed and one scheduled visit) and TKT-260024 (open/high, public reply and internal note). The customer booked and approved or declined at 390 and 412 px with no overflow or console errors. Full role-by-role evidence is in [docs/STAFF-TRIAL.md](docs/STAFF-TRIAL.md).
+
+Three defects were found and fixed with regression tests: support agents could list repairs but got 403 on a record, repair mutation actions were visible without the matching permission (and the edit form allowed quote/total changes), and Bulk product photos remained in the Shop menu with shop off. The four trial accounts are disabled, their sessions were deleted, and the remote credential and provisioning files plus the local trial file were removed. The browser fixture now uses Cashfree orders and asserts the unverified-return message, a signed success webhook and cancellation; the E2E server enables every service so the full regression suite still runs.
+
+Final gates on dev: Pest 647 passed / 3,156 assertions; Pint clean (821 files); PHPStan no errors; Vite build passed; Playwright 73 desktop and 71 mobile passed with two intentional screenshot skips; Lighthouse medians performance 100 on home, listing, product, repair booking and scrap rates, accessibility 99–100, SEO 100 except the documented repair-booking noindex score of 66. `bash scripts/check-ai-docs.sh` passed after the status and progress edits.
+
+Production was not deployed and no live payment or message was sent. Owner inputs remain in [BLOCKERS.md](BLOCKERS.md): production deployment, Cashfree live credentials and webhook setup, the email OTP mailbox, GST decision, disabled channels, day-one catalog inputs and approval to re-enable shop, buyback or scrap.

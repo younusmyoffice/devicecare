@@ -1,5 +1,34 @@
 # DeviceCare launch blockers
 
+## Repair-only launch handoff, 12 December 2026
+
+- **Production was not deployed.** Engineering prepared and tested the repair-only
+  launch on dev and staging; the owner deploys production when ready. Use
+  [PRODUCTION-DEPLOY.md](docs/PRODUCTION-DEPLOY.md) for the exact flags, Cashfree,
+  email and no-GST settings.
+- **Cashfree live credentials.** Production needs the live client ID, secret and
+  webhook signing secret. Do not add Razorpay keys; `ACTIVE_PAYMENT_GATEWAYS=cashfree`
+  validates only the active gateway. `PAYMENT_MODE=live`.
+- **Email OTP mailbox.** Configure Zoho `smtp.zoho.in` or `smtp.zoho.com` on port 465
+  with `MAIL_SCHEME=smtps` and an owned-domain sender, or another SMTP provider with
+  SPF/DKIM. Email OTP and notifications fail without it.
+- **No GST registration at launch.** `BUSINESS_GST_REGISTERED=false` keeps GSTIN,
+  HSN/SAC, tax splits and "incl. GST" labels out of new records. Set it to `true`
+  only after the GSTIN is issued; existing records are not rewritten.
+- **SMS, WhatsApp and courier are disabled by owner decision.** `SMS_DRIVER`,
+  `WHATSAPP_DRIVER` and `SHIPPING_DRIVER` are `disabled`; the go-live check reports
+  them as explicit disabled settings. Enable each only with approved credentials,
+  templates and providers.
+- **Shop, buyback and scrap are off.** Keep `FEATURE_SHOP=false`,
+  `FEATURE_BUYBACK=false` and `FEATURE_SCRAP=false` until stock, serial counts,
+  payouts and recycler agreements are approved. Turning a flag on restores routes,
+  menus, sitemap entries and AI tools.
+- **Day-one catalog inputs remain open.** Photos, the physical count, suppliers and
+  final price/warranty terms in the day-one section below still need owner approval.
+- **Staff trial completed.** The four repair-trial accounts were disabled and their
+  credential file deleted after sign-off. See [STAFF-TRIAL.md](docs/STAFF-TRIAL.md)
+  for results and the three role defects fixed during the trial.
+
 ## Staging day-one review, 10 December 2026
 
 - **All 12 published SKUs need real unit photos.** The owner supplied no photo folder, so every product uses the photo-unavailable placeholder. DCL-FM15IN2N, DCL-GL12DKHC, DCL-MHQOIBWJ, DCL-WYXUK225, DCL-TV4LSWUV, DCL-GF0PIHUA, DCL-1QZ4XDCJ, DCL-BVYTXAY9, DCL-TPIFNJNE, DCL-QQ53IWST, DCL-AX8BU46B and DCL-VPGEBP20 each need SKU-prefixed, real unit photos before production approval. Imported source-listing images are not evidence of the unit for sale.
@@ -10,7 +39,11 @@
 
 ## Launch preparation handoff, 10 December 2026
 
-- **Staging staff trial accounts were not created.** Staging shell and Filament access were unavailable in this environment. [STAFF-TRIAL.md](docs/STAFF-TRIAL.md) lists the five accounts, provisioning steps, role scripts and sign-off table. A staging super admin must create them and store the generated passwords in the staging owner's password manager and in a `chmod 600` file outside the deployed repository. Remove the accounts and the file after sign-off.
+- **Staging staff trial is complete.** The four repair-only accounts were provisioned
+  on staging on 12 December, used for the role scripts, then disabled and their
+  credential file deleted. [STAFF-TRIAL.md](docs/STAFF-TRIAL.md) records the results,
+  screenshots and the three role fixes. A pickup-agent trial remains for when buyback
+  and scrap are enabled.
 - **The legal pack needs a lawyer and the entity facts.** [DeviceCare-policies-for-legal-review.docx](docs/legal/DeviceCare-policies-for-legal-review.docx) and its [Markdown source](docs/legal/DeviceCare-policies-draft.md) are ready for review. The lawyer must replace `[COMPANY LEGAL NAME]`, `[GSTIN]`, `[GRIEVANCE OFFICER NAME/EMAIL]`, `[RECYCLER NAME/REGISTRATION]` and the processor, address and retention details with verified facts. The document is a draft, not legal advice.
 - **Owner intake files need real inputs.** Complete [inventory.csv](docs/day-one/forms/inventory.csv) against a dated physical count with approved photos, the [business-details.xlsx](docs/day-one/forms/business-details.xlsx) decisions, and the [policy-decisions.csv](docs/day-one/forms/policy-decisions.csv) Accept/Amend/Defer entries. Application steps are in the [forms README](docs/day-one/forms/README.md).
 - **Human execution still required.** Run the role scripts in [STAFF-TRIAL.md](docs/STAFF-TRIAL.md), the 15-minute [phone test](docs/PHONE-TEST.md) on a real Android phone and iPhone, and the [production cutover](docs/PRODUCTION-PLAN.md) only after the owner authorizes it. Do not use live payments, messages or customer data for any of these.
@@ -38,8 +71,9 @@ Production cutover is held until the owner explicitly replies **go live**. Live 
 | **Launch inventory.** Supply the day-one SKUs with DeviceCare quantities, condition, selling price, warranty and approved photos. Of 3,245 imported previews, 720 have no usable source photo. The owner directed that previews stay unpublished. Identify the approved SKUs to publish. | Publish the approved subset and repeat the storefront visual and checkout checks against that inventory. |
 | **Services and identity.** Approve repair prices, scrap buy rates, service cities and pincodes, appointment hours, staff capacity, logo, public phone, email, address and GST details. | Configure bookings and quotes and check customer-facing details. |
 | **Policies and support.** Provide reviewed privacy, returns, e-waste and grievance wording, the grievance contact and recycler authorization or agreement applicable to the services offered. Approve support hours, response targets and retention periods (currently 180 days for inactive chats, 365 for completed tickets and 90 for closed buyback proofs). | Publish the approved policies and configure support and retention. |
-| **Collections and email.** Confirm the activated payment gateway and authorized sender mailbox. Supply gateway keys, webhook signing secret and mail transport credentials through the deployment secret store. Staging currently selects Razorpay in test configuration and logs mail. | Configure the production gateway, signed callbacks and email. Manual payouts already pass the check. Automatic payouts need a separately approved payout account only if requested. |
-| **OTP, messaging and shipping.** Supply the approved MSG91 account, DLT sender and templates. Confirm whether WhatsApp, inbound support email and courier shipping are offered at launch. For enabled channels provide the approved sender or route, signed webhook settings and provider credentials (including the Shiprocket token for courier shipping). | Configure and verify the selected channels. The current production checker requires real outbound WhatsApp and shipping settings. If either is deferred, engineering must implement and verify an explicit disabled configuration before claiming a passing production check. |
+| **Collections and email.** Confirm the Cashfree live account and authorized sender mailbox. Supply the Cashfree client ID, secret and webhook signing secret plus SMTP credentials through the deployment secret store. Production is Cashfree-only; Razorpay keys stay blank. | Configure the production gateway, signed callbacks and email OTP. Manual payouts already pass the check. Automatic payouts need a separately approved payout account only if requested. |
+| **GST.** Confirm whether the business is registered. Launch keeps `BUSINESS_GST_REGISTERED=false`; supply the GSTIN when issued. | Switch GST fields on for new records after the GSTIN is verified. Existing records stay unchanged. |
+| **OTP, messaging and shipping.** Supply the approved sender mailbox. Confirm whether SMS, WhatsApp, inbound support email and courier shipping are offered at launch. For enabled channels provide the approved sender or route, signed webhook settings and provider credentials (including the Shiprocket token for courier shipping). | Email OTP is active. SMS, WhatsApp and shipping are explicitly disabled at launch; enable and verify each channel before advertising it. |
 | **Live AI, if enabled.** Confirm model, pricing, credentials and daily spend limit. | Keep the staging driver fake and activate live AI only with approval. |
 | **GitHub Actions.** Resolve the failed payment or spending limit under the repository owner's Billing & plans. | Rerun the hosted workflow and verify it starts. Local gates run separately. [GitHub check](https://github.com/younusmyoffice/devicecare/actions/runs/47496505656) |
 | **Native iPhone QA.** Provide access to a trusted iPhone or approved iOS device lab. | Run native Safari navigation, consent, support, booking and checkout. Desktop Safari and emulated iPhone checks are recorded in FINAL_REPORT.md. |

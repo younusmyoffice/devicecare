@@ -122,12 +122,14 @@ Copy `.env.production.example` to `.env` and fill it. Minimum blocking values:
 | --- | --- |
 | Application | `APP_ENV=production`, `APP_DEBUG=false`, `APP_KEY`, `APP_URL=https://...` |
 | Database | `DB_DATABASE`, `DB_USERNAME`, `DB_PASSWORD`; host `127.0.0.1` |
-| Mail | A real mailer, host, credentials and `MAIL_FROM_ADDRESS` on an owned domain with SPF/DKIM |
-| Payments | `PAYMENT_DRIVER=razorpay`, at least one active gateway and its keys and webhook secret |
-| Payouts | `PAYOUT_DRIVER` not `fake`; the selected provider's credentials |
-| SMS/OTP | `OTP_DRIVER=msg91`, `SMS_DRIVER=msg91`, auth key, sender ID, template ID |
-| WhatsApp | `WHATSAPP_DRIVER=http`, token and phone number ID, or explicitly disabled |
-| Shipping | `SHIPPING_DRIVER=shiprocket` and token, or disabled with owner approval |
+| Mail | A real mailer, host, credentials and `MAIL_FROM_ADDRESS` on an owned domain with SPF/DKIM; Zoho uses port 465 and `MAIL_SCHEME=smtps` |
+| Payments | `PAYMENT_MODE=live`, `ACTIVE_PAYMENT_GATEWAYS=cashfree`, Cashfree live keys and webhook secret; Razorpay keys stay blank |
+| Payouts | `PAYOUT_DRIVER=manual` at launch; provider credentials only for approved automatic payouts |
+| OTP and SMS | `OTP_DRIVER=email`; `SMS_DRIVER=disabled` (owner decision) or MSG91 with DLT approval |
+| WhatsApp | `WHATSAPP_DRIVER=disabled` (owner decision) or token and phone number ID |
+| Shipping | `SHIPPING_DRIVER=disabled` (owner decision) or Shiprocket with a token |
+| Features | `FEATURE_REPAIRS=true`, `FEATURE_AMC=true`, `FEATURE_SHOP=false`, `FEATURE_BUYBACK=false`, `FEATURE_SCRAP=false` |
+| GST | `BUSINESS_GST_REGISTERED=false` until a GSTIN is issued |
 | Backups | `BACKUP_DISKS` includes an off-site disk; `BACKUP_ARCHIVE_PASSWORD` |
 | Monitoring | `MONITOR_ALERT_EMAIL`; optionally an external uptime check |
 

@@ -32,7 +32,7 @@ const server = spawn(
     ['-c', `cd public && ../${php.replace('./', '')} -d display_errors=0 -S 127.0.0.1:${PORT} -t . ../vendor/laravel/framework/src/Illuminate/Foundation/resources/server.php`],
     // A single-threaded dev server serialises Lighthouse's parallel requests and
     // produces wildly different scores run to run; workers keep measurement stable.
-    { env: { ...process.env, APP_DEBUG: 'false', LOG_LEVEL: 'error', PHP_CLI_SERVER_WORKERS: '6' }, stdio: 'ignore', detached: true },
+    { env: { ...process.env, APP_DEBUG: 'false', LOG_LEVEL: 'error', PHP_CLI_SERVER_WORKERS: '6', FEATURE_SHOP: 'true', FEATURE_BUYBACK: 'true', FEATURE_SCRAP: 'true', BUSINESS_GST_REGISTERED: 'true' }, stdio: 'ignore', detached: true },
 );
 
 const stop = () => { try { process.kill(-server.pid); } catch { /* already gone */ } };

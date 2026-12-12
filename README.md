@@ -16,11 +16,11 @@ The backend ships three Filament panels (`/admin`, `/technician`, `/agent`) and 
 | Framework | Laravel 12, PHP 8.3 |
 | UI | Blade, Livewire 3, Alpine, Tailwind CSS 4 |
 | Admin | Filament 4 (three panels, role-gated) |
-| Auth | Phone + OTP (session), Sanctum for API tokens |
+| Auth | Email or phone OTP (session), Sanctum for API tokens |
 | Permissions | spatie/laravel-permission |
 | Media / audit | spatie/medialibrary, spatie/activitylog |
 | PDF | barryvdh/laravel-dompdf |
-| Payments | Razorpay (fake gateway in local/test) |
+| Payments | Cashfree (Razorpay available but inactive at launch; fake mode in local/test) |
 | Shipping | Shiprocket (fake provider in local/test) |
 | Tests | Pest 3 + PHPUnit 11 |
 | Static analysis | Larastan / PHPStan level 5 |
@@ -113,7 +113,8 @@ Run `./bin/php artisan filament:assets` after every Filament upgrade; without pu
 
 ## Demo accounts
 
-All demo users have the password `password`; the storefront signs in by OTP, which is `123456` in local mode.
+All demo users have the password `password`; the storefront signs in by emailed or
+SMS OTP, which is `123456` in local mode.
 
 | Role | Panel sign-in (email / `password`) | Phone (storefront OTP) | Panel |
 | --- | --- | --- | --- |
@@ -125,85 +126,98 @@ All demo users have the password `password`; the storefront signs in by OTP, whi
 
 Demo users are created only outside production.
 
-## Razorpay (web checkout)
+## Payments
 
-Checkout supports standard Razorpay Web Checkout. The order is created server-side, the browser opens `checkout.js` on `/checkout/pay/{code}`, and the signed response is verified on the server before the order is marked paid.
+**Production is Cashfree-only.** Razorpay and Cashfree both exist behind
+`App\Contracts\PaymentGateway`, but launch sets `ACTIVE_PAYMENT_GATEWAYS=cashfree` and
+leaves the Razorpay keys blank. Only active gateways need credentials or webhooks.
 
-1. Set the gateway driver to `razorpay` and add TEST keys from the Razorpay dashboard:
+```dotenv
+PAYMENT_MODE=live              # live | fake; fake is refused in production
+ACTIVE_PAYMENT_GATEWAYS=cashfree
 
-   ```dotenv
-   PAYMENT_DRIVER=razorpay
-   RAZORPAY_KEY=rzp_test_xxxxxxxx
-   RAZORPAY_SECRET=xxxxxxxxxxxxxxxx
-   RAZORPAY_WEBHOOK_SECRET=whsec_xxxxxxxx
-   ```
+CASHFREE_CLIENT_ID=...
+CASHFREE_CLIENT_SECRET=...
+CASHFREE_WEBHOOK_SECRET=...
+CASHFREE_ENV=production
+CASHFREE_BASE_URL=https://api.cashfree.com/pg
+```
 
-2. Add the webhook in Razorpay → Settings → Webhooks pointing at `https://your-domain/webhooks/razorpay` with events `payment.captured`, `payment.failed` and `refund.processed`, using the same webhook secret.
+Cashfree checkout is created server-side; a browser callback is never trusted, and
+the server re-queries the payment before marking an order paid. Webhook
+`POST /webhooks/cashfree` handles `PAYMENT_SUCCESS_WEBHOOK`,
+`PAYMENT_FAILED_WEBHOOK` and `REFUND_STATUS_WEBHOOK`; the signature is
+`base64(HMAC-SHA256(timestamp + raw body, secret))` in `x-webhook-signature` with
+`x-webhook-timestamp`. Replays are idempotent. The same flow powers shop orders,
+repair quote payments (`/pay/repair/{code}`), AMC contracts (`/pay/amc/{code}`) and
+business quotations (`/pay/business/{code}`).
 
-3. Test cards: `4111 1111 1111 1111`, any future expiry, CVV `123`, OTP `1234` (Razorpay test mode). UPI test handle `success@razorpay` also works.
-
-4. With `PAYMENT_DRIVER=fake` (local default), online orders are marked paid immediately so the flow can be exercised without keys. Production refuses to boot with the fake driver.
-
-Webhook handling is idempotent: replayed `payment.captured` and `refund.processed` events never double-count, and `payment.failed` records the attempt while leaving the order payable.
+For local or staging, set `PAYMENT_MODE=fake`; online orders are marked paid
+immediately so the flow can be exercised without keys. A fake mode is refused when
+`APP_ENV=production`. Sandbox test card: `4111 1111 1111 1111`, any future expiry,
+CVV `123`, OTP `123456`; test UPI `success@cashfree`.
 
 ## Production checklist
 
 ```dotenv
 APP_ENV=production
 APP_DEBUG=false
-PAYMENT_DRIVER=razorpay
-RAZORPAY_KEY=...
-RAZORPAY_SECRET=...
-RAZORPAY_WEBHOOK_SECRET=...
-OTP_DRIVER=msg91
-SMS_DRIVER=msg91
-MSG91_AUTH_KEY=...
-MSG91_SENDER_ID=...
-MSG91_OTP_TEMPLATE_ID=...
-WHATSAPP_DRIVER=http
-WHATSAPP_API_TOKEN=...
-WHATSAPP_PHONE_NUMBER_ID=...
-SHIPPING_DRIVER=shiprocket
-SHIPROCKET_TOKEN=...
+APP_URL=https://mydeviceservice.com
+
+FEATURE_REPAIRS=true
+FEATURE_AMC=true
+FEATURE_SHOP=false
+FEATURE_BUYBACK=false
+FEATURE_SCRAP=false
+BUSINESS_GST_REGISTERED=false
+
+PAYMENT_MODE=live
+ACTIVE_PAYMENT_GATEWAYS=cashfree
+CASHFREE_CLIENT_ID=...
+CASHFREE_CLIENT_SECRET=...
+CASHFREE_WEBHOOK_SECRET=...
+CASHFREE_ENV=production
+
+OTP_DRIVER=email
+SMS_DRIVER=disabled
+WHATSAPP_DRIVER=disabled
+SHIPPING_DRIVER=disabled
+
+MAIL_MAILER=smtp
+MAIL_HOST=smtp.zoho.in        # or smtp.zoho.com
+MAIL_PORT=465
+MAIL_SCHEME=smtps
+MAIL_USERNAME=...
+MAIL_PASSWORD=...
+MAIL_FROM_ADDRESS=...
 ```
 
-When `APP_ENV=production` the app fails fast on boot if any of those drivers or keys is missing, and the fixed OTP `123456` is disabled. The seeder creates reference data only and never demo users; create the first administrator with:
+When `APP_ENV=production` the app fails fast on boot if a required active-gateway,
+mail or OTP setting is missing, and the fixed OTP `123456` is disabled. Disabled
+SMS, WhatsApp and shipping drivers are accepted only as explicit owner decisions.
+The seeder creates reference data only and never demo users; create the first
+administrator with:
 
 ```bash
 ./bin/php artisan app:create-admin
 ./bin/php artisan app:go-live-check
 ```
 
-`app:go-live-check` fails on demo accounts, fake/log drivers, `APP_DEBUG`, missing mail configuration, a missing sitemap, a stale scheduler heartbeat and no recent backup. On a staging copy seeded with demo data, remove it with `./bin/php artisan app:purge-demo-data --force` (keeps the catalogue and settings).
+`app:go-live-check` fails on demo accounts, fake/log drivers, `APP_DEBUG`, missing
+mail configuration, a missing sitemap, a stale scheduler heartbeat and no recent
+backup. On a staging copy seeded with demo data, remove it with
+`./bin/php artisan app:purge-demo-data --force` (keeps the catalogue and settings).
 
-## Cashfree payments and payouts
+## Cashfree payouts
 
-Both Razorpay and Cashfree are implemented behind `App\Contracts\PaymentGateway`. Enable either or both in **Admin → Settings → Payments & payouts**; customers then choose the gateway at checkout. COD is unchanged. The same flow powers shop orders, repair quote payments (`/pay/repair/{code}`), AMC contracts (`/pay/amc/{code}`) and business quotations (`/pay/business/{code}`).
-
-```dotenv
-CASHFREE_CLIENT_ID=TEST_xxxxxxxx
-CASHFREE_CLIENT_SECRET=xxxxxxxx
-CASHFREE_WEBHOOK_SECRET=xxxxxxxx
-CASHFREE_ENV=sandbox
-CASHFREE_BASE_URL=https://sandbox.cashfree.com/pg
-CASHFREE_API_VERSION=2023-08-01
-```
-
-- Sandbox test card: `4111 1111 1111 1111`, any future expiry, CVV `123`, OTP `123456`. Test UPI: `success@cashfree`.
-- Webhook: `POST https://your-domain/webhooks/cashfree` with events `PAYMENT_SUCCESS_WEBHOOK`, `PAYMENT_FAILED_WEBHOOK`, `REFUND_STATUS_WEBHOOK`. Signature is `base64(HMAC-SHA256(timestamp + raw body, secret))` sent in `x-webhook-signature` with `x-webhook-timestamp`.
-- The server always re-queries `GET /pg/orders/{order_id}/payments/{payment_id}` before marking paid; a browser callback alone is never trusted.
-
-### Payouts (buyback and scrap)
-
-`PAYOUT_DRIVER=manual|cashfree|razorpayx`. Manual records cash/UPI/bank payouts made outside the system; the online drivers register a beneficiary (UPI VPA or bank account + IFSC) and request the transfer.
+`PAYOUT_DRIVER=manual|cashfree|razorpayx`. Manual records cash/UPI/bank payouts made
+outside the system; the online drivers register a beneficiary (UPI VPA or bank
+account + IFSC) and request the transfer.
 
 ```dotenv
-PAYOUT_DRIVER=cashfree
-CASHFREE_PAYOUT_BASE_URL=https://sandbox.cashfree.com
-# or RazorpayX
-RAZORPAYX_KEY=
-RAZORPAYX_SECRET=
-RAZORPAYX_ACCOUNT_NUMBER=
+PAYOUT_DRIVER=manual
+# For automatic payouts, set cashfree and provide its payout credentials.
+CASHFREE_PAYOUT_BASE_URL=https://api.cashfree.com
 ```
 
 - Payout webhook: `POST /webhooks/payouts`; `php artisan payouts:poll` (scheduled every 10 minutes) reconciles pending transfers.

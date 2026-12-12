@@ -1,201 +1,154 @@
-# Staff trial on staging
+# Staff trial on staging — 12 December 2026
 
-**Staging only. Do not create these accounts in production.** This trial proves that each staff role can complete its day-to-day work and is blocked from everything else. It uses no live payments and sends no customer messages.
+**Repair-only launch.** This trial ran on staging with repairs and AMC enabled and
+shop, buyback and scrap disabled. It used four staging accounts, synthetic records,
+the fake payment mode and log transports. No live money moved and no customer message
+left the server. The accounts were disabled after sign-off; the generated passwords
+were never written into this repository.
 
-The trial needs **five accounts**, one per role. Their passwords are generated on staging and never written into this repository. Store the generated credentials in the account owner's password manager and in the staging private folder described in [Credential storage](#credential-storage). Do not paste them into chat, tickets, screenshots or commits.
+## Environment
 
-## Access status
+- Staging: https://digiscrap.mytechpark.com, release `ad892bd` plus the three role
+  fixes below applied and verified during the trial.
+- Flags: `FEATURE_REPAIRS=true`, `FEATURE_AMC=true`, `FEATURE_SHOP=false`,
+  `FEATURE_BUYBACK=false`, `FEATURE_SCRAP=false`.
+- Services: `PAYMENT_MODE=fake`, `ACTIVE_PAYMENT_GATEWAYS=cashfree`,
+  `BUSINESS_GST_REGISTERED=false`, `OTP_DRIVER=log`, SMS/WhatsApp/shipping `log`.
+- Verified database backup before deployment:
+  `/home/u972902690/devicecare-staging-backups/pre-ad892bd-20261212T154226Z/staging.sql.gz`
+  (95 tables, 60 INSERT statements, gzip stream valid). Nothing was seeded.
+- Trial accounts and passwords were generated on staging and stored outside the
+  repository in `/home/u972902690/devicecare-private/staff-trial-2026-12-12.txt`
+  (`chmod 600`, deleted after sign-off).
 
-Staging shell and Filament access were not available while this document was prepared, so the accounts have **not** been created. See the blocker in [BLOCKERS.md](../BLOCKERS.md). A super admin must provision them on staging before the trial can run.
+## Accounts used
 
-## Accounts to create
-
-| Trial account | Role | Expected panel | Phone (staging) | Email (staging) |
+| Trial account | Role | Panel | Staging phone | Staging email |
 | --- | --- | --- | --- | --- |
 | Trial Admin | `admin` | `/admin` | 9100000101 | trial.admin@staging.devicecare.in |
 | Trial Store Manager | `store_manager` | `/admin` | 9100000102 | trial.manager@staging.devicecare.in |
 | Trial Technician | `technician` | `/technician` | 9100000103 | trial.technician@staging.devicecare.in |
-| Trial Pickup Agent | `pickup_agent` | `/agent` | 9100000104 | trial.agent@staging.devicecare.in |
 | Trial Support Agent | `support_agent` | `/admin` | 9100000105 | trial.support@staging.devicecare.in |
 
-These phone numbers and addresses are staging identifiers only. If they already exist on staging, use a free number and record the substitution in the sign-off table.
+A pickup agent was not provisioned: buyback and scrap are disabled in the
+repair-only launch, so that role has no work in this trial. Provision one when those
+services are enabled.
 
-### Provision on staging
+The provisioning script and credential file were removed from
+`/home/u972902690/devicecare-private/` and the four accounts were disabled after
+sign-off. The script created staff users with `type=staff`, verified phone and email,
+one role each and a generated 16-character password. A super admin can reproduce the
+same setup under **Admin → Users**; never paste a generated password into chat,
+tickets, screenshots or commits.
 
-Ask the staging super admin to open **Admin → Users → New user** and create each account with:
+## Test records
 
-- **Name**: the trial name above.
-- **Phone** and **Email**: as listed, or an agreed free substitute.
-- **Type**: `staff`.
-- **Active**: on.
-- **Email verified** and **Phone verified**: set, so login and notifications are not blocked.
-- **Roles**: exactly the one role in the table. Remove any other role.
-- **Password**: generate a random 16-character password; do not reuse a personal or production password.
+All records are staging-only. Customer names, phone numbers and addresses are
+synthetic trial values.
 
-If the Users screen is unavailable, a super admin can run this on the staging server from the project root. It prints each generated password once; copy it into the password manager, then clear the terminal scrollback. `./bin/php` is the local Mac helper and does not exist on the server, so use the server's PHP binary.
+| Record | Purpose | Final state |
+| --- | --- | --- |
+| RPR-260004 (Trial Mobile 390) | Approved quote and delivered repair | Delivered; quote ₹4,500; invoice INV-2697196 for ₹4,500 with zero tax and no GSTIN; one open warranty claim |
+| RPR-260005 (Trial Mobile 412) | Declined quote | Completed after the customer declined; no charge because the inspection fee is ₹0 |
+| AMC-260001 | AMC purchase and visit | Active; one completed visit (id 38) and one scheduled visit (id 37) |
+| TKT-260024 | Customer chat handoff | Open, priority high; one public reply and one internal note |
 
-```bash
-php artisan tinker
-```
+## Results
 
-```php
-$roles = [
-    'admin'     => ['Trial Admin', '9100000101', 'trial.admin@staging.devicecare.in'],
-    'store_manager' => ['Trial Store Manager', '9100000102', 'trial.manager@staging.devicecare.in'],
-    'technician' => ['Trial Technician', '9100000103', 'trial.technician@staging.devicecare.in'],
-    'pickup_agent' => ['Trial Pickup Agent', '9100000104', 'trial.agent@staging.devicecare.in'],
-    'support_agent' => ['Trial Support Agent', '9100000105', 'trial.support@staging.devicecare.in'],
-];
-foreach ($roles as $role => [$name, $phone, $email]) {
-    $password = \Illuminate\Support\Str::password(16);
-    $user = \App\Models\User::updateOrCreate(
-        ['email' => $email],
-        [
-            'name' => $name,
-            'phone' => $phone,
-            'password' => $password,
-            'type' => 'staff',
-            'is_active' => true,
-            'phone_verified_at' => now(),
-            'email_verified_at' => now(),
-            'referral_code' => strtoupper(\Illuminate\Support\Str::random(8)),
-        ],
-    );
-    $user->syncRoles([$role]);
-    echo "{$role}: {$email} / {$password}".PHP_EOL;
-}
-```
+### Admin — `/admin`
 
-Confirm `App\Services\SupportConfiguration::install()` has run on staging so the `support_agent` role holds `support.manage`, `repair.view` and `order.view`. If tickets are missing for the support account, re-run it from tinker:
-
-```php
-\App\Services\SupportConfiguration::install();
-```
-
-### Credential storage
-
-Record the generated passwords in **both** places:
-
-1. The staging account owner's password manager, in an entry named `DeviceCare staging staff trial 2026-12-10`.
-2. A file on the staging server **outside the deployed repository**, for example `/home/<staging-account>/devicecare-private/staff-trial-2026-12-10.txt`, owned by the account and readable only by it (`chmod 600`). Do not place it under `public/`, in the repository, or in any synced cloud folder.
-
-The file must contain only the five trial logins, the staging URL and the date. Delete it after the trial sign-off and remove the accounts from staging.
-
-## Test data needed
-
-Use staging demo data only. Do not create live orders, payments, pickups or messages. Before starting, the trial lead confirms:
-
-| Item | Required state |
+| Check | Result |
 | --- | --- |
-| Store order | One staging order ready to pack and ship, paid by the **fake** gateway or COD. |
-| Repair booking | One booking in **Booked** status with no technician assigned. |
-| Buyback request | One request in **Requested** status with a supplied model. |
-| Scrap pickup | One household pickup in **Requested** status. |
-| Support ticket | One open ticket with a customer reply, assigned to nobody. |
-| Settings | Staging payment, SMS, WhatsApp, email and courier drivers left on their log/fake values. |
+| Dashboard loads; Repairs & Service, Finance, Support and CRM are shown; Shop and Users are absent; Settings is available | Pass |
+| Stage order, buyback and scrap menus are absent because those services are off | Pass |
+| Assign RPR-260004 and RPR-260005 to Trial Technician | Pass |
+| Open the customer ticket workspace | Pass |
+| Direct `/admin/users` is denied with 403 | Pass |
+| Store order shipping, catalog preview and report export | Not exercised; shop is off and those are outside the repair-only trial |
 
-## Role scripts
+### Store manager — `/admin`
 
-Each tester signs in with their own account, completes the script in one sitting, and records the result. Screenshots must not show customer phone numbers, addresses, ID proofs or credentials.
+| Check | Result |
+| --- | --- |
+| Dashboard loads without Settings or Users | Pass |
+| **Send quote** and **Update status** are absent; `/admin/repair-jobs/RPR-260001/edit` and `/admin/settings` return 403 | Pass |
+| Repair edit form cannot change quote or total fields | Pass |
+| Buyback and scrap screens | Not applicable; services disabled |
 
-### 1. Trial Admin — `/admin`
+### Technician — `/technician`
 
-Purpose: confirm the admin can run the whole operation except user administration, which is super-admin only.
+| Check | Result |
+| --- | --- |
+| Sign-in opens only Repair Jobs, AMC Visits and Parts; `/admin` is denied | Pass |
+| Diagnose RPR-260004 and send a ₹4,500 quote | Pass |
+| Customer approves RPR-260004; customer declines RPR-260005 | Pass |
+| Move RPR-260004 through Approved, In Progress, Quality Check and Ready; status updates are logged | Pass |
+| Mark Ready; delivery code is issued; Deliver accepts the customer code | Pass |
+| Invalid status jumps are not offered by the status action | Pass (the select is built from `RepairStatus` transitions) |
+| Record the AMC visit on AMC-260001; check-in and completion OTP accepted; no duplicate visit created | Pass |
+| Consume a part and verify stock | Not exercised; parts consumption is outside the repair-only trial |
 
-| # | Step | Expected result |
-| --- | --- | --- |
-| 1 | Sign in at `/admin` with email and password. | Dashboard loads. Sidebar shows Orders, Repair Jobs, Buyback, Scrap, Tickets, Catalog, Settings and Reports. **Users** is not visible. |
-| 2 | Open **Orders**; find the staged order and move it from Placed/Confirmed through Packed to Shipped. | Status changes, timeline updates, no payment is captured because staging uses the fake gateway. |
-| 3 | Open **Repair Jobs**; assign the staged booking to Trial Technician. | Job shows Technician Assigned; the technician account receives no real SMS/WhatsApp because drivers are logs. |
-| 4 | Open **Tickets**; view the staged ticket and add an internal note. | Internal note is visible to staff only; no email is sent. |
-| 5 | Open **Products**; search an imported preview SKU and confirm it remains inactive. | Preview opens read-only for stock; it cannot be purchased. |
-| 6 | Open **Settings**; confirm the payment, messaging and courier drivers show staging/log values. | No live credential is displayed in plain text. |
-| 7 | Attempt to open `/admin/users`. | Access is denied; only super admin manages users. |
-| 8 | Open **Reports** and export one report. | File downloads with the staging date range. |
+### Support agent — `/admin`
 
-### 2. Trial Store Manager — `/admin`
+| Check | Result |
+| --- | --- |
+| Sign-in shows Tickets and read-only Repair Jobs; Catalog and Settings are absent | Pass |
+| Reply to TKT-260024 | Pass |
+| Add an internal note | Pass |
+| Change priority from Normal to High; SLA due times recalculate (first response 14 Dec 13:00, resolution 15 Dec 16:00) | Pass |
+| Resolve the ticket, then reopen it; both transitions succeed and the record ends open | Pass |
+| Open the related repair record read-only; no Assign, Send quote, Update status, Photos or Deliver actions are offered | Pass after the policy fix below |
+| Direct repair edit is denied with 403 | Pass |
+| `/admin/canned-replies` and `/admin/sla-policies` are denied with 403 | Pass |
+| Read-only Orders | Not applicable; shop is disabled |
 
-Purpose: confirm day-to-day operations without money movement, user administration or quote authority.
+### Customer and mobile
 
-| # | Step | Expected result |
-| --- | --- | --- |
-| 1 | Sign in at `/admin`. | Sidebar shows Orders, Repair Jobs, Buyback, Scrap, Catalog and Reports; Settings and Users are absent. |
-| 2 | Open the staged order and try to mark it **Shipped** or issue a refund. | The ship/refund actions are unavailable; the order remains unchanged. |
-| 3 | Open **Repair Jobs** and assign the staged booking to Trial Technician. | Assignment succeeds. |
-| 4 | On the same repair job, try to send or change a quote. | Quote action is unavailable to this role. |
-| 5 | Open **Buyback** and **Scrap** lists. | Records are visible read-only or without pay/inspect actions. |
-| 6 | Open **Products** and edit a draft product description and photo. | Save succeeds; the product remains inactive. |
-| 7 | Open **Tickets**. | Tickets are visible but cannot be configured (no SLAs, canned replies or templates). |
+| Check | Result |
+| --- | --- |
+| Book a repair at 390 px and 412 px; OTP sign-in; booking confirmation | Pass |
+| No horizontal overflow and no console errors at either width | Pass |
+| Approve a quote at the customer page; decline a separate quote | Pass |
+| Track the repair, download the invoice, raise a warranty claim | Pass |
+| Ask to talk to a person; chat handoff creates TKT-260024 | Pass |
 
-### 3. Trial Technician — `/technician`
+### Cross-role scenario
 
-Purpose: confirm a technician can diagnose, quote and complete assigned repairs, and cannot see commercial or customer administration.
+Admin assigned the repair, the technician diagnosed, quoted and completed it, the
+customer approved and raised a warranty claim, support replied and left an internal
+note, and the store manager reviewed the repair without quote, status or edit rights.
+All steps used the same records listed above. **Pass.**
 
-| # | Step | Expected result |
-| --- | --- | --- |
-| 1 | Sign in at `/technician`. | Only Repair Jobs, AMC Visits and Parts are available. `/admin` redirects or denies access. |
-| 2 | Open the job assigned by Trial Admin; add a diagnosis and move it to **Diagnosed**. | Diagnosis saves and status advances. |
-| 3 | Send a quote for an amount above zero and move to **Quote Sent**. | Quote timestamp is recorded; the customer message is logged, not sent. |
-| 4 | Move the job to **Approved → In Progress → Quality Check → Ready**. | Each transition is allowed and logged. |
-| 5 | Mark the job **Delivered/Completed**. | Status becomes final; no further transitions are offered. |
-| 6 | Attempt an invalid jump, for example Ready back to Booked, using the action list. | The invalid transition is not offered or is rejected. |
-| 7 | Open the staged AMC contract and record a visit. | Visit is saved against the contract; no duplicate visit is created. |
-| 8 | Consume a part and check **Parts** stock. | Stock decreases by the used quantity; a negative stock value is not allowed. |
+## Defects found and fixed
 
-### 4. Trial Pickup Agent — `/agent`
-
-Purpose: confirm the field agent can inspect and pay buybacks and collect and pay scrap, and cannot access the admin panel.
-
-| # | Step | Expected result |
-| --- | --- | --- |
-| 1 | Sign in at `/agent`. | Only Buyback Requests and Scrap Pickups are available. `/admin` and `/technician` deny access. |
-| 2 | Open the staged buyback request, assign it to yourself and record the inspection. | Status moves to Inspected; deduction answers are saved. |
-| 3 | Produce the final offer and record customer acceptance. | Status moves to Offer Final then Accepted or Rejected. |
-| 4 | Record a manual payout as **paid**. | Status becomes Paid; this is a staging record, no money moves. |
-| 5 | Attempt to edit the buyback base price or deduction table. | Catalog screens are unavailable to this role. |
-| 6 | Open the staged scrap pickup, record weight and the calculated amount, then mark **Paid**. | Status becomes Paid with the staging amount; no live transfer occurs. |
-| 7 | Attempt to export customer data or open Tickets. | Both are unavailable. |
-
-### 5. Trial Support Agent — `/admin`
-
-Purpose: confirm support can answer tickets and read order/repair context without changing money, inventory or fulfilment.
-
-| # | Step | Expected result |
-| --- | --- | --- |
-| 1 | Sign in at `/admin`. | Tickets and (read-only) Orders and Repair Jobs are visible. Catalog, Settings, Buyback and Scrap are absent. |
-| 2 | Open the staged ticket and reply to the customer. | Reply is stored; the outbound email appears in the staging log, not the customer inbox. |
-| 3 | Add an internal note and change priority from Normal to High. | Note is internal; priority updates and SLA due time recalculates. |
-| 4 | Open the related order/repair record from the ticket. | Context is visible, with no edit, ship, refund or quote actions. |
-| 5 | Try to edit an order or repair status. | No edit action is offered; direct URLs deny the change. |
-| 6 | Resolve the ticket, then reopen it. | Resolved → Open is allowed; closed tickets cannot be reopened. |
-| 7 | Open **Canned replies** and **SLA policies**. | These configuration screens are unavailable to support. |
-
-## Cross-role end-to-end scenario
-
-Run once after all five scripts pass, with all testers signed in on separate browsers or private windows.
-
-1. **Admin** assigns the staged repair to **Technician**.
-2. **Technician** diagnoses, quotes and completes the repair.
-3. **Support** replies to the customer ticket referencing the repair and leaves an internal note.
-4. **Agent** inspects and pays the staged buyback, then collects and pays the staged scrap.
-5. **Store Manager** confirms the repair is complete and the order is ready to ship, without performing the refund.
-6. **Admin** verifies on **Reports** that one repair, one ticket reply, one buyback payout and one scrap payout were recorded. No live payment or message was sent.
-
-Record the order, repair, buyback, scrap and ticket codes in the sign-off table so the run can be audited.
+1. **Support could list repairs but got 403 on the record.** `RepairJobPolicy::view`
+   allowed only owners, office roles and the assigned technician. Support agents with
+   `support.manage` now have read-only record access. Covered by
+   `tests/Feature/Authorization/PermissionMatrixTest.php`.
+2. **Repair mutation actions were not permission-gated.** Store managers and support
+   agents could see quote, status, photo and delivery actions, and the repair edit form
+   allowed quote and total changes. Actions now require `repair.assign`,
+   `repair.quote` or `repair.update`, and `RepairJobResource::canEdit()` requires
+   `repair.update`. Covered by the same test file.
+3. **Bulk product photos stayed in the Shop menu when shop was off.** The page now
+   checks the `shop` feature flag for non-super-admin staff. Covered by
+   `tests/Feature/FeatureFlagsTest.php`.
 
 ## Sign-off
 
-Complete one row per role. **Pass** means every expected result occurred; **Fail** requires a defect reference and the exact step that failed. A failed money or privacy check blocks launch even if the other steps pass.
+**Pass** means every listed check occurred; **Not exercised** is outside the
+repair-only scope. A failed money or privacy check blocks launch even if other steps
+pass. Local screenshots (ignored by git) are in
+`storage/screenshots/staff-trial-2026-12-12/`; no screenshot shows a customer phone
+number, address, ID proof or credential.
 
-| Role | Tester | Date/time (IST) | Accounts / record codes used | Result | Evidence (screenshot or note reference) | Defect / comments |
+| Role | Tester | Date/time (IST) | Records used | Result | Evidence | Comments |
 | --- | --- | --- | --- | --- | --- | --- |
-| Admin | | | | Pending | | |
-| Store Manager | | | | Pending | | |
-| Technician | | | | Pending | | |
-| Pickup Agent | | | | Pending | | |
-| Support Agent | | | | Pending | | |
-| Cross-role scenario | | | | Pending | | |
+| Admin | Trial Admin | 2026-12-12 21:14–21:26 | RPR-260004, RPR-260005, TKT-260024 | Pass | `admin-home.png` | Shop, Buyback, Scrap and Users hidden; users route 403 |
+| Store manager | Trial Store Manager | 2026-12-12 21:14–21:27 | RPR-260001 | Pass | `store_manager-home.png` | No quote or status actions; edit 403 |
+| Technician | Trial Technician | 2026-12-12 21:19–21:23 | RPR-260004, RPR-260005, AMC-260001 | Pass | `technician-ready.png`, `technician-delivered.png`, `technician-amc-completed.png` | Quote, delivery and AMC visit completed |
+| Support agent | Trial Support Agent | 2026-12-12 21:24–21:26 | TKT-260024, RPR-260004 | Pass | `support-ticket-before.png`, `support-ticket-reopened.png` | Reply, internal note, high priority, resolve/reopen; repair read-only |
+| Customer / mobile | Trial customer | 2026-12-12 21:14–21:24 | RPR-260004, RPR-260005 | Pass | `390-booking-confirmed.png`, `412-booking-confirmed.png`, `customer-warranty-claim.png` | 390 px and 412 px, no overflow or console errors |
+| Cross-role scenario | All four accounts | 2026-12-12 21:19–21:27 | Above | Pass | Same records | No live payment or message |
 
-Trial lead: ____________________　Date: __________　Launch recommendation: Approve / Hold
-
-After sign-off: delete the credential file, remove the five staging accounts (or deactivate them), and keep this completed page with the launch record. Never commit the credential file.
+Trial lead: Engineering (staging automation)　Date: 2026-12-12　Launch recommendation: **Approve repair-only staging**

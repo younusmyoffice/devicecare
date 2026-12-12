@@ -17,6 +17,7 @@ use Filament\Schemas\Schema;
 use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Table;
 use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletingScope;
 use UnitEnum;
 
@@ -53,6 +54,11 @@ class RepairJobResource extends PermissionAwareResource
     public static function table(Table $table): Table
     {
         return RepairJobsTable::configure($table);
+    }
+
+    public static function canEdit(Model $record): bool
+    {
+        return parent::canEdit($record) && (auth()->user()?->can('repair.update') ?? false);
     }
 
     public static function getRelations(): array

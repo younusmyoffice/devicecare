@@ -45,6 +45,13 @@ export default defineConfig({
             APP_DEBUG: 'true',
             DB_DATABASE: 'devicecare_e2e',
             API_ENABLED: 'false',
+            // The E2E suite covers every service; launch flags are exercised in Pest.
+            FEATURE_REPAIRS: 'true',
+            FEATURE_AMC: 'true',
+            FEATURE_SHOP: 'true',
+            FEATURE_BUYBACK: 'true',
+            FEATURE_SCRAP: 'true',
+            BUSINESS_GST_REGISTERED: 'true',
             E2E_MODE: '1',
             AI_ENABLED: 'true',
             AI_DRIVER: 'fake',

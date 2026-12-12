@@ -2,7 +2,7 @@ import { expect, test, type Page } from '@playwright/test';
 import { execFileSync } from 'node:child_process';
 import { loginCustomer, loginStaff } from './helpers';
 
-type Fixtures = { pending: string; delivered: string; quote: string; warranty: string };
+type Fixtures = { pending: string; pendingGateway: string; cancel: string; delivered: string; quote: string; warranty: string };
 let records: Fixtures;
 
 test.beforeAll(() => {
@@ -12,26 +12,31 @@ test.beforeAll(() => {
     records = JSON.parse(output.slice(output.indexOf('{')));
 });
 
-test('online checkout verifies a failed attempt, accepts a retry and supports cancellation', async ({ browser, page }) => {
+test('cashfree checkout rejects an unverified return, settles a signed webhook and cancels a pending order', async ({ browser, page }) => {
     await loginCustomer(page);
-    let attempt = 0;
-    await page.route('https://checkout.razorpay.com/v1/checkout.js', route => route.fulfill({
-        contentType: 'application/javascript',
-        body: `window.Razorpay = class {
-            constructor(options) { this.options = options; }
-            open() { this.options.handler({razorpay_order_id: this.options.order_id,
-                razorpay_payment_id: 'pay_browser_retry', razorpay_signature: '${attempt++ ? 'fake_accepted' : 'invalid'}'}); }
-        };`,
-    }));
     await page.goto('/checkout/pay/' + records.pending);
     await page.locator('#pay-now').click();
-    await expect(page.getByText(/Payment could not be verified/)).toBeVisible();
+    await expect(page.getByText(/Payment is not complete yet/)).toBeVisible();
     await page.locator('#pay-now').click();
+    await expect(page.getByText(/Payment is not complete yet/)).toBeVisible();
+
+    const webhook = await page.request.post('/webhooks/cashfree', {
+        data: {
+            type: 'PAYMENT_SUCCESS_WEBHOOK',
+            data: {
+                order: { order_id: records.pendingGateway },
+                payment: { cf_payment_id: 'cf_e2e_paid', payment_amount: 100.0 },
+            },
+        },
+    });
+    expect(webhook.ok()).toBeTruthy();
+    await page.goto('/checkout/pay/' + records.pending);
     await expect(page.getByRole('heading', { name: /Thank you/ })).toBeVisible();
+
     const staff = await browser.newPage();
     await loginStaff(staff, 'admin', 'admin');
-    await orderAction(staff, records.pending, 'Cancel order');
-    await page.goto('/account/orders/' + records.pending);
+    await orderAction(staff, records.cancel, 'Cancel order');
+    await page.goto('/account/orders/' + records.cancel);
     await expect(page.getByText('Cancelled', { exact: true }).first()).toBeVisible();
     await staff.close();
 });

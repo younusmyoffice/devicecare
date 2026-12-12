@@ -16,7 +16,8 @@ class BulkMedia extends Page
     {
         $user = auth()->user();
 
-        return $user instanceof User && ($user->hasRole('super_admin') || $user->can('catalog.manage'));
+        return $user instanceof User
+            && ($user->hasRole('super_admin') || (feature_enabled('shop') && $user->can('catalog.manage')));
     }
 
     use WithFileUploads;

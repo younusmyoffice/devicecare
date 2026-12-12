@@ -5,13 +5,14 @@ Follow this top to bottom. Go to **staging** first (for example `staging.yourdom
 ---
 
 ## 0. Applications to start early (they take days or weeks)
-- [ ] GST registration
-- [ ] Razorpay and/or Cashfree account, KYC and live activation (policy pages must be live on your domain)
-- [ ] Cashfree Payouts or RazorpayX activation (only for automatic customer payouts)
-- [ ] MSG91 account + **DLT** registration (entity, header/sender ID, OTP and status templates)
-- [ ] WhatsApp Business API through Meta Cloud API or a provider (Interakt, AiSensy, Gupshup), with templates approved
-- [ ] Shiprocket account (for couriered laptop orders)
-- [ ] E-waste: an agreement with a **CPCB/SPCB-authorised recycler**, or your own authorisation
+- [ ] GST registration (deferred for the repair-only launch; set `BUSINESS_GST_REGISTERED=false` until the GSTIN is issued)
+- [ ] Cashfree account, KYC and live activation (policy pages must be live on your domain)
+- [ ] Cashfree Payouts only if automatic customer payouts are approved; `PAYOUT_DRIVER=manual` otherwise
+- [ ] Zoho mailbox on the owned domain with SPF/DKIM (email OTP and notifications)
+- [ ] MSG91 account + **DLT** registration, only if SMS is enabled later
+- [ ] WhatsApp Business API, only if WhatsApp is enabled later
+- [ ] Shiprocket account, only if courier shipping is offered
+- [ ] E-waste: an agreement with a **CPCB/SPCB-authorised recycler**, or your own authorisation, before scrap is enabled
 - [ ] A lawyer's review of all policy pages
 - [ ] Google Business Profile for each store
 
@@ -57,14 +58,17 @@ plain `db:seed` on a live database: that is the demo seeder.
 | `APP_DEBUG` | `false` |
 | `APP_URL` | `https://yourdomain.com` |
 | `DB_HOST` / `DB_DATABASE` / `DB_USERNAME` / `DB_PASSWORD` | `127.0.0.1` / your database / your user / a strong password |
-| `PAYMENT_DRIVER` | `razorpay` or `cashfree` |
-| `RAZORPAY_KEY`, `RAZORPAY_SECRET`, `RAZORPAY_WEBHOOK_SECRET` | live keys (test keys on staging) |
-| `CASHFREE_CLIENT_ID`, `CASHFREE_CLIENT_SECRET`, `CASHFREE_WEBHOOK_SECRET`, `CASHFREE_ENV=production`, `CASHFREE_BASE_URL=https://api.cashfree.com/pg` | if Cashfree is on |
-| `PAYOUT_DRIVER` | `manual`, `cashfree` or `razorpayx` (+ its keys) |
-| `OTP_DRIVER=msg91`, `SMS_DRIVER=msg91`, `MSG91_AUTH_KEY`, `MSG91_SENDER_ID`, `MSG91_OTP_TEMPLATE_ID` | DLT-approved |
-| `WHATSAPP_DRIVER=http`, `WHATSAPP_API_TOKEN`, `WHATSAPP_PHONE_NUMBER_ID` | |
-| `SHIPPING_DRIVER=shiprocket`, `SHIPROCKET_TOKEN` | |
-| `MAIL_*` | Hostinger SMTP, Brevo or SES |
+| `PAYMENT_MODE` | `live` in production (`fake` is local/staging only) |
+| `ACTIVE_PAYMENT_GATEWAYS` | `cashfree`; leave the Razorpay keys blank at launch |
+| `CASHFREE_CLIENT_ID`, `CASHFREE_CLIENT_SECRET`, `CASHFREE_WEBHOOK_SECRET`, `CASHFREE_ENV=production`, `CASHFREE_BASE_URL=https://api.cashfree.com/pg` | live Cashfree account and webhook secret |
+| `PAYOUT_DRIVER` | `manual` at launch; `cashfree` or `razorpayx` only if automatic payouts are approved |
+| `OTP_DRIVER=email` | free email sign-in through the configured mailer |
+| `SMS_DRIVER=disabled` | SMS is an owner decision; set `msg91` with DLT approval to enable |
+| `WHATSAPP_DRIVER=disabled` | set `http` with token and phone number ID only if approved |
+| `SHIPPING_DRIVER=disabled` | set `shiprocket` with a token only if courier shipping is offered |
+| `FEATURE_REPAIRS=true`, `FEATURE_AMC=true`, `FEATURE_SHOP=false`, `FEATURE_BUYBACK=false`, `FEATURE_SCRAP=false` | repair-only launch |
+| `BUSINESS_GST_REGISTERED=false` | no GST until `BRAND_GSTIN` is issued |
+| `MAIL_*` | Zoho `smtp.zoho.in` or `smtp.zoho.com`, port `465`, `MAIL_SCHEME=smtps`, or another owned-domain SMTP |
 | `VAPID_PUBLIC_KEY`, `VAPID_PRIVATE_KEY` | web push (optional) |
 | `API_ENABLED` | `false` (no mobile app) |
 | `STAGING_BASIC_AUTH` | `user:password` **on staging only** (also adds `noindex`) |
@@ -74,9 +78,11 @@ The app **refuses to boot in production** if a required driver or key is missing
 ## 4. Webhooks (set them in each dashboard)
 | Service | URL | Events |
 |---|---|---|
-| Razorpay | `https://yourdomain.com/webhooks/razorpay` | `payment.captured`, `payment.failed`, `refund.processed` |
 | Cashfree PG | `https://yourdomain.com/webhooks/cashfree` | payment success, payment failed, refund status |
 | Payouts | `https://yourdomain.com/webhooks/payouts` | transfer status |
+
+Razorpay endpoints remain implemented but are inactive while
+`ACTIVE_PAYMENT_GATEWAYS=cashfree` and its keys are blank.
 
 ## 5. Cron and queue
 In hPanel → **Cron jobs**, every minute:
@@ -105,8 +111,9 @@ It removes demo users, orders, repairs, buybacks, scrap pickups and demo leads, 
 Then:
 - [ ] Remove any demo or test data, and change any temporary passwords
 - [ ] Enter real prices, scrap rates, pincodes, slots, products and photos (Admin → Bulk data)
-- [ ] Place **one real ₹1 test order** with the live gateway and refund it
-- [ ] Book one real repair, one buyback and one scrap pickup end-to-end with your staff
+- [ ] Place one small live Cashfree payment or refund only with owner approval; otherwise verify the Cashfree sandbox and webhook before launch
+- [ ] Book one real repair and one AMC visit end-to-end with your staff
+- [ ] Enable and test buyback, scrap and shop only after their stock, payout and recycler inputs are approved
 - [ ] Submit `https://yourdomain.com/sitemap.xml` in Google Search Console, and add GA4
 - [ ] Check `https://yourdomain.com/up` returns OK and set up uptime monitoring (for example UptimeRobot)
 

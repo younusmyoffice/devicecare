@@ -26,7 +26,9 @@ class RepairActions
                 ->label('Assign')
                 ->icon('heroicon-o-user-plus')
                 ->color('info')
-                ->visible(fn (RepairJob $record) => $record->technician_id === null && ! $record->status->isFinal())
+                ->visible(fn (RepairJob $record) => auth()->user()?->can('repair.assign')
+                    && $record->technician_id === null
+                    && ! $record->status->isFinal())
                 ->schema([
                     Select::make('technician_id')
                         ->label('Technician')
@@ -43,7 +45,8 @@ class RepairActions
                 ->label('Send quote')
                 ->icon('heroicon-o-document-currency-rupee')
                 ->color('warning')
-                ->visible(fn (RepairJob $record) => $record->status->canTransitionTo(RepairStatus::QuoteSent))
+                ->visible(fn (RepairJob $record) => auth()->user()?->can('repair.quote')
+                    && $record->status->canTransitionTo(RepairStatus::QuoteSent))
                 ->schema([
                     TextInput::make('amount')
                         ->label('Quote amount (₹)')
@@ -76,7 +79,8 @@ class RepairActions
                         ->required(),
                     Textarea::make('note')->rows(2)->maxLength(500),
                 ])
-                ->visible(fn (RepairJob $record) => count($record->status->allowedTransitions()) > 0)
+                ->visible(fn (RepairJob $record) => auth()->user()?->can('repair.update')
+                    && count($record->status->allowedTransitions()) > 0)
                 ->action(function (RepairJob $record, array $data) {
                     try {
                         app(RepairService::class)->transition(
@@ -95,6 +99,7 @@ class RepairActions
                 ->label('Photos')
                 ->icon('heroicon-o-camera')
                 ->color('gray')
+                ->visible(fn () => auth()->user()?->can('repair.update'))
                 ->schema([
                     FileUpload::make('photos')
                         ->label('Before / after photos')
@@ -120,7 +125,8 @@ class RepairActions
                 ->color('info')
                 ->requiresConfirmation()
                 ->modalDescription('Sends a fresh 6-digit hand-over code to the customer.')
-                ->visible(fn (RepairJob $record) => $record->status === RepairStatus::Ready)
+                ->visible(fn (RepairJob $record) => auth()->user()?->can('repair.update')
+                    && $record->status === RepairStatus::Ready)
                 ->action(function (RepairJob $record): void {
                     app(RepairService::class)->issueDeliveryOtp($record);
                     Notification::make()->success()->title('Delivery code sent')->send();
@@ -130,7 +136,8 @@ class RepairActions
                 ->label('Deliver')
                 ->icon('heroicon-o-check-badge')
                 ->color('success')
-                ->visible(fn (RepairJob $record) => $record->status->canTransitionTo(RepairStatus::Delivered))
+                ->visible(fn (RepairJob $record) => auth()->user()?->can('repair.update')
+                    && $record->status->canTransitionTo(RepairStatus::Delivered))
                 ->schema([
                     TextInput::make('otp')
                         ->label('Customer hand-over code')

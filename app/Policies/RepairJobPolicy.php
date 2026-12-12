@@ -11,7 +11,9 @@ class RepairJobPolicy extends OwnedRecordPolicy
 {
     public function view(User $user, Model $record): bool
     {
-        return parent::view($user, $record) || $this->isAssignedTechnician($user, $record);
+        return parent::view($user, $record)
+            || $this->isAssignedTechnician($user, $record)
+            || $user->can('support.manage');
     }
 
     /** Job card PDF: same people who may view the job. */

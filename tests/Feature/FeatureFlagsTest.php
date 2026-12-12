@@ -1,5 +1,6 @@
 <?php
 
+use App\Filament\Admin\Pages\BulkMedia;
 use App\Filament\Admin\Resources\Products\ProductResource;
 use App\Models\User;
 use App\Services\Ai\ToolRegistry;
@@ -135,10 +136,12 @@ it('hides disabled service resources from non-super-admin staff', function () {
 
     config(['features.shop' => false]);
     $this->actingAs($user);
-    expect(ProductResource::canViewAny())->toBeFalse();
+    expect(ProductResource::canViewAny())->toBeFalse()
+        ->and(BulkMedia::canAccess())->toBeFalse();
 
     config(['features.shop' => true]);
-    expect(ProductResource::canViewAny())->toBeTrue();
+    expect(ProductResource::canViewAny())->toBeTrue()
+        ->and(BulkMedia::canAccess())->toBeTrue();
 });
 
 it('keeps every resource visible to super admins when a service is off', function () {
@@ -147,5 +150,6 @@ it('keeps every resource visible to super admins when a service is off', functio
     config(['features.shop' => false]);
 
     $this->actingAs($admin);
-    expect(ProductResource::canViewAny())->toBeTrue();
+    expect(ProductResource::canViewAny())->toBeTrue()
+        ->and(BulkMedia::canAccess())->toBeTrue();
 });

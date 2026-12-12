@@ -6,13 +6,59 @@ First deployed 10 December 2026 from `main` at `99eb589` (release archive SHA-25
 ## Current mode: private pre-launch
 
 The site runs with `APP_ENV=staging` behind Basic Auth with `X-Robots-Tag: noindex`.
-`APP_ENV=production` deliberately refuses to boot until real payment, SMS, WhatsApp
-and shipping credentials are set (`AppServiceProvider::guardProductionServices`), so
-production mode is switched on only after those keys are entered. Payments are fake,
-OTP uses the staging fixed code, mail is logged and AI is disabled.
+`APP_ENV=production` deliberately refuses to boot until the active payment gateway,
+mail, OTP and any enabled messaging or shipping credentials are set
+(`AppServiceProvider::guardProductionServices`), so production mode is switched on
+only after those keys are entered. Payments are fake, OTP uses the staging fixed
+code, mail is logged and AI is disabled.
 
 The database is new and separate from staging: production skeleton only
 (`ProductionSeeder`), one super admin, zero products. Nothing was copied from staging.
+
+## Repair-only launch settings
+
+The launch is repairs and AMC only. Shop, buyback and scrap stay built but hidden;
+their public routes return 404 and their staff menus are absent for non-super-admins.
+
+```dotenv
+FEATURE_REPAIRS=true
+FEATURE_AMC=true
+FEATURE_SHOP=false
+FEATURE_BUYBACK=false
+FEATURE_SCRAP=false
+
+BUSINESS_GST_REGISTERED=false
+
+PAYMENT_MODE=live
+ACTIVE_PAYMENT_GATEWAYS=cashfree
+# Leave Razorpay keys blank; only active gateways are validated.
+CASHFREE_CLIENT_ID=...
+CASHFREE_CLIENT_SECRET=...
+CASHFREE_WEBHOOK_SECRET=...
+CASHFREE_ENV=production
+
+OTP_DRIVER=email
+SMS_DRIVER=disabled
+WHATSAPP_DRIVER=disabled
+SHIPPING_DRIVER=disabled
+
+MAIL_MAILER=smtp
+MAIL_HOST=smtp.zoho.in        # or smtp.zoho.com
+MAIL_PORT=465
+MAIL_SCHEME=smtps
+MAIL_USERNAME=...
+MAIL_PASSWORD=...
+MAIL_FROM_ADDRESS=...
+```
+
+`BUSINESS_GST_REGISTERED=false` removes GSTIN, HSN/SAC, GST splits and "incl. GST"
+labels from new repairs, AMC, quotes, invoices, credit notes and exports. Existing
+records are not rewritten. Set it to `true` only after `BRAND_GSTIN` is issued.
+
+`SMS_DRIVER`, `WHATSAPP_DRIVER` and `SHIPPING_DRIVER=disabled` are explicit owner
+decisions; `app:go-live-check` reports them as disabled rather than failing. Email
+OTP uses the configured mailer with the same limits and expiry as SMS OTP.
+
 
 ## Layout (Hostinger account u972902690, SSH 145.79.58.70:65002)
 
@@ -51,6 +97,13 @@ by pointing `current` at the previous release (restore the database too if the s
 
 ## Going public
 
-1. Enter live credentials in `shared/.env` (see `.env.production.example`, `docs/PRODUCTION-PLAN.md`).
-2. Set `APP_ENV=production`, `OTP_STAGING_FIXED_CODE=false`, `APP_STAGING_BASIC_AUTH=0`, `APP_STAGING_NOINDEX=false`; run `optimize`.
-3. `app:go-live-check` must pass; then submit the sitemap.
+1. Enter the Cashfree live keys and Zoho mailbox credentials in `shared/.env`; keep
+   the Razorpay keys blank and `ACTIVE_PAYMENT_GATEWAYS=cashfree`.
+2. Confirm the repair-only flags, `BUSINESS_GST_REGISTERED=false`,
+   `OTP_DRIVER=email`, and `SMS_DRIVER` / `WHATSAPP_DRIVER` / `SHIPPING_DRIVER=disabled`
+   unless the owner has approved those channels.
+3. Set `APP_ENV=production`, `OTP_STAGING_FIXED_CODE=false`,
+   `APP_STAGING_BASIC_AUTH=0`, `APP_STAGING_NOINDEX=false`; run `optimize`.
+4. `app:go-live-check` must pass; then submit the sitemap.
+5. Keep shop, buyback and scrap off until their stock, payouts and legal inputs are
+   approved; enabling a flag restores its routes, menus, sitemap entries and AI tools.

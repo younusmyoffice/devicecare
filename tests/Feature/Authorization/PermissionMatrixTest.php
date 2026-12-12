@@ -7,6 +7,7 @@ use App\Filament\Admin\Resources\Products\ProductResource;
 use App\Filament\Admin\Resources\RepairJobs\RepairJobResource;
 use App\Filament\Admin\Resources\Tickets\TicketResource;
 use App\Filament\Admin\Resources\Users\UserResource;
+use App\Models\RepairJob;
 use App\Models\User;
 use Filament\Facades\Filament;
 
@@ -193,4 +194,40 @@ it('allows the support inbox and read-only repair and order lists for support ag
         ->and(RepairJobResource::canCreate())->toBeFalse()
         ->and(OrderResource::canCreate())->toBeFalse()
         ->and(UserResource::canViewAny())->toBeFalse();
+});
+
+it('lets support agents open repair records without changing them', function () {
+    $support = staffWithRole('support_agent');
+    $job = RepairJob::factory()->create();
+
+    $this->actingAs($support);
+
+    expect($support->can('view', $job))->toBeTrue()
+        ->and(RepairJobResource::canEdit($job))->toBeFalse()
+        ->and(RepairJobResource::canDelete($job))->toBeFalse();
+});
+
+it('shows repair actions only to roles with the matching permission', function () {
+    $job = RepairJob::factory()->create(['status' => 'diagnosed']);
+
+    $this->actingAs(staffWithRole('support_agent'));
+    $this->get('/admin/repair-jobs')
+        ->assertOk()
+        ->assertDontSee('Send quote')
+        ->assertDontSee('Update status');
+
+    $this->actingAs(staffWithRole('store_manager'));
+    $this->get('/admin/repair-jobs')
+        ->assertOk()
+        ->assertSee('Assign')
+        ->assertDontSee('Send quote')
+        ->assertDontSee('Update status');
+    expect(RepairJobResource::canEdit($job))->toBeFalse();
+
+    $this->actingAs(staffWithRole('admin'));
+    $this->get('/admin/repair-jobs')
+        ->assertOk()
+        ->assertSee('Assign')
+        ->assertSee('Update status');
+    expect(RepairJobResource::canEdit($job))->toBeTrue();
 });
