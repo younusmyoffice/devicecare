@@ -622,3 +622,13 @@ Three defects were found and fixed with regression tests: support agents could l
 Final gates on dev: Pest 647 passed / 3,156 assertions; Pint clean (821 files); PHPStan no errors; Vite build passed; Playwright 73 desktop and 71 mobile passed with two intentional screenshot skips; Lighthouse medians performance 100 on home, listing, product, repair booking and scrap rates, accessibility 99–100, SEO 100 except the documented repair-booking noindex score of 66. `bash scripts/check-ai-docs.sh` passed after the status and progress edits.
 
 Production was not deployed and no live payment or message was sent. Owner inputs remain in [BLOCKERS.md](BLOCKERS.md): production deployment, Cashfree live credentials and webhook setup, the email OTP mailbox, GST decision, disabled channels, day-one catalog inputs and approval to re-enable shop, buyback or scrap.
+
+## Off-site backups to Backblaze B2 — 12 December 2026
+
+Installed `league/flysystem-aws-s3-v3` 3.35.3 with `aws/aws-sdk-php` 3.413.2 and committed both `composer.json` and `composer.lock`. The existing `s3` disk now backs the private Backblaze B2 bucket through `BACKUP_DISKS=local,s3` and the `AWS_*` keys.
+
+`app:health-check` now checks every configured backup disk instead of taking the newest backup across them. It reports each disk's latest backup age, distinguishes an unreachable disk from an empty one, and fails when any disk has no backup within `MONITOR_BACKUP_MAX_AGE_HOURS`. This prevents a fresh local copy from hiding a stale or missing off-site copy. `backup:clean` continues to use the same disk list and prune each destination.
+
+Added `tests/Feature/MonitoringTest.php` coverage for a healthy local + faked `s3` pair, a missing S3 backup, and cleanup of old backups on both disks. Documented the B2 bucket `mydeviceservicebucketprd`, region `eu-central-003` and endpoint `https://s3.eu-central-003.backblazeb2.com` in [docs/PRODUCTION-DEPLOY.md](docs/PRODUCTION-DEPLOY.md) and `.env.production.example`.
+
+Verification: full Pest 652 passed / 3,187 assertions; the focused monitoring file passes 10 tests / 29 assertions; Pint and PHPStan are clean; and `composer validate` passes. Next action is for the owner to create the restricted B2 application key and enter it in production `shared/.env`, then run `backup:run --only-db`, `backup:clean` and `app:health-check`. Production was not touched.

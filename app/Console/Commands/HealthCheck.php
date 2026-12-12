@@ -155,24 +155,40 @@ class HealthCheck extends Command
 
         try {
             $name = (string) config('backup.backup.name');
-            $latest = collect($disks)
-                ->map(fn (string $disk) => BackupDestination::create($disk, $name)->newestBackup()?->date()->timestamp)
-                ->filter()
-                ->max();
+            $maxAge = (int) config('monitoring.backup_max_age_hours');
+            $fresh = true;
+            $details = [];
+
+            foreach ($disks as $disk) {
+                $destination = BackupDestination::create($disk, $name);
+
+                if (! $destination->isReachable()) {
+                    $fresh = false;
+                    $error = $destination->connectionError();
+                    $details[] = $disk.': unreachable'.($error ? ' ('.$error->getMessage().')' : '');
+
+                    continue;
+                }
+
+                $latest = $destination->newestBackup()?->date()->timestamp;
+
+                if ($latest === null) {
+                    $fresh = false;
+                    $details[] = $disk.': no backup found';
+
+                    continue;
+                }
+
+                $details[] = $disk.': '.Carbon::createFromTimestamp((int) $latest)->diffForHumans();
+                $fresh = $fresh && (time() - (int) $latest) <= $maxAge * 3600;
+            }
         } catch (\Throwable $exception) {
             $this->record('Last database backup', false, $exception->getMessage());
 
             return;
         }
 
-        $maxAge = (int) config('monitoring.backup_max_age_hours');
-        $ok = $latest !== null && (time() - (int) $latest) <= $maxAge * 3600;
-
-        $this->record(
-            'Last database backup',
-            $ok,
-            $latest ? 'Latest backup '.Carbon::createFromTimestamp((int) $latest)->diffForHumans() : 'No backup found on '.implode(', ', $disks),
-        );
+        $this->record('Last database backup', $fresh, implode('; ', $details));
     }
 
     protected function checkStorage(): void

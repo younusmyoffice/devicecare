@@ -80,6 +80,47 @@ Database `u972902690_dcprod` (user of the same name) on 127.0.0.1. Cron (Hosting
 Secrets (database, Basic Auth, admin and backup-archive passwords) are kept outside git in
 the owner's private file on the deploy Mac and in `shared/.env` on the server.
 
+## Off-site backups (Backblaze B2)
+
+Backups write to the local disk and the private B2 bucket. The `s3` disk in
+`config/filesystems.php` is Backblaze-compatible; no separate disk is needed.
+`league/flysystem-aws-s3-v3` is installed and locked in `composer.lock`.
+
+```dotenv
+BACKUP_DISKS=local,s3
+BACKUP_ARCHIVE_PASSWORD=...
+AWS_ACCESS_KEY_ID=...
+AWS_SECRET_ACCESS_KEY=...
+AWS_DEFAULT_REGION=eu-central-003
+AWS_BUCKET=mydeviceservicebucketprd
+AWS_ENDPOINT=https://s3.eu-central-003.backblazeb2.com
+AWS_URL=
+AWS_USE_PATH_STYLE_ENDPOINT=false
+```
+
+Use a B2 application key restricted to `mydeviceservicebucketprd` with list, read,
+write and delete permissions. Keep the bucket private; `AWS_URL` stays blank.
+
+- `backup:run --only-db` writes the archive to every disk in `BACKUP_DISKS`; the
+  daily schedule and `backup:clean` use the same list.
+- `backup:clean` prunes each configured disk independently with the retention
+  settings in `config/backup.php`, and fails if a disk is unreachable instead of
+  reporting a successful cleanup.
+- `app:health-check` reports the age of the newest backup on each configured disk
+  (or `no backup found` / `unreachable`) and fails if any disk is missing a backup
+  within `MONITOR_BACKUP_MAX_AGE_HOURS` (48 by default). A fresh local copy no
+  longer hides a stale or missing off-site copy.
+- Verify after configuring the keys:
+
+```bash
+php artisan backup:run --only-db
+php artisan backup:clean
+php artisan app:health-check
+```
+
+`tests/Feature/MonitoringTest.php` covers a healthy local + faked `s3` pair, a
+missing S3 backup, and cleanup of old backups on both disks.
+
 ## Verified on 10 December 2026
 
 - HTTP redirects to HTTPS; `/.env` 403, `/composer.json` 404; storefront and `/admin` return 401 without credentials, 200 with them; `/up` and `/robots.txt` 200.

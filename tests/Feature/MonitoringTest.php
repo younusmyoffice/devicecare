@@ -6,6 +6,7 @@ use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\Process;
 use Illuminate\Support\Facades\Storage;
+use League\Flysystem\AwsS3V3\AwsS3V3Adapter;
 
 function healthyBackup(string $disk = 'drill'): void
 {
@@ -36,6 +37,60 @@ it('passes when the app, database, queue, scheduler and backup are healthy', fun
     $this->artisan('app:health-check')->assertSuccessful();
 
     Mail::assertNothingSent();
+});
+
+it('requires a recent backup on every configured disk', function () {
+    healthySignals();
+    Storage::fake('s3');
+    config([
+        'backup.backup.destination.disks' => ['local', 's3'],
+        'backup.backup.name' => 'DeviceCare',
+    ]);
+    $backup = 'DeviceCare/'.now()->format('Y-m-d-H-i-s').'.zip';
+    Storage::disk('local')->put($backup, 'fixture');
+    Storage::disk('s3')->put($backup, 'fixture');
+
+    $this->artisan('app:health-check')->assertSuccessful();
+
+    Storage::disk('s3')->deleteDirectory('DeviceCare');
+
+    $this->artisan('app:health-check')->assertFailed();
+});
+
+it('builds the s3 backup disk from the Backblaze settings', function () {
+    config([
+        'filesystems.disks.s3.key' => 'test-key',
+        'filesystems.disks.s3.secret' => 'test-secret',
+        'filesystems.disks.s3.region' => 'eu-central-003',
+        'filesystems.disks.s3.bucket' => 'mydeviceservicebucketprd',
+        'filesystems.disks.s3.endpoint' => 'https://s3.eu-central-003.backblazeb2.com',
+        'filesystems.disks.s3.use_path_style_endpoint' => false,
+    ]);
+
+    expect(Storage::disk('s3')->getAdapter())->toBeInstanceOf(AwsS3V3Adapter::class);
+});
+
+it('cleans old backups on local and s3 disks', function () {
+    Storage::fake('local');
+    Storage::fake('s3');
+    config([
+        'backup.backup.destination.disks' => ['local', 's3'],
+        'backup.backup.name' => 'DeviceCare',
+    ]);
+    $old = 'DeviceCare/2020-01-01-00-00-00.zip';
+    $new = 'DeviceCare/'.now()->format('Y-m-d-H-i-s').'.zip';
+
+    foreach (['local', 's3'] as $disk) {
+        Storage::disk($disk)->put($old, 'old');
+        Storage::disk($disk)->put($new, 'new');
+    }
+
+    $this->artisan('backup:clean', ['--disable-notifications' => true])->assertSuccessful();
+
+    foreach (['local', 's3'] as $disk) {
+        expect(Storage::disk($disk)->exists($old))->toBeFalse()
+            ->and(Storage::disk($disk)->exists($new))->toBeTrue();
+    }
 });
 
 it('emails the configured address when a check fails', function () {

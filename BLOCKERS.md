@@ -12,6 +12,11 @@
 - **Email OTP mailbox.** Configure Zoho `smtp.zoho.in` or `smtp.zoho.com` on port 465
   with `MAIL_SCHEME=smtps` and an owned-domain sender, or another SMTP provider with
   SPF/DKIM. Email OTP and notifications fail without it.
+- **Backblaze B2 application key.** Production backups use `BACKUP_DISKS=local,s3`
+  with bucket `mydeviceservicebucketprd`, region `eu-central-003` and endpoint
+  `https://s3.eu-central-003.backblazeb2.com`. Create a bucket-restricted key with
+  list/read/write/delete access, enter it in `shared/.env`, then run one backup and
+  `app:health-check`; the health check now requires a fresh archive on both disks.
 - **No GST registration at launch.** `BUSINESS_GST_REGISTERED=false` keeps GSTIN,
   HSN/SAC, tax splits and "incl. GST" labels out of new records. Set it to `true`
   only after the GSTIN is issued; existing records are not rewritten.
