@@ -39,12 +39,12 @@ Last updated: 13 December 2026.
 
 ### 5. Business details
 - [ ] Tell Claude whether the shop takes cash or UPI. **(tell Claude)**
-- [ ] Set up Backblaze lifecycle: go to **Buckets → mydeviceservicebucketprd → Lifecycle Settings → "Keep only the last version"**.
+- [ ] Create the AWS S3 bucket in **Mumbai (ap-south-1)**, turn on default encryption and block public access. Keep the lifecycle rule for old versions.
 
 ### 6. Claude's deployment steps (after all of the above)
 1. Back up production.
 2. Deploy the latest version.
-3. Set the laptop-only, Zoho, Cashfree and Backblaze settings.
+3. Set the laptop-only, Zoho, Cashfree and AWS S3 (Mumbai) backup settings.
 4. Load the repair catalogue.
 5. Test a backup and restore.
 6. Run the go-live check.

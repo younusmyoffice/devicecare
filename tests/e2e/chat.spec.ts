@@ -93,10 +93,3 @@ test('resumes a guest chat after navigation and isolates a fresh browser session
     await expect(chat.getByLabel('Message', { exact: true })).toHaveCount(0);
 });
 
-test('tablet visitors can dismiss the cookie notice while support is available', async ({ page }) => {
-    await page.setViewportSize({ width: 768, height: 900 });
-    await page.goto('/');
-    await expect(page.getByRole('button', { name: 'DeviceCare support' })).toBeVisible();
-    await page.getByRole('button', { name: 'Got it' }).click({ timeout: 5000 });
-    await expect(page.getByRole('dialog', { name: 'Cookie consent' })).toHaveCount(0);
-});

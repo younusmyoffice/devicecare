@@ -116,6 +116,14 @@
             </button>
 
             <p class="mt-3 text-center text-[11px] text-slate-500">{{ __(":invoice · 7-day replacement · 6-month warranty", ['invoice' => gst_registered() ? 'GST invoice' : 'Invoice']) }}</p>
+
+            <p class="mt-2 text-center text-[11px] text-slate-500">
+                {{ __('By placing this order you agree to our') }}
+                <a href="{{ route('pages.show', 'terms') }}" class="underline" target="_blank" rel="noopener">{{ __('Terms of Service') }}</a>,
+                <a href="{{ route('pages.show', 'refund-policy') }}" class="underline" target="_blank" rel="noopener">{{ __('Refund Policy') }}</a>
+                {{ __('and') }}
+                <a href="{{ route('pages.show', 'privacy-policy') }}" class="underline" target="_blank" rel="noopener">{{ __('Privacy Policy') }}</a>.
+            </p>
         </aside>
     </div>
 </div>

@@ -16,6 +16,21 @@ export default defineConfig({
     ],
     use: {
         baseURL,
+        // Returning visitors have already chosen. The cookie-consent spec
+        // overrides this with an empty state to test the first visit.
+        storageState: {
+            cookies: [{
+                name: 'cookie_consent',
+                value: 'essential',
+                domain: '127.0.0.1',
+                path: '/',
+                expires: -1,
+                httpOnly: false,
+                secure: false,
+                sameSite: 'Lax',
+            }],
+            origins: [],
+        },
         trace: 'retain-on-failure',
         screenshot: 'only-on-failure',
         video: 'off',

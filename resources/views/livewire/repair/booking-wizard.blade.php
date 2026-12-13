@@ -259,6 +259,13 @@
                         <span wire:loading wire:target="book">{{ __("Booking…") }}</span>
                     </button>
                 </div>
+
+                <p class="mt-3 text-xs text-slate-500">
+                    {{ __("By confirming, you agree to our") }}
+                    <a href="{{ route('pages.show', 'terms') }}" class="link" target="_blank" rel="noopener">{{ __("Terms of Service") }}</a>
+                    {{ __("and") }}
+                    <a href="{{ route('pages.show', 'privacy-policy') }}" class="link" target="_blank" rel="noopener">{{ __("Privacy Policy") }}</a>.
+                </p>
             @endif
 
             @if ($step === 9)

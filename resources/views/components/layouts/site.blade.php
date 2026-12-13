@@ -61,6 +61,42 @@
     @endif
     <link rel="manifest" href="{{ route('pwa.manifest') }}">
     <meta name="theme-color" content="{{ brand('primary_color', '#0F766E') }}">
+
+    {{-- Consent gate. Essential cookies always work. Nothing optional may
+         load unless the visitor chose "Accept all": add optional tags as
+         <script type="text/plain" data-consent="optional"> or call
+         window.dcConsent.loadOptionalScript(). --}}
+    <script>
+        (function () {
+            var name = 'cookie_consent';
+            var maxAge = 31536000;
+            function read() {
+                var parts = document.cookie ? document.cookie.split('; ') : [];
+                for (var i = 0; i < parts.length; i++) {
+                    var pair = parts[i].split('=');
+                    if (pair[0] === name) { return decodeURIComponent(pair[1] || ''); }
+                }
+                return '';
+            }
+            window.dcConsent = {
+                value: read,
+                optionalAllowed: function () { return read() === 'all'; },
+                set: function (value) {
+                    if (value !== 'all' && value !== 'essential') { return; }
+                    document.cookie = name + '=' + value + '; path=/; max-age=' + maxAge + '; samesite=lax' + (location.protocol === 'https:' ? '; secure' : '');
+                    document.dispatchEvent(new CustomEvent('dc-consent-change', { detail: { value: value } }));
+                },
+                loadOptionalScript: function (src) {
+                    if (!this.optionalAllowed()) { return false; }
+                    var script = document.createElement('script');
+                    script.src = src;
+                    script.async = true;
+                    document.head.appendChild(script);
+                    return true;
+                }
+            };
+        })();
+    </script>
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="default">
     <meta name="apple-mobile-web-app-title" content="{{ brand('name') }}">

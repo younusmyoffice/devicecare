@@ -1,5 +1,5 @@
 {
-  "measuredAt": "2026-12-12T20:42:59.306Z",
+  "measuredAt": "2026-12-13T00:25:39.195Z",
   "targets": {
     "performance": 90,
     "accessibility": 95,
@@ -8,13 +8,13 @@
   },
   "pages": {
     "home": {
-      "performance": 98,
+      "performance": 100,
       "accessibility": 100,
       "best-practices": 100,
       "seo": 100,
       "range": {
         "performance": [
-          98,
+          67,
           100
         ],
         "accessibility": [
@@ -56,13 +56,13 @@
       }
     },
     "product-detail": {
-      "performance": 99,
+      "performance": 100,
       "accessibility": 100,
       "best-practices": 100,
       "seo": 100,
       "range": {
         "performance": [
-          98,
+          100,
           100
         ],
         "accessibility": [
@@ -80,14 +80,14 @@
       }
     },
     "repair-booking": {
-      "performance": 98,
+      "performance": 96,
       "accessibility": 100,
       "best-practices": 100,
       "seo": 66,
       "range": {
         "performance": [
-          97,
-          98
+          96,
+          99
         ],
         "accessibility": [
           100,

@@ -135,8 +135,6 @@ test.describe('Guest storefront', () => {
         await page.getByRole('link', { name: 'हिं' }).click();
         await page.waitForLoadState('networkidle');
 
-        await page.getByRole('button', { name: 'ठीक है' }).click();
-        await expect(page.getByRole('dialog', { name: 'कुकी सहमति' })).toHaveCount(0);
         await page.goto('/repair/book');
         await expect(page.getByRole('heading', { name: 'आप क्या ठीक कराना चाहेंगे?' })).toBeVisible();
         await page.getByRole('button', { name: /^Laptop/ }).first().click();

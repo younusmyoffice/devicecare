@@ -107,12 +107,19 @@ and a desktop.
 ## Legal pages on production
 
 `ProductionSeeder` creates the CMS pages once. Existing pages are skipped, so a
-lawyer-approved body typed into the admin panel is never overwritten by a later seed.
-New pages are inserted with `needs_legal_review=true` and its built-in placeholder body.
+lawyer-approved body is never overwritten by a later seed. New pages are inserted with
+`needs_legal_review=true` and its built-in placeholder body.
 
-The reviewed drafts are in `docs/legal/for-lawyer/01`–`06`. Do **not** paste them as
-final copy. After the lawyer approves the bracketed items, replace each page body in
-**Admin → Pages** and clear the review flag. Titles must be:
+The lawyer-approved texts are in `docs/legal/final`. Publish them with the idempotent
+command; it changes only the page title and body, clears the legal-review flag and
+creates missing pages:
+
+```bash
+php artisan app:publish-legal-pages --dry-run   # lists what would change
+php artisan app:publish-legal-pages             # writes the approved text
+```
+
+A second run reports that every page is already up to date. Titles must be:
 
 | Path | Title |
 |---|---|
@@ -121,7 +128,7 @@ final copy. After the lawyer approves the bracketed items, replace each page bod
 | `/refund-policy` | Refund Policy |
 | `/cancellation-policy` | Cancellation Policy |
 | `/shipping-policy` | Service Delivery Policy |
-| `/warranty-policy` | Warranty Policy |
+| `/warranty` | Warranty Policy |
 
 The seeder corrects the two older placeholder titles (`Returns & Refunds Policy`,
 `Shipping & Delivery Policy`) but it does not rewrite bodies.
@@ -146,10 +153,11 @@ Database `u972902690_dcprod` (user of the same name) on 127.0.0.1. Cron (Hosting
 Secrets (database, Basic Auth, admin and backup-archive passwords) are kept outside git in
 the owner's private file on the deploy Mac and in `shared/.env` on the server.
 
-## Off-site backups (Backblaze B2)
+## Off-site backups (AWS S3 Mumbai)
 
-Backups write to the local disk and the private B2 bucket. The `s3` disk in
-`config/filesystems.php` is Backblaze-compatible; no separate disk is needed.
+The lawyer requires backups stored in India, so the off-site copy uses AWS S3 in
+`ap-south-1` (Mumbai). Backblaze B2 is no longer used. Backups write to the local
+disk and the private S3 bucket through the `s3` disk in `config/filesystems.php`;
 `league/flysystem-aws-s3-v3` is installed and locked in `composer.lock`.
 
 ```dotenv
@@ -157,15 +165,38 @@ BACKUP_DISKS=local,s3
 BACKUP_ARCHIVE_PASSWORD=...
 AWS_ACCESS_KEY_ID=...
 AWS_SECRET_ACCESS_KEY=...
-AWS_DEFAULT_REGION=eu-central-003
-AWS_BUCKET=mydeviceservicebucketprd
-AWS_ENDPOINT=https://s3.eu-central-003.backblazeb2.com
+AWS_DEFAULT_REGION=ap-south-1
+AWS_BUCKET=                 # owner fills the bucket name; keep it private
+AWS_ENDPOINT=               # empty: use the native AWS endpoint
 AWS_URL=
 AWS_USE_PATH_STYLE_ENDPOINT=false
 ```
 
-Use a B2 application key restricted to `mydeviceservicebucketprd` with list, read,
-write and delete permissions. Keep the bucket private; `AWS_URL` stays blank.
+Create one IAM user for the backups with this least-privilege policy, limited to
+the single backup bucket. Replace `YOUR-BUCKET` with the bucket name.
+
+```json
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "BackupBucketList",
+      "Effect": "Allow",
+      "Action": "s3:ListBucket",
+      "Resource": "arn:aws:s3:::YOUR-BUCKET"
+    },
+    {
+      "Sid": "BackupObjects",
+      "Effect": "Allow",
+      "Action": ["s3:GetObject", "s3:PutObject", "s3:DeleteObject"],
+      "Resource": "arn:aws:s3:::YOUR-BUCKET/*"
+    }
+  ]
+}
+```
+
+Enable S3 default encryption on the bucket and block public access. `AWS_URL`
+stays blank.
 
 - `backup:run --only-db` writes the archive to every disk in `BACKUP_DISKS`; the
   daily schedule and `backup:clean` use the same list.

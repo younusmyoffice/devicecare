@@ -78,7 +78,6 @@ test('staff receive and inspect a customer return and settle two partial refunds
 
 test('customer declines a repair quote, opens a warranty claim and purchases AMC', async ({ page }) => {
     await loginCustomer(page);
-    await page.getByRole('button', { name: 'Got it' }).click();
     await page.goto(records.quote);
     await page.getByRole('button', { name: 'Decline quote' }).click();
     await expect(page.getByText(/quote is closed|declined the quote/i).first()).toBeVisible();

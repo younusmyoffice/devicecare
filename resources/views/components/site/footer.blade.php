@@ -67,9 +67,12 @@
         </div>
     </div>
     <div class="border-t border-slate-800">
-        <div class="container-page flex flex-col items-center justify-between gap-2 py-5 text-xs text-slate-400 sm:flex-row">
+        <div class="container-page flex flex-col items-center justify-between gap-2 pt-5 pb-24 text-xs text-slate-400 lg:py-5 sm:flex-row">
             <p>© {{ date('Y') }} {{ brand('name') }}. All rights reserved.</p>
-            <p>{{ __("Payments secured by Cashfree · UPI · Cards · Netbanking") }}</p>
+            <p class="flex flex-wrap items-center justify-center gap-3">
+                <button type="button" class="underline hover:text-white" data-cookie-settings>{{ __('Cookie settings') }}</button>
+                <span>{{ __("Payments secured by Cashfree · UPI · Cards · Netbanking") }}</span>
+            </p>
         </div>
     </div>
 </footer>
