@@ -112,10 +112,10 @@ it('reports disabled messaging drivers as an owner decision in the go-live check
     Artisan::call('app:go-live-check');
     $output = Artisan::output();
 
-    expect($output)->toContain('disabled (owner decision)')
-        ->and($output)->toContain('SMS ready or disabled')
-        ->and($output)->toContain('WhatsApp ready or disabled')
-        ->and($output)->toContain('Shipping ready or disabled')
-        ->and($output)->toContain('Payment mode is live')
+    expect($output)->toContain('off by owner decision')
+        ->and($output)->toContain('SMS is ready or off by decision')
+        ->and($output)->toContain('WhatsApp is ready or off by decision')
+        ->and($output)->toContain('Courier shipping is ready or off by decision')
+        ->and($output)->toContain('Payments take real money')
         ->and($output)->not->toContain('Razorpay RAZORPAY_KEY');
 });

@@ -37,6 +37,13 @@ use Illuminate\Support\Facades\Route;
 
 Route::get('/', HomeController::class)->name('home');
 
+if (app()->environment('local', 'testing')) {
+    // Lets the browser suite see each branded error page. Never registered in production.
+    Route::get('/_errors/{code}', function (int $code) {
+        abort(in_array($code, [401, 402, 403, 404, 419, 429, 500, 503], true) ? $code : 404);
+    })->whereNumber('code');
+}
+
 Route::view('/support/chat', 'pages.chat.frame')->name('support.chat');
 
 Route::get('/manifest.webmanifest', [PwaController::class, 'manifest'])->name('pwa.manifest');

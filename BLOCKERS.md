@@ -1,5 +1,20 @@
 # DeviceCare launch blockers
 
+## Launch polish, 13 December 2026
+
+- **No service is assigned the 180-day repair warranty.** The approved policy allows
+  30, 90 or 180 days and site copy now says so. The catalogue still uses 30 or 90 days.
+  The owner must approve a 180-day service or confirm that none is offered.
+- **Production FAQ copy is not seeded.** `ProductionSeeder` creates no FAQs, so the
+  owner must approve the public FAQ answers. The demo FAQs in `DatabaseSeeder` now
+  follow the approved policies (Bengaluru city limits, free diagnosis, Cashfree only).
+- **Launch flags must be changed on the server.** The go-live check fails if
+  `APP_STAGING_BASIC_AUTH` or `APP_STAGING_NOINDEX` is on. Turn both off only when the
+  owner is ready for public traffic.
+- **Cashfree live keys and a transfer test are still needed.** Sandbox flows,
+  signatures, replays, failed payments and advance refunds are covered by tests; no live
+  money has moved.
+
 ## Production repair catalogue, 13 December 2026
 
 - **Every catalogue price is owner-to-confirm.** The 53 service ranges in
@@ -7,16 +22,14 @@
   `database/data/repair-catalogue.php` are planning figures, not approved prices.
   The owner must approve or amend them before the real
   `php artisan app:seed-repair-catalogue` run.
-- **Warranty assignment needs approval.** The catalogue uses 0, 30 or 90 days.
+- **Warranty assignment needs approval.** The approved policy allows 30, 90 or 180
+  days. The catalogue uses 30 or 90 days and no service is assigned 180 days yet.
   Confirm each service, especially the 90-day MacBook rows and the 30-day hinge and
-  liquid-damage rows; no service is assigned 180 days yet.
-- **Opening hours and pickup/drop coverage are unconfirmed.** The legal Service
-  Delivery Policy and booking copy need real shop hours, pickup/drop pincodes and any
-  pickup charge (₹0 at launch unless stated).
-- **Legal pages are still drafts.** `ProductionSeeder` preserves existing bodies but
-  the reviewed text in `docs/legal/for-lawyer/01`–`06` must be lawyer-approved and
-  pasted into the CMS. The refund and delivery titles are now "Refund Policy" and
-  "Service Delivery Policy".
+  liquid-damage rows.
+- **Pickup and drop coverage needs the real pincodes and charge.** The approved
+  Service Delivery Policy gives Bengaluru city limits and shop hours Mon–Sat
+  9:00–20:00. The booking copy still needs the pickup/drop pincodes and any pickup
+  charge (₹0 at launch unless stated).
 - **The catalogue command has not run on production.** The owner's other assistant
   deploys. Follow [PRODUCTION-DEPLOY.md](docs/PRODUCTION-DEPLOY.md): backup,
   `--dry-run`, then the real run. Running it does not approve the prices above.
@@ -29,15 +42,8 @@
   email and no-GST settings.
 - **Cashfree live credentials.** Production needs the live client ID, secret and
   webhook signing secret. Do not add Razorpay keys; `ACTIVE_PAYMENT_GATEWAYS=cashfree`
-  validates only the active gateway. `PAYMENT_MODE=live`.
-- **Email OTP mailbox.** Configure Zoho `smtp.zoho.in` or `smtp.zoho.com` on port 465
-  with `MAIL_SCHEME=smtps` and an owned-domain sender, or another SMTP provider with
-  SPF/DKIM. Email OTP and notifications fail without it.
-- **Backblaze B2 application key.** Production backups use `BACKUP_DISKS=local,s3`
-  with bucket `mydeviceservicebucketprd`, region `eu-central-003` and endpoint
-  `https://s3.eu-central-003.backblazeb2.com`. Create a bucket-restricted key with
-  list/read/write/delete access, enter it in `shared/.env`, then run one backup and
-  `app:health-check`; the health check now requires a fresh archive on both disks.
+  validates only the active gateway. `PAYMENT_MODE=live`. Until the transfer test
+  passes, use the Cashfree sandbox only.
 - **No GST registration at launch.** `BUSINESS_GST_REGISTERED=false` keeps GSTIN,
   HSN/SAC, tax splits and "incl. GST" labels out of new records. Set it to `true`
   only after the GSTIN is issued; existing records are not rewritten.
@@ -70,7 +76,6 @@
   credential file deleted. [STAFF-TRIAL.md](docs/STAFF-TRIAL.md) records the results,
   screenshots and the three role fixes. A pickup-agent trial remains for when buyback
   and scrap are enabled.
-- **The legal pack needs a lawyer and the entity facts.** [DeviceCare-policies-for-legal-review.docx](docs/legal/DeviceCare-policies-for-legal-review.docx) and its [Markdown source](docs/legal/DeviceCare-policies-draft.md) are ready for review. The lawyer must replace `[COMPANY LEGAL NAME]`, `[GSTIN]`, `[GRIEVANCE OFFICER NAME/EMAIL]`, `[RECYCLER NAME/REGISTRATION]` and the processor, address and retention details with verified facts. The document is a draft, not legal advice.
 - **Owner intake files need real inputs.** Complete [inventory.csv](docs/day-one/forms/inventory.csv) against a dated physical count with approved photos, the [business-details.xlsx](docs/day-one/forms/business-details.xlsx) decisions, and the [policy-decisions.csv](docs/day-one/forms/policy-decisions.csv) Accept/Amend/Defer entries. Application steps are in the [forms README](docs/day-one/forms/README.md).
 - **Human execution still required.** Run the role scripts in [STAFF-TRIAL.md](docs/STAFF-TRIAL.md), the 15-minute [phone test](docs/PHONE-TEST.md) on a real Android phone and iPhone, and the [production cutover](docs/PRODUCTION-PLAN.md) only after the owner authorizes it. Do not use live payments, messages or customer data for any of these.
 
