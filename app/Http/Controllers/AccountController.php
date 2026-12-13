@@ -103,7 +103,7 @@ class AccountController extends Controller
             'status' => 'open',
         ]);
 
-        return back()->with('status', 'Warranty claim raised. Our team will contact you within one working day.');
+        return back()->with('status', 'Warranty claim raised. We reply within 2 working days and aim to resolve the claim within 30 days.');
     }
 
     public function orders(): View
@@ -130,7 +130,7 @@ class AccountController extends Controller
 
         $orders->transition($order, OrderStatus::ReturnRequested, auth()->user(), 'Return requested by customer');
 
-        return back()->with('status', 'Return requested. Our team will arrange pickup within 48 hours.');
+        return back()->with('status', 'Return requested. Our team will contact you with the next steps.');
     }
 
     public function orderInvoice(Order $order, InvoiceService $invoices): Response

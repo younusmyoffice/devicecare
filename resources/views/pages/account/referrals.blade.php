@@ -3,7 +3,7 @@
         <x-site.account-nav />
         <div>
             <h1 class="text-2xl font-bold">Referrals & rewards</h1>
-            <p class="mt-1 text-sm text-slate-600">{{ __("Share DeviceCare, earn points when a friend completes their first repair, order or pickup.") }}</p>
+            <p class="mt-1 text-sm text-slate-600">{{ __("Share our service, earn points when a friend completes their first repair or pickup.") }}</p>
 
             <div class="mt-4 grid gap-3 sm:grid-cols-3">
                 <div class="card-pad">

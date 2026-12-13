@@ -7,9 +7,9 @@ const repairCode = `RPR-${seedYear}0002`;
 const orderCode = `ORD-${seedYear}0001`;
 
 async function openChat(page: Page) {
-    await page.getByRole('button', { name: 'DeviceCare support' }).click();
+    await page.getByRole('button', { name: 'Support' }).click();
     const chat = page.frameLocator('#support-dialog iframe');
-    await expect(chat.getByRole('heading', { name: 'DeviceCare support' })).toBeVisible();
+    await expect(chat.getByRole('heading', { name: 'Support' })).toBeVisible();
     return chat;
 }
 
@@ -52,14 +52,14 @@ test('tracks an order from the customer account and saves the transcript', async
     await chat.getByRole('button', { name: 'Send', exact: true }).click();
     await expect(chat.getByRole('log').locator('article').last()).toContainText(/placed|confirmed|shipped|delivered/);
     await page.goto('/account/chats');
-    await page.getByRole('link', {name: /DeviceCare support ·/}).first().click();
+    await page.getByRole('link', {name: /Support ·/}).first().click();
     await expect(page.locator('article').nth(-2)).toContainText(`Track ${orderCode}`);
 });
 
 test('uses Hindi in chat', async ({ page }) => {
     await page.goto('/');
     await page.getByRole('link', { name: 'हिं' }).click();
-    await page.getByRole('button', { name: 'DeviceCare सहायता' }).click();
+    await page.getByRole('button', { name: 'सहायता' }).click();
     const chat = page.frameLocator('#support-dialog iframe');
     await chat.getByLabel('संदेश').fill('नमस्ते');
     await chat.getByRole('button', { name: 'भेजें', exact: true }).click();
@@ -70,7 +70,7 @@ test('resumes a guest chat after navigation and isolates a fresh browser session
     await page.goto('/');
     let chat = await openChat(page);
     if (testInfo.project.name === 'mobile') {
-        const bounds = await page.getByRole('dialog', { name: 'DeviceCare support', exact: true }).boundingBox();
+        const bounds = await page.getByRole('dialog', { name: 'Support', exact: true }).boundingBox();
         expect(bounds).toEqual({ x: 0, y: 0, ...page.viewportSize() });
     }
     await chat.getByLabel('Message', { exact: true }).fill('My guest chat');

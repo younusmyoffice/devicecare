@@ -52,7 +52,7 @@ test.describe('Cookie consent', () => {
     test('tablet visitors can dismiss the notice while support is available', async ({ page }) => {
         await page.setViewportSize({ width: 768, height: 900 });
         await page.goto('/');
-        await expect(page.getByRole('button', { name: 'DeviceCare support' })).toBeVisible();
+        await expect(page.getByRole('button', { name: 'Support' })).toBeVisible();
         await page.getByRole('button', { name: 'Essential only' }).click();
         await expect(banner(page)).toBeHidden();
     });

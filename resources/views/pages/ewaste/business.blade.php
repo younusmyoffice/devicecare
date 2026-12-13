@@ -67,7 +67,7 @@
         </div>
 
         <aside class="card h-fit p-5">
-            <h2 class="text-sm font-semibold uppercase tracking-wide text-slate-500">{{ __("Why DeviceCare") }}</h2>
+            <h2 class="text-sm font-semibold uppercase tracking-wide text-slate-500">{{ __("Why us") }}</h2>
             <ul class="mt-3 space-y-2 text-sm text-slate-700">
                 <li>{{ __("✓ EPR-aligned recycling partners") }}</li>
                 <li>{{ __("✓ Serial-wise asset register and certificates") }}</li>

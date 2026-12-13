@@ -256,3 +256,59 @@ it('can retry a lost refund acknowledgement with identical provider keys and rel
             ->and($request['refund_id'])->toBe($reference);
     }
 });
+
+it('sends the return and webhook URLs when it creates a Cashfree order', function () {
+    Http::fake(['sandbox.cashfree.com/pg/orders' => Http::response([
+        'order_id' => 'ORD-RET-1', 'payment_session_id' => 'session_ret',
+    ], 200)]);
+
+    app(PaymentManager::class)->gateway('cashfree')->createOrder(50000, 'ORD-RET', [
+        'return_url' => 'https://example.test/pay/repair/JOB-1',
+        'notify_url' => 'https://example.test/webhooks/cashfree',
+    ]);
+
+    Http::assertSent(fn ($request) => $request['order_meta']['return_url'] === 'https://example.test/pay/repair/JOB-1'
+        && $request['order_meta']['notify_url'] === 'https://example.test/webhooks/cashfree');
+});
+
+it('records a failed Cashfree payment without marking the order paid', function () {
+    $order = cashfreeOrder();
+    $body = json_encode([
+        'type' => 'PAYMENT_FAILED_WEBHOOK',
+        'data' => [
+            'order' => ['order_id' => $order->gateway_order_id],
+            'payment' => ['cf_payment_id' => 'cf_failed_1', 'payment_status' => 'FAILED', 'payment_amount' => 1500],
+        ],
+    ]);
+    $timestamp = (string) time();
+
+    $this->call('POST', '/webhooks/cashfree', [], [], [], [
+        'CONTENT_TYPE' => 'application/json',
+        'HTTP_X_WEBHOOK_SIGNATURE' => cashfreeWebhookSignature($body, $timestamp),
+        'HTTP_X_WEBHOOK_TIMESTAMP' => $timestamp,
+    ], $body)->assertOk();
+
+    expect($order->fresh()->payment_status)->toBe(PaymentStatus::Pending)
+        ->and($order->payments()->latest('id')->first()->status)->toBe(PaymentStatus::Failed)
+        ->and($order->payments()->latest('id')->first()->gateway_id)->toBe('cf_failed_1');
+});
+
+it('returns an advance for work not done once, even if staff submit it twice', function () {
+    $order = cashfreeOrder();
+    $service = app(OrderService::class);
+    $service->markPaid($order, 'cf_advance');
+    $key = (string) str()->uuid();
+
+    Http::preventStrayRequests();
+    Http::fake(['*/refunds' => Http::response([
+        'refund_id' => str_replace('-', '', $key),
+        'refund_status' => 'SUCCESS',
+        'refund_amount' => 1500,
+    ])]);
+
+    $service->refund($order, $order->total, $key, 'Advance returned: work not done');
+    $service->refund($order, $order->total, $key, 'Advance returned: work not done');
+
+    expect($order->fresh()->payment_status)->toBe(PaymentStatus::Refunded)
+        ->and($order->payments()->where('method', 'refund')->count())->toBe(1);
+});

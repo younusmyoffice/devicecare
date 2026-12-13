@@ -2,7 +2,7 @@
     <section class="bg-brand-900 py-10 text-white">
         <div class="container-page">
             <p class="text-xs font-semibold uppercase tracking-wide text-accent-300">{{ __("Service area") }}</p>
-            <h1 class="mt-2 text-3xl font-extrabold">DeviceCare in {{ $city->name }}</h1>
+            <h1 class="mt-2 text-3xl font-extrabold">{{ brand('name') }} in {{ $city->name }}</h1>
             <p class="mt-2 max-w-2xl text-sm text-white/80">Repair by {{ repair_service_modes_label() }}, plus buyback and e-waste pickup across {{ $pincodeCount }} pincodes in {{ $city->name }}.</p>
             <div class="mt-5 flex flex-wrap gap-3">
                 <a href="{{ route('repair.book') }}" class="btn-accent">{{ __("Book a repair") }}</a>

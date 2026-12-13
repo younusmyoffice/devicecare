@@ -20,5 +20,6 @@
         </tbody>
     </table>
     <p style="margin-top:14px">Approve online: {{ route('repair.quote.show', [$job->code, $job->approval_token]) }}</p>
-    <p class="muted">Quote valid for 7 days. No work begins until you approve. Warranty applies to the replaced part and workmanship.</p>
+    <p class="muted">Diagnosis is free. Quote valid for 7 days. No work begins until you approve. Warranty of {{ max(30, (int) $job->warranty_days) }} days from handover applies to the replaced part and workmanship. Repair charges are not refundable once approved work is done.</p>
+    <p class="muted">Questions: {{ brand('support_email') ?: brand('email') }} · {{ brand('phone') }}</p>
 </body></html>

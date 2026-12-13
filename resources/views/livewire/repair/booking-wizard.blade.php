@@ -215,7 +215,7 @@
 
             @if ($step === 8)
                 <h2 class="text-lg font-semibold">{{ __("Verify your mobile number") }}</h2>
-                <p class="mt-1 text-sm text-slate-600">{{ __("We'll send booking updates on WhatsApp and SMS. In local mode the OTP is") }} <strong>123456</strong>.</p>
+                <p class="mt-1 text-sm text-slate-600">{{ __("We'll send booking updates by email and phone. In local mode the OTP is") }} <strong>123456</strong>.</p>
 
                 @if (session('otp_sent'))
                     <div class="mt-3 rounded-xl bg-emerald-50 px-4 py-3 text-sm text-emerald-700">{{ session('otp_sent') }}</div>

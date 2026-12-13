@@ -55,7 +55,7 @@
                     @endif
                 </div>
                 @if ($product->isSourcePreview())
-                    <p class="mt-2 text-sm text-amber-800">Catalog preview · Reference price only. DeviceCare stock, condition and warranty are unconfirmed. Source photos do not show an inspected DeviceCare unit.</p>
+                    <p class="mt-2 text-sm text-amber-800">Catalog preview · Reference price only. Stock, condition and warranty are unconfirmed. Source photos do not show an inspected unit.</p>
                 @else
                 <p class="mt-1 text-xs text-slate-500">{{ gst_registered() ? 'Inclusive of GST · ' : '' }}{{ $deliveryEstimate['estimate'] ?? 'Delivery in 2–4 days' }}</p>
                 @endif

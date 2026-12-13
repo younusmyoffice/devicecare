@@ -37,12 +37,15 @@
                         <td style="padding:20px 28px;background:#f8fafc;border-top:1px solid #e2e8f0;font-size:12px;color:#64748b;line-height:1.6;">
                             <strong style="color:#334155;">{{ brand('name') }}</strong><br>
                             {{ brand('address') }}<br>
-                            {{ brand('phone') }} · {{ brand('email') }}
+                            {{ brand('phone') }} · <a href="mailto:{{ brand('support_email') ?: brand('email') }}" style="color:{{ brand('primary_color', '#0F766E') }};">{{ brand('support_email') ?: brand('email') }}</a>
                             @if (gst_registered() && brand('gstin'))<br>GSTIN {{ brand('gstin') }}@endif
                             @if (brand('social_instagram'))
                                 <br><a href="{{ brand('social_instagram') }}" style="color:{{ brand('primary_color', '#0F766E') }};">Instagram</a>
                             @endif
-                            <br><span style="color:#94a3b8;">You received this email because of your account activity. Replies go to {{ brand('support_email') ?: brand('email') }}.</span>
+                            @if (! empty($policySlug) && ! empty($policyLabel))
+                                <br><a href="{{ route('pages.show', $policySlug) }}" style="color:{{ brand('primary_color', '#0F766E') }};">{{ $policyLabel }}</a>
+                            @endif
+                            <br><span style="color:#94a3b8;">You received this email because of your account activity. Reply to this email or write to {{ brand('support_email') ?: brand('email') }} for help.</span>
                         </td>
                     </tr>
                 </table>

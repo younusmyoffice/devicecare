@@ -22,5 +22,5 @@
         @endforeach
         </tbody>
     </table>
-    <p class="muted" style="margin-top:20px">Warranty: {{ $job->warranty_days ?? 0 }} days from completion. Customer signature: ____________________</p>
+    <p class="muted" style="margin-top:20px">Warranty: {{ max(30, (int) $job->warranty_days) }} days from handover. Repair charges are not refundable once approved work is done. Customer signature: ____________________</p>
 </body></html>

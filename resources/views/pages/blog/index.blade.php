@@ -1,4 +1,4 @@
-<x-layouts.site title="Repair guides, buying tips & e-waste insights" description="Practical guides on laptop repair, refurbished buying and responsible e-waste recycling from the DeviceCare team.">
+<x-layouts.site title="Repair guides, buying tips & e-waste insights" description="Practical guides on laptop and computer repair from our team.">
     <div class="container-page py-10">
         <h1 class="text-3xl font-bold">{{ __("Blog") }}</h1>
         <p class="mt-2 max-w-2xl text-sm text-slate-600">{{ __("Repair guides, buying advice and sustainability notes from our workshop.") }}</p>

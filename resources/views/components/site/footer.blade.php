@@ -47,7 +47,7 @@
             </ul>
             <h3 class="mb-3 mt-6 text-sm font-semibold uppercase tracking-wide text-white">{{ __('Policies') }}</h3>
             <ul class="space-y-2 text-sm">
-                @foreach (['terms' => __('Terms'), 'privacy-policy' => __('Privacy'), 'refund-policy' => __('Returns'), 'warranty' => __('Warranty'), 'shipping-policy' => __('Shipping'), 'cancellation-policy' => __('Cancellation')] as $slug => $label)
+                @foreach (['terms' => __('Terms'), 'privacy-policy' => __('Privacy'), 'refund-policy' => __('Refunds'), 'warranty' => __('Warranty'), 'shipping-policy' => __('Service delivery'), 'cancellation-policy' => __('Cancellation')] as $slug => $label)
                     <li><a href="{{ route('pages.show', $slug) }}" class="hover:text-white">{{ $label }}</a></li>
                 @endforeach
             </ul>

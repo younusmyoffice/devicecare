@@ -30,7 +30,14 @@
                             <span class="text-xs font-semibold text-brand-700">{{ $job->status->label() }}</span>
                         </a>
                     @empty
-                        <p class="card-pad mt-2 text-sm text-slate-600">{{ __("No active repairs.") }} <a href="{{ route('repair.book') }}" class="font-semibold text-brand-700">{{ __("Book one →") }}</a></p>
+                        <div class="card-pad mt-2 text-sm text-slate-600">
+                            <p>{{ __("No active repairs.") }}</p>
+                            <p class="mt-2">
+                                <a href="{{ route('repair.book') }}" class="font-semibold text-brand-700">{{ __("Book a repair →") }}</a>
+                                <span class="mx-1 text-slate-300">·</span>
+                                <a href="mailto:{{ brand('email') }}" class="font-semibold text-brand-700">{{ __("Ask a question") }}</a>
+                            </p>
+                        </div>
                     @endforelse
                 </section>
             @endif
@@ -44,7 +51,10 @@
                             <span class="font-medium">{{ money($order->total) }}</span>
                         </a>
                     @empty
-                        <p class="card-pad mt-2 text-sm text-slate-600">{{ __("No orders yet.") }} <a href="{{ route('laptops.index') }}" class="font-semibold text-brand-700">{{ __("Shop laptops →") }}</a></p>
+                        <div class="card-pad mt-2 text-sm text-slate-600">
+                            <p>{{ __("No orders yet.") }}</p>
+                            <p class="mt-2"><a href="{{ route('laptops.index') }}" class="font-semibold text-brand-700">{{ __("Shop laptops →") }}</a></p>
+                        </div>
                     @endforelse
                 </section>
             @endif

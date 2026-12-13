@@ -57,7 +57,7 @@ class AssistantService
                     : 'shop visit and pickup/drop device repair',
                 'amc' => 'annual maintenance contracts for businesses',
                 'shop' => 'refurbished laptop sales',
-                'buyback' => 'selling an old device to DeviceCare',
+                'buyback' => 'selling an old device to '.brand('name'),
                 'scrap' => 'e-waste recycling and scrap pickup',
             ])->filter(fn (string $label, string $feature) => feature_enabled($feature))->values();
             $unavailable = collect([

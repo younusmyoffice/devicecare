@@ -42,7 +42,7 @@
     <section class="bg-slate-50 py-10">
         <div class="container-page grid gap-6 lg:grid-cols-2">
             <div class="card-pad">
-                <h2 class="text-lg font-bold">{{ __("Why sell to DeviceCare?") }}</h2>
+                <h2 class="text-lg font-bold">{{ __("Why sell to us?") }}</h2>
                 <ul class="mt-3 space-y-2 text-sm text-slate-700">
                     <li>{{ __("✓ Higher payout than typical exchange offers — we refurbish and resell directly.") }}</li>
                     <li>{{ __("✓ Transparent deductions, no last-minute haggling at the door.") }}</li>

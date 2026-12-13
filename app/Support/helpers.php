@@ -58,6 +58,22 @@ if (! function_exists('repair_service_modes_label')) {
     }
 }
 
+if (! function_exists('cookie_consent_allows')) {
+    /**
+     * Essential cookies always work; optional tools load only after "Accept all".
+     * New optional scripts must call this helper (or x-optional-script) so they
+     * stay blocked until the visitor opts in.
+     */
+    function cookie_consent_allows(string $category = 'optional'): bool
+    {
+        if ($category === 'essential') {
+            return true;
+        }
+
+        return request()->cookie('cookie_consent') === 'all';
+    }
+}
+
 if (! function_exists('gst_registered')) {
     function gst_registered(): bool
     {

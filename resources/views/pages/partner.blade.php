@@ -1,4 +1,4 @@
-<x-layouts.site title="Become a DeviceCare partner" description="Partner with DeviceCare as a technician, pickup agent or store partner.">
+<x-layouts.site title="Become a partner" description="Partner with us as a technician or store partner.">
     <div class="container-page grid gap-8 py-10 lg:grid-cols-2">
         <div>
             <h1 class="text-3xl font-bold">{{ __("Become a partner") }}</h1>

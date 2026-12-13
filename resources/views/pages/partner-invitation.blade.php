@@ -1,6 +1,6 @@
 <x-layouts.site title="Accept partner invitation" noindex>
     <div class="container-page py-10">
-        <h1 class="text-2xl font-bold">Accept your DeviceCare invitation</h1>
+        <h1 class="text-2xl font-bold">Accept your invitation</h1>
         <p>{{ \App\Enums\PartnerType::from($application->type)->label() }} · {{ $application->phone }}</p>
         <form method="post" class="mt-4 grid max-w-sm gap-3">
             @csrf

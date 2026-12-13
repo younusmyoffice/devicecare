@@ -1,4 +1,4 @@
-<x-layouts.site title="Verify certificate {{ $number }}" description="Verify a DeviceCare data destruction or recycling certificate." noindex>
+<x-layouts.site title="Verify certificate {{ $number }}" description="Verify a data destruction or recycling certificate." noindex>
     <div class="container-page py-12">
         <div class="mx-auto max-w-lg">
             <h1 class="text-2xl font-bold">{{ __("Certificate verification") }}</h1>

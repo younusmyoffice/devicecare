@@ -37,7 +37,7 @@ class FakeAiClient implements AiClient
         } elseif (preg_match('/price|कीमत/iu', $content)) {
             return $this->tool('product_search', ['query' => '', 'budget_rupees' => 0]);
         } else {
-            $text = __('How can I help with DeviceCare?');
+            $text = __('How can I help with :brand?', ['brand' => brand('name')]);
         }
 
         return ['stop_reason' => 'end_turn', 'content' => [['type' => 'text', 'text' => $text]], 'usage' => []];

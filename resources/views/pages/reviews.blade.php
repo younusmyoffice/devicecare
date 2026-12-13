@@ -1,4 +1,4 @@
-<x-layouts.site title="Customer reviews" description="Read verified DeviceCare customer reviews for repairs, refurbished laptops and e-waste pickups.">
+<x-layouts.site title="Customer reviews" description="Read verified customer reviews for laptop, MacBook and desktop repairs in Bengaluru.">
     <div class="container-page py-10">
         <div class="flex flex-wrap items-end justify-between gap-3">
             <div>

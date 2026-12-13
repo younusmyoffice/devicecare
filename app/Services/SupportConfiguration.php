@@ -27,7 +27,7 @@ class SupportConfiguration
         foreach (['new' => 'opened', 'assigned' => 'assigned', 'reply' => 'updated', 'resolved' => 'resolved', 'overdue' => 'overdue'] as $key => $label) {
             foreach (['email', 'sms', 'whatsapp'] as $channel) {
                 NotificationTemplate::firstOrCreate(['key' => 'ticket_'.$key, 'channel' => $channel], [
-                    'subject' => 'DeviceCare ticket {{code}}', 'body' => 'DeviceCare support ticket {{code}} is '.$label.'.',
+                    'subject' => brand('name').' ticket {{code}}', 'body' => brand('name').' support ticket {{code}} is '.$label.'.',
                 ]);
             }
         }

@@ -1,14 +1,14 @@
-<x-layouts.site title="Contact DeviceCare" description="Call, WhatsApp or email DeviceCare for repair, buyback and e-waste enquiries.">
+<x-layouts.site title="Contact us" description="Call, WhatsApp or email us about a laptop, MacBook or desktop repair.">
     <div class="container-page grid gap-8 py-10 lg:grid-cols-2">
         <div>
             <h1 class="text-3xl font-bold">{{ __("Talk to us") }}</h1>
-            <p class="mt-2 text-sm text-slate-600">{{ __("Repair questions, AMC plans and business support — our team replies within one working day.") }}</p>
+            <p class="mt-2 text-sm text-slate-600">{{ __("Repair questions, AMC plans and business support — our team replies within 2 working days.") }}</p>
 
             <div class="mt-6 space-y-2 text-sm">
                 <p><a href="{{ tel_link() }}" class="font-semibold text-brand-700">{{ brand('phone') }}</a> <span class="text-slate-500">{{ __("· Mon–Sat, 9am–8pm") }}</span></p>
                 <p><a href="mailto:{{ brand('email') }}" class="font-semibold text-brand-700">{{ brand('email') }}</a></p>
                 <p class="text-slate-600">{{ brand('address') }}</p>
-                <p><a href="{{ whatsapp_link('Hi DeviceCare, I need help.') }}" class="inline-flex font-semibold text-emerald-700" target="_blank" rel="noopener">{{ __("Chat on WhatsApp →") }}</a></p>
+                <p><a href="{{ whatsapp_link('Hi, I need help with my device.') }}" class="inline-flex font-semibold text-emerald-700" target="_blank" rel="noopener">{{ __("Chat on WhatsApp →") }}</a></p>
             </div>
 
             <div class="card-pad mt-6">

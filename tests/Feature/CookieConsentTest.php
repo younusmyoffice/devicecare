@@ -1,5 +1,7 @@
 <?php
 
+use Illuminate\Http\Request;
+
 it('shows the consent banner with both choices on a first visit', function () {
     $this->get('/')
         ->assertOk()
@@ -15,6 +17,21 @@ it('hides the banner once a choice is remembered and keeps the footer link', fun
 
     expect($html)->toMatch('/<div[^>]*id="cookie-banner"[^>]*hidden[^>]*>/')
         ->and($html)->toContain('Cookie settings');
+});
+
+it('renders an optional script only when the cookie allows it', function () {
+    $component = fn () => view('components.optional-script', ['src' => '/optional-test.js'])->render();
+
+    expect($component())->not->toContain('/optional-test.js')
+        ->and(cookie_consent_allows())->toBeFalse();
+
+    $this->app->instance('request', Request::create('/', 'GET', [], ['cookie_consent' => 'essential']));
+    expect($component())->not->toContain('/optional-test.js')
+        ->and(cookie_consent_allows())->toBeFalse();
+
+    $this->app->instance('request', Request::create('/', 'GET', [], ['cookie_consent' => 'all']));
+    expect($component())->toContain('src="/optional-test.js"')
+        ->and(cookie_consent_allows())->toBeTrue();
 });
 
 it('exposes the optional-script gate that only Accept all opens', function () {

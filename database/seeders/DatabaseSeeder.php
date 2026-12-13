@@ -423,9 +423,9 @@ class DatabaseSeeder extends Seeder
     private function content(): void
     {
         $settings = [
-            ['brand.name', 'DeviceCare', 'brand'],
+            ['brand.name', 'Mydeviceservice.com', 'brand'],
             ['brand.phone', '+91 80 4718 2200', 'brand'],
-            ['brand.email', 'care@devicecare.in', 'brand'],
+            ['brand.email', 'support@mydeviceservice.com', 'brand'],
             ['brand.whatsapp', '918047182200', 'brand'],
             ['stats.customers', '25,000+', 'stats'],
             ['stats.repairs', '48,000+', 'stats'],
@@ -445,7 +445,7 @@ class DatabaseSeeder extends Seeder
         }
 
         $pages = [
-            ['privacy-policy', 'Privacy Policy', 'How DeviceCare collects, uses and protects your data.', '<h2>Privacy policy</h2><p>We collect only the information needed to deliver repairs, buybacks, orders and pickups: your name, contact details, address and device information. We never sell personal data. Payment data is handled by Razorpay and never stored on our servers.</p><h3>Data retention</h3><p>Booking records are retained for 8 years to satisfy tax and warranty obligations. You can request deletion of marketing preferences at any time.</p><h3>Your rights under the DPDP Act, 2023</h3><p>You may access, correct, port or erase your personal data, withdraw consent, and nominate a person to exercise your rights. Requests are actioned within 30 days. Our grievance officer is reachable at grievance@devicecare.in; unresolved complaints can be escalated to the Data Protection Board of India.</p><p>We process data on the lawful bases of consent and legitimate use for services you request. Consent for marketing is separate and can be withdrawn at any time.</p><h3>Contact</h3><p>Write to care@devicecare.in for any privacy request.</p>'],
+            ['privacy-policy', 'Privacy Policy', 'How DeviceCare collects, uses and protects your data.', '<h2>Privacy policy</h2><p>We collect only the information needed to deliver repairs and pickups: your name, contact details, address and device information. We never sell personal data. Payment data is handled by Cashfree and never stored on our servers.</p><h3>Data retention</h3><p>Booking records are retained for 8 years to satisfy tax and warranty obligations. You can request deletion of marketing preferences at any time.</p><h3>Your rights under the DPDP Act, 2023</h3><p>You may access, correct, port or erase your personal data, withdraw consent, and nominate a person to exercise your rights. Requests are actioned within 30 days. Our grievance officer is reachable at support@mydeviceservice.com; unresolved complaints can be escalated to the Data Protection Board of India.</p><p>We process data on the lawful bases of consent and legitimate use for services you request. Consent for marketing is separate and can be withdrawn at any time.</p><h3>Contact</h3><p>Write to support@mydeviceservice.com for any privacy request.</p>'],
             ['terms', 'Terms of Service', 'The terms that govern DeviceCare services.', '<h2>Terms of service</h2><p>All repairs are subject to diagnosis. Quotes are valid for 7 days. Warranty covers the replaced part and workmanship, and excludes physical or liquid damage after service.</p><p>Buyback offers are confirmed after physical inspection. Devices with activation locks or missing components may receive a revised offer.</p><p>Refurbished laptops carry a 6-month warranty unless stated otherwise, with a 7-day replacement window for functional faults.</p>'],
             ['refund-policy', 'Refund & Returns Policy', 'Returns, replacements and refunds at DeviceCare.', '<h2>Returns and refunds</h2><p>Refurbished laptops can be returned within 7 days of delivery for a replacement or full refund if there is a functional fault. Physical damage, liquid damage and tampering void this policy.</p><p>Repair payments are refundable only if the repair cannot be completed. Diagnostic fees, where applicable, are non-refundable.</p><p>Refunds are processed to the original payment method within 5–7 working days.</p>'],
             ['warranty', 'Warranty Policy', 'What is covered by DeviceCare warranties.', '<h2>Warranty policy</h2><p>Repair warranties range from 30 to 180 days depending on the service and part. Refurbished laptops include a 6-month hardware warranty.</p><p>Warranty claims can be raised from your account. We will inspect the device and repair or replace the failed part free of charge if the fault is covered.</p>'],
@@ -465,16 +465,16 @@ class DatabaseSeeder extends Seeder
 
         $faqs = [
             ['How much does a laptop screen replacement cost?', 'Screen prices depend on the model and panel type. Entry-level 14-inch panels start around ₹3,500, while premium MacBook and OLED panels cost more. You always see the exact price for your model before booking.', 'repair', 'repair', 1],
-            ['Do you pick up the device from home?', 'Yes. Doorstep pickup is free in Bengaluru, Hyderabad, Chennai, Pune, Mumbai and Delhi NCR. Choose a slot while booking and a technician will collect the device.', 'repair', 'repair', 2],
-            ['Is diagnosis free?', 'Diagnosis is free when you proceed with the repair. If you decline the quote, a nominal inspection fee may apply for devices that were opened for diagnosis.', 'repair', 'repair', 3],
-            ['What warranty do I get on repairs?', 'Most repairs carry a 30-day warranty, motherboard-level repairs 90 days, and part replacements follow the part warranty (often 90–180 days).', 'repair', 'repair', 4],
+            ['Do you pick up the device from home?', 'Yes. Our own staff collect and return devices inside Bengaluru city limits. Choose pickup and drop while booking. Any charge is shown before you confirm.', 'repair', 'repair', 2],
+            ['Is diagnosis free?', 'Yes. Diagnosis is free in every mode. If you decline the quote, you pay nothing and we return your device.', 'repair', 'repair', 3],
+            ['What warranty do I get on repairs?', 'Repair cover is 30, 90 or 180 days for the service shown on your quote and invoice, measured from handover.', 'repair', 'repair', 4],
             ['How do you calculate buyback price?', 'We start from the current resale value of the model and deduct for screen condition, body wear, battery health, keyboard issues and missing accessories. The estimate you see online is the same formula our agent uses.', 'sell', 'sell', 1],
             ['When do I get paid for a buyback?', 'Payment is made by UPI or bank transfer before the agent leaves with the device, once you accept the final offer after inspection.', 'sell', 'sell', 2],
             ['Do you wipe my data?', 'Yes. Every device is wiped using NIST 800-88 aligned methods before refurbishing or recycling. Businesses can request a serial-wise data destruction certificate.', 'sell', 'sell', 3],
             ['How are scrap rates decided?', 'Rates follow commodity prices for copper, aluminium, lithium and precious metals, adjusted for city logistics. Rates are reviewed weekly.', 'ewaste', 'home', 1],
             ['Do you collect large appliances?', 'Yes, we collect air conditioners, refrigerators, washing machines and printers for bulk and household pickups, subject to weight and access.', 'ewaste', 'home', 2],
             ['Do you provide recycling certificates?', 'Yes. Every business disposal includes a recycling certificate, and data-bearing devices receive a data destruction certificate with serial numbers.', 'ewaste', 'home', 3],
-            ['What payment methods do you accept?', 'UPI, credit and debit cards, netbanking and EMI through Razorpay, plus cash on delivery up to ₹30,000.', 'shop', 'home', 4],
+            ['What payment methods do you accept?', 'Online payments are processed by Cashfree. You can pay by UPI, card or netbanking. We do not store your card or UPI credentials. At the shop you can also pay by cash or UPI.', 'shop', 'home', 4],
             ['Can I return a refurbished laptop?', 'Yes, within 7 days of delivery for a functional fault. We arrange free pickup and either replace the unit or refund the full amount.', 'shop', 'home', 5],
         ];
 
@@ -817,11 +817,11 @@ class DatabaseSeeder extends Seeder
     private function notifications(): void
     {
         $templates = [
-            ['otp_login', 'sms', null, 'Your DeviceCare verification code is {{code}}. Valid for 10 minutes.'],
+            ['otp_login', 'sms', null, 'Your Mydeviceservice.com verification code is {{code}}. Valid for 10 minutes.'],
             ['repair_booked', 'sms', null, 'Hi {{name}}, your repair {{code}} is booked. Track: {{track_url}}'],
             ['repair_booked', 'mail', 'Your repair is booked — {{code}}', 'Hi {{name}}, we have received your repair booking {{code}}. Our technician will contact you shortly.'],
             ['quote_sent', 'sms', null, 'Quote of {{amount}} is ready for repair {{code}}. Approve: {{approve_url}}'],
-            ['repair_completed', 'sms', null, 'Repair {{code}} is complete. Total {{amount}}. Thank you for choosing DeviceCare.'],
+            ['repair_completed', 'sms', null, 'Repair {{code}} is complete. Total {{amount}}. Thank you for choosing Mydeviceservice.com.'],
             ['buyback_requested', 'sms', null, 'Hi {{name}}, buyback request {{code}} received. Estimated {{amount}}. Track: {{track_url}}'],
             ['buyback_offer', 'sms', null, 'Final offer for {{code}} is {{amount}}. Accept in your account.'],
             ['buyback_paid', 'sms', null, 'Payment of {{amount}} completed for {{code}} via {{method}}.'],
@@ -834,7 +834,7 @@ class DatabaseSeeder extends Seeder
             ['business_quote_received', 'mail', 'Business enquiry {{code}}', 'New enquiry from {{company}} ({{name}}).'],
             ['amc_purchased', 'mail', 'Your AMC {{code}} is active', 'Hi {{name}}, {{plan}} is active for {{company}} until {{end_date}}. Contract value {{amount}}.'],
             ['amc_expiring', 'mail', 'AMC {{code}} expires soon', 'Hi {{name}}, {{plan}} for {{company}} expires on {{end_date}}. Renew to keep priority support.'],
-            ['repair_delivery_otp', 'sms', 'Your DeviceCare delivery code', 'Hi {{name}}, your device for {{repair_code}} is ready. Share code {{code}} with the technician at hand-over. Valid {{minutes}} minutes.'],
+            ['repair_delivery_otp', 'sms', 'Your Mydeviceservice.com delivery code', 'Hi {{name}}, your device for {{repair_code}} is ready. Share code {{code}} with the technician at hand-over. Valid {{minutes}} minutes.'],
         ];
 
         foreach ($templates as [$key, $channel, $subject, $body]) {

@@ -4,7 +4,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="robots" content="noindex">
-    <title>{{ __('DeviceCare support') }}</title>
+    <title>{{ __('Support') }}</title>
     @vite('resources/css/app.css')
     @livewireStyles
 </head>

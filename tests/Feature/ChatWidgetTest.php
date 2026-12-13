@@ -11,7 +11,7 @@ it('loads the chat frame only when support is enabled and isolates transcripts',
     $this->get('/support/chat')->assertNotFound();
     config(['ai.enabled' => true, 'ai.daily_budget_paise' => 100]);
     $owner = User::factory()->create();
-    $this->actingAs($owner)->get('/support/chat')->assertOk()->assertSee('DeviceCare support');
+    $this->actingAs($owner)->get('/support/chat')->assertOk()->assertSee('Support');
     $widget = Livewire::test(Widget::class)->set('message', 'Hello')->call('send')->assertSee('How can I help');
     $chat = AiConversation::findOrFail($widget->get('conversationId'));
     $answer = $chat->messages()->where('role', 'assistant')->firstOrFail();

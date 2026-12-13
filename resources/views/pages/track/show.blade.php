@@ -1,4 +1,4 @@
-<x-layouts.site :title="'Track '.$code" description="Live status of your DeviceCare booking." noindex>
+<x-layouts.site :title="'Track '.$code" description="Live status of your booking." noindex>
     <div class="container-page py-10">
         <div class="mx-auto max-w-3xl">
             <p class="text-xs font-semibold uppercase tracking-wide text-brand-700">{{ strtoupper($type) }}</p>

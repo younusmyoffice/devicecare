@@ -2,11 +2,12 @@
 
 return [
     'proof_retention_days' => (int) env('BUYBACK_PROOF_RETENTION_DAYS', 90),
-    'name' => env('BRAND_NAME', 'DeviceCare'),
+    'name' => env('BRAND_NAME', 'Mydeviceservice.com'),
     'tagline' => 'Repair. Buy. Sell. Recycle.',
     'phone' => env('BRAND_PHONE', '+918000000000'),
     'whatsapp' => env('BRAND_WHATSAPP', '918000000000'),
     'email' => env('BRAND_EMAIL', 'support@mydeviceservice.com'),
+    'support_email' => env('BRAND_SUPPORT_EMAIL', 'support@mydeviceservice.com'),
     'gst_registered' => (bool) env('BUSINESS_GST_REGISTERED', true),
     'gstin' => env('BRAND_GSTIN', '29ABCDE1234F1Z5'),
     'address' => env('BRAND_ADDRESS', 'Bengaluru, Karnataka'),

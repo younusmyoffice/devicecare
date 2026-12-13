@@ -3,7 +3,7 @@
         <div class="container-page grid gap-10 py-14 lg:grid-cols-2 lg:items-center lg:py-20">
             <div>
                 <p class="inline-flex items-center gap-2 rounded-full bg-white/10 px-3 py-1 text-xs font-semibold uppercase tracking-wide text-accent-300">
-                    Bengaluru · Hyderabad · Chennai · Pune · Mumbai · Delhi NCR
+                    {{ __("Laptop, MacBook and desktop repair in Bengaluru") }}
                 </p>
                 <h1 class="mt-5 text-3xl font-extrabold leading-tight sm:text-4xl lg:text-5xl">
                     Expert laptop repair and maintenance — <span class="text-accent-400">{{ feature_enabled('doorstep_repair') ? __("at your doorstep.") : __("at our Bengaluru workshop.") }}</span>

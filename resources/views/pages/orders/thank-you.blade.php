@@ -1,4 +1,4 @@
-<x-layouts.site title="Order confirmed" description="Your DeviceCare order is confirmed." noindex>
+<x-layouts.site title="Order confirmed" description="Your order is confirmed." noindex>
     <div class="container-page py-12">
         <div class="mx-auto max-w-2xl text-center">
             <div class="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-emerald-100 text-emerald-700">

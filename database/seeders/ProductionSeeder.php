@@ -21,14 +21,14 @@ class ProductionSeeder extends Seeder
         app(DatabaseSeeder::class)->seedAccessControl();
 
         $settings = [
-            ['brand.name', config('brand.name', 'DeviceCare'), 'brand', 'string'],
+            ['brand.name', config('brand.name', 'Mydeviceservice.com'), 'brand', 'string'],
             ['brand.phone', '', 'brand', 'string'],
             ['brand.email', config('brand.email'), 'brand', 'string'],
             ['brand.whatsapp', '', 'brand', 'string'],
             ['brand.address', '', 'brand', 'string'],
             ['brand.gstin', '', 'brand', 'string'],
-            ['brand.hours', 'Mon–Sat, 9:00–19:00', 'brand', 'string'],
-            ['seo.default_title', config('brand.name', 'DeviceCare').' — laptop repair, buyback and e-waste recycling', 'seo', 'string'],
+            ['brand.hours', 'Mon–Sat, 9:00–20:00', 'brand', 'string'],
+            ['seo.default_title', config('brand.name', 'Mydeviceservice.com').' — laptop, MacBook and desktop repair in Bengaluru', 'seo', 'string'],
             ['shop.cod_max_amount', '0', 'shop', 'string'],
             ['shop.free_shipping_threshold', '0', 'shop', 'string'],
         ];
@@ -48,11 +48,11 @@ class ProductionSeeder extends Seeder
     private function seedLegalPages(): void
     {
         $pages = [
-            ['terms', 'Terms of Service', 'The terms that govern DeviceCare services.', 'All repairs are subject to diagnosis. Quotes are valid for 7 days. Warranty covers the replaced part and workmanship, and excludes physical or liquid damage after service. Buyback offers are confirmed after physical inspection.'],
-            ['privacy-policy', 'Privacy Policy', 'How DeviceCare collects, uses and protects your data.', 'We collect only the information needed to deliver repairs, buybacks, orders and pickups. We never sell personal data. You may request access, correction, portability or erasure of your data under the DPDP Act, 2023 by writing to our grievance officer.'],
+            ['terms', 'Terms of Service', 'The terms that govern repair bookings at Mydeviceservice.com.', 'All repairs are subject to free diagnosis. Quotes are valid for 7 days. Warranty covers the replaced part and workmanship for 30, 90 or 180 days and excludes physical or liquid damage after service. Completed repair charges are not refundable.'],
+            ['privacy-policy', 'Privacy Policy', 'How Mydeviceservice.com collects, uses and protects your data.', 'We collect only the information needed to deliver repairs and pickups. We never sell personal data. You may request access, correction, portability or erasure of your data under the DPDP Act, 2023 by writing to our grievance officer.'],
             ['refund-policy', 'Refund Policy', 'Refunds for repairs and other paid services.', 'Diagnosis is free. Once you approve a written quote and work is done, repair charges are not refundable. Refunds are limited to duplicate or wrong payments, or an advance for work that was not carried out. A failed repair is redone free under the repair warranty.'],
-            ['warranty', 'Warranty Policy', 'What is covered by DeviceCare warranties.', 'Repair warranties range from 30 to 180 days depending on the service and part. A repair that fails within its warranty period is inspected and re-done free. Claims can be raised from your account.'],
-            ['shipping-policy', 'Service Delivery Policy', 'How devices are collected and returned.', 'Customers bring devices to our Bengaluru shop or arrange pickup and drop by our own staff. We do not use couriers for repair collection. Every hand-over is recorded, and delivery requires the customer hand-over code or signature.'],
+            ['warranty', 'Warranty Policy', 'What is covered by repair warranties.', 'Repair warranties are 30, 90 or 180 days as shown on the quote and invoice. A repair that fails within its warranty period is inspected and re-done free. Claims can be raised from your account.'],
+            ['shipping-policy', 'Service Delivery Policy', 'How devices reach the shop and come back.', 'Customers bring devices to our Bengaluru shop or arrange pickup and drop by our own staff inside Bengaluru city limits. We do not use couriers. Every hand-over is recorded, and delivery requires the customer hand-over code or signature.'],
             ['cancellation-policy', 'Cancellation Policy', 'How to cancel repair bookings and pickups.', 'Repair and pickup bookings can be cancelled before collection. If work has already been approved and completed, the repair charge remains payable.'],
             ['ewaste-policy', 'E-Waste Policy', 'Responsible recycling, data destruction and compliance.', 'We collect e-waste only through authorised channels and issue a recycling certificate for business consignments. Devices are wiped to NIST 800-88 aligned standards before refurbishment or dismantling.'],
             ['buyback-terms', 'Buyback Terms & Conditions', 'Seller declaration, ownership and payout terms.', 'By selling a device you declare lawful ownership and that any activation lock has been removed. Quotes are indicative until physical inspection; payouts are made after acceptance.'],

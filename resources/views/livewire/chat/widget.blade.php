@@ -1,10 +1,10 @@
 <section class="space-y-4">
-    <h1 class="text-xl font-bold">{{ __('DeviceCare support') }}</h1>
+    <h1 class="text-xl font-bold">{{ __('Support') }}</h1>
     <p class="text-sm">{{ __('This chat is saved for customer support.') }} <a class="underline" target="_blank" rel="noopener" href="{{ url('/privacy-policy') }}">{{ __('Privacy policy') }}</a></p>
     <div role="log" aria-live="polite" class="space-y-2">
         @foreach ($messages as $entry)
             <article wire:key="message-{{ $entry->id }}" class="rounded-lg bg-slate-100 p-3">
-                <strong>{{ $entry->role === 'user' ? __('You') : __('DeviceCare support') }}</strong>
+                <strong>{{ $entry->role === 'user' ? __('You') : __('Support') }}</strong>
                 <p class="whitespace-pre-wrap break-words"><x-site.chat-text :text="(string) $entry->content" /></p>
                 @if ($entry->role === 'assistant')
                     @foreach (['up' => __('Helpful'), 'down' => __('Unhelpful')] as $value => $label)
