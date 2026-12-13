@@ -3,6 +3,18 @@
 First deployed 10 December 2026 from `main` at `99eb589` (release archive SHA-256
 `cc612f40eca63e2d8e6ea17e7350e810dffd489a9fb20d3149504e96b57432c4`).
 
+**Current release: `bfb82c0`, deployed 13 December 2026** (still private: `APP_ENV=staging`,
+Basic Auth, noindex). Repair-only flags set, `PAYMENT_MODE=fake` until the Cashfree live keys
+are entered, `OTP_DRIVER=email`, `BACKUP_DISKS=local,s3` (Backblaze B2) with an encrypted
+archive password (copy kept in the owner's private file on the deploy Mac). Catalogue loaded
+(3 categories, 14 brands, 83 models, 53 services), the six approved legal pages published, and a
+B2 backup downloaded, decrypted and checked. Vendor was copied from the previous release and
+completed with `composer install --prefer-dist`, because a fresh install on the server falls
+back to git clones and is killed. `MAIL_URL=` and `MAIL_EHLO_DOMAIN=` must not be present-but-empty
+(they break SMTP); `MAIL_HOST=smtppro.zoho.in`. **Open:** Zoho rejects the mailbox login, so email
+(and email OTP) does not work until a Zoho app password is entered with
+`deploy/set-production-env.sh MAIL_PASSWORD`.
+
 ## Current mode: private pre-launch
 
 The site runs with `APP_ENV=staging` behind Basic Auth with `X-Robots-Tag: noindex`.

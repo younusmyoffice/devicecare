@@ -660,3 +660,7 @@ Verification: Pest 666 passed / 3,299 assertions. Pint clean on the changed PHP 
 ## Backups stay on Backblaze B2 — 13 December 2026
 
 The lawyer allowed overseas backups, so the AWS S3 Mumbai change in `b143720` was cancelled before it was asked for and is reverted: `.env.production.example`, `docs/PRODUCTION-DEPLOY.md`, `docs/OWNER-TODO.md`, `BLOCKERS.md` and `MonitoringTest` are back to Backblaze B2 (`eu-central-003`, bucket `mydeviceservicebucketprd`), matching the approved privacy policy. Cookie consent and `app:publish-legal-pages` are unchanged.
+
+## Production release bfb82c0 — 13 December 2026
+
+Deployed `bfb82c0` to production, still private. Backup taken first; three pending migrations ran; repair-only flags, email OTP, disabled SMS/WhatsApp/shipping, no GST and fake payments (until Cashfree live keys) set in `shared/.env`. `app:seed-repair-catalogue` (dry run, then real) created 3 categories, 14 brands, 83 models and 53 services; `app:publish-legal-pages` published the six approved pages (re-run reports none to change). A backup to Backblaze B2 was downloaded, decrypted (AES-256) and checked. `app:health-check` passes all seven checks after setting `MONITOR_HEALTH_URL` and `MONITOR_ALERT_EMAIL`. `app:go-live-check` fails only on `APP_ENV`, payment mode and the Cashfree keys. Smoke test: every page is 401 without credentials (`/up` 200); with credentials home, repair, about and the six legal pages are 200, shop/buyback/scrap/AMC 404. Blocker: Zoho rejects the SMTP login, so email and email OTP fail until an app password is entered.
