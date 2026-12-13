@@ -57,13 +57,13 @@ it('requires a recent backup on every configured disk', function () {
     $this->artisan('app:health-check')->assertFailed();
 });
 
-it('builds the s3 backup disk from the AWS Mumbai settings', function () {
+it('builds the s3 backup disk from the Backblaze settings', function () {
     config([
         'filesystems.disks.s3.key' => 'test-key',
         'filesystems.disks.s3.secret' => 'test-secret',
-        'filesystems.disks.s3.region' => 'ap-south-1',
-        'filesystems.disks.s3.bucket' => 'devicecare-backups',
-        'filesystems.disks.s3.endpoint' => null,
+        'filesystems.disks.s3.region' => 'eu-central-003',
+        'filesystems.disks.s3.bucket' => 'mydeviceservicebucketprd',
+        'filesystems.disks.s3.endpoint' => 'https://s3.eu-central-003.backblazeb2.com',
         'filesystems.disks.s3.use_path_style_endpoint' => false,
     ]);
 
