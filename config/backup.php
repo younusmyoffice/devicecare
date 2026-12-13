@@ -225,7 +225,7 @@ return [
         'notifiable' => Notifiable::class,
 
         'mail' => [
-            'to' => 'your@example.com',
+            'to' => env('BACKUP_NOTIFICATION_EMAIL') ?: (env('MONITOR_ALERT_EMAIL') ?: (env('BRAND_EMAIL') ?: 'support@mydeviceservice.com')),
 
             'from' => [
                 'address' => env('MAIL_FROM_ADDRESS', 'hello@example.com'),

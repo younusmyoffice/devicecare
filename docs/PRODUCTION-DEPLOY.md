@@ -62,7 +62,7 @@ WHATSAPP_DRIVER=disabled
 SHIPPING_DRIVER=disabled
 
 MAIL_MAILER=smtp
-MAIL_HOST=smtp.zoho.in        # or smtp.zoho.com
+MAIL_HOST=smtppro.zoho.in     # Zoho mailbox on our own domain; use an app password
 MAIL_PORT=465
 MAIL_SCHEME=smtps
 MAIL_USERNAME=...
