@@ -1,6 +1,29 @@
 # Feature inventory
 
-Implementation baseline on dev at 53b46a5. Paths below are relative to app/ and tests/Feature/ respectively. See [public routes](generated/routes.txt) and [the audit](../AUDIT.md) for module-level detail.
+## mydeviceservice launch
+
+Only laptop, MacBook and desktop repairs in Bengaluru are enabled for launch. Customers can visit the shop or request staff pickup and drop at an allowed address. See the [shop guide](STAFF-GUIDE.md) and [current release evidence](STATUS.md). Paths in the table are relative to `app/` and test names to `tests/Feature/` unless specified.
+
+| Item | Capability | Implementation | Regression coverage |
+|---|---|---|---|
+| 8 | Intake and handover, protected photos, downloadable job card | Livewire/Staff/DeviceIntakeForm, Services/DeviceIntakeService, Services/RepairDocumentService | DeviceIntakeTest |
+| 9 | Quote warnings, locked acknowledgement, repeat claims | Services/RepairService, Filament/Admin/Actions/RepairActions, Filament/Admin/Resources/WarrantyClaims | UncertainOutcomeTest |
+| 10 | Collection reminders, call tasks and controlled disposal | Services/UnclaimedDeviceService, Console/Commands/SendUnclaimedReminders | UnclaimedDeviceTest |
+| 11 | [Staff authority](STAFF-AUTHORITY.md), discounts and separate payment exceptions | Services/StaffAuthorityService, Filament/Admin/Pages/RepairSettings | StaffAuthorityTest |
+| 12–13 | Account and guest privacy cases, grievances and deadlines | Http/Controllers/PrivacyController, Services/PrivacyCaseService, Services/GrievanceService, Console/Commands/CheckPrivacyDeadlines | PrivacyCaseTest |
+| 14–15 | [Retention](DATA-RETENTION.md), cookie decisions and marketing withdrawal | Services/ConsentService, Console/Commands/PruneChats, PruneTickets and PruneChallenges | DataRetentionTest, CookieConsentTest, PrivacyCaseTest |
+| 16–17 | Daily summary and alerts, assigned stops, single-use handovers | Services/ShopAlerts, Services/RepairDispatch, Http/Controllers/DispatchController | RepairDispatchTest, DeliveryOtpTest |
+| 18–19 | Numbered cash and UPI receipts, daily totals and GST-free documents | Http/Controllers/ReceiptController, Services/RepairDocumentService, Services/InvoiceService | ShopReceiptTest, GstToggleTest, DocumentRenderTest |
+| 20–21 | Customer updates, tracking and optional review link | Services/NotificationService, Console/Commands/RequestRepairReviews | RepairMessagesTest |
+| 22 | Separate [upload backup and restore](PRODUCTION-DEPLOY.md) with per-disk checks | `config/upload_backup.php`, `routes/console.php`, Console/Commands/HealthCheck | MonitoringTest |
+| 23–24 | Two-factor enrolment, recovery, restricted tracking and private files | Services/StaffFactor, Http/Middleware/RequireStaffFactor, Console/Commands/PrivatiseRepairFiles | StaffFactorTest, ApiStaffTest, CustomerIsolationTest, SecurityHeadersTest, DeviceIntakeTest |
+| 25 | Live staff chat, waiting queue, replies and ticket transfer | Livewire/Chat/Widget, Services/StaffChat, Filament/Admin/Pages/LiveChats, Jobs/NotifyAwayChat | StaffChatTest, ChatWidgetTest, ChatHandoffTest |
+| 26–27 | [Optional assistant](AI-ASSISTANT.md), disabled at launch | Services/Ai/LaunchAssistant, Services/Ai/AssistantService | LaunchAssistantTest, AssistantEvaluationTest |
+| 28–30 | Public scope, customer and staff journeys, local preflight checks | `routes/web.php`, Console/Commands/GoLiveCheck | LaunchScopeTest, LaunchBookingTest, GoLiveCheckTest, `tests/e2e/zz-launch.spec.ts` |
+
+## Wider application
+
+This inventory includes disabled modules retained for later use. Their browser coverage runs on an isolated all-services database. Repair-only journeys use a separate database with launch switches. See [public routes](generated/routes.txt) and [the audit](../AUDIT.md) for module-level detail.
 
 | User capability | Implementation | Regression coverage |
 |---|---|---|
@@ -21,4 +44,4 @@ Implementation baseline on dev at 53b46a5. Paths below are relative to app/ and 
 | Get pickup and drop only in covered pincodes | Services/PickupArea.php, Livewire/Repair/BookingWizard.php, Filament/Admin/Pages/ServiceAreaSettings.php | ServiceAreaTest |
 | Publish the approved repair FAQ | Console/Commands/PublishFaq.php, docs/FAQ-DRAFT.md | PublishFaqTest |
 
-All rows describe implemented capabilities. [Testing](TESTING.md) records verification scope. AI support and CRM remain planned.
+See [testing](TESTING.md) for the test environment and [the progress log](../PROGRESS.md) for measured results.

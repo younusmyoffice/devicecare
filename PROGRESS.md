@@ -2,7 +2,15 @@
 
 Status: ✅ done and verified · 🟡 partial · ⛔ not built
 
-_Last updated: 2026-12-14_
+_Last updated: 2026-12-15_
+
+## 15 December 2026 · items 31–32 closed and production deploy
+
+**31 · gates on ff719aa.** Full Pest passed 782 tests with 4,281 assertions in 525 s on the isolated database. Isolated Playwright run 1 passed 85/85 mobile and run 2 passed 85/85 desktop. Pint, PHPStan level 5, Composer and npm audits, the Vite build and the docs check passed.
+
+**Deploy.** Production now runs `ff719aa`. A database backup came first, then 10 migrations. The four changed Composer packages were installed with `--prefer-dist` on a hard-linked vendor. The upload backup was run by hand and reached both local and B2. Scheduler heartbeat confirmed. The legacy file inventory found 0 public files. Smoke tests passed: public pages 200, `/shop` 404, `/pay` 403. The health check's alert email fails on Zoho 554. The go-live check fails only on owner decisions. Details are in docs/DEPLOY-LOG.md.
+
+**32 · docs.** Updated docs/FEATURES.md (item-by-item inventory), docs/STAFF-GUIDE.md (intake, uncertain outcome, receipts, two-step login, chat, grievances, privacy and escalation), docs/STATUS.md and BLOCKERS.md. The owner still needs to provide: Zoho paid plan, Cashfree live keys, staff two-step enrolment within seven days, staff limits, review link, FAQ approval, nearby pickup routes and the go-public decision.
 
 ## 14 December 2026 · launch follow-up, items 8–32
 

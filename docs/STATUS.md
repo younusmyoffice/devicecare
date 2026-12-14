@@ -2,6 +2,16 @@
 
 ## Current
 
+15 December 2026 · Production runs `ff719aa`, with launch follow-up items 8–32 complete. The site is still private: `APP_ENV=staging`, noindex, simulated payments. See [the deploy log](DEPLOY-LOG.md).
+
+New in this release: intake records with private photos and a job card; uncertain-outcome quotes with a locked customer acknowledgement; collection reminders on days 7, 30 and 90, with notice and disposal switched off; staff waiver and refund limits, all ₹0 until the owner sets them; grievance and privacy cases with deadlines; consent and retention rules; shop alerts and the 08:30 summary; a pickup and drop run sheet with single-use handover codes; numbered cash and UPI receipts with daily totals; staff two-step login (enrolment due seven days after deploy); private repair photos and invoices; live staff chat with AI off; and separate daily upload backups to the local disk and B2. The [feature inventory](FEATURES.md) maps each item to code and tests. The [staff guide](STAFF-GUIDE.md) covers the shop workflow.
+
+Verification on `ff719aa`: Pest passed 782 tests with 4,281 assertions in an isolated database. Pint, PHPStan level 5, both dependency audits, the Vite build and the AI docs check passed. Two consecutive isolated Playwright runs passed: the first 85/85 mobile, the second 85/85 desktop. On production, the database and upload backups reached both disks and the scheduler heartbeat is current. The legacy file inventory found 0 public files. Public pages return 200, hidden services 404 and `/pay` 403.
+
+Open items are in [BLOCKERS.md](../BLOCKERS.md): Zoho blocks outgoing email on the free plan, so OTP sign-in, alerts and customer messages do not send; Cashfree live keys; staff two-step enrolment; staff limits; the review link; FAQ approval; nearby pickup routes; and the decision to open publicly.
+
+### Previous measurements
+
 14 December 2026 · The [13 December verification](../PROGRESS.md#local-gate-evidence) passed on dev through 3a54f2f. This is a local handoff. There was no deployment in this task.
 
 mydeviceservice accepts laptop, MacBook and desktop repairs. Mobile repair, doorstep visits, AMC, retail, buyback and scrap are off. The approved catalogue has 53 entries. Diagnosis is free and the final price is set by a written quote after diagnosis. The revised policies have legal approval. The [11 draft FAQs](FAQ-DRAFT.md) remain unpublished.
@@ -11,8 +21,6 @@ Admin → Settings → Service area controls the pickup charge and [allowlist](S
 Pest passed 728 tests with 3,846 assertions. Pint passed 842 files. PHPStan level 5, clean npm install, Vite build, both dependency audits and the AI docs check passed. All three Playwright runs passed 84 desktop and 84 mobile each, without skips or retries. The 15 Lighthouse audits returned median performance of 98, 100, 100, 99 and 100, with 100 accessibility and best practices throughout. Booking SEO is 66 due to intentional noindex. Other pages scored 100 SEO.
 
 The local production rehearsal passed 39 checks and refused boot without the required signing key. The [current blockers](../BLOCKERS.md) cover email, payments, staff, FAQ, pickup review and release verification. Other work in progress in the shared checkout requires separate verification.
-
-### Previous measurements
 
 13 December 2026 · Launch polish for a repair-only public launch is ready on dev. The site now uses the Mydeviceservice.com brand and matches the approved legal texts: Bengaluru city limits, shop visit or pickup and drop only, free diagnosis, 30/90/180-day repair warranty, no refund of completed repair charges, 2-working-day grievance reply and shop hours Mon–Sat 9:00–20:00. Every customer email shows the brand, phone, support@mydeviceservice.com and the matching policy. `app:go-live-check` lists the remaining launch work in plain words and treats disabled services as owner decisions. Error pages 401/402/403/404/419/429/500/503 are branded and fit 390 px, and `docs/STAFF-GUIDE.md` covers the shop workflow. Pest 679 tests and 3,364 assertions pass, Pint and PHPStan are clean, the Vite build passes, mobile Playwright passes 80 with 2 configured screenshot skips, and Lighthouse performance is 100 on all five pages. The desktop full run passed 76 and its 6 failing error/chat cases passed on a targeted rerun. Production was not touched; Cashfree live keys, catalogue price/warranty approval and pickup pincodes remain owner inputs.
 

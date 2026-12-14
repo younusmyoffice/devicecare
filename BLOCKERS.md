@@ -1,6 +1,6 @@
 # mydeviceservice launch blockers
 
-## Current · 14 December 2026
+## Current · 15 December 2026
 
 The launch covers laptop, MacBook and desktop repairs. Standard prices for all 53 catalogue entries are approved. Diagnosis and default pickup are free. A written quote after diagnosis sets the final price. No catalogue price confirmation or retail stock is needed for this release.
 
@@ -10,13 +10,13 @@ The launch covers laptop, MacBook and desktop repairs. Standard prices for all 5
 | Owner | Which Google Business review URL should receive ratings? Review invitations stay off while the link is blank. |
 | Owner | What are the waiver and refund limits for an admin and a store manager, in rupees? All four are ₹0 until authorised. Should the unclaimed-device notice and disposal process be enabled? It stays off. Reminders still run. |
 | Owner | Confirm who handles grievances and privacy replies at contact@mydeviceservice.com. Confirm the staff accounts and sign off the trial. Record staff authority for charge and refund exceptions. The [approved policies](docs/legal/final/README.md) were revised in b227c13. They now specify contact@mydeviceservice.com and a 30-day repair warranty from handover. Diagnosis and data services have no warranty. |
-| Release engineer | Run the legacy invoice and repair photo inventory and verified private move in [the deployment guide](docs/PRODUCTION-DEPLOY.md) after backing up. Verify the public count is zero. Confirm each staff account can enrol and store recovery codes during the seven-day grace period. No server access in this task. |
+| Owner | Enrol the staff account in two-step login at `/account/authenticator` and store the eight recovery codes. Production has one staff account; enrolment is due seven days after the 15 December deploy, after which panel access is blocked. Create and enrol any further staff accounts. (Done 15 December: the legacy file inventory on production found 0 public files, so nothing needed moving.) |
 | Release engineer | Verify the website, templates and stored settings against the 14 December texts before publication. Check uncertain-outcome quote disclosure, warranty and claim eligibility, including non-repair services. The catalogue has 45 repairs at 30 days and 8 diagnosis or data entries at zero. |
 | Owner and operations | Review the [pickup list](docs/SERVICE-AREA.md) against actual routes in Admin → Settings → Service area. The 102 city PINs are selected by default. Keep the additional 33 Karnataka PINs disabled until the owner confirms the routes. The revised legal text is approved. Verify special offices, airport and mixed district entries individually. No radius or cross-state pickup. |
 | Owner | Approve the [11 draft FAQs](docs/FAQ-DRAFT.md) before any publication. They remain unpublished. The import refuses production and was exercised only against a disposable local test database. |
 | Owner and mail administrator | Resolve the previously reported Zoho 554 Access Restricted response. Confirm receipt and sending for contact@mydeviceservice.com, including the hosted mail settings. Verify actual customer OTP, quote and ready messages before opening. |
 | Owner and payment administrator | Configure live Cashfree credentials privately and explicitly authorise a controlled payment and transfer verification. Only local fakes and signed fixtures were used here. Keep the temporary hosted payment block while payments are simulated. |
-| Deployment owner | Deploy separately after approval and a verified backup. The Composer lock changed, so prepare the patched dependencies in a clean build and check disk space. Reusing the previous release’s vendor directory would miss these updates. Check the launch flags, GST off, queue, heartbeat, fresh local and Netherlands B2 copies, email, payment handling, sitemap and production preflight. Recheck actual hosting mode, temporary access restrictions and indexing before opening. This work did not inspect or change servers or providers. |
+| Owner | Decide when to open publicly. Production runs `ff719aa` since 15 December (see [the deploy log](docs/DEPLOY-LOG.md)): migrations applied, upload and database backups reach local and B2, scheduler and queue running. `app:go-live-check` fails only on `APP_ENV=staging`, noindex, `PAYMENT_MODE=fake` and the three Cashfree keys. Switching to production mode and removing noindex waits for the owner. |
 
 ## Historical handoffs
 
