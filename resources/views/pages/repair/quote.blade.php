@@ -70,7 +70,11 @@
                 @else
                     <p class="mt-4 text-sm text-slate-600">This quote is {{ $job->status === \App\Enums\RepairStatus::Approved ? 'approved' : 'closed' }}. Track progress from your account.</p>
                     @if ($job->status === \App\Enums\RepairStatus::Approved && $job->payment_status !== \App\Enums\PaymentStatus::Paid && auth()->id() === $job->user_id)
-                        <a href="{{ route('payables.pay', ['repair', $job->code]) }}" class="btn btn-accent mt-3">{{ __("Pay online now") }}</a>
+                        @if (config('payments.show_online_links'))
+                            <a href="{{ route('payables.pay', ['repair', $job->code]) }}" class="btn btn-accent mt-3">{{ __("Pay online now") }}</a>
+                        @else
+                            <p class="mt-3 text-sm text-slate-600">{{ __('Pay by cash or UPI when you collect your device.') }}</p>
+                        @endif
                     @endif
                 @endif
             </div>

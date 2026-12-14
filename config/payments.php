@@ -6,6 +6,8 @@ return [
     | only as a backwards-compatible default for older environments.
     */
     'mode' => env('PAYMENT_MODE', env('PAYMENT_DRIVER', 'fake') === 'fake' ? 'fake' : 'live'),
+    // Off = hide "Pay online" links and ask customers to pay by cash or UPI at handover.
+    'show_online_links' => (bool) env('PAYMENT_SHOW_ONLINE_LINKS', true),
 
     /*
     |--------------------------------------------------------------------------
