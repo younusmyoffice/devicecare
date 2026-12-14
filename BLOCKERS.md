@@ -6,13 +6,13 @@ The launch covers laptop, MacBook and desktop repairs. Standard prices for all 5
 
 | Who | Still needed before release |
 | --- | --- |
-| Owner | Record staff authority for charge and refund exceptions. The [approved policies](docs/legal/final/README.md) were revised in b227c13. They now specify contact@mydeviceservice.com and a 30-day repair warranty from handover. Diagnosis and data services have no warranty. |
+| Owner | Confirm who handles grievances and privacy replies at contact@mydeviceservice.com. Confirm the staff accounts and sign off the trial. Record staff authority for charge and refund exceptions. The [approved policies](docs/legal/final/README.md) were revised in b227c13. They now specify contact@mydeviceservice.com and a 30-day repair warranty from handover. Diagnosis and data services have no warranty. |
 | Release engineer | Verify the website, templates and stored settings against the 14 December texts before publication. Check uncertain-outcome quote disclosure, warranty and claim eligibility, including non-repair services. The catalogue has 45 repairs at 30 days and 8 diagnosis or data entries at zero. |
 | Owner and operations | Review the [pickup list](docs/SERVICE-AREA.md) against actual routes in Admin → Settings → Service area. The 102 city PINs are selected by default. Keep the additional 33 Karnataka PINs disabled until the owner confirms the routes. The revised legal text is approved. Verify special offices, airport and mixed district entries individually. No radius or cross-state pickup. |
-| Owner | Approve the [10 draft FAQs](docs/FAQ-DRAFT.md) before any publication. They remain unpublished. The import refuses production and was exercised only against a disposable local test database. |
+| Owner | Approve the [11 draft FAQs](docs/FAQ-DRAFT.md) before any publication. They remain unpublished. The import refuses production and was exercised only against a disposable local test database. |
 | Owner and mail administrator | Resolve the previously reported Zoho 554 Access Restricted response. Confirm receipt and sending for contact@mydeviceservice.com, including the hosted mail settings. Verify actual customer OTP, quote and ready messages before opening. |
 | Owner and payment administrator | Configure live Cashfree credentials privately and explicitly authorise a controlled payment and transfer verification. Only local fakes and signed fixtures were used here. Keep the temporary hosted payment block while payments are simulated. |
-| Deployment owner | Deploy separately after approval and a verified backup. Check the launch flags, GST off, queue, heartbeat, fresh local and Netherlands B2 copies, email, payment handling, sitemap and production preflight. Recheck actual hosting mode, temporary access restrictions and indexing before opening. This work did not inspect or change servers or providers. |
+| Deployment owner | Deploy separately after approval and a verified backup. The Composer lock changed, so prepare the patched dependencies in a clean build and check disk space. Reusing the previous release’s vendor directory would miss these updates. Check the launch flags, GST off, queue, heartbeat, fresh local and Netherlands B2 copies, email, payment handling, sitemap and production preflight. Recheck actual hosting mode, temporary access restrictions and indexing before opening. This work did not inspect or change servers or providers. |
 
 ## Historical handoffs
 
@@ -100,7 +100,7 @@ Both a fresh private dump and the scheduled nightly archive passed an isolated r
 
 The staging preflight identifies four demo accounts and six accounts with the known default password. Preserve these staging fixtures behind the staging access guard. Production must use separate credentials and data. Engineering owns the final checks on the production environment after authorization.
 
-## 14 December 2026 — owner decisions and what is still open
+## Earlier 14 December handoff · separate remaining-work request
 
 The lawyer-approved pages in `docs/legal/final` now say 30 days and use
 `contact@mydeviceservice.com`, so the earlier copy divergence is closed. The app

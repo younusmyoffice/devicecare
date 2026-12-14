@@ -2,19 +2,15 @@
 
 ## Current
 
-14 December 2026 · Local verification on dev is in progress. The public launch covers
-laptops, MacBooks and desktops. Mobile repair, doorstep visits, AMC, retail, buyback and
-scrap are off. Full regression fixtures enable them separately. The approved catalogue
-has 53 services. A written quote after diagnosis determines the final price.
+14 December 2026 · The [13 December verification](../PROGRESS.md#local-gate-evidence) passed on dev through 3a54f2f. This is a local handoff. There was no deployment in this task.
 
-Admin → Settings → Service area controls pickup and drop. The default charge is ₹0.
-The [directory](SERVICE-AREA.md) lists 102 city PINs and 33 additional Karnataka PINs
-held for route review. The revised policies have legal approval. Anyone may visit the shop. The booking form,
-API and staff form validate pickup. Staff collect cash or UPI and the local payment
-simulation exercises signed capture handling. The [FAQ](FAQ-DRAFT.md) is unpublished.
+mydeviceservice accepts laptop, MacBook and desktop repairs. Mobile repair, doorstep visits, AMC, retail, buyback and scrap are off. The approved catalogue has 53 entries. Diagnosis is free and the final price is set by a written quote after diagnosis. The revised policies have legal approval. The [11 draft FAQs](FAQ-DRAFT.md) remain unpublished.
 
-The handoff is local only. See [current blockers](../BLOCKERS.md) for the protected
-policy revision, mail restriction, payment activation and deployment checks.
+Admin → Settings → Service area controls the pickup charge and [allowlist](SERVICE-AREA.md). Default pickup costs ₹0 for 102 city PINs. The 33 nearby Karnataka PINs stay off until route review. Shop visits remain open to everyone. Booking, API and staff validation protect the pickup PIN and fee.
+
+Pest passed 728 tests with 3,846 assertions. Pint passed 842 files. PHPStan level 5, clean npm install, Vite build, both dependency audits and the AI docs check passed. All three Playwright runs passed 84 desktop and 84 mobile each, without skips or retries. The 15 Lighthouse audits returned median performance of 98, 100, 100, 99 and 100, with 100 accessibility and best practices throughout. Booking SEO is 66 due to intentional noindex. Other pages scored 100 SEO.
+
+The local production rehearsal passed 39 checks and refused boot without the required signing key. The [current blockers](../BLOCKERS.md) cover email, payments, staff, FAQ, pickup review and release verification. Other work in progress in the shared checkout requires separate verification.
 
 ### Previous measurements
 

@@ -4,23 +4,42 @@ Status: ✅ done and verified · 🟡 partial · ⛔ not built
 
 _Last updated: 2026-12-14_
 
-## 14 December 2026 · mydeviceservice launch verification in progress
+## 14 December 2026 · mydeviceservice verification complete
 
-Working on dev from the 13 December [full test and finish request](docs/agent-prompts/2026-12-13-full-test-and-finish.md). Pulled fast-forward only and retained the existing work. This is local verification only. Do not deploy, seed a server, change protected texts or contact live providers.
+Completed the [13 December request](docs/agent-prompts/2026-12-13-full-test-and-finish.md) on dev. The checkout received the approved policies in b227c13 and the combined implementation in a3f0559 during the work. Verified 6cfed72 plus the exact changes in 6db907e and 3a54f2f in an isolated copy. Other in-progress work in the shared checkout is outside these measurements.
 
-- Updated the public identity, legacy brand fallback, logo, installed app and push fallback. Kept historical records and internal identifiers intact. Defaulted to laptop, MacBook and desktop repairs. Removed hidden offers from navigation, catalogue, content, structured data, chat and customer journeys. Added crawl and Hindi checks. The 53 prices are approved. The final written quote follows diagnosis.
-- Replaced a numeric PIN range and the older table fallback with a checked [Karnataka allowlist](docs/SERVICE-AREA.md). City pickup defaults to 102 PINs, ₹0. Nearby pickup is off for 33 additional PINs. The wizard rechecks the charge, accepts shop visits for any PIN and saves the charge in paise for quoting. A failing Filament test reproduced a staff bypass. The fix rejects conflicting or ineligible addresses and protects the saved PIN. The regression passed all 32 assertions.
-- Tested email OTP expiry, resend and single use, staff access, manual payment limits, signed Cashfree capture and replay with local fixtures, GST-free invoices and warranty claims. Added keyboard booking and all three repair journeys. Ten repair FAQ entries are [drafts](docs/FAQ-DRAFT.md). Only isolated database tests exercised dry run and repeated import.
-- Restored defaults lost to blank configuration, patched four dependencies and rehearsed a production boot locally with disposable data. Optimization, heartbeat, sitemap, local backup and 39 preflight checks passed. Removing the signing key blocked boot. No hosted service was tested.
-- Initial full Pest result was 707 pass and one short tracking description. Corrected the description and Hindi text. After an overlapping test process interrupted the original run, isolated the browser copy, databases, ports and reports. The next desktop pass exposed two chat hydration races and an obsolete service worker expectation. The chat now waits for Livewire and saves feedback before navigation. Six focused chat tests and 51 focused launch and payment tests passed before full reruns.
+- Corrected the public identity and old settings, repair-only visibility, the short tracking description and Hindi copy. Tested hidden routes, markup, sitemap, messages, AI suggestions, payment links, keyboard access, chat hydration and the installed app.
+- Replaced the numeric range and legacy table fallback with the [Karnataka list](docs/SERVICE-AREA.md). Pickup defaults to ₹0 for 102 city PINs. Nearby pickup stays off for 33 PINs. A failing admin test exposed a bypass. The fix protects the saved area, address and fee and passed 32 assertions.
+- Added login, upload, OTP, staff permission and capture regressions. Checked the booking through handover and warranty claim for all three device families with cash, UPI and fake Cashfree. New diagnoses stay free. Retained coverage of legacy billed and unbilled jobs. The [11 FAQ answers](docs/FAQ-DRAFT.md) remain drafts. The dry run and repeat import ran only in isolated tests.
+- Fixed the production template after unquoted address and hours broke parsing. The parser regression failed first, then passed all six assertions with blank and custom overrides. The fresh local rehearsal used fake credentials and no seeds. Optimization, heartbeat, sitemap and local backup succeeded. Production preflight passed 39 checks. Removing the signing secret prevented boot.
+- Two chat tests exposed a race when someone typed before Livewire was ready. Wait for hydration and verify the first message under a delayed script load. Check the new service worker cache name. Five error-page tests still expected the previous mailbox. They now require the visible contact address, the correct mailto link and the absence of the old address.
+- Fixed 23 Composer advisories with four dependency updates. The locked and installed Composer audits and npm runtime audit reported zero findings. The subsequent deployment must use the updated lock file.
 
-The security review is adding explicit failed-login throttling and oversized, invalid and excessive repair upload checks to the positive tests. Run these separately first and then with the entire backend suite.
+### Local gate evidence
 
-During verification, the separate policy update b227c13 recorded approval of the 14 December revision. Adapt the FAQ draft and handoff to the approved text. Leave nearby pickup off until the owner confirms routes. Preserve concurrent warranty and contact changes and verify the combined result locally. An isolated snapshot and logs are recorded under storage/logs/mds-dec14.
+The isolated MySQL suite passed 728 tests and 3,846 assertions in 1,731.31 seconds. Pint passed 842 files. PHPStan level 5 with 1 GB reported zero errors. npm ci installed 207 packages and Vite built 61 modules. The AI docs check passed. The shared checkout also passed 733 tests and 3,872 assertions during integration. Its separate work is excluded from the isolated result.
 
-The isolated 713-test snapshot passed with 3,780 assertions. A concurrent change in the shared checkout hid the configured inspection fee even outside the free launch mode. ServiceTermsTest caught it. Keep free diagnosis in launch mode and verify the configured label in other modes before the combined rerun.
+| Consecutive Playwright run | Desktop | Mobile | Failed | Skipped |
+| --- | --- | --- | --- | --- |
+| 1 | 84 passed in 20.2 min | 84 passed in 17.7 min | 0 | 0 |
+| 2 | 84 passed in 17.0 min | 84 passed in 27.7 min | 0 | 0 |
+| 3 | 84 passed in 16.7 min | 84 passed in 15.4 min | 0 | 0 |
 
-The rehearsal passed 84 desktop (18.7 min) and 84 mobile (22.8 min) including both screenshot cases. The verified fee checks passed in isolation. Current validation uses the clean local dev copy identified by storage/logs/mds-dec14/check-root and the matched browser copy in qa-root. Keep the shared checkout’s separate in-progress changes intact. Full Pint passed for 839 files. PHPStan level 5, clean npm install, build, audits and docs passed. Next read rechecked-pest.log and isolated2.log through isolated4.log in that log directory, then the standalone lighthouse.log. On any failure fix the cause, rerun, verify the combined changes against current dev, record results and push dev only. No hosted work.
+All 504 cases ran with one worker and no retries. Each viewport included screenshots at three widths and a separate repair-only journey with email OTP, written quote, approval, repair, GST-free invoice, ready email, handover, payment and claim. Conventional full-suite fixtures enable hidden modules only for regression testing. Launch flags were tested separately.
+
+Standalone Lighthouse ran three audits per configured page after Playwright. Scores below are medians.
+
+| Page | Performance | Accessibility | Best practices | SEO |
+| --- | --- | --- | --- | --- |
+| Home | 98 | 100 | 100 | 100 |
+| Laptop listing | 100 | 100 | 100 | 100 |
+| Product detail | 100 | 100 | 100 | 100 |
+| Repair booking | 99 | 100 | 100 | 66 |
+| Scrap rates | 100 | 100 | 100 | 100 |
+
+Repair booking intentionally uses noindex. Its SEO score is excluded by the existing gate. Diagnostic logs are local under storage/logs/mds-dec14, including pinned-pest.log, isolated3.log through isolated5.log, combined-boot-fixed.log and lighthouse-summary.json.
+
+Next, the owner and deployment team should address the [launch blockers](BLOCKERS.md). No server, provider, DNS or protected policy changes were made by this verification. No payments, messages or AI calls went to live services.
 
 ## Phase 0 — Foundation ✅
 Git, Laravel 12, MySQL, Filament 4, Livewire 3, Tailwind 4, Pest, Pint, Larastan, state files, money/codes/settings, OTP auth, three panels, public layout and SEO components.
