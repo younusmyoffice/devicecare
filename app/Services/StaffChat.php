@@ -71,6 +71,6 @@ class StaffChat
     {
         abort_unless($actor->is_active && $actor->can('support.manage'), 403);
 
-        return AiConversation::where('staff_chat',true)->where('status','active')->lockForUpdate()->findOrFail($id);
+        return AiConversation::where('staff_chat', true)->where('status', 'active')->lockForUpdate()->findOrFail($id);
     }
 }

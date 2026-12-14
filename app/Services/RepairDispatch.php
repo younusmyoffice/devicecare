@@ -98,7 +98,7 @@ class RepairDispatch
                 return;
             }
             abort_unless($job->out_for_drop_at && $data['action'] === 'deliver', 409);
-            app(RepairService::class)->deliver($job,$data['otp'] ?? '',$actor);
+            app(RepairService::class)->deliver($job, $data['otp'] ?? '', $actor);
         });
     }
 }

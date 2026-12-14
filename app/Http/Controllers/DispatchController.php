@@ -23,6 +23,6 @@ class DispatchController extends Controller
         $data = $request->validate(['action' => 'required|in:assign,pickup,dispatch,deliver', 'agent' => 'required_if:action,assign|integer', 'drop_at' => 'nullable|date_format:Y-m-d\TH:i', 'otp' => 'required_if:action,deliver|digits:6']);
         $dispatch->update($job, $request->user(), $data);
 
-        return back()->with('status','Run updated');
+        return back()->with('status', 'Run updated');
     }
 }

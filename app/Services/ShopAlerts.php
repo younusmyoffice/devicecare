@@ -33,6 +33,6 @@ class ShopAlerts
         $lines[] = 'Tickets '.Ticket::whereNotIn('status', ['closed', 'resolved'])->where(fn ($q) => $q->whereNotNull('breached_at')->orWhere('resolution_due_at', '<', now())->orWhere(fn ($q) => $q->whereNull('first_response_at')->where('first_response_due_at', '<', now())))->pluck('code')->join(', ');
         $lines[] = 'Privacy '.PrivacyRequest::whereNull('completed_at')->where('due_at', '<', now())->pluck('reference')->join(', ');
         $lines[] = 'Grievances '.Grievance::whereNull('resolved_at')->where(fn ($q) => $q->where('due_resolve_at', '<', now())->orWhere(fn ($q) => $q->whereNull('acknowledged_at')->where('due_acknowledge_at', '<', now())))->pluck('reference')->join(', ');
-        $this->send('Daily repair summary — '.$day, implode("\n",$lines));
+        $this->send('Daily repair summary — '.$day, implode("\n", $lines));
     }
 }
