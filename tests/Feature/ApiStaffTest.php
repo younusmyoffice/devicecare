@@ -166,3 +166,17 @@ it('weighs a scrap pickup and pays it through the fake payout driver', function 
 
     expect($pickup->fresh()->paid_at)->not->toBeNull();
 });
+
+it('rejects invalid, oversized and excessive repair photos without saving any file', function () {
+    Storage::fake('public');
+    Sanctum::actingAs($this->technician);
+    $endpoint = '/api/v1/staff/jobs/RPR-STAFF1/photos';
+
+    foreach ([UploadedFile::fake()->create('text.jpg', 1, 'text/plain'), UploadedFile::fake()->image('large.jpg')->size(5121)] as $file) {
+        $this->postJson($endpoint, ['photos' => [$file]])->assertUnprocessable()->assertJsonValidationErrors('photos.0');
+    }
+    $this->postJson($endpoint, ['photos' => array_fill(0, 9, UploadedFile::fake()->image('valid.jpg'))])
+        ->assertUnprocessable()->assertJsonValidationErrors('photos');
+    expect(Storage::disk('public')->allFiles())->toBeEmpty()
+        ->and($this->job->fresh()->photos)->toBeEmpty();
+});

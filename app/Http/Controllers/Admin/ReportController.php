@@ -60,6 +60,6 @@ class ReportController extends Controller
             }
 
             fclose($out);
-        }, ($gst ? "devicecare-gst-{$year}-{$month}.csv" : "devicecare-sales-{$year}-{$month}.csv"), ['Content-Type' => 'text/csv']);
+        }, ($gst ? "mydeviceservice-gst-{$year}-{$month}.csv" : "mydeviceservice-sales-{$year}-{$month}.csv"), ['Content-Type' => 'text/csv']);
     }
 }

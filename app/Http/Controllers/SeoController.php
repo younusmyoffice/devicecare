@@ -38,7 +38,7 @@ class SeoController extends Controller
         }
 
         if (feature_enabled('repairs')) {
-            foreach (DeviceCategory::active()->get() as $category) {
+            foreach (DeviceCategory::repairable()->get() as $category) {
                 $urls->push(['loc' => route('repair.category', $category), 'priority' => '0.8']);
 
                 foreach ($category->models()->active()->with('brand')->get() as $model) {
@@ -60,14 +60,14 @@ class SeoController extends Controller
             $urls->push(['loc' => route('blog.show', $post), 'priority' => '0.6']);
         }
 
-        foreach (City::active()->get() as $city) {
+        foreach (City::visible()->get() as $city) {
             $urls->push(['loc' => route('locations.city', $city), 'priority' => '0.7']);
             foreach ($city->areas()->where('is_active', true)->get() as $area) {
                 $urls->push(['loc' => route('locations.area', [$city, $area]), 'priority' => '0.5']);
             }
         }
 
-        foreach (Page::where('is_published', true)->get() as $page) {
+        foreach (Page::visible()->get() as $page) {
             $urls->push(['loc' => route('pages.show', $page->slug), 'priority' => '0.3']);
         }
 

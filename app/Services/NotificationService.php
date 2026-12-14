@@ -18,11 +18,29 @@ class NotificationService
      */
     public function send(string $key, ?User $user = null, array $data = [], ?string $phone = null, ?string $email = null): void
     {
-        $templates = NotificationTemplate::where('key', $key)->where('is_active', true)->get();
+        $templates = NotificationTemplate::where('key', $key)->get();
+        $emailCopy = match ($key) {
+            'repair_booked' => ['Booking confirmed — {{code}}', 'Repair {{code}} is booked. Track it here: {{track_url}}'],
+            'quote_sent' => ['Your repair quote — {{code}}', 'Review the written quote for {{code}} ({{amount}}): {{approve_url}}'],
+            'repair_ready' => ['Ready for handover — {{code}}', 'Your repair {{code}} is ready. We will send your handover code separately. {{track_url}}'],
+            'repair_delivery_otp' => ['Handover code — {{repair_code}}', 'Your handover code for {{repair_code}} is {{code}}. Valid for {{minutes}} minutes. Share it only when you receive your device.'],
+            default => null,
+        };
+        if ($emailCopy && ! $templates->whereIn('channel', ['email', 'mail'])->count()) {
+            $templates->push(new NotificationTemplate(['key' => $key, 'channel' => 'email', 'is_active' => true,
+                'subject' => $emailCopy[0], 'body' => $emailCopy[1]]));
+        }
+        $templates = $templates->where('is_active', true);
 
         $pushSent = false;
 
         foreach ($templates as $template) {
+            if ($template->channel === 'mail') {
+                $template->channel = 'email';
+            }
+            if (in_array($template->channel, ['sms', 'whatsapp'], true) && config('services.'.$template->channel.'.driver') === 'disabled') {
+                continue;
+            }
             if (! $pushSent && $user) {
                 app(WebPushService::class)->sendToUser($user->id, [
                     'title' => $template->render($data)['subject'] ?: brand('name'),

@@ -27,6 +27,10 @@ class ServiceabilityService
 
     public function check(string $pincode, string $service = 'repair'): bool
     {
+        if ($service === 'pickup_drop') {
+            return app(PickupArea::class)->covered($pincode);
+        }
+
         $record = $this->recordFor($pincode);
 
         if (! $record) {
@@ -48,12 +52,6 @@ class ServiceabilityService
      */
     public function availableServices(string $pincode): array
     {
-        $record = $this->recordFor($pincode);
-
-        if (! $record) {
-            return [];
-        }
-
         $features = [
             'repair' => 'repairs',
             'pickup_drop' => 'repairs',
@@ -63,7 +61,7 @@ class ServiceabilityService
         ];
 
         return collect(self::SERVICES)
-            ->filter(fn (string $column, string $service) => (bool) $record->{$column} && feature_enabled($features[$service] ?? 'repairs'))
+            ->filter(fn (string $column, string $service) => feature_enabled($features[$service]) && ($service !== 'repair' || feature_enabled('doorstep_repair')) && $this->check($pincode, $service))
             ->keys()
             ->all();
     }

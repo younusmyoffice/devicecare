@@ -41,7 +41,7 @@ class Login extends Component
         }
 
         $this->otpSent = true;
-        session()->flash('status', 'OTP sent. In local mode use 123456.');
+        session()->flash('status', __('OTP sent.'));
     }
 
     public function verify(OtpService $otp, CartService $carts): void
@@ -69,6 +69,10 @@ class Login extends Component
 
         if ($isEmail) {
             $phone = $this->phone !== '' && $otp->isValidIndianMobile($this->phone) ? $otp->normalise($this->phone) : null;
+
+            if ($phone && User::where('phone', $phone)->exists()) {
+                $phone = null;
+            }
 
             $user = User::firstOrCreate(
                 ['email' => $email],

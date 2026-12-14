@@ -2,7 +2,7 @@
     <div class="container-page py-8">
         <nav class="text-xs text-slate-500"><a href="{{ route('repair.index') }}" class="hover:underline">{{ __("Repair") }}</a> / <a href="{{ route('repair.category', $category) }}" class="hover:underline">{{ $category->name }}</a> / <span>{{ $brand->name }}</span></nav>
         <h1 class="mt-2 text-3xl font-bold">{{ $brand->name }} {{ strtolower($category->name) }} repair</h1>
-        <p class="mt-2 text-sm text-slate-600">{{ __("Choose your model to see exact prices for screen, battery, keyboard and other repairs.") }}</p>
+        <p class="mt-2 text-sm text-slate-600">{{ __("Choose your model to see starting prices for repairs.") }}</p>
 
         <div class="mt-6 grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
             @foreach ($models as $model)

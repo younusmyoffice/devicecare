@@ -11,7 +11,7 @@ class PageController extends Controller
 {
     public function show(string $slug): View
     {
-        $page = Page::where('slug', $slug)->where('is_published', true)->firstOrFail();
+        $page = Page::where('slug', $slug)->visible()->firstOrFail();
 
         return view('pages.cms', ['page' => $page]);
     }
@@ -19,23 +19,23 @@ class PageController extends Controller
     public function about(): View
     {
         return view('pages.about', [
-            'testimonials' => Testimonial::where('is_active', true)->take(3)->get(),
+            'testimonials' => Testimonial::visible()->take(3)->get(),
         ]);
     }
 
     public function faq(): View
     {
         return view('pages.faq', [
-            'faqs' => Faq::where('is_active', true)->orderBy('page')->orderBy('sort_order')->get()->groupBy('page'),
+            'faqs' => Faq::visible()->orderBy('page')->orderBy('sort_order')->get()->groupBy('page'),
         ]);
     }
 
     public function reviews(): View
     {
         return view('pages.reviews', [
-            'testimonials' => Testimonial::where('is_active', true)->latest()->paginate(12),
-            'average' => round((float) Testimonial::where('is_active', true)->avg('rating'), 1),
-            'count' => Testimonial::where('is_active', true)->count(),
+            'testimonials' => Testimonial::visible()->latest()->paginate(12),
+            'average' => round((float) Testimonial::visible()->avg('rating'), 1),
+            'count' => Testimonial::visible()->count(),
         ]);
     }
 }

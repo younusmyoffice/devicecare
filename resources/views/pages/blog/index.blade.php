@@ -1,7 +1,7 @@
-<x-layouts.site title="Repair guides, buying tips & e-waste insights" description="Practical guides on laptop and computer repair from our team.">
+<x-layouts.site :title="__('Computer repair guides')" :description="__('Practical guides on laptop and computer repair from our team.')">
     <div class="container-page py-10">
         <h1 class="text-3xl font-bold">{{ __("Blog") }}</h1>
-        <p class="mt-2 max-w-2xl text-sm text-slate-600">{{ __("Repair guides, buying advice and sustainability notes from our workshop.") }}</p>
+        <p class="mt-2 max-w-2xl text-sm text-slate-600">{{ __("Repair guides and practical tips from our workshop.") }}</p>
 
         <div class="mt-4 flex flex-wrap gap-2 text-xs">
             <a href="{{ route('blog.index') }}" class="rounded-full px-3 py-1.5 font-medium ring-1 ring-slate-200 hover:ring-brand-500">{{ __("All") }}</a>

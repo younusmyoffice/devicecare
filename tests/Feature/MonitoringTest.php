@@ -100,7 +100,7 @@ it('emails the configured address when a check fails', function () {
 
     $this->artisan('app:health-check')->assertFailed();
 
-    Mail::assertSent(OperationsAlert::class, fn (OperationsAlert $mail) => str_contains($mail->subjectLine, 'DeviceCare health alert'));
+    Mail::assertSent(OperationsAlert::class, fn (OperationsAlert $mail) => str_contains($mail->subjectLine, 'mydeviceservice health alert'));
 });
 
 it('logs instead of emailing when no alert address is configured', function () {
@@ -113,7 +113,7 @@ it('logs instead of emailing when no alert address is configured', function () {
         ->assertFailed();
 
     Mail::assertNothingSent();
-    Log::shouldHaveReceived('warning')->withArgs(fn (string $message) => $message === 'DeviceCare health check failed')->once();
+    Log::shouldHaveReceived('warning')->withArgs(fn (string $message) => $message === 'mydeviceservice health check failed')->once();
 });
 
 it('fails when recent errors exceed the configured threshold', function () {
@@ -133,7 +133,7 @@ it('fails when recent errors exceed the configured threshold', function () {
 
     $this->artisan('app:health-check')->assertFailed();
 
-    Mail::assertSent(OperationsAlert::class, fn (OperationsAlert $mail) => str_contains($mail->subjectLine, 'DeviceCare health alert'));
+    Mail::assertSent(OperationsAlert::class, fn (OperationsAlert $mail) => str_contains($mail->subjectLine, 'mydeviceservice health alert'));
 });
 
 it('produces a composer and npm audit report and emails it', function () {
@@ -186,7 +186,7 @@ it('logs the audit report when no address is configured', function () {
         ->assertSuccessful();
 
     Mail::assertNothingSent();
-    Log::shouldHaveReceived('info')->withArgs(fn (string $message) => $message === 'DeviceCare weekly dependency audit')->once();
+    Log::shouldHaveReceived('info')->withArgs(fn (string $message) => $message === 'mydeviceservice weekly dependency audit')->once();
 });
 
 it('marks the audit report incomplete when a tool cannot run', function () {

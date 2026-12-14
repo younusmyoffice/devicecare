@@ -26,10 +26,13 @@ class ServiceForm
                 Textarea::make('description')
                     ->default(null)
                     ->columnSpanFull(),
-                TextInput::make('warranty_days')
+                // Owner decision: 30 days for every repair, nothing for diagnosis
+                // and data work. Staff cannot choose another period.
+                Select::make('warranty_days')
                     ->required()
-                    ->numeric()
-                    ->default(30),
+                    ->options([30 => '30 days', 0 => 'No warranty'])
+                    ->default(30)
+                    ->helperText('Set by the repair policy. Use “No warranty” only for diagnosis, data backup and data recovery.'),
                 TextInput::make('turnaround')
                     ->maxLength(60)
                     ->placeholder('e.g. 2–4 days'),

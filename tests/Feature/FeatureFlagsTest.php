@@ -180,6 +180,43 @@ it('advertises laptop and computer repair only when mobile repair is off', funct
         ->assertDontSee('Honest grading on refurbished devices');
 });
 
+it('links no hidden service from any launch page, email or sitemap', function () {
+    config([
+        'features.repairs' => true,
+        'features.amc' => false,
+        'features.shop' => false,
+        'features.buyback' => false,
+        'features.scrap' => false,
+        'features.mobile_repair' => false,
+        'features.doorstep_repair' => false,
+    ]);
+
+    $hidden = ['/laptops', '/cart', '/checkout', '/sell', '/buyback', '/e-waste', '/scrap-rates', '/shop', '/business', '/amc'];
+    $pages = ['/', '/repair', '/repair/laptop', '/repair/macbook', '/faq', '/contact', '/about', '/track', '/login'];
+
+    foreach ($pages as $path) {
+        $html = $this->get($path)->assertOk()->getContent();
+
+        foreach ($hidden as $url) {
+            expect($html)->not->toContain('href="'.$url.'"', $path.' links to '.$url);
+        }
+    }
+
+    $sitemap = $this->get('/sitemap.xml')->assertOk()->getContent();
+
+    foreach ($hidden as $url) {
+        expect($sitemap)->not->toContain($url.'<', 'sitemap lists '.$url);
+    }
+
+    foreach (array_diff($hidden, ['/checkout']) as $url) {
+        $this->get($url)->assertNotFound();
+    }
+
+    $this->get('/checkout')->assertNotFound();
+    config(['features.shop' => true]);
+    $this->get('/checkout')->assertRedirect(route('login'));
+});
+
 it('keeps mobile repair wording when mobile repair is on', function () {
     config(['features.repairs' => true, 'features.amc' => true, 'features.mobile_repair' => true]);
 

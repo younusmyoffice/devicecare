@@ -70,7 +70,7 @@ Target: **15 minutes** per phone, with a hard stop at 20. Record the actual time
 1. Add the site, then launch it from the new icon.
 2. Confirm it opens in standalone mode without the browser address bar and that the brand icon and name appear.
 
-**Expected:** the icon uses the DeviceCare logo, the name is DeviceCare, the launch screen is not blank, and the home page or login loads inside the installed view. If the install prompt appears, it can be dismissed and does not return in the same session.
+**Expected:** the icon uses the mydeviceservice logo, the name is mydeviceservice, the launch screen is not blank, and the home page or login loads inside the installed view. If the install prompt appears, it can be dismissed and does not return in the same session.
 
 ## Record results
 

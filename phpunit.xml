@@ -20,6 +20,8 @@
     <php>
         <ini name="memory_limit" value="512M"/>
         <env name="APP_ENV" value="testing"/>
+        <env name="BRAND_EMAIL" value="contact@mydeviceservice.com"/>
+        <env name="BRAND_SUPPORT_EMAIL" value="contact@mydeviceservice.com"/>
         <env name="API_ENABLED" value="true"/>
         <env name="APP_MAINTENANCE_DRIVER" value="file"/>
         <env name="BCRYPT_ROUNDS" value="4"/>
@@ -40,6 +42,8 @@
         <env name="NIGHTWATCH_ENABLED" value="false"/>
         <env name="FEATURE_REPAIRS" value="true"/>
         <env name="FEATURE_AMC" value="true"/>
+        <env name="FEATURE_MOBILE_REPAIR" value="true"/>
+        <env name="FEATURE_DOORSTEP_REPAIR" value="true"/>
         <env name="FEATURE_SHOP" value="true"/>
         <env name="FEATURE_BUYBACK" value="true"/>
         <env name="FEATURE_SCRAP" value="true"/>

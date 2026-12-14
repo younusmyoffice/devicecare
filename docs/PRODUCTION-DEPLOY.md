@@ -81,9 +81,9 @@ OTP uses the configured mailer with the same limits and expiry as SMS OTP.
 ## Repair catalogue on production
 
 Production starts with no repair categories, brands, models or services. The catalogue
-lives in one reviewable file, `database/data/repair-catalogue.php`, so the owner can
-adjust prices before it is loaded. **Every price in that file is owner-to-confirm**;
-the table is in [REPAIR-CATALOGUE.md](REPAIR-CATALOGUE.md). Prices are GST-free rupees
+lives in one reviewable file, `database/data/repair-catalogue.php`, so staff can adjust
+a price before it is loaded. **The owner approved these standard prices on 14 December
+2026**; the table is in [REPAIR-CATALOGUE.md](REPAIR-CATALOGUE.md). Prices are GST-free rupees
 converted to paise, and the public copy states that the final price is set by a written
 quote after diagnosis.
 

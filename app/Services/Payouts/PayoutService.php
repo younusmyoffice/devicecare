@@ -121,7 +121,7 @@ class PayoutService
 
             if (! $driver->isFake() && $driver->name() !== 'manual') {
                 $beneficiaryId = $driver->createBeneficiary([
-                    'name' => $beneficiary['name'] ?? 'DeviceCare customer',
+                    'name' => $beneficiary['name'] ?? 'mydeviceservice customer',
                     'phone' => $beneficiary['phone'] ?? null,
                     'email' => $beneficiary['email'] ?? null,
                     'vpa' => $beneficiary['vpa'] ?? null,

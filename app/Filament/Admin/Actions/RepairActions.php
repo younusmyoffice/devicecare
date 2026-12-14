@@ -2,6 +2,7 @@
 
 namespace App\Filament\Admin\Actions;
 
+use App\Enums\PaymentMethod;
 use App\Enums\RepairStatus;
 use App\Models\RepairJob;
 use App\Models\User;
@@ -16,6 +17,22 @@ use Illuminate\Validation\ValidationException;
 
 class RepairActions
 {
+    /** @return list<RepairStatus> */
+    public static function statusChoices(RepairJob $job): array
+    {
+        return array_values(array_filter($job->status->allowedTransitions(), fn (RepairStatus $status) => ! in_array($status, [
+            RepairStatus::TechnicianAssigned, RepairStatus::QuoteSent, RepairStatus::Approved, RepairStatus::Rejected,
+            RepairStatus::Delivered, RepairStatus::Completed,
+        ], true) && ! ($job->status === RepairStatus::Diagnosed && in_array($status, [RepairStatus::InProgress, RepairStatus::Ready], true))));
+    }
+
+    public static function canCollect(RepairJob $job): bool
+    {
+        return auth()->user()?->hasAnyRole(['admin', 'super_admin']) && auth()->user()->can('repair.update')
+            && in_array($job->status, [RepairStatus::Ready, RepairStatus::Delivered], true)
+            && $job->invoiceTotal() > $job->amount_paid;
+    }
+
     /**
      * @return array<int, Action>
      */
@@ -50,6 +67,7 @@ class RepairActions
                 ->schema([
                     TextInput::make('amount')
                         ->label('Quote amount (₹)')
+                        ->helperText(fn (RepairJob $record) => 'The booked pickup fee of '.money($record->address_snapshot['pickup_charge_paise'] ?? 0).' is added automatically.')
                         ->numeric()
                         ->minValue(1)
                         ->required()
@@ -74,15 +92,16 @@ class RepairActions
                 ->schema([
                     Select::make('status')
                         ->label('New status')
-                        ->options(fn (RepairJob $record) => collect($record->status->allowedTransitions())
+                        ->options(fn (RepairJob $record) => collect(self::statusChoices($record))
                             ->mapWithKeys(fn (RepairStatus $status) => [$status->value => $status->label()]))
                         ->required(),
                     Textarea::make('note')->rows(2)->maxLength(500),
                 ])
                 ->visible(fn (RepairJob $record) => auth()->user()?->can('repair.update')
-                    && count($record->status->allowedTransitions()) > 0)
+                    && count(self::statusChoices($record)) > 0)
                 ->action(function (RepairJob $record, array $data) {
                     try {
+                        abort_unless(in_array(RepairStatus::tryFrom($data['status']), self::statusChoices($record), true), 403);
                         app(RepairService::class)->transition(
                             $record,
                             RepairStatus::from($data['status']),
@@ -103,7 +122,7 @@ class RepairActions
                 ->schema([
                     FileUpload::make('photos')
                         ->label('Before / after photos')
-                        ->image()
+                        ->image()->acceptedFileTypes(['image/jpeg', 'image/png', 'image/webp'])
                         ->multiple()
                         ->maxFiles(8)
                         ->maxSize(5120)
@@ -154,8 +173,21 @@ class RepairActions
                     }
                 }),
 
+            Action::make('collectPayment')
+                ->label('Record payment')
+                ->visible(fn (RepairJob $record) => self::canCollect($record))
+                ->modalDescription(fn (RepairJob $record) => 'Confirm receipt of '.money($record->invoiceTotal() - $record->amount_paid).' in full.')
+                ->schema([Select::make('method')->label('Payment method')->options(['cash' => 'Cash', 'upi' => 'UPI'])->required()])
+                ->action(function (RepairJob $record, array $data) {
+                    abort_unless(self::canCollect($record) && in_array($data['method'], ['cash', 'upi'], true), 403);
+                    app(RepairService::class)->recordPayment($record, PaymentMethod::from($data['method']),
+                        $record->invoiceTotal() - $record->amount_paid, auth()->user());
+                    Notification::make()->success()->title('Payment recorded')->send();
+                }),
+
             Action::make('printJobCard')
                 ->label('Job card')
+                ->visible(fn (RepairJob $record) => auth()->user()?->can('downloadJobCard', $record))
                 ->icon('heroicon-o-printer')
                 ->url(fn (RepairJob $record) => route('repair.jobcard', $record->code))
                 ->openUrlInNewTab(),

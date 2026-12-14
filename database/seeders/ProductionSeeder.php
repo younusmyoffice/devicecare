@@ -19,6 +19,7 @@ class ProductionSeeder extends Seeder
     public function run(): void
     {
         app(DatabaseSeeder::class)->seedAccessControl();
+        app(DatabaseSeeder::class)->seedServiceArea();
 
         $settings = [
             ['brand.name', config('brand.name', 'Mydeviceservice.com'), 'brand', 'string'],
@@ -48,10 +49,10 @@ class ProductionSeeder extends Seeder
     private function seedLegalPages(): void
     {
         $pages = [
-            ['terms', 'Terms of Service', 'The terms that govern repair bookings at Mydeviceservice.com.', 'All repairs are subject to free diagnosis. Quotes are valid for 7 days. Warranty covers the replaced part and workmanship for 30, 90 or 180 days and excludes physical or liquid damage after service. Completed repair charges are not refundable.'],
+            ['terms', 'Terms of Service', 'The terms that govern repair bookings at Mydeviceservice.com.', 'All repairs are subject to free diagnosis. Quotes are valid for 7 days. Every paid repair carries a 30-day warranty from handover on the replaced part and workmanship. Diagnosis, data backup and data recovery carry no warranty. Completed repair charges are not refundable; money is returned only for a duplicate or wrong payment, or an advance for work not done.'],
             ['privacy-policy', 'Privacy Policy', 'How Mydeviceservice.com collects, uses and protects your data.', 'We collect only the information needed to deliver repairs and pickups. We never sell personal data. You may request access, correction, portability or erasure of your data under the DPDP Act, 2023 by writing to our grievance officer.'],
             ['refund-policy', 'Refund Policy', 'Refunds for repairs and other paid services.', 'Diagnosis is free. Once you approve a written quote and work is done, repair charges are not refundable. Refunds are limited to duplicate or wrong payments, or an advance for work that was not carried out. A failed repair is redone free under the repair warranty.'],
-            ['warranty', 'Warranty Policy', 'What is covered by repair warranties.', 'Repair warranties are 30, 90 or 180 days as shown on the quote and invoice. A repair that fails within its warranty period is inspected and re-done free. Claims can be raised from your account.'],
+            ['warranty', 'Warranty Policy', 'What is covered by repair warranties.', 'Every paid repair carries a 30-day warranty from handover. It covers the replaced part and our workmanship. Diagnosis, data backup and data recovery carry no warranty. A repair that fails within its warranty period is inspected and re-done free. Claims can be raised from your account.'],
             ['shipping-policy', 'Service Delivery Policy', 'How devices reach the shop and come back.', 'Customers bring devices to our Bengaluru shop or arrange pickup and drop by our own staff inside Bengaluru city limits. We do not use couriers. Every hand-over is recorded, and delivery requires the customer hand-over code or signature.'],
             ['cancellation-policy', 'Cancellation Policy', 'How to cancel repair bookings and pickups.', 'Repair and pickup bookings can be cancelled before collection. If work has already been approved and completed, the repair charge remains payable.'],
             ['ewaste-policy', 'E-Waste Policy', 'Responsible recycling, data destruction and compliance.', 'We collect e-waste only through authorised channels and issue a recycling certificate for business consignments. Devices are wiped to NIST 800-88 aligned standards before refurbishment or dismantling.'],

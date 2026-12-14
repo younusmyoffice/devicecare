@@ -21,14 +21,14 @@ class BlogController extends Controller
 
         return view('pages.blog.index', [
             'posts' => $posts,
-            'categories' => PostCategory::withCount('posts')->get(),
+            'categories' => PostCategory::withCount('posts')->when(repair_only(), fn ($q) => $q->where('slug', 'repair-guides'))->get(),
             'featured' => Post::published()->with('category')->latest('published_at')->first(),
         ]);
     }
 
     public function show(Post $post): View
     {
-        abort_unless($post->is_published, 404);
+        abort_unless(Post::published()->whereKey($post->id)->exists(), 404);
 
         $post->increment('views');
 

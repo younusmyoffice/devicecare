@@ -48,4 +48,9 @@ class City extends Model
     {
         return $query->where('is_active', true)->orderBy('sort_order')->orderBy('name');
     }
+
+    public function scopeVisible($query)
+    {
+        return $query->active()->when(repair_only(), fn ($q) => $q->where('slug', 'bengaluru'));
+    }
 }

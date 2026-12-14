@@ -53,8 +53,7 @@ async function capture(page: Page, width: number, name: string) {
 }
 
 test.describe('Visual screenshots', () => {
-    test('public pages at every width', async ({ page }, testInfo) => {
-        test.skip(testInfo.project.name !== 'desktop', 'Visual captures run once, at three widths inside the test');
+    test('public pages at every width', async ({ page }) => {
         test.setTimeout(600_000);
         for (const width of WIDTHS) {
             for (const [label, url] of PUBLIC_PAGES) {
@@ -65,8 +64,7 @@ test.describe('Visual screenshots', () => {
         }
     });
 
-    test('panel dashboards at every width', async ({ page }, testInfo) => {
-        test.skip(testInfo.project.name !== 'desktop', 'Visual captures run once, at three widths inside the test');
+    test('panel dashboards at every width', async ({ page }) => {
         test.setTimeout(600_000);
 
         // Sign in once per panel and resize the signed-in session: Filament allows

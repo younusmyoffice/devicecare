@@ -38,8 +38,8 @@ return [
     'payouts' => [
         'driver' => env('PAYOUT_DRIVER', 'manual'),
         'cashfree' => [
-            'client_id' => env('CASHFREE_PAYOUT_CLIENT_ID', env('CASHFREE_CLIENT_ID')),
-            'client_secret' => env('CASHFREE_PAYOUT_CLIENT_SECRET', env('CASHFREE_CLIENT_SECRET')),
+            'client_id' => env('CASHFREE_PAYOUT_CLIENT_ID') ?: env('CASHFREE_CLIENT_ID'),
+            'client_secret' => env('CASHFREE_PAYOUT_CLIENT_SECRET') ?: env('CASHFREE_CLIENT_SECRET'),
             'api_version' => env('CASHFREE_API_VERSION', '2024-01-01'),
             'environment' => env('CASHFREE_ENV', 'sandbox'),
             'base_url' => env('CASHFREE_PAYOUT_BASE_URL', 'https://sandbox.cashfree.com'),

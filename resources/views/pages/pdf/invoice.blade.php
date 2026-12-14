@@ -50,14 +50,22 @@
         @endisset
         @isset($job)
             @if ($job->quoteWasDeclined())
-                <tr><td>Inspection fee</td><td class="right">1</td><td class="right">{{ money($job->inspection_fee) }}</td></tr>
+                <tr><td>Diagnosis (declined quote)</td><td class="right">1</td><td class="right">{{ money(0) }}</td></tr>
             @else
+                @if ($job->quote_amount)
+                    @php($pickup = (int) ($job->address_snapshot['pickup_charge_paise'] ?? 0))
+                    <tr><td>Approved repair — {{ $job->services->pluck('name')->join(', ') }}</td><td class="right">1</td><td class="right">{{ money($job->quote_amount - $pickup) }}</td></tr>
+                    @if ($pickup)
+                        <tr><td>Pickup and drop</td><td class="right">1</td><td class="right">{{ money($pickup) }}</td></tr>
+                    @endif
+                @else
                 @foreach ($job->services as $line)
                     <tr><td>{{ $line->name ?? $line->service?->name }}</td><td class="right">1</td><td class="right">{{ money($line->total ?? $line->price) }}</td></tr>
                 @endforeach
                 @foreach ($job->parts as $part)
                     <tr><td>{{ $part->name }}</td><td class="right">{{ $part->qty }}</td><td class="right">{{ money($part->total ?? $part->price) }}</td></tr>
                 @endforeach
+                @endif
             @endif
         @endisset
         </tbody>

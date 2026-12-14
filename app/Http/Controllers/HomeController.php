@@ -29,15 +29,15 @@ class HomeController extends Controller
             : collect();
 
         return view('pages.home', [
-            'categories' => feature_enabled('repairs') ? DeviceCategory::active()->withCount('models')->get() : collect(),
+            'categories' => feature_enabled('repairs') ? DeviceCategory::repairable()->withCount('models')->get() : collect(),
             'brands' => feature_enabled('repairs') ? Brand::active()->take(10)->get() : collect(),
             'featured' => feature_enabled('shop')
                 ? Product::active()->inStock()->with('brand')->orderByDesc('is_featured')->latest()->take(6)->get()
                 : collect(),
             'rates' => $rateCard,
             'amcPlans' => feature_enabled('amc') ? AmcPlan::where('is_active', true)->orderBy('price_per_device')->take(3)->get() : collect(),
-            'testimonials' => Testimonial::where('is_active', true)->orderByDesc('is_featured')->latest()->take(6)->get(),
-            'faqs' => Faq::where('is_active', true)->where('page', 'home')->orderBy('sort_order')->take(6)->get(),
+            'testimonials' => Testimonial::visible()->orderByDesc('is_featured')->latest()->take(6)->get(),
+            'faqs' => Faq::visible()->where('page', 'home')->orderBy('sort_order')->take(6)->get(),
             'posts' => Post::published()->with('category')->latest('published_at')->take(3)->get(),
             'banners' => Banner::where('is_active', true)->where('position', 'home')->orderBy('sort_order')->get(),
             'scrapItems' => feature_enabled('scrap') ? ScrapItem::where('is_active', true)->count() : 0,

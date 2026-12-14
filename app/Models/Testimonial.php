@@ -16,4 +16,9 @@ class Testimonial extends Model
     {
         return ['is_featured' => 'boolean', 'is_active' => 'boolean', 'rating' => 'integer'];
     }
+
+    public function scopeVisible($query)
+    {
+        return $query->where('is_active', true)->when(repair_only(), fn ($q) => $q->where('service', 'like', '%repair%')->where('comment', 'not like', '%doorstep%'));
+    }
 }

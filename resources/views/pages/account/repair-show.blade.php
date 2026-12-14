@@ -14,15 +14,19 @@
                 <p><span class="text-slate-500">{{ __("Technician:") }}</span> {{ $job->technician?->name ?? 'Being assigned' }}</p>
                 <p><span class="text-slate-500">{{ __("Warranty until:") }}</span> {{ $job->warranty_until?->format('d M Y') ?? '—' }}</p>
                 <p><span class="text-slate-500">{{ __("Quote:") }}</span> {{ $job->quote_amount ? money($job->quote_amount) : 'Pending' }}</p>
-                <p><span class="text-slate-500">{{ __("Total:") }}</span> {{ $job->total ? money($job->total) : '—' }}</p>
+                <p><span class="text-slate-500">{{ __("Total:") }}</span> {{ $job->invoiceTotal() ? money($job->invoiceTotal()) : '—' }}</p>
             </div>
+
+            @if ($job->canBill() && $job->amount_paid < $job->invoiceTotal())
+                <a href="{{ route('payables.pay', ['repair', $job->code]) }}" class="btn-accent mt-4">{{ __('Pay online now') }}</a>
+            @endif
 
             @if ($job->diagnosis)
                 <div class="card-pad mt-4 text-sm"><p class="font-semibold">{{ __("Diagnosis") }}</p><p class="mt-1 text-slate-600">{{ $job->diagnosis }}</p></div>
             @endif
 
             @if ($job->status === \App\Enums\RepairStatus::QuoteSent && $job->approval_token)
-                <a href="{{ route('repair.quote.show', [$job->code, $job->approval_token]) }}" class="btn-accent mt-4">Review & approve quote</a>
+                <a href="{{ route('repair.quote.show', [$job->code, $job->approval_token]) }}" class="btn-accent mt-4">{{ __('Review & approve quote') }}</a>
             @endif
 
             <div class="card-pad mt-4">
@@ -43,16 +47,16 @@
                     <form method="POST" action="{{ route('account.repairs.rate', $job) }}" class="card-pad">
                         @csrf
                         <h2 class="text-sm font-semibold">{{ __("Rate this repair") }}</h2>
-                        <select name="rating" class="input mt-2">
+                        <select aria-label="{{ __('Rating') }}" name="rating" class="input mt-2">
                             @for ($i = 5; $i >= 1; $i--)<option value="{{ $i }}" @selected($job->rating === $i)>{{ $i }} star{{ $i > 1 ? 's' : '' }}</option>@endfor
                         </select>
-                        <textarea name="comment" rows="2" class="input mt-2" placeholder="Tell us how it went">{{ $job->rating_comment }}</textarea>
+                        <textarea name="comment" rows="2" class="input mt-2" aria-label="{{ __('Tell us how it went') }}" placeholder="{{ __('Tell us how it went') }}">{{ $job->rating_comment }}</textarea>
                         <button class="btn-primary btn-sm mt-2">{{ __("Submit rating") }}</button>
                     </form>
                     <form method="POST" action="{{ route('account.repairs.warranty', $job) }}" class="card-pad">
                         @csrf
                         <h2 class="text-sm font-semibold">{{ __("Raise a warranty claim") }}</h2>
-                        <textarea name="issue" rows="3" class="input mt-2" required placeholder="Describe the issue"></textarea>
+                        <textarea name="issue" rows="3" class="input mt-2" required aria-label="{{ __('Describe the issue') }}" placeholder="{{ __('Describe the issue') }}"></textarea>
                         <button class="btn-outline btn-sm mt-2">{{ __("Submit claim") }}</button>
                         @error('issue')<p class="error">{{ $message }}</p>@enderror
                     </form>

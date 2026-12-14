@@ -43,7 +43,7 @@
                     <div class="mt-6 flex flex-wrap gap-3">
                         <form method="POST" action="{{ route('repair.quote.approve', [$job->code, $job->approval_token]) }}">
                             @csrf
-                            <button class="btn-primary">Approve & start repair</button>
+                            <button class="btn-primary">{{ __('Approve & start repair') }}</button>
                         </form>
                         <form method="POST" action="{{ route('repair.quote.reject', [$job->code, $job->approval_token]) }}">
                             @csrf

@@ -83,7 +83,7 @@ class RazorpayXPayoutGateway implements PayoutGateway
             'purpose' => 'payout',
             'queue' => false,
             'reference_id' => $payout['reference'],
-            'narration' => 'DeviceCare payout',
+            'narration' => 'mydeviceservice payout',
             'notes' => ['code' => $payout['reference']],
         ])->json();
 

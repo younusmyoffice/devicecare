@@ -1,7 +1,7 @@
-/* DeviceCare service worker — static shell + offline fallback only.
+/* mydeviceservice service worker — static shell + offline fallback only.
    Authenticated, cart, checkout, admin, API and webhook requests are never
    cached or served from cache. */
-const CACHE = 'devicecare-v1';
+const CACHE = 'mydeviceservice-v2';
 const SHELL = ['/offline', '/icons/icon-192.png', '/icons/icon-512.png'];
 const NEVER_CACHE = [/^\/support\/chat/, /^\/admin/, /^\/technician/, /^\/agent/, /^\/account/, /^\/cart/, /^\/checkout/, /^\/pay\//, /^\/api\//, /^\/webhooks\//, /^\/payouts\//];
 
@@ -57,8 +57,8 @@ self.addEventListener('fetch', (event) => {
 
 self.addEventListener('push', (event) => {
     let data = {};
-    try { data = event.data ? event.data.json() : {}; } catch (e) { data = { title: 'DeviceCare', body: event.data ? event.data.text() : '' }; }
-    event.waitUntil(self.registration.showNotification(data.title || 'DeviceCare', {
+    try { data = event.data ? event.data.json() : {}; } catch (e) { data = { title: 'mydeviceservice', body: event.data ? event.data.text() : '' }; }
+    event.waitUntil(self.registration.showNotification(data.title || 'mydeviceservice', {
         body: data.body || '',
         icon: '/icons/icon-192.png',
         badge: '/icons/icon-192.png',

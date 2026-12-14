@@ -2,7 +2,25 @@
 
 Status: ✅ done and verified · 🟡 partial · ⛔ not built
 
-_Last updated: 2026-12-12_
+_Last updated: 2026-12-14_
+
+## 14 December 2026 · mydeviceservice launch verification in progress
+
+Working on dev from the 13 December [full test and finish request](docs/agent-prompts/2026-12-13-full-test-and-finish.md). Pulled fast-forward only and retained the existing work. This is local verification only. Do not deploy, seed a server, change protected texts or contact live providers.
+
+- Updated the public identity, legacy brand fallback, logo, installed app and push fallback. Kept historical records and internal identifiers intact. Defaulted to laptop, MacBook and desktop repairs. Removed hidden offers from navigation, catalogue, content, structured data, chat and customer journeys. Added crawl and Hindi checks. The 53 prices are approved. The final written quote follows diagnosis.
+- Replaced a numeric PIN range and the older table fallback with a checked [Karnataka allowlist](docs/SERVICE-AREA.md). City pickup defaults to 102 PINs, ₹0. Nearby pickup is off for 33 additional PINs. The wizard rechecks the charge, accepts shop visits for any PIN and saves the charge in paise for quoting. A failing Filament test reproduced a staff bypass. The fix rejects conflicting or ineligible addresses and protects the saved PIN. The regression passed all 32 assertions.
+- Tested email OTP expiry, resend and single use, staff access, manual payment limits, signed Cashfree capture and replay with local fixtures, GST-free invoices and warranty claims. Added keyboard booking and all three repair journeys. Ten repair FAQ entries are [drafts](docs/FAQ-DRAFT.md). Only isolated database tests exercised dry run and repeated import.
+- Restored defaults lost to blank configuration, patched four dependencies and rehearsed a production boot locally with disposable data. Optimization, heartbeat, sitemap, local backup and 39 preflight checks passed. Removing the signing key blocked boot. No hosted service was tested.
+- Initial full Pest result was 707 pass and one short tracking description. Corrected the description and Hindi text. After an overlapping test process interrupted the original run, isolated the browser copy, databases, ports and reports. The next desktop pass exposed two chat hydration races and an obsolete service worker expectation. The chat now waits for Livewire and saves feedback before navigation. Six focused chat tests and 51 focused launch and payment tests passed before full reruns.
+
+The security review is adding explicit failed-login throttling and oversized, invalid and excessive repair upload checks to the positive tests. Run these separately first and then with the entire backend suite.
+
+During verification, the separate policy update b227c13 recorded approval of the 14 December revision. Adapt the FAQ draft and handoff to the approved text. Leave nearby pickup off until the owner confirms routes. Preserve concurrent warranty and contact changes and verify the combined result locally. An isolated snapshot and logs are recorded under storage/logs/mds-dec14.
+
+The isolated 713-test snapshot passed with 3,780 assertions. A concurrent change in the shared checkout hid the configured inspection fee even outside the free launch mode. ServiceTermsTest caught it. Keep free diagnosis in launch mode and verify the configured label in other modes before the combined rerun.
+
+The rehearsal passed 84 desktop (18.7 min) and 84 mobile (22.8 min) including both screenshot cases. The verified fee checks passed in isolation. Current validation uses the clean local dev copy identified by storage/logs/mds-dec14/check-root and the matched browser copy in qa-root. Keep the shared checkout’s separate in-progress changes intact. Full Pint passed for 839 files. PHPStan level 5, clean npm install, build, audits and docs passed. Next read rechecked-pest.log and isolated2.log through isolated4.log in that log directory, then the standalone lighthouse.log. On any failure fix the cause, rerun, verify the combined changes against current dev, record results and push dev only. No hosted work.
 
 ## Phase 0 — Foundation ✅
 Git, Laravel 12, MySQL, Filament 4, Livewire 3, Tailwind 4, Pest, Pint, Larastan, state files, money/codes/settings, OTP auth, three panels, public layout and SEO components.
@@ -665,6 +683,18 @@ The lawyer allowed overseas backups, so the AWS S3 Mumbai change in `b143720` wa
 
 Deployed `bfb82c0` to production, still private. Backup taken first; three pending migrations ran; repair-only flags, email OTP, disabled SMS/WhatsApp/shipping, no GST and fake payments (until Cashfree live keys) set in `shared/.env`. `app:seed-repair-catalogue` (dry run, then real) created 3 categories, 14 brands, 83 models and 53 services; `app:publish-legal-pages` published the six approved pages (re-run reports none to change). A backup to Backblaze B2 was downloaded, decrypted (AES-256) and checked. `app:health-check` passes all seven checks after setting `MONITOR_HEALTH_URL` and `MONITOR_ALERT_EMAIL`. `app:go-live-check` fails only on `APP_ENV`, payment mode and the Cashfree keys. Smoke test: every page is 401 without credentials (`/up` 200); with credentials home, repair, about and the six legal pages are 200, shop/buyback/scrap/AMC 404. Blocker: Zoho rejects the SMTP login, so email and email OTP fail until an app password is entered.
 
+### Local work in progress
+
+Replaced the range estimate and legacy fallback with verified Karnataka PINs. First pass of the scope suite caught URL parsing in the crawler and incorrect category references in booking. The 12 pickup tests passed. The Composer audit is clear after four patch updates. Next, verify public copy, OTP, email, staff sign-off and payment, then run the browser and production rehearsals locally.
+
+### Full gate run
+
+The isolated production boot completed migrations without seeds, optimization, a local database backup, heartbeat, sitemap and 39 local preflight checks. Removing the sandbox signing key blocked boot. The first browser rehearsal reached two successful manual payments and identified an ambiguous Cashfree locator in the third repair. Target the payment card, keep fake checkout offline, and run all three desktop/mobile pairs with screenshot tests enabled on both. Pest is running on the isolated test database.
+
+### Verification restart
+
+An overlapping browser run terminated the first attempt. Isolated the working files, fixture databases, PHP servers and reports. Desktop then passed 80 out of 83, including the complete three-device repair journey. Fixed the two chat hydration races with a delayed-script regression (six focused desktop/mobile passes) and updated the PWA cache identity check. Original Pest run passed 707 with one short tracking description, now corrected. Fifty-one focused payment, OTP, pickup and launch checks passed with 277 assertions. Next run all 84 browser tests on each viewport three times, plus a fresh full Pest run, style, level 5, standalone Lighthouse and document checks. No server work.
+
 ## Phase 19 — Non-stop launch polish (2026-12-13)
 | Item | Status | Notes |
 | --- | --- | --- |
@@ -681,3 +711,16 @@ Deployed `bfb82c0` to production, still private. Backup taken first; three pendi
 ## Backup alert recipient and empty mail env values — 13 December 2026
 
 Reviewed the agent's `865eabb` and `4c0e293` (copy, email branding, go-live output, error pages, staff guide); items 9 and 10 of the launch-polish prompt were missing and are done here. `config/backup.php` now mails backup notifications to `BACKUP_NOTIFICATION_EMAIL`, then `MONITOR_ALERT_EMAIL`, then `BRAND_EMAIL`, instead of `your@example.com`. `config/mail.php` treats an empty `MAIL_URL` as unset and an empty `MAIL_EHLO_DOMAIN` as the APP_URL host; both broke production SMTP. `.env.production.example` uses `smtppro.zoho.in`. New `MailAndBackupConfigTest`. On production, `brand.hours` was corrected to Mon–Sat 9:00–20:00 and `seo.default_title` to the repair-only wording. Pest 682 passed / 3,370 assertions; Pint clean. The full desktop Playwright suite was not rerun after the agent's targeted fix.
+
+## Owner decisions applied (14 December 2026)
+
+Part B of `docs/agent-prompts/2026-12-14-remaining-work.md`, items 2–7.
+
+| Item | Status | Notes |
+| --- | --- | --- |
+| 2 | [x] | `RepairWarranty` (30 days, `daysFor`, `label`, `normalise`) is the only warranty rule. `RepairJob::booted` normalises any other period to 30, `RepairService::book` takes it from the service, the admin service form offers 30 or none, and the demo seeder, production seeder, warranty page, FAQ, terms, refund page, staff guide and catalogue say 30 days. Hindi entries updated. |
+| 3 | [x] | Demo shipping and refund copy offer no insurance or declared-value cover, and refunds only for duplicate or wrong payments and unused advances. `LaunchDecisionsTest` fails on any offer wording. |
+| 4 | [x] | `RepairService::inspectionFee()` returns 0 with no setting read, so a stored `brand.inspection_fee` cannot charge. The inspection-fee row is gone from the booking wizard, invoice PDF, decline message, admin and technician tables and the repair job form and infolist. |
+| 5 | [x] | `LaunchDecisionsTest` checks that the nearby switch still rejects Hosur (635109) and Hyderabad (500081) while Sarjapura (562125) is covered. |
+| 6 | [x] | `config/brand.php` defaults to `contact@mydeviceservice.com`; seeders, views, the error page and backup alerts read the setting. `BrandEmailTest` fails on any literal address in views, app, lang or seeders. `phpunit.xml` pins the testing address so a local `.env` cannot leak an old identity. |
+| 7 | [x] | `shop_hours()` reads `brand.hours`; the footer, contact page and booking wizard use it, the wizard shows "Closed on Sunday" and rejects a Sunday date, the LocalBusiness JSON-LD lists Monday–Saturday 09:00–20:00, and a new FAQ entry answers the question. |

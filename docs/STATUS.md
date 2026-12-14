@@ -1,6 +1,22 @@
-# DeviceCare status
+# mydeviceservice status
 
 ## Current
+
+14 December 2026 · Local verification on dev is in progress. The public launch covers
+laptops, MacBooks and desktops. Mobile repair, doorstep visits, AMC, retail, buyback and
+scrap are off. Full regression fixtures enable them separately. The approved catalogue
+has 53 services. A written quote after diagnosis determines the final price.
+
+Admin → Settings → Service area controls pickup and drop. The default charge is ₹0.
+The [directory](SERVICE-AREA.md) lists 102 city PINs and 33 additional Karnataka PINs
+held for route review. The revised policies have legal approval. Anyone may visit the shop. The booking form,
+API and staff form validate pickup. Staff collect cash or UPI and the local payment
+simulation exercises signed capture handling. The [FAQ](FAQ-DRAFT.md) is unpublished.
+
+The handoff is local only. See [current blockers](../BLOCKERS.md) for the protected
+policy revision, mail restriction, payment activation and deployment checks.
+
+### Previous measurements
 
 13 December 2026 · Launch polish for a repair-only public launch is ready on dev. The site now uses the Mydeviceservice.com brand and matches the approved legal texts: Bengaluru city limits, shop visit or pickup and drop only, free diagnosis, 30/90/180-day repair warranty, no refund of completed repair charges, 2-working-day grievance reply and shop hours Mon–Sat 9:00–20:00. Every customer email shows the brand, phone, support@mydeviceservice.com and the matching policy. `app:go-live-check` lists the remaining launch work in plain words and treats disabled services as owner decisions. Error pages 401/402/403/404/419/429/500/503 are branded and fit 390 px, and `docs/STAFF-GUIDE.md` covers the shop workflow. Pest 679 tests and 3,364 assertions pass, Pint and PHPStan are clean, the Vite build passes, mobile Playwright passes 80 with 2 configured screenshot skips, and Lighthouse performance is 100 on all five pages. The desktop full run passed 76 and its 6 failing error/chat cases passed on a targeted rerun. Production was not touched; Cashfree live keys, catalogue price/warranty approval and pickup pincodes remain owner inputs.
 

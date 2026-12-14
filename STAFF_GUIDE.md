@@ -1,4 +1,4 @@
-# DeviceCare — Staff Guide (Technicians & Pickup Agents)
+# mydeviceservice — Staff Guide (Technicians & Pickup Agents)
 
 You only see the jobs assigned to you. Sign in with the email and password the office gave you.
 

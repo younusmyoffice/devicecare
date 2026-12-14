@@ -3,6 +3,7 @@
 use App\Models\City;
 use App\Models\Setting;
 use App\Support\Money;
+use Carbon\CarbonInterface;
 
 if (! function_exists('money')) {
     function money(int|float|null $paise, bool $decimals = false): string
@@ -26,6 +27,9 @@ if (! function_exists('brand')) {
     function brand(string $key, mixed $default = null): mixed
     {
         $stored = setting('brand.'.$key);
+        if ($key === 'name' && strcasecmp(trim((string) $stored), 'DeviceCare') === 0) {
+            return config('brand.name');
+        }
 
         return $stored !== null && $stored !== '' ? $stored : config('brand.'.$key, $default);
     }
@@ -36,6 +40,11 @@ if (! function_exists('feature_enabled')) {
     {
         return (bool) config('features.'.$feature, false);
     }
+}
+
+function repair_only(): bool
+{
+    return feature_enabled('repairs') && ! (feature_enabled('shop') || feature_enabled('buyback') || feature_enabled('scrap') || feature_enabled('amc') || feature_enabled('mobile_repair') || feature_enabled('doorstep_repair'));
 }
 
 if (! function_exists('repair_devices_label')) {
@@ -55,6 +64,22 @@ if (! function_exists('repair_service_modes_label')) {
         return feature_enabled('doorstep_repair')
             ? __('doorstep, shop visit or pickup/drop')
             : __('shop visit or pickup/drop');
+    }
+}
+
+/** One source for the shop hours shown on the site, the wizard and the panels. */
+if (! function_exists('shop_hours')) {
+    function shop_hours(): string
+    {
+        return (string) (brand('hours') ?: config('brand.hours', 'Mon–Sat, 9:00–20:00'));
+    }
+}
+
+if (! function_exists('shop_is_closed_on')) {
+    /** The shop is closed on Sunday. */
+    function shop_is_closed_on(CarbonInterface $date): bool
+    {
+        return $date->isSunday();
     }
 }
 
@@ -100,7 +125,7 @@ if (! function_exists('tel_link')) {
 if (! function_exists('current_city')) {
     function current_city(): ?City
     {
-        $slug = session('city_slug') ?? request()->cookie('city_slug');
+        $slug = repair_only() ? 'bengaluru' : (session('city_slug') ?? request()->cookie('city_slug'));
 
         return City::query()
             ->when($slug, fn ($q) => $q->where('slug', $slug))

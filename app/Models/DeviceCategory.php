@@ -47,4 +47,9 @@ class DeviceCategory extends Model
     {
         return $query->where('is_active', true)->orderBy('sort_order');
     }
+
+    public function scopeRepairable($query)
+    {
+        return $query->active()->when(! feature_enabled('mobile_repair'), fn ($q) => $q->whereIn('slug', ['laptop', 'macbook', 'desktop']));
+    }
 }

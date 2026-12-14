@@ -32,7 +32,7 @@
                         <button type="button" wire:click="selectCategory({{ $item->id }})"
                                 class="rounded-2xl border border-slate-200 p-4 text-left transition hover:border-brand-600 hover:bg-brand-50">
                             <span class="block text-sm font-semibold text-slate-900">{{ $item->name }}</span>
-                            <span class="mt-1 block text-xs text-slate-500">{{ __("Inspection fee") }} {{ money(\App\Services\RepairService::inspectionFee()) }}</span>
+                            <span class="mt-1 block text-xs text-slate-500">{{ __("Free diagnosis") }}</span>
                         </button>
                     @endforeach
                 </div>
@@ -82,7 +82,7 @@
             @if ($step === 4)
                 <h2 class="text-lg font-semibold">{{ __("What's the problem?") }}</h2>
                 <p class="mt-1 text-sm text-slate-600">
-                    {{ $deviceModel?->fullName() ?? ($brandModel?->name.' device') }} · Select everything that applies. Final price is confirmed after diagnosis.
+                    {{ $deviceModel?->fullName() ?? ($brandModel?->name.' device') }} · {{ __('Select all that apply. The final price is set by a written quote after diagnosis.') }}
                 </p>
 
                 <div class="mt-4 grid gap-2 sm:grid-cols-2">
@@ -125,7 +125,7 @@
                         <label class="flex cursor-pointer items-start gap-3 rounded-xl border px-4 py-3 transition {{ $serviceMode === $mode->value ? 'border-brand-600 bg-brand-50' : 'border-slate-200' }}">
                             <input type="radio" wire:model="serviceMode" value="{{ $mode->value }}" class="mt-1 border-slate-300 text-brand-700">
                             <span>
-                                <span class="block text-sm font-semibold text-slate-900">{{ $mode->label() }}</span>
+                                <span class="block text-sm font-semibold text-slate-900">{{ __($mode->label()) }}</span>
                                 <span class="block text-xs text-slate-500">
                                     {{ $mode->value === 'doorstep' ? __('Technician visits your home or office.') : ($mode->value === 'pickup_drop' ? __('Our staff pick up the device and return it after repair.') : __('Bring the device to our Bengaluru shop.')) }}
                                 </span>
@@ -141,8 +141,19 @@
             @endif
 
             @if ($step === 6)
+                @if ($pickupNotice)
+                    <div class="mb-4 rounded-xl bg-amber-50 px-4 py-3 text-sm text-amber-800">{{ __($pickupNotice) }}</div>
+                @endif
+
                 @if ($requiresAddress)
                     <h2 class="text-lg font-semibold">{{ __("Where should we collect the device?") }}</h2>
+
+                    @if ($serviceMode === 'pickup_drop')
+                        <p class="mt-2 text-sm text-slate-600">
+                            {{ __("Pickup and drop charge:") }}
+                            <strong>{{ $pickupCharge > 0 ? money($pickupCharge) : __('Free') }}</strong>
+                        </p>
+                    @endif
 
                     <div class="mt-4 grid gap-4 sm:grid-cols-2">
                         <div>
@@ -191,6 +202,7 @@
                 <div class="mt-4">
                     <label class="label" for="slotDate">{{ __("Preferred date") }}</label>
                     <input id="slotDate" type="date" wire:model="slotDate" min="{{ now()->toDateString() }}" max="{{ now()->addDays(14)->toDateString() }}" class="input max-w-xs">
+                    <p class="mt-1 text-xs text-slate-500">{{ __('Shop hours: :hours. Closed on Sunday.', ['hours' => $shopHours]) }}</p>
                     @error('slotDate') <p class="error">{{ $message }}</p> @enderror
                 </div>
 
@@ -198,7 +210,7 @@
                     <span class="label">{{ __("Time slot") }}</span>
                     <div class="grid grid-cols-2 gap-2 sm:grid-cols-3">
                         @foreach ($slots as $slot)
-                            <label class="cursor-pointer rounded-xl border px-3 py-2 text-sm {{ $timeSlotId === $slot->id ? 'border-brand-600 bg-brand-50 font-semibold' : 'border-slate-200' }}">
+                            <label class="cursor-pointer rounded-xl border px-3 py-2 text-sm focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-brand-800 {{ $timeSlotId === $slot->id ? 'border-brand-600 bg-brand-50 font-semibold' : 'border-slate-200' }}">
                                 <input type="radio" wire:model="timeSlotId" value="{{ $slot->id }}" class="sr-only">
                                 {{ $slot->label() }}
                             </label>
@@ -214,8 +226,19 @@
             @endif
 
             @if ($step === 8)
-                <h2 class="text-lg font-semibold">{{ __("Verify your mobile number") }}</h2>
-                <p class="mt-1 text-sm text-slate-600">{{ __("We'll send booking updates by email and phone. In local mode the OTP is") }} <strong>123456</strong>.</p>
+                <h2 class="text-lg font-semibold">{{ $emailOtp ? __('Verify your email') : __('Verify your mobile number') }}</h2>
+                <p class="mt-1 text-sm text-slate-600">{{ __('Enter the six-digit code to confirm your booking.') }}</p>
+                @if ($emailOtp)
+                    <label class="label mt-3" for="booking-email">{{ __('Email address') }}</label>
+                    <input id="booking-email" type="email" autocomplete="email" wire:model="email" class="input" @readonly(auth()->user()?->email)>
+                    @error('email') <p class="error">{{ $message }}</p> @enderror
+                @endif
+                @if ($serviceMode === 'pickup_drop')
+                    <p class="mt-2 text-sm text-slate-700">
+                        {{ __("Pickup and drop charge:") }}
+                        <strong>{{ $pickupCharge > 0 ? money($pickupCharge) : __('Free') }}</strong>
+                    </p>
+                @endif
 
                 @if (session('otp_sent'))
                     <div class="mt-3 rounded-xl bg-emerald-50 px-4 py-3 text-sm text-emerald-700">{{ session('otp_sent') }}</div>

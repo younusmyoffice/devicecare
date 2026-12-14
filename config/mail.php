@@ -114,7 +114,7 @@ return [
 
     'from' => [
         'address' => env('MAIL_FROM_ADDRESS', 'hello@example.com'),
-        'name' => env('MAIL_FROM_NAME', env('APP_NAME', 'Laravel')),
+        'name' => strcasecmp((string) env('MAIL_FROM_NAME'), 'DeviceCare') === 0 ? 'Mydeviceservice.com' : (env('MAIL_FROM_NAME') ?: 'Mydeviceservice.com'),
     ],
 
 ];

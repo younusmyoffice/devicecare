@@ -43,4 +43,9 @@ class Service extends Model
     {
         return $query->where('is_active', true)->orderBy('sort_order');
     }
+
+    public function scopeAvailableForRepair($query)
+    {
+        return $query->active()->where(fn ($q) => $q->whereNull('category_id')->orWhereHas('category', fn ($cat) => $cat->repairable()));
+    }
 }

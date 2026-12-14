@@ -6,6 +6,7 @@ use App\Enums\OtpPurpose;
 use App\Models\OtpCode;
 use App\Models\User;
 use Illuminate\Support\Facades\Cache;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Validation\ValidationException;
@@ -106,30 +107,32 @@ class OtpService
             return true;
         }
 
-        $otp = OtpCode::where($column, $identifier)
-            ->where('purpose', $purpose->value)
-            ->whereNull('consumed_at')
-            ->latest('id')
-            ->first();
+        return DB::transaction(function () use ($column, $identifier, $purpose, $code) {
+            $otp = OtpCode::where($column, $identifier)->lockForUpdate()
+                ->where('purpose', $purpose->value)
+                ->whereNull('consumed_at')
+                ->latest('id')
+                ->first();
 
-        if (! $otp || ! $otp->isUsable()) {
-            return false;
-        }
+            if (! $otp || ! $otp->isUsable()) {
+                return false;
+            }
 
-        if ($otp->attempts >= 5) {
-            return false;
-        }
+            if ($otp->attempts >= 5) {
+                return false;
+            }
 
-        if (! hash_equals($otp->code, $code)) {
-            // Older MariaDB schemas implicitly update the first timestamp on writes.
-            $otp->increment('attempts', 1, ['expires_at' => $otp->expires_at]);
+            if (! hash_equals($otp->code, $code)) {
+                // Older MariaDB schemas implicitly update the first timestamp on writes.
+                $otp->increment('attempts', 1, ['expires_at' => $otp->expires_at]);
 
-            return false;
-        }
+                return false;
+            }
 
-        $otp->update(['consumed_at' => now()]);
+            $otp->update(['consumed_at' => now()]);
 
-        return true;
+            return true;
+        });
     }
 
     public function normalise(string $phone): string
@@ -160,7 +163,7 @@ class OtpService
      */
     protected function isTestMode(): bool
     {
-        if (app()->environment('local') || app()->runningUnitTests()) {
+        if ((app()->environment('local') && config('services.otp.driver') !== 'email') || app()->runningUnitTests()) {
             return true;
         }
 

@@ -1,4 +1,4 @@
-# DeviceCare API v1
+# mydeviceservice API v1
 
 Base URL: `/api/v1` · JSON in, JSON out · Bearer tokens via Laravel Sanctum.
 

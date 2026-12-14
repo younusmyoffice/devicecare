@@ -12,4 +12,9 @@ class Faq extends Model
     {
         return ['is_active' => 'boolean'];
     }
+
+    public function scopeVisible($query)
+    {
+        return $query->where('is_active', true)->when(repair_only(), fn ($q) => $q->whereIn('category', ['repair', 'general']));
+    }
 }

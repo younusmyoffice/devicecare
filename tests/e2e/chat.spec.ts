@@ -56,12 +56,35 @@ test('tracks an order from the customer account and saves the transcript', async
     await expect(page.locator('article').nth(-2)).toContainText(`Track ${orderCode}`);
 });
 
+test('a slow Livewire download cannot erase the first chat message', async ({ page }) => {
+    let release!: () => void;
+    const blocked = new Promise<void>(resolve => { release = resolve; });
+    await page.goto('/');
+    await page.route(/livewire.*\.js/, async route => {
+        if (route.request().frame().url().includes('/support/chat')) await blocked;
+        await route.continue();
+    });
+    await page.getByRole('button', { name: 'Support' }).click();
+    const frame = page.frameLocator('#support-dialog iframe');
+    const input = frame.locator('#chat-message');
+    try {
+        await expect(input).toBeAttached();
+        await expect(input).toBeHidden();
+    } finally {
+        release();
+    }
+    await input.fill('First message');
+    await frame.getByRole('button', { name: 'Send', exact: true }).click();
+    await expect(frame.getByRole('log')).toContainText('First message');
+});
+
 test('uses Hindi in chat', async ({ page }) => {
     await page.goto('/');
     await page.getByRole('link', { name: 'हिं' }).click();
     await page.getByRole('button', { name: 'सहायता' }).click();
     const chat = page.frameLocator('#support-dialog iframe');
     await chat.getByLabel('संदेश').fill('नमस्ते');
+    await expect(chat.getByLabel('संदेश')).toHaveValue('नमस्ते');
     await chat.getByRole('button', { name: 'भेजें', exact: true }).click();
     await expect(chat.getByRole('log')).toContainText('आपकी क्या सहायता');
 });
@@ -76,6 +99,7 @@ test('resumes a guest chat after navigation and isolates a fresh browser session
     await chat.getByLabel('Message', { exact: true }).fill('My guest chat');
     await chat.getByRole('button', { name: 'Send', exact: true }).click();
     await chat.getByRole('button', { name: 'Unhelpful', exact: true }).click();
+    await expect(chat.getByRole('button', { name: 'Unhelpful', exact: true })).toHaveAttribute('aria-pressed', 'true');
     await page.goto('/faq');
     chat = await openChat(page);
     await expect(chat.getByRole('log')).toContainText('My guest chat');

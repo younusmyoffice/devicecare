@@ -7,7 +7,7 @@ let records: Fixtures;
 
 test.beforeAll(() => {
     const output = execFileSync('./bin/php', ['tests/e2e/fixtures/order-scenarios.php'], {
-        encoding: 'utf8', env: { ...process.env, DB_DATABASE: 'devicecare_e2e', APP_ENV: 'testing' },
+        encoding: 'utf8', env: { ...process.env, DB_CONNECTION: 'mysql', DB_DATABASE: process.env.MDS_ISOLATED === '1' ? 'mydeviceservice_e2e' : 'devicecare_e2e', APP_ENV: 'testing' },
     });
     records = JSON.parse(output.slice(output.indexOf('{')));
 });
@@ -15,6 +15,7 @@ test.beforeAll(() => {
 test('cashfree checkout rejects an unverified return, settles a signed webhook and cancels a pending order', async ({ browser, page }) => {
     await loginCustomer(page);
     await page.goto('/checkout/pay/' + records.pending);
+    await expect(page.locator('script[src*="cashfree.com"]')).toHaveCount(0);
     await page.locator('#pay-now').click();
     await expect(page.getByText(/Payment is not complete yet/)).toBeVisible();
     await page.locator('#pay-now').click();
@@ -86,7 +87,7 @@ test('customer declines a repair quote, opens a warranty claim and purchases AMC
     await page.getByRole('button', { name: 'Submit claim' }).click();
     await expect(page.getByText(/Warranty claim raised/i)).toBeVisible();
     await page.goto('/business/amc/essential-amc');
-    await page.locator('#company').fill('DeviceCare test customer');
+    await page.locator('#company').fill('mydeviceservice test customer');
     await page.getByRole('button', { name: /Confirm AMC/ }).click();
     await expect(page).toHaveURL(/\/account\/amc/);
     await expect(page.getByText(/is active until/i)).toBeVisible();

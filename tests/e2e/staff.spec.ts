@@ -13,7 +13,7 @@ const ADMIN_RESOURCES = [
     'Settings', 'StockMovements', 'Suppliers', 'Testimonials', 'TimeSlots', 'Users', 'WarrantyClaims',
 ].map((name) => name.replace(/([a-z0-9])([A-Z])/g, '$1-$2').toLowerCase());
 
-const ADMIN_PAGES = ['branding-settings', 'bulk-data', 'bulk-media', 'payment-settings', 'reports'];
+const ADMIN_PAGES = ['branding-settings', 'service-area-settings', 'bulk-data', 'bulk-media', 'payment-settings', 'reports'];
 
 async function expectHealthy(page: Page) {
     await expect(page.locator('body')).not.toContainText(/Server Error|Whoops|Internal Server Error|SQLSTATE|Undefined (variable|array key)/);

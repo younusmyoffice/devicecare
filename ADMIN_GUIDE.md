@@ -1,4 +1,4 @@
-# DeviceCare — Admin Guide
+# mydeviceservice — Admin Guide
 
 This guide is for the owner and the office team. Everything below happens in the admin panel at **`/admin`** (sign in with email + password).
 

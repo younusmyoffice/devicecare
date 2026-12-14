@@ -6,7 +6,7 @@ return [
     'enabled' => env('AI_ENABLED', false),
     'driver' => env('AI_DRIVER', 'fake'),
     'api_key' => env('ANTHROPIC_API_KEY'),
-    'model' => env('AI_MODEL', 'claude-opus-5-5'),
+    'model' => env('AI_MODEL') ?: 'claude-opus-5-5',
     'effort' => env('AI_EFFORT', 'low'),
     'max_tokens' => 2000,
     'max_tool_rounds' => 6,

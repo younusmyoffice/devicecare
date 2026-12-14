@@ -18,7 +18,10 @@ test.describe('PWA', () => {
 
         const worker = await request.get('/sw.js');
         expect(worker.ok()).toBeTruthy();
-        expect(await worker.text()).toContain("const CACHE = 'devicecare-v1'");
+        const source = await worker.text();
+        expect(source).toContain("const CACHE = 'mydeviceservice-v2'");
+        expect(source).not.toContain('devicecare-v1');
+        expect(manifest.name.toLowerCase()).toContain('mydeviceservice');
 
         await page.goto('/');
         await expect(page.locator('link[rel="manifest"]')).toHaveAttribute('href', /\/manifest\.webmanifest$/);

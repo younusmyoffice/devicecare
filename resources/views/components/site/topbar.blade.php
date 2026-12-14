@@ -1,5 +1,5 @@
 @php
-    $topCities = cache()->remember('nav.cities', 3600, fn () => \App\Models\City::active()->get());
+    $topCities = cache()->remember('nav.cities.'.(int) repair_only(), 3600, fn () => \App\Models\City::visible()->get());
     $activeCity = current_city();
 @endphp
 <div class="bg-brand-900 text-white">

@@ -1,7 +1,7 @@
 @php
     // Config only: an error page must render even when the database is down.
     $brandName = config('brand.name', 'Mydeviceservice.com');
-    $supportEmail = config('brand.support_email') ?: config('brand.email', 'support@mydeviceservice.com');
+    $supportEmail = brand('support_email') ?: brand('email');
     $phone = config('brand.phone');
 @endphp
 <!DOCTYPE html>

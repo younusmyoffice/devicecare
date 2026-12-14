@@ -100,7 +100,7 @@ class GoLiveCheck extends Command
     protected function checkScheduler(): void
     {
         $last = cache('scheduler_last_run');
-        $fresh = $last && now()->diffInMinutes($last) <= 5;
+        $fresh = $last && abs(now()->diffInMinutes($last)) <= 5;
 
         $this->check('Scheduler heartbeat within 5 minutes', (bool) $fresh, $last ? $last->diffForHumans() : 'No heartbeat — is cron calling schedule:run?');
     }
@@ -239,7 +239,8 @@ class GoLiveCheck extends Command
      */
     protected function checkRepairOnlyScope(): void
     {
-        foreach (['shop' => 'Shop', 'buyback' => 'Buyback', 'scrap' => 'Scrap and e-waste'] as $flag => $label) {
+        $this->check('Repair bookings are enabled', feature_enabled('repairs'), 'FEATURE_REPAIRS=true is required');
+        foreach (['amc' => 'AMC', 'shop' => 'Shop', 'buyback' => 'Buyback', 'scrap' => 'Scrap and e-waste'] as $flag => $label) {
             $this->check(
                 $label.' is off for this launch',
                 ! feature_enabled($flag),

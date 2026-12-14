@@ -19,7 +19,10 @@
     </div>
 
     @push('scripts')
-        @if ($isCashfree)
+        @if (app(\App\Services\Payments\PaymentManager::class)->isFakeMode())
+            <form id="fake-payment" method="POST" action="{{ route('checkout.verify', $order->code) }}">@csrf</form>
+            <script>document.getElementById('pay-now').addEventListener('click', () => document.getElementById('fake-payment').requestSubmit());</script>
+        @elseif ($isCashfree)
             <script src="{{ config('payments.cashfree.js_url', 'https://sdk.cashfree.com/js/v3/cashfree.js') }}"></script>
             <script>
                 const cashfree = Cashfree({ mode: @json(config('payments.cashfree.environment', 'sandbox') === 'production' ? 'production' : 'sandbox') });

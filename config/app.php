@@ -13,7 +13,7 @@ return [
     |
     */
 
-    'name' => env('APP_NAME', 'Laravel'),
+    'name' => strcasecmp((string) env('APP_NAME'), 'DeviceCare') === 0 ? 'Mydeviceservice.com' : (env('APP_NAME') ?: 'Mydeviceservice.com'),
 
     /*
     |--------------------------------------------------------------------------

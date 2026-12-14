@@ -8,7 +8,7 @@ function reloadConfigFile(string $name): array
 }
 
 afterEach(function () {
-    foreach (['MAIL_URL', 'MAIL_EHLO_DOMAIN', 'BACKUP_NOTIFICATION_EMAIL', 'MONITOR_ALERT_EMAIL', 'BRAND_EMAIL'] as $key) {
+    foreach (['MAIL_URL', 'MAIL_EHLO_DOMAIN', 'BACKUP_NOTIFICATION_EMAIL', 'MONITOR_ALERT_EMAIL', 'BRAND_EMAIL', 'CACHE_PREFIX'] as $key) {
         putenv($key);
         unset($_ENV[$key], $_SERVER[$key]);
     }
@@ -35,6 +35,14 @@ it('falls back to the APP_URL host when MAIL_EHLO_DOMAIN is empty', function () 
         ->not->toBe('');
 });
 
+it('keeps an app-specific cache prefix when CACHE_PREFIX is empty', function () {
+    setTestEnv('CACHE_PREFIX', '');
+
+    expect(reloadConfigFile('cache')['prefix'])
+        ->not->toBe('')
+        ->toContain('-cache-');
+});
+
 it('sends backup notifications to a real address, never the placeholder', function () {
     setTestEnv('BACKUP_NOTIFICATION_EMAIL', '');
     setTestEnv('MONITOR_ALERT_EMAIL', 'alerts@mydeviceservice.com');
@@ -46,5 +54,34 @@ it('sends backup notifications to a real address, never the placeholder', functi
     setTestEnv('BACKUP_NOTIFICATION_EMAIL', '');
     setTestEnv('MONITOR_ALERT_EMAIL', '');
     setTestEnv('BRAND_EMAIL', '');
-    expect(reloadConfigFile('backup')['notifications']['mail']['to'])->toBe('support@mydeviceservice.com');
+    expect(reloadConfigFile('backup')['notifications']['mail']['to'])->toBe('contact@mydeviceservice.com');
+});
+
+it('preserves operational defaults when optional environment lines are empty', function () {
+    $keys = ['MONITOR_HEALTH_URL', 'MONITOR_LOG_PATH', 'REDIS_PREFIX', 'SANCTUM_STATEFUL_DOMAINS', 'VAPID_SUBJECT', 'AI_MODEL', 'LOG_DEPRECATIONS_CHANNEL', 'BRAND_STATE', 'BRAND_STATE_CODE'];
+    $originals = [];
+    foreach ($keys as $key) {
+        $originals[$key] = env($key);
+        setTestEnv($key, '');
+    }
+
+    try {
+        expect(reloadConfigFile('monitoring')['health_url'])->toBe(rtrim(env('APP_URL'), '/').'/up')
+            ->and(reloadConfigFile('monitoring')['log_path'])->toBe(storage_path('logs'))
+            ->and(reloadConfigFile('database')['redis']['options']['prefix'])->toEndWith('-database-')
+            ->and(reloadConfigFile('sanctum')['stateful'])->toContain('localhost')
+            ->and(reloadConfigFile('ai')['model'])->not->toBeEmpty()
+            ->and(reloadConfigFile('logging')['deprecations']['channel'])->toBe('null')
+            ->and(reloadConfigFile('brand')['state'])->toBe('Karnataka')
+            ->and(reloadConfigFile('brand')['state_code'])->toBe('29');
+    } finally {
+        foreach ($originals as $key => $value) {
+            if ($value === null) {
+                putenv($key);
+                unset($_ENV[$key], $_SERVER[$key]);
+            } else {
+                setTestEnv($key, (string) $value);
+            }
+        }
+    }
 });

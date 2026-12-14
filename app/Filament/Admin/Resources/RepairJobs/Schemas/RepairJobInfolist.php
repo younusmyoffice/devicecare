@@ -64,8 +64,6 @@ class RepairJobInfolist
                 TextEntry::make('rejected_at')
                     ->dateTime()
                     ->placeholder('-'),
-                TextEntry::make('inspection_fee')
-                    ->numeric(),
                 TextEntry::make('services_total')
                     ->numeric(),
                 TextEntry::make('parts_total')

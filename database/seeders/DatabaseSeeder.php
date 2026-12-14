@@ -11,7 +11,9 @@ use App\Enums\ScrapStatus;
 use App\Enums\ServiceMode;
 use App\Models\DeviceModel;
 use App\Models\Order;
+use App\Models\Setting;
 use App\Models\User;
+use App\Services\PickupArea;
 use App\Services\SupportConfiguration;
 use App\Services\SupportPrivacy;
 use App\Support\CodeGenerator;
@@ -27,6 +29,7 @@ class DatabaseSeeder extends Seeder
     public function run(): void
     {
         $this->locations();
+        $this->seedServiceArea();
         $this->catalog();
         $this->shop();
         $this->buyback();
@@ -114,11 +117,24 @@ class DatabaseSeeder extends Seeder
         }
     }
 
+    public function seedServiceArea(): void
+    {
+        foreach ([
+            PickupArea::PINCODES_KEY => [app(PickupArea::class)->defaults(), 'json'],
+            PickupArea::CHARGE_KEY => [0, 'integer'],
+            PickupArea::BEYOND_CITY_KEY => [false, 'boolean'],
+        ] as $key => [$default, $type]) {
+            if (! Setting::where('key', $key)->exists()) {
+                Setting::set($key, $default, 'service_area', $type);
+            }
+        }
+    }
+
     private function catalog(): void
     {
         $categories = [
             ['Laptop', 'laptop', 'Windows and Linux laptops from all major brands.'],
-            ['MacBook', 'macbook', 'MacBook Air and MacBook Pro repair, buyback and resale.'],
+            ['MacBook', 'macbook', 'MacBook Air and MacBook Pro repair.'],
             ['Mobile', 'mobile', 'Smartphones — screen, battery and charging port repairs.'],
             ['Tablet', 'tablet', 'iPad and Android tablet repairs and buyback.'],
         ];
@@ -425,7 +441,8 @@ class DatabaseSeeder extends Seeder
         $settings = [
             ['brand.name', 'Mydeviceservice.com', 'brand'],
             ['brand.phone', '+91 80 4718 2200', 'brand'],
-            ['brand.email', 'support@mydeviceservice.com', 'brand'],
+            ['brand.email', config('brand.email'), 'brand'],
+            ['brand.support_email', config('brand.support_email'), 'brand'],
             ['brand.whatsapp', '918047182200', 'brand'],
             ['stats.customers', '25,000+', 'stats'],
             ['stats.repairs', '48,000+', 'stats'],
@@ -434,7 +451,7 @@ class DatabaseSeeder extends Seeder
             ['otp.test_code', '123456', 'otp'],
             ['shop.cod_max_amount', '3000000', 'shop'],
             ['shop.free_shipping_threshold', '0', 'shop'],
-            ['seo.default_title', 'DeviceCare — repair, buyback and e-waste recycling', 'seo'],
+            ['seo.default_title', 'mydeviceservice — laptop, MacBook and desktop repairs', 'seo'],
         ];
 
         foreach ($settings as [$key, $value, $group]) {
@@ -445,11 +462,11 @@ class DatabaseSeeder extends Seeder
         }
 
         $pages = [
-            ['privacy-policy', 'Privacy Policy', 'How DeviceCare collects, uses and protects your data.', '<h2>Privacy policy</h2><p>We collect only the information needed to deliver repairs and pickups: your name, contact details, address and device information. We never sell personal data. Payment data is handled by Cashfree and never stored on our servers.</p><h3>Data retention</h3><p>Booking records are retained for 8 years to satisfy tax and warranty obligations. You can request deletion of marketing preferences at any time.</p><h3>Your rights under the DPDP Act, 2023</h3><p>You may access, correct, port or erase your personal data, withdraw consent, and nominate a person to exercise your rights. Requests are actioned within 30 days. Our grievance officer is reachable at support@mydeviceservice.com; unresolved complaints can be escalated to the Data Protection Board of India.</p><p>We process data on the lawful bases of consent and legitimate use for services you request. Consent for marketing is separate and can be withdrawn at any time.</p><h3>Contact</h3><p>Write to support@mydeviceservice.com for any privacy request.</p>'],
-            ['terms', 'Terms of Service', 'The terms that govern DeviceCare services.', '<h2>Terms of service</h2><p>All repairs are subject to diagnosis. Quotes are valid for 7 days. Warranty covers the replaced part and workmanship, and excludes physical or liquid damage after service.</p><p>Buyback offers are confirmed after physical inspection. Devices with activation locks or missing components may receive a revised offer.</p><p>Refurbished laptops carry a 6-month warranty unless stated otherwise, with a 7-day replacement window for functional faults.</p>'],
-            ['refund-policy', 'Refund & Returns Policy', 'Returns, replacements and refunds at DeviceCare.', '<h2>Returns and refunds</h2><p>Refurbished laptops can be returned within 7 days of delivery for a replacement or full refund if there is a functional fault. Physical damage, liquid damage and tampering void this policy.</p><p>Repair payments are refundable only if the repair cannot be completed. Diagnostic fees, where applicable, are non-refundable.</p><p>Refunds are processed to the original payment method within 5–7 working days.</p>'],
-            ['warranty', 'Warranty Policy', 'What is covered by DeviceCare warranties.', '<h2>Warranty policy</h2><p>Repair warranties range from 30 to 180 days depending on the service and part. Refurbished laptops include a 6-month hardware warranty.</p><p>Warranty claims can be raised from your account. We will inspect the device and repair or replace the failed part free of charge if the fault is covered.</p>'],
-            ['shipping-policy', 'Shipping & Delivery Policy', 'Delivery timelines, charges and coverage.', '<h2>Shipping</h2><p>Refurbished laptops ship free across serviceable pincodes in 2–6 working days. Orders are dispatched after payment confirmation (or COD verification) from our Bengaluru warehouse.</p><p>Every shipment is insured and requires an OTP or signature at delivery. Store pickup is available in Bengaluru within 4 working hours of order confirmation.</p><p>Remote pincodes may need an extra 2–3 days; our team will call you if a courier surcharge applies.</p>'],
+            ['privacy-policy', 'Privacy Policy', 'How mydeviceservice collects, uses and protects your data.', '<h2>Privacy policy</h2><p>We collect only the information needed to deliver repairs and pickups: your name, contact details, address and device information. We never sell personal data. Payment data is handled by Cashfree and never stored on our servers.</p><h3>Data retention</h3><p>Booking records are retained for 8 years to satisfy tax and warranty obligations. You can request deletion of marketing preferences at any time.</p><h3>Your rights under the DPDP Act, 2023</h3><p>You may access, correct, port or erase your personal data, withdraw consent, and nominate a person to exercise your rights. Requests are actioned within 30 days. Our grievance officer is reachable at '.e(config('brand.email')).'; unresolved complaints can be escalated to the Data Protection Board of India.</p><p>We process data on the lawful bases of consent and legitimate use for services you request. Consent for marketing is separate and can be withdrawn at any time.</p><h3>Contact</h3><p>Write to '.e(config('brand.email')).' for any privacy request.</p>'],
+            ['terms', 'Terms of Service', 'The terms that govern mydeviceservice services.', '<h2>Terms of service</h2><p>All repairs are subject to diagnosis. Quotes are valid for 7 days. Warranty covers the replaced part and workmanship, and excludes physical or liquid damage after service.</p><p>Buyback offers are confirmed after physical inspection. Devices with activation locks or missing components may receive a revised offer.</p><p>Every paid repair carries a 30-day warranty from handover. Diagnosis, data backup and data recovery carry no warranty.</p>'],
+            ['refund-policy', 'Refund & Returns Policy', 'Returns, replacements and refunds at mydeviceservice.', '<h2>Returns and refunds</h2><p>Refurbished laptops can be returned within 7 days of delivery for a replacement or full refund if there is a functional fault. Physical damage, liquid damage and tampering void this policy.</p><p>Completed repairs are not refundable once you approve the quote and we finish the work. Money is returned only for a duplicate or wrong payment, or for an advance for work that was not done. Diagnosis is free.</p><p>Refunds are processed to the original payment method within 5–7 working days.</p>'],
+            ['warranty', 'Warranty Policy', 'What is covered by mydeviceservice warranties.', '<h2>Warranty policy</h2><p>Every paid repair carries a 30-day warranty from handover. It covers the replaced part and our workmanship. Diagnosis, data backup and data recovery carry no warranty.</p><p>Warranty claims can be raised from your account. We will inspect the device and repair or replace the failed part free of charge if the fault is covered.</p>'],
+            ['shipping-policy', 'Shipping & Delivery Policy', 'Delivery timelines, charges and coverage.', '<h2>Shipping</h2><p>Refurbished laptops ship free across serviceable pincodes in 2–6 working days. Orders are dispatched after payment confirmation (or COD verification) from our Bengaluru warehouse.</p><p>Every hand-over requires an OTP or signature. We do not offer insurance or declared-value cover. Store pickup is available in Bengaluru within 4 working hours of order confirmation.</p><p>Remote pincodes may need an extra 2–3 days; our team will call you if a courier surcharge applies.</p>'],
             ['cancellation-policy', 'Cancellation Policy', 'How to cancel orders, repairs and pickups.', '<h2>Cancellation</h2><p>Shop orders can be cancelled free of charge before dispatch from your account. After dispatch, the return policy applies.</p><p>Repair bookings can be cancelled before the technician is dispatched. Once a technician reaches the site, the inspection fee may apply.</p><p>Scrap and buyback pickups can be rescheduled or cancelled any time before the agent arrives. Repeated no-shows may attract a pickup fee.</p>'],
             ['ewaste-policy', 'E-Waste Policy', 'Responsible recycling, data destruction and compliance.', '<h2>E-waste policy</h2><p>We collect e-waste only through authorised channels and issue a recycling certificate for every business consignment. Household pickups receive a payment receipt and, on request, a data-destruction certificate.</p><p>Devices are wiped to NIST 800-88 purge standards before refurbishment or dismantling. Batteries, toner and CRTs are routed to CPCB-authorised recyclers; nothing is sent to landfill or informal dismantlers.</p><p>We do not accept radioactive, biomedical or explosive waste. Customers confirm lawful ownership of every item handed over.</p>'],
             ['buyback-terms', 'Buyback Terms & Conditions', 'Seller declaration, ownership and payout terms.', '<h2>Buyback terms</h2><p>By selling a device you declare that you are the lawful owner, the device is not stolen or under finance, and any activation lock, iCloud or Google account has been removed. Photo ID may be requested for high-value devices.</p><p>Quotes are indicative until physical inspection. The final offer may change if the device condition, serial number or accessories differ from the declaration.</p><p>Payouts are made by UPI or bank transfer after inspection and acceptance. Once paid, the device becomes our property and may be refurbished, sold for parts or recycled.</p><p>Devices reported stolen will be handed to law enforcement and the payout withheld.</p>'],
@@ -464,10 +481,10 @@ class DatabaseSeeder extends Seeder
         }
 
         $faqs = [
-            ['How much does a laptop screen replacement cost?', 'Screen prices depend on the model and panel type. Entry-level 14-inch panels start around ₹3,500, while premium MacBook and OLED panels cost more. You always see the exact price for your model before booking.', 'repair', 'repair', 1],
+            ['How much does a laptop screen replacement cost?', 'Screen prices depend on the model and panel type. Entry-level 14-inch panels start around ₹3,500, while premium MacBook and OLED panels cost more. The final price is set by a written quote after diagnosis.', 'repair', 'repair', 1],
             ['Do you pick up the device from home?', 'Yes. Our own staff collect and return devices inside Bengaluru city limits. Choose pickup and drop while booking. Any charge is shown before you confirm.', 'repair', 'repair', 2],
             ['Is diagnosis free?', 'Yes. Diagnosis is free in every mode. If you decline the quote, you pay nothing and we return your device.', 'repair', 'repair', 3],
-            ['What warranty do I get on repairs?', 'Repair cover is 30, 90 or 180 days for the service shown on your quote and invoice, measured from handover.', 'repair', 'repair', 4],
+            ['What warranty do I get on repairs?', 'Every paid repair carries a 30-day warranty from handover. It covers the replaced part and our workmanship. Diagnosis, data backup and data recovery carry no warranty.', 'repair', 'repair', 4],
             ['How do you calculate buyback price?', 'We start from the current resale value of the model and deduct for screen condition, body wear, battery health, keyboard issues and missing accessories. The estimate you see online is the same formula our agent uses.', 'sell', 'sell', 1],
             ['When do I get paid for a buyback?', 'Payment is made by UPI or bank transfer before the agent leaves with the device, once you accept the final offer after inspection.', 'sell', 'sell', 2],
             ['Do you wipe my data?', 'Yes. Every device is wiped using NIST 800-88 aligned methods before refurbishing or recycling. Businesses can request a serial-wise data destruction certificate.', 'sell', 'sell', 3],
@@ -490,7 +507,7 @@ class DatabaseSeeder extends Seeder
             ['Ananya Rao', 'Bengaluru', 'Laptop screen replacement', 5, 'Booked at 10am, technician arrived by 2pm and replaced the screen at my desk. The final price matched the online quote exactly.'],
             ['Rohit Menon', 'Hyderabad', 'Buyback', 5, 'Sold my old MacBook Air. The pickup agent was on time, checked everything in ten minutes and the UPI transfer landed before he left.'],
             ['Priya Nair', 'Chennai', 'E-waste pickup', 5, 'Cleared out two old laptops and a box of cables. They weighed everything in front of me and paid instantly. Got a data destruction certificate too.'],
-            ['Karthik Shetty', 'Bengaluru', 'Motherboard repair', 4, 'A local shop said my ThinkPad board was unrepairable. DeviceCare fixed it in three days for less than half the cost of a new board.'],
+            ['Karthik Shetty', 'Bengaluru', 'Motherboard repair', 4, 'A local shop said my ThinkPad board was unrepairable. mydeviceservice fixed it in three days for less than half the cost of a new board.'],
             ['Sneha Kulkarni', 'Pune', 'Battery replacement', 5, 'Battery health went from 62% to 97%. Transparent pricing and a proper invoice for my company reimbursement.'],
             ['Arjun Verma', 'Delhi', 'Refurbished laptop', 5, 'Bought a refurbished EliteBook. Cosmetically it looks new, battery lasts a full workday, and the condition report was accurate.'],
         ];
@@ -521,7 +538,7 @@ class DatabaseSeeder extends Seeder
         $posts = [
             ['How to check a refurbished laptop before buying', 'Buying guides', 'A 10-point checklist that separates a genuinely refurbished laptop from a hastily cleaned used one.', '<p>Buying refurbished is the cheapest way to get a capable laptop, but “refurbished” means different things to different sellers. Here is the checklist we use internally.</p><h3>1. Battery health</h3><p>Ask for the battery cycle count and design capacity. Anything above 80% health is usable; above 90% is excellent.</p><h3>2. Screen uniformity</h3><p>Open a white image full screen and look for yellow patches, dead pixels and pressure marks.</p><h3>3. Ports and keyboard</h3><p>Test every USB port, the HDMI output, the headphone jack and every key. A failing keyboard is the most common hidden defect.</p><h3>4. Hinges and chassis</h3><p>Open and close the lid slowly. Wobbly hinges indicate a drop or a worn chassis.</p><h3>5. Service history</h3><p>A serious seller will tell you what was replaced — battery, SSD, keyboard — and back it with a written warranty.</p>'],
             ['Laptop battery myths that cost you money', 'Repair guides', 'Should you keep it plugged in? Is fast charging harmful? We separate battery facts from folklore.', '<p>Battery advice is full of folklore. Here is what actually matters for a modern lithium-ion laptop battery.</p><h3>Myth: keep it plugged in at 100%</h3><p>Constant full charge accelerates wear. Most business laptops let you cap charging at 80% in BIOS or vendor software — use it if you mostly work at a desk.</p><h3>Myth: drain it fully once a month</h3><p>Full discharge cycles were relevant to nickel batteries. Lithium-ion cells age faster at both extremes; staying between 20% and 85% is gentler.</p><h3>Myth: fast charging ruins batteries</h3><p>Well-designed fast charging manages heat. The real enemy is heat: don’t charge a laptop inside a bag or on a bed.</p>'],
-            ['What happens to your old laptop after pickup', 'Sustainability', 'From data wipe to material recovery — the actual journey of a device collected by DeviceCare.', '<p>Every device we collect goes through a documented path. Understanding it helps you ask the right questions of any recycler.</p><h3>1. Intake and data wipe</h3><p>Devices are logged by serial number. Drives are wiped to NIST 800-88 aligned standards or physically shredded, and the method is recorded.</p><h3>2. Triage</h3><p>Devices that can be economically repaired are refurbished and resold with a warranty. The rest are dismantled.</p><h3>3. Material recovery</h3><p>Copper, aluminium, steel and precious metals are recovered by authorised partners. Lithium cells go to dedicated battery recyclers.</p><h3>4. Certification</h3><p>Businesses receive a recycling certificate plus a data destruction certificate listing every serial number.</p>'],
+            ['What happens to your old laptop after pickup', 'Sustainability', 'From data wipe to material recovery — the actual journey of a device collected by mydeviceservice.', '<p>Every device we collect goes through a documented path. Understanding it helps you ask the right questions of any recycler.</p><h3>1. Intake and data wipe</h3><p>Devices are logged by serial number. Drives are wiped to NIST 800-88 aligned standards or physically shredded, and the method is recorded.</p><h3>2. Triage</h3><p>Devices that can be economically repaired are refurbished and resold with a warranty. The rest are dismantled.</p><h3>3. Material recovery</h3><p>Copper, aluminium, steel and precious metals are recovered by authorised partners. Lithium cells go to dedicated battery recyclers.</p><h3>4. Certification</h3><p>Businesses receive a recycling certificate plus a data destruction certificate listing every serial number.</p>'],
         ];
 
         foreach ($posts as $i => [$title, $category, $excerpt, $body]) {

@@ -83,7 +83,7 @@ return [
             'key' => env('AWS_ACCESS_KEY_ID'),
             'secret' => env('AWS_SECRET_ACCESS_KEY'),
             'region' => env('AWS_DEFAULT_REGION', 'us-east-1'),
-            'table' => env('DYNAMODB_CACHE_TABLE', 'cache'),
+            'table' => env('DYNAMODB_CACHE_TABLE') ?: 'cache',
             'endpoint' => env('DYNAMODB_ENDPOINT'),
         ],
 
@@ -112,6 +112,8 @@ return [
     |
     */
 
-    'prefix' => env('CACHE_PREFIX', Str::slug((string) env('APP_NAME', 'laravel')).'-cache-'),
+    // An empty CACHE_PREFIX= line would drop the app-name prefix and let cache
+    // keys collide with other sites on shared hosting.
+    'prefix' => env('CACHE_PREFIX') ?: Str::slug((string) env('APP_NAME', 'laravel')).'-cache-',
 
 ];

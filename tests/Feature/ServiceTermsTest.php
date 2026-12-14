@@ -21,23 +21,23 @@ beforeEach(function () {
     $this->seed();
 });
 
-it('snapshots the configured inspection fee across booking modes', function () {
+it('keeps diagnosis free in every booking mode even when a fee is stored', function () {
     $repairs = app(RepairService::class);
-    $old = $repairs->book([]);
-    Setting::set('brand.inspection_fee', 0, 'brand', 'integer');
+    Setting::set('brand.inspection_fee', 29900, 'brand', 'integer');
 
     foreach (['doorstep', 'pickup_drop', 'walk_in'] as $mode) {
         $job = $repairs->book(['service_mode' => $mode]);
         expect($job->inspection_fee)->toBe(0)->and($job->total)->toBe(0);
     }
 
-    expect($old->fresh()->inspection_fee)->toBe(29900);
-    $this->get(route('repair.book'))->assertOk()->assertSee('Inspection fee '.money(0));
+    $this->get(route('repair.book'))->assertOk()
+        ->assertSee('Free diagnosis')
+        ->assertDontSee('Inspection fee');
 });
 
-it('bills only the booked inspection fee after a quote is declined', function (int $fee) {
+it('bills nothing after a quote is declined, whatever fee is stored', function () {
     Storage::fake('public');
-    Setting::set('brand.inspection_fee', $fee, 'brand', 'integer');
+    Setting::set('brand.inspection_fee', 29900, 'brand', 'integer');
     $owner = User::factory()->create();
     $repairs = app(RepairService::class);
     $job = $repairs->book(['service_ids' => [Service::firstOrFail()->id]], $owner);
@@ -49,19 +49,14 @@ it('bills only the booked inspection fee after a quote is declined', function (i
     $job = $repairs->rejectQuote($job);
     $job = $repairs->transition($job, RepairStatus::Completed);
     $job->recalculateTotals();
-    expect($job->quote_amount)->toBe(150000)->and($job->total)->toBe($fee);
+    expect($job->quote_amount)->toBe(150000)->and($job->total)->toBe(0);
     expect(fn () => $repairs->recordPayment($job, PaymentMethod::Cash, 150000))
         ->toThrow(ValidationException::class);
     $invoice = app(InvoiceService::class)->forRepair($job);
-    expect($invoice->total)->toBe($fee);
-    if ($fee === 0) {
-        $this->get(route('payables.pay', ['repair', $job->code]))->assertNotFound();
-        expect(Payment::whereMorphedTo('payable', $job)->exists())->toBeFalse();
-    } else {
-        $this->get(route('payables.pay', ['repair', $job->code]))->assertOk();
-        expect(Payment::whereMorphedTo('payable', $job)->sole()->amount)->toBe($fee);
-    }
-})->with([0, 29900]);
+    expect($invoice->total)->toBe(0);
+    $this->get(route('payables.pay', ['repair', $job->code]))->assertNotFound();
+    expect(Payment::whereMorphedTo('payable', $job)->exists())->toBeFalse();
+});
 
 it('schedules the agreed annual visit count on purchase without duplicates on rerun', function (string $slug, int $count) {
     $this->travelTo(now()->startOfMonth());

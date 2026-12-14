@@ -24,50 +24,54 @@ class RepairController extends Controller
 
     public function index(): View
     {
-        $services = Service::active()
-            ->whereIn('category_id', DeviceCategory::active()->pluck('id'))
+        $services = Service::availableForRepair()
+            ->whereIn('category_id', DeviceCategory::repairable()->pluck('id'))
             ->get()
             ->unique('name')
             ->take(8)
             ->values();
 
         return view('pages.repair.index', [
-            'categories' => DeviceCategory::active()->withCount('models')->get(),
+            'categories' => DeviceCategory::repairable()->withCount('models')->get(),
             'services' => $services,
-            'faqs' => Faq::where('is_active', true)->where('page', 'repair')->orderBy('sort_order')->get(),
-            'startingPrice' => (int) Service::active()->where('base_price', '>', 0)->min('base_price'),
+            'faqs' => Faq::visible()->where('page', 'repair')->orderBy('sort_order')->get(),
+            'startingPrice' => (int) Service::availableForRepair()->where('base_price', '>', 0)->min('base_price'),
         ]);
     }
 
     public function category(DeviceCategory $category): View
     {
+        abort_unless(DeviceCategory::repairable()->whereKey($category->id)->exists(), 404);
         $category->loadCount('models');
 
         return view('pages.repair.category', [
             'category' => $category,
             'brands' => Brand::active()->whereHas('models', fn ($q) => $q->where('category_id', $category->id))->get(),
-            'services' => Service::active()->where(fn ($q) => $q->where('category_id', $category->id)->orWhereNull('category_id'))->get(),
+            'services' => Service::availableForRepair()->where(fn ($q) => $q->where('category_id', $category->id)->orWhereNull('category_id'))->get(),
             'popularModels' => DeviceModel::active()->with('brand')->where('category_id', $category->id)->take(8)->get(),
         ]);
     }
 
     public function brand(DeviceCategory $category, Brand $brand): View
     {
+        abort_unless(DeviceCategory::repairable()->whereKey($category->id)->exists(), 404);
+        abort_unless($brand->is_active && $brand->models()->active()->where('category_id', $category->id)->exists(), 404);
         $models = DeviceModel::active()->where('category_id', $category->id)->where('brand_id', $brand->id)->orderBy('name')->get();
 
         return view('pages.repair.brand', [
             'category' => $category,
             'brand' => $brand,
             'models' => $models,
-            'services' => Service::active()->where(fn ($q) => $q->where('category_id', $category->id)->orWhereNull('category_id'))->get(),
+            'services' => Service::availableForRepair()->where(fn ($q) => $q->where('category_id', $category->id)->orWhereNull('category_id'))->get(),
         ]);
     }
 
     public function model(DeviceCategory $category, Brand $brand, DeviceModel $model): View
     {
-        abort_unless($model->brand_id === $brand->id && $model->category_id === $category->id, 404);
+        abort_unless(DeviceCategory::repairable()->whereKey($category->id)->exists(), 404);
+        abort_unless($model->is_active && $brand->is_active && $model->brand_id === $brand->id && $model->category_id === $category->id, 404);
 
-        $services = Service::active()
+        $services = Service::availableForRepair()
             ->where(fn ($q) => $q->where('category_id', $category->id)->orWhereNull('category_id'))
             ->get()
             ->map(fn (Service $service) => [
@@ -117,7 +121,7 @@ class RepairController extends Controller
         }
 
         return redirect()->route('repair.quote.show', [$job->code, $token])
-            ->with('status', 'You have declined the quote. Your booked inspection fee is '.money($job->inspection_fee).'.');
+            ->with('status', 'You have declined the quote. Diagnosis is free, so there is nothing to pay. We will return your device.');
     }
 
     public function jobCard(RepairJob $job): Response

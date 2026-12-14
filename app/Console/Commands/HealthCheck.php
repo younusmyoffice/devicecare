@@ -253,7 +253,7 @@ class HealthCheck extends Command
 
         $lines = array_map(fn (array $row) => '- '.$row['check'].': '.$row['detail'], $failures);
         $body = implode("\n", array_merge([
-            'DeviceCare health check failed at '.now()->toDateTimeString().' ('.app()->environment().').',
+            'mydeviceservice health check failed at '.now()->toDateTimeString().' ('.app()->environment().').',
             '',
             'Failing checks:',
         ], $lines, [
@@ -263,10 +263,10 @@ class HealthCheck extends Command
         ]));
 
         if (filled($email)) {
-            Mail::to((string) $email)->send(new OperationsAlert('DeviceCare health alert: '.count($failures).' failing check(s)', $body));
+            Mail::to((string) $email)->send(new OperationsAlert('mydeviceservice health alert: '.count($failures).' failing check(s)', $body));
             $this->line('Alert emailed to '.$email.'.');
         } else {
-            Log::warning('DeviceCare health check failed', ['failures' => $failures]);
+            Log::warning('mydeviceservice health check failed', ['failures' => $failures]);
             $this->line('Alert logged locally (set MONITOR_ALERT_EMAIL to receive email).');
         }
 

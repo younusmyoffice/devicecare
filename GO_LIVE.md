@@ -1,4 +1,4 @@
-# DeviceCare — Go-Live Checklist (Hostinger)
+# mydeviceservice — Go-Live Checklist (Hostinger)
 
 Follow this top to bottom. Go to **staging** first (for example `staging.yourdomain.com`), run real test jobs there for about a week, then repeat the same steps for **production**.
 

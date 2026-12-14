@@ -1,44 +1,22 @@
-# DeviceCare launch blockers
+# mydeviceservice launch blockers
 
-## Launch polish, 13 December 2026
+## Current · 14 December 2026
 
-- **No service is assigned the 180-day repair warranty.** The approved policy allows
-  30, 90 or 180 days and site copy now says so. The catalogue still uses 30 or 90 days.
-  The owner must approve a 180-day service or confirm that none is offered.
-- **Production FAQ copy is not seeded.** `ProductionSeeder` creates no FAQs, so the
-  owner must approve the public FAQ answers. The demo FAQs in `DatabaseSeeder` now
-  follow the approved policies (Bengaluru city limits, free diagnosis, Cashfree only).
-- **Launch flags must be changed on the server.** The go-live check fails if
-  `APP_STAGING_BASIC_AUTH` or `APP_STAGING_NOINDEX` is on. Turn both off only when the
-  owner is ready for public traffic.
-- **Cashfree live keys and a transfer test are still needed.** Sandbox flows,
-  signatures, replays, failed payments and advance refunds are covered by tests; no live
-  money has moved.
+The launch covers laptop, MacBook and desktop repairs. Standard prices for all 53 catalogue entries are approved. Diagnosis and default pickup are free. A written quote after diagnosis sets the final price. No catalogue price confirmation or retail stock is needed for this release.
 
-## Production repair catalogue, 13 December 2026
+| Who | Still needed before release |
+| --- | --- |
+| Owner | Record staff authority for charge and refund exceptions. The [approved policies](docs/legal/final/README.md) were revised in b227c13. They now specify contact@mydeviceservice.com and a 30-day repair warranty from handover. Diagnosis and data services have no warranty. |
+| Release engineer | Verify the website, templates and stored settings against the 14 December texts before publication. Check uncertain-outcome quote disclosure, warranty and claim eligibility, including non-repair services. The catalogue has 45 repairs at 30 days and 8 diagnosis or data entries at zero. |
+| Owner and operations | Review the [pickup list](docs/SERVICE-AREA.md) against actual routes in Admin → Settings → Service area. The 102 city PINs are selected by default. Keep the additional 33 Karnataka PINs disabled until the owner confirms the routes. The revised legal text is approved. Verify special offices, airport and mixed district entries individually. No radius or cross-state pickup. |
+| Owner | Approve the [10 draft FAQs](docs/FAQ-DRAFT.md) before any publication. They remain unpublished. The import refuses production and was exercised only against a disposable local test database. |
+| Owner and mail administrator | Resolve the previously reported Zoho 554 Access Restricted response. Confirm receipt and sending for contact@mydeviceservice.com, including the hosted mail settings. Verify actual customer OTP, quote and ready messages before opening. |
+| Owner and payment administrator | Configure live Cashfree credentials privately and explicitly authorise a controlled payment and transfer verification. Only local fakes and signed fixtures were used here. Keep the temporary hosted payment block while payments are simulated. |
+| Deployment owner | Deploy separately after approval and a verified backup. Check the launch flags, GST off, queue, heartbeat, fresh local and Netherlands B2 copies, email, payment handling, sitemap and production preflight. Recheck actual hosting mode, temporary access restrictions and indexing before opening. This work did not inspect or change servers or providers. |
 
-- **Catalogue prices approved (14 December 2026).** The owner kept the standard prices
-  in [docs/REPAIR-CATALOGUE.md](docs/REPAIR-CATALOGUE.md); they are loaded on production
-  (53 services). Staff may still adjust single prices in the admin panel.
-- **Warranty assignment needs approval.** The approved policy allows 30, 90 or 180
-  days. The catalogue uses 30 or 90 days and no service is assigned 180 days yet.
-- **Policy revision with the lawyer (14 December 2026).** The owner is replacing
-  support@mydeviceservice.com with **contact@mydeviceservice.com** everywhere, widening
-  pickup to nearby Karnataka areas (the lawyer refused a 50 km radius and Hosur), and adding no-warranty wording for diagnosis and data services. The
-  revised texts are in `docs/legal/for-lawyer/revision-2026-12-14/`. After approval: copy
-  them into `docs/legal/final`, set the effective date, change `BRAND_EMAIL`,
-  `MAIL_FROM_ADDRESS`, the `brand.email` setting and every support@ in code and
-  templates to contact@, then run `app:publish-legal-pages`.
-- **Service area: Bengaluru plus nearby Karnataka areas.** The owner asked for 50 km;
-  the lawyer limited pickup to "Bengaluru and nearby areas within Karnataka" (GST
-  place-of-supply and staff reach). Shop visits are open to anyone. Until the revised
-  Service Delivery Policy is approved and published, pickup/drop stays within Bengaluru
-  city limits. Pickup charge: ₹0 at launch.
-- **Site password removed, 14 December 2026.** Production Basic Auth is off at the
-  owner's request; `APP_STAGING_NOINDEX=true` still keeps search engines out, and
-  `APP_ENV` is still `staging`. Because `PAYMENT_MODE=fake`, `/pay/*` is blocked with a
-  403 in `public_html/.htaccess` (marked TEMPORARY) until the Cashfree live keys are in.
-  Email (and email OTP sign-in) still fails at Zoho with "554 Access Restricted".
+## Historical handoffs
+
+The dated notes below describe prior environments and broader releases. The current table supersedes earlier price, warranty, stock, service and activation requests for this launch.
 
 ## Repair-only launch handoff, 12 December 2026
 

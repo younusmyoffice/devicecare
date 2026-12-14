@@ -5,7 +5,7 @@ return [
     'alert_email' => env('MONITOR_ALERT_EMAIL'),
     'alert_cooldown_minutes' => (int) env('MONITOR_ALERT_COOLDOWN_MINUTES', 60),
 
-    'health_url' => env('MONITOR_HEALTH_URL', rtrim((string) env('APP_URL', ''), '/').'/up'),
+    'health_url' => env('MONITOR_HEALTH_URL') ?: rtrim((string) env('APP_URL', ''), '/').'/up',
     'health_user' => env('MONITOR_HEALTH_USER'),
     'health_password' => env('MONITOR_HEALTH_PASSWORD'),
     'http_timeout_seconds' => (int) env('MONITOR_HTTP_TIMEOUT_SECONDS', 10),
@@ -15,7 +15,7 @@ return [
     'queue_max_failed_jobs' => (int) env('MONITOR_QUEUE_MAX_FAILED_JOBS', 0),
     'queue_max_pending_minutes' => (int) env('MONITOR_QUEUE_MAX_PENDING_MINUTES', 15),
 
-    'log_path' => env('MONITOR_LOG_PATH', storage_path('logs')),
+    'log_path' => env('MONITOR_LOG_PATH') ?: storage_path('logs'),
     'error_window_minutes' => (int) env('MONITOR_ERROR_WINDOW_MINUTES', 15),
     'error_threshold' => (int) env('MONITOR_ERROR_THRESHOLD', 20),
 

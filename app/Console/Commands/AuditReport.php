@@ -124,7 +124,7 @@ class AuditReport extends Command
     protected function summary(array $composer, array $npm): string
     {
         $lines = [
-            'DeviceCare weekly dependency audit — '.now()->toDateTimeString().' ('.app()->environment().')',
+            'mydeviceservice weekly dependency audit — '.now()->toDateTimeString().' ('.app()->environment().')',
             '',
             'Composer: '.$composer['detail'],
             'npm: '.$npm['detail'],
@@ -147,7 +147,7 @@ class AuditReport extends Command
     protected function sendReport(string $summary, int $advisories, bool $ok): void
     {
         $email = config('monitoring.alert_email');
-        $subject = 'DeviceCare weekly dependency audit: '.$advisories.' advisories'.($ok ? '' : ' (incomplete)');
+        $subject = 'mydeviceservice weekly dependency audit: '.$advisories.' advisories'.($ok ? '' : ' (incomplete)');
 
         if (filled($email)) {
             Mail::to((string) $email)->send(new OperationsAlert($subject, $summary));
@@ -156,7 +156,7 @@ class AuditReport extends Command
             return;
         }
 
-        Log::info('DeviceCare weekly dependency audit', ['advisories' => $advisories, 'complete' => $ok]);
+        Log::info('mydeviceservice weekly dependency audit', ['advisories' => $advisories, 'complete' => $ok]);
         $this->line('Report logged locally (set MONITOR_ALERT_EMAIL to receive email).');
     }
 }

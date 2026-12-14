@@ -18,7 +18,7 @@ class CatalogController extends Controller
     public function categories(): JsonResponse
     {
         return response()->json([
-            'data' => DeviceCategory::active()
+            'data' => DeviceCategory::repairable()
                 ->orderBy('sort_order')
                 ->get()
                 ->map(fn (DeviceCategory $category) => [
@@ -35,7 +35,7 @@ class CatalogController extends Controller
     {
         $request->validate(['category_id' => ['nullable', 'integer', 'exists:device_categories,id']]);
 
-        $brands = Brand::active()
+        $brands = Brand::active()->when(! feature_enabled('mobile_repair'), fn ($b) => $b->whereHas('models.category', fn ($q) => $q->repairable()))
             ->when($request->integer('category_id'), fn ($q, $id) => $q->whereHas('models', fn ($m) => $m->where('category_id', $id)))
             ->orderBy('name')
             ->get();
@@ -58,7 +58,7 @@ class CatalogController extends Controller
             'q' => ['nullable', 'string', 'max:80'],
         ]);
 
-        $models = DeviceModel::active()
+        $models = DeviceModel::active()->whereHas('category', fn ($q) => $q->repairable())
             ->with(['brand:id,name', 'category:id,name'])
             ->when($request->integer('category_id'), fn ($q, $id) => $q->where('category_id', $id))
             ->when($request->integer('brand_id'), fn ($q, $id) => $q->where('brand_id', $id))
@@ -88,9 +88,9 @@ class CatalogController extends Controller
             'city_id' => ['nullable', 'integer', 'exists:cities,id'],
         ]);
 
-        $model = DeviceModel::with('category', 'brand')->findOrFail($data['device_model_id']);
+        $model = DeviceModel::active()->whereHas('category', fn ($q) => $q->repairable())->with('category', 'brand')->findOrFail($data['device_model_id']);
 
-        $services = Service::active()
+        $services = Service::availableForRepair()
             ->where(fn ($q) => $q->where('category_id', $model->category_id)->orWhereNull('category_id'))
             ->orderBy('sort_order')
             ->get();
@@ -119,7 +119,7 @@ class CatalogController extends Controller
     public function cities(): JsonResponse
     {
         return response()->json([
-            'data' => City::active()->orderBy('sort_order')->get()->map(fn (City $city) => [
+            'data' => City::visible()->orderBy('sort_order')->get()->map(fn (City $city) => [
                 'id' => $city->id,
                 'name' => $city->name,
                 'slug' => $city->slug,

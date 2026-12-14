@@ -43,5 +43,5 @@ it('has a plain brand name and no care address in the seeded templates', functio
 
     expect($seeder)->not->toContain('care@')
         ->toContain("['brand.name', 'Mydeviceservice.com', 'brand']")
-        ->toContain('support@mydeviceservice.com');
+        ->toContain("['brand.email', config('brand.email'), 'brand']");
 });

@@ -29,8 +29,8 @@ final class RepairPriceEstimate implements AssistantTool
     public function execute(AiConversation $conversation, array $input): array
     {
         $model = DeviceModel::active()->where('slug', $input['model'])->first();
-        $city = City::where('is_active', true)->where('slug', $input['city'])->first();
-        $service = Service::active()->where('slug', $input['service'])->first();
+        $city = City::visible()->where('slug', $input['city'])->first();
+        $service = Service::availableForRepair()->where('slug', $input['service'])->first();
         if (! $model || ! $city || ! $service || $model->category_id !== $service->category_id) {
             return ['available' => false];
         }

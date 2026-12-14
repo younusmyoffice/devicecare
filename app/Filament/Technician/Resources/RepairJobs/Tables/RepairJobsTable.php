@@ -58,9 +58,6 @@ class RepairJobsTable
                 TextColumn::make('rejected_at')
                     ->dateTime()
                     ->sortable(),
-                TextColumn::make('inspection_fee')
-                    ->numeric()
-                    ->sortable(),
                 TextColumn::make('services_total')
                     ->numeric()
                     ->sortable(),

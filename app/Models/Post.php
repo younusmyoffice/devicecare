@@ -38,6 +38,7 @@ class Post extends Model
 
     public function scopePublished($query)
     {
-        return $query->where('is_published', true)->where('published_at', '<=', now());
+        return $query->where('is_published', true)->where('published_at', '<=', now())
+            ->when(repair_only(), fn ($q) => $q->whereHas('category', fn ($cat) => $cat->where('slug', 'repair-guides')));
     }
 }

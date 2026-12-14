@@ -29,7 +29,7 @@ final class CheckPincode implements AssistantTool
 
         return [
             'services' => $service->availableServices($input['pincode']),
-            'delivery_estimate' => $service->deliveryEstimate($input['pincode']),
+            ...(feature_enabled('shop') ? ['delivery_estimate' => $service->deliveryEstimate($input['pincode'])] : []),
         ];
     }
 }

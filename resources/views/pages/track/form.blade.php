@@ -1,4 +1,4 @@
-<x-layouts.site title="Track your booking" description="Track your repair, order or pickup.">
+<x-layouts.site :title="__('Track your booking')" :description="__('Enter your booking code and the mobile number used while booking.')">
     <div class="container-page py-12">
         <div class="mx-auto max-w-md">
             <h1 class="text-2xl font-bold">{{ __("Track your booking") }}</h1>

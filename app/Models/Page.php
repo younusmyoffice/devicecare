@@ -17,4 +17,11 @@ class Page extends Model
     {
         return 'slug';
     }
+
+    public function scopeVisible($query)
+    {
+        return $query->where('is_published', true)
+            ->when(! feature_enabled('buyback'), fn ($q) => $q->where('slug', '!=', 'buyback-terms'))
+            ->when(! feature_enabled('scrap'), fn ($q) => $q->where('slug', '!=', 'ewaste-policy'));
+    }
 }

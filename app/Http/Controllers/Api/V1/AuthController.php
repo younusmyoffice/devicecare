@@ -46,6 +46,7 @@ class AuthController extends Controller
         $data = $request->validate([
             'phone' => ['nullable', 'string', 'max:20', 'required_without:email'],
             'email' => ['nullable', 'email', 'max:190', 'required_without:phone'],
+            'channel' => ['nullable', 'in:phone,email'],
             'code' => ['required', 'digits:6'],
             'name' => ['nullable', 'string', 'max:120'],
             'referral_code' => ['nullable', 'string', 'max:20'],
@@ -53,6 +54,10 @@ class AuthController extends Controller
 
         $isEmail = $request->input('channel') === 'email'
             || ($request->input('channel') !== 'phone' && empty($data['phone']) && ! empty($data['email']));
+
+        if (empty($data[$isEmail ? 'email' : 'phone']) || (! $isEmail && ! $otp->isValidIndianMobile($data['phone']))) {
+            throw ValidationException::withMessages(['channel' => 'Choose a valid sign-in address.']);
+        }
 
         if ($isEmail) {
             $email = $otp->normaliseEmail($data['email']);
@@ -63,11 +68,15 @@ class AuthController extends Controller
 
             $phone = ! empty($data['phone']) && $otp->isValidIndianMobile($data['phone']) ? $otp->normalise($data['phone']) : null;
 
+            if ($phone && User::where('phone', $phone)->where(fn ($q) => $q->whereNull('email')->orWhere('email', '!=', $email))->exists()) {
+                $phone = null;
+            }
+
             $user = User::firstOrCreate(
                 ['email' => $email],
                 [
                     'phone' => $phone,
-                    'name' => $data['name'] ?? 'DeviceCare customer',
+                    'name' => $data['name'] ?? 'mydeviceservice customer',
                     'type' => UserType::Customer,
                     'is_active' => true,
                     'email_verified_at' => now(),
@@ -88,8 +97,8 @@ class AuthController extends Controller
             $user = User::firstOrCreate(
                 ['phone' => $phone],
                 [
-                    'name' => $data['name'] ?? 'DeviceCare customer',
-                    'email' => $data['email'] ?? null,
+                    'name' => $data['name'] ?? 'mydeviceservice customer',
+
                     'type' => UserType::Customer,
                     'is_active' => true,
                     'referral_code' => $this->referralCode($phone),
@@ -101,6 +110,10 @@ class AuthController extends Controller
             }
         }
 
+        if (! $user->is_active) {
+            throw ValidationException::withMessages(['code' => 'This account is disabled. Please contact support.']);
+        }
+
         if ($user->wasRecentlyCreated && ! empty($data['referral_code'])) {
             $referrer = User::where('referral_code', strtoupper($data['referral_code']))->first();
 
@@ -109,7 +122,7 @@ class AuthController extends Controller
             }
         }
 
-        if ($user->name === 'DeviceCare customer' && ! empty($data['name'])) {
+        if (in_array($user->name, ['DeviceCare customer', 'mydeviceservice customer'], true) && ! empty($data['name'])) {
             $user->update(['name' => $data['name']]);
         }
 

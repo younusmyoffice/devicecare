@@ -49,7 +49,7 @@
 @layer components {
     .container-page { @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8; }
 
-    .btn, .btn-primary, .btn-accent, .btn-outline, .btn-ghost { @apply inline-flex items-center justify-center gap-2 rounded-xl px-5 py-3 text-sm font-semibold transition focus:outline-none disabled:cursor-not-allowed disabled:opacity-60; }
+    .btn, .btn-primary, .btn-accent, .btn-outline, .btn-ghost { @apply inline-flex items-center justify-center gap-2 rounded-xl px-5 py-3 text-sm font-semibold transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-800 disabled:cursor-not-allowed disabled:opacity-60; }
     .btn-primary { @apply bg-brand-700 text-white hover:bg-brand-800; }
     .btn-accent { @apply bg-accent-500 text-slate-900 hover:bg-accent-400; }
     .btn-outline { @apply border border-slate-300 bg-white text-slate-800 hover:border-brand-600 hover:text-brand-700; }
@@ -61,7 +61,7 @@
 
     .badge { @apply inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-xs font-medium; }
 
-    .input { @apply w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm text-slate-900 placeholder-slate-400 focus:border-brand-600 focus:outline-none focus:ring-2 focus:ring-brand-100; }
+    .input { @apply w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm text-slate-900 placeholder-slate-400 focus:border-brand-600 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-800 focus:ring-2 focus:ring-brand-100; }
     .label { @apply mb-1.5 block text-sm font-medium text-slate-700; }
     .error { @apply mt-1 text-xs font-medium text-rose-600; }
 

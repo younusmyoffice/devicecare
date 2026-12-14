@@ -38,14 +38,14 @@
                     </div>
                 @endforeach
             </div>
-            <p class="mt-4 text-xs text-slate-500">Starting prices vary by model and part availability. You always see the exact quote for your model before booking.</p>
+            <p class="mt-4 text-xs text-slate-500">{{ __('Starting prices vary by model. The final price is set by a written quote after diagnosis.') }}</p>
         </div>
     </section>
 
     <section class="container-page py-10">
         <h2 class="text-xl font-bold">{{ __("How it works") }}</h2>
         <ol class="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            @foreach ([['Book online', 'Pick your device, fault and appointment.'], ['Free diagnosis', 'We confirm the fault and share a written quote.'], ['You approve', 'Work starts only after you approve the price.'], ['Repair & warranty', 'Delivered with a written 30–180 day warranty.']] as $i => [$title, $copy])
+            @foreach ([['Book online', 'Pick your device, fault and appointment.'], ['Free diagnosis', 'We confirm the fault and share a written quote.'], ['You approve', 'Work starts only after you approve the price.'], ['Repair & warranty', 'Delivered with a written 30-day warranty.']] as $i => [$title, $copy])
                 <li class="card p-4">
                     <span class="flex h-8 w-8 items-center justify-center rounded-full bg-brand-700 text-sm font-bold text-white">{{ $i + 1 }}</span>
                     <p class="mt-3 text-sm font-semibold">{{ $title }}</p>

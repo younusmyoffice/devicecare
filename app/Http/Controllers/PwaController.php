@@ -12,7 +12,7 @@ class PwaController extends Controller
         return $this->manifestResponse([
             'name' => brand('name'),
             'short_name' => brand('name'),
-            'description' => brand('tagline'),
+            'description' => repair_devices_label().' · '.repair_service_modes_label(),
             'start_url' => '/?source=pwa',
             'scope' => '/',
             'id' => '/',
@@ -20,12 +20,12 @@ class PwaController extends Controller
             'orientation' => 'portrait',
             'background_color' => '#ffffff',
             'theme_color' => brand('primary_color', '#0F766E'),
-            'categories' => ['shopping', 'business'],
-            'shortcuts' => [
-                ['name' => 'Book a repair', 'url' => '/repair/book', 'icons' => [['src' => '/icons/icon-192.png', 'sizes' => '192x192']]],
-                ['name' => 'Shop laptops', 'url' => '/laptops', 'icons' => [['src' => '/icons/icon-192.png', 'sizes' => '192x192']]],
-                ['name' => 'Scrap rates', 'url' => '/scrap-rates', 'icons' => [['src' => '/icons/icon-192.png', 'sizes' => '192x192']]],
-            ],
+            'categories' => feature_enabled('shop') ? ['shopping', 'business'] : ['business'],
+            'shortcuts' => array_values(array_filter([
+                'repairs' => ['name' => 'Book a repair', 'url' => '/repair/book', 'icons' => [['src' => '/icons/icon-192.png', 'sizes' => '192x192']]],
+                'shop' => ['name' => 'Shop laptops', 'url' => '/laptops', 'icons' => [['src' => '/icons/icon-192.png', 'sizes' => '192x192']]],
+                'scrap' => ['name' => 'Scrap rates', 'url' => '/scrap-rates', 'icons' => [['src' => '/icons/icon-192.png', 'sizes' => '192x192']]],
+            ], 'feature_enabled', ARRAY_FILTER_USE_KEY)),
         ]);
     }
 
@@ -39,15 +39,15 @@ class PwaController extends Controller
         $panels = [
             'technician' => [
                 'name' => brand('name').' Technician',
-                'short_name' => 'DC Technician',
-                'description' => 'Assigned repair jobs, status updates, AMC visits and delivery OTP.',
+                'short_name' => 'MDS Technician',
+                'description' => feature_enabled('amc') ? 'Assigned repair jobs, status updates, AMC visits and delivery OTP.' : 'Assigned repair jobs, status updates and delivery OTP.',
                 'color' => brand('primary_color', '#0F766E'),
                 'start' => '/technician',
             ],
             'agent' => [
                 'name' => brand('name').' Pickup Agent',
-                'short_name' => 'DC Agent',
-                'description' => 'Buyback inspections, scrap weighing and instant payouts.',
+                'short_name' => 'MDS Agent',
+                'description' => 'Assigned collections and status updates.',
                 'color' => '#F59E0B',
                 'start' => '/agent',
             ],

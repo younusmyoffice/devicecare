@@ -4,7 +4,9 @@ namespace App\Http\Controllers;
 
 use App\Enums\PaymentStatus;
 use App\Models\Order;
+use App\Models\Payment;
 use App\Models\Payout;
+use App\Models\RepairJob;
 use App\Services\OrderRefunds;
 use App\Services\OrderService;
 use App\Services\Payments\CashfreePaymentGateway;
@@ -12,6 +14,7 @@ use App\Services\Payments\PaymentManager;
 use App\Services\Payments\RazorpayPaymentGateway;
 use App\Services\Payouts\PayoutManager;
 use App\Services\Payouts\PayoutService;
+use App\Services\RepairService;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Log;
@@ -147,6 +150,21 @@ class WebhookController extends Controller
         $refundEntity = $data['refund'] ?? [];
 
         Log::info('Cashfree webhook', ['type' => $type, 'order' => $orderEntity['order_id'] ?? null]);
+
+        $gatewayOrder = (string) ($orderEntity['order_id'] ?? '');
+        if ($gatewayOrder !== '' && in_array($type, ['PAYMENT_SUCCESS_WEBHOOK', 'PAYMENT_CAPTURED_WEBHOOK'], true)) {
+            $repairPayment = Payment::where('payable_type', RepairJob::class)
+                ->where('gateway', 'cashfree')->where('gateway_order_id', $gatewayOrder)->first();
+            if ($repairPayment) {
+                if (! empty($paymentEntity['cf_payment_id']) && ($paymentEntity['payment_currency'] ?? 'INR') === 'INR'
+                    && in_array($paymentEntity['payment_status'] ?? 'SUCCESS', ['SUCCESS', 'PAID'], true)
+                    && $repairPayment->amount === (int) round(((float) ($paymentEntity['payment_amount'] ?? -1)) * 100)) {
+                    app(RepairService::class)->settleCapture($repairPayment, (string) $paymentEntity['cf_payment_id'], $paymentEntity);
+                }
+
+                return response()->json(['ok' => true]);
+            }
+        }
 
         $order = Order::where('gateway_order_id', $orderEntity['order_id'] ?? $refundEntity['order_id'] ?? $data['order_id'] ?? '')->first();
 

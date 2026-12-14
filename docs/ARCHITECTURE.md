@@ -1,6 +1,6 @@
 # Architecture
 
-DeviceCare is one Laravel 12 application serving public Blade pages, Livewire interactions, Filament 4 staff panels and a gated Sanctum API. PHP requirements are in [composer.json](../composer.json). Vite 7 builds the JavaScript and Tailwind 4 assets listed in [package.json](../package.json).
+mydeviceservice is one Laravel 12 application serving public Blade pages, Livewire interactions, Filament 4 staff panels and a gated Sanctum API. PHP requirements are in [composer.json](../composer.json). Vite 7 builds the JavaScript and Tailwind 4 assets listed in [package.json](../package.json).
 
 | Flow | Entry and data path |
 |---|---|

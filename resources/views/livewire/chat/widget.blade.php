@@ -1,4 +1,4 @@
-<section class="space-y-4">
+<section wire:cloak class="space-y-4">
     <h1 class="text-xl font-bold">{{ __('Support') }}</h1>
     <p class="text-sm">{{ __('This chat is saved for customer support.') }} <a class="underline" target="_blank" rel="noopener" href="{{ url('/privacy-policy') }}">{{ __('Privacy policy') }}</a></p>
     <div role="log" aria-live="polite" class="space-y-2">

@@ -11,6 +11,7 @@ use App\Models\Payment;
 use App\Models\RepairJob;
 use App\Services\Payments\CashfreePaymentGateway;
 use App\Services\Payments\PaymentManager;
+use App\Services\RepairService;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -44,7 +45,7 @@ class PayablePaymentController extends Controller
         }
 
         $amount = match ($type) {
-            'repair' => $payable->quoteWasDeclined() ? $payable->inspection_fee : (int) ($payable->quote_amount ?: $payable->total),
+            'repair' => $payable->invoiceTotal() - $payable->amount_paid,
             'amc' => (int) $payable->amount,
             default => (int) $payable->quoted_amount,
         };
@@ -56,6 +57,10 @@ class PayablePaymentController extends Controller
 
     public function pay(string $type, string $code, PaymentManager $gateways): View|RedirectResponse
     {
+        if ($redirect = $this->paidRepair($type, $code)) {
+            return $redirect;
+        }
+
         [$payable, $amount] = $this->resolve($type, $code);
 
         $payment = Payment::where('payable_type', $payable::class)->where('payable_id', $payable->getKey())
@@ -117,6 +122,10 @@ class PayablePaymentController extends Controller
 
     public function verify(Request $request, string $type, string $code, PaymentManager $gateways): RedirectResponse
     {
+        if ($redirect = $this->paidRepair($type, $code)) {
+            return $redirect;
+        }
+
         [$payable, $amount] = $this->resolve($type, $code);
 
         $payment = Payment::where('payable_type', $payable::class)->where('payable_id', $payable->getKey())
@@ -147,7 +156,9 @@ class PayablePaymentController extends Controller
                 ? $driver->fetchPayment((string) $payment->gateway_order_id, $data['cf_payment_id'])
                 : ($driver instanceof CashfreePaymentGateway ? $driver->latestPayment((string) $payment->gateway_order_id) : ['status' => 'pending']);
 
-            if ($verified['status'] !== 'captured') {
+            if ($verified['status'] !== 'captured' || empty($verified['id']) || ($verified['amount'] ?? null) !== $amount
+                || ($verified['order_id'] ?? null) !== $payment->gateway_order_id
+                || ($verified['raw']['payment_currency'] ?? 'INR') !== 'INR') {
                 return back()->with('error', 'Payment is not complete yet.');
             }
 
@@ -177,6 +188,18 @@ class PayablePaymentController extends Controller
         return redirect()->route('account.dashboard')->with('status', 'Payment received. Thank you!');
     }
 
+    private function paidRepair(string $type, string $code): ?RedirectResponse
+    {
+        if ($type === 'repair' && feature_enabled('repairs') && auth()->check()) {
+            $job = RepairJob::where('code', $code)->where('user_id', auth()->id())->first();
+            if ($job && $job->payment_status === PaymentStatus::Paid && $job->payments()->where('status', PaymentStatus::Paid)->exists()) {
+                return redirect()->route('account.repairs.show', $code)->with('status', __('Payment received. Thank you!'));
+            }
+        }
+
+        return null;
+    }
+
     protected function receiptCode(string $type, Model $payable): string
     {
         return strtoupper($type).'-'.(string) data_get($payable, 'code');
@@ -187,15 +210,13 @@ class PayablePaymentController extends Controller
      */
     protected function markPaid(Model $payable, Payment $payment, string $gatewayPaymentId, array $raw): void
     {
-        $payment->update(['status' => PaymentStatus::Paid, 'gateway_id' => $gatewayPaymentId, 'raw' => $raw]);
-
         if ($payable instanceof RepairJob) {
-            $payable->update([
-                'payment_status' => PaymentStatus::Paid,
-                'payment_method' => $payment->gateway,
-                'amount_paid' => $payment->amount,
-            ]);
+            app(RepairService::class)->settleCapture($payment, $gatewayPaymentId, $raw);
+
+            return;
         }
+
+        $payment->update(['status' => PaymentStatus::Paid, 'gateway_id' => $gatewayPaymentId, 'raw' => $raw]);
 
         if ($payable instanceof AmcContract) {
             $payable->update(['status' => AmcStatus::Active]);

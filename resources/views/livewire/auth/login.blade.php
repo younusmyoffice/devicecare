@@ -2,7 +2,7 @@
     <div class="mx-auto max-w-md">
         <div class="text-center">
             <h1 class="text-2xl font-bold">{{ __("Login or create your account") }}</h1>
-            <p class="mt-2 text-sm text-slate-600">{{ __("Sign in with email or mobile. One code for repairs, orders, AMC and support.") }}</p>
+            <p class="mt-2 text-sm text-slate-600">{{ __("Sign in with email or mobile to manage repairs and get support.") }}</p>
         </div>
 
         <div class="card-pad mt-6">

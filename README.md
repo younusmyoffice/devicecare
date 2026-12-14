@@ -1,11 +1,8 @@
-# DeviceCare
+# mydeviceservice
 
-DeviceCare is a repair, refurbished-laptop retail, buyback and e-waste recycling platform for India. It runs four connected businesses on one Laravel monolith:
+The Bengaluru repair service accepts laptops, MacBooks and desktop computers. Diagnosis is free. Customers can visit the shop or request pickup and drop for an [eligible Karnataka pincode](docs/SERVICE-AREA.md). The final price is set by a written quote after diagnosis.
 
-1. **Repair** — model-wise priced repairs with doorstep pickup, quote approval and warranty tracking.
-2. **Shop** — refurbished and second-hand laptops with condition reports, GST invoicing and delivery.
-3. **Buyback** — instant online estimate via a condition questionnaire, doorstep inspection and payout.
-4. **E-waste** — rate-card-driven scrap pickups, instant payout and recycling / data-destruction certificates.
+The launch configuration keeps mobile repair, doorstep visits, AMC, retail, buyback and recycling off. Full regression fixtures enable these modules separately. Check [current status](docs/STATUS.md) and [launch blockers](BLOCKERS.md) before preparing a release.
 
 The backend ships three Filament panels (`/admin`, `/technician`, `/agent`) and a public Blade + Livewire 3 storefront.
 

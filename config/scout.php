@@ -137,7 +137,7 @@ return [
     */
 
     'meilisearch' => [
-        'host' => env('MEILISEARCH_HOST', 'http://localhost:7700'),
+        'host' => env('MEILISEARCH_HOST') ?: 'http://localhost:7700',
         'key' => env('MEILISEARCH_KEY'),
         'index-settings' => [
             // 'users' => [
@@ -162,15 +162,15 @@ return [
             'api_key' => env('TYPESENSE_API_KEY', 'xyz'),
             'nodes' => [
                 [
-                    'host' => env('TYPESENSE_HOST', 'localhost'),
-                    'port' => env('TYPESENSE_PORT', '8108'),
+                    'host' => env('TYPESENSE_HOST') ?: 'localhost',
+                    'port' => env('TYPESENSE_PORT') ?: '8108',
                     'path' => env('TYPESENSE_PATH', ''),
                     'protocol' => env('TYPESENSE_PROTOCOL', 'http'),
                 ],
             ],
             'nearest_node' => [
-                'host' => env('TYPESENSE_HOST', 'localhost'),
-                'port' => env('TYPESENSE_PORT', '8108'),
+                'host' => env('TYPESENSE_HOST') ?: 'localhost',
+                'port' => env('TYPESENSE_PORT') ?: '8108',
                 'path' => env('TYPESENSE_PATH', ''),
                 'protocol' => env('TYPESENSE_PROTOCOL', 'http'),
             ],

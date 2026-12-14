@@ -30,7 +30,7 @@ class StagingAccess
 
             if (! hash_equals($user, $givenUser) || ! hash_equals($password, $givenPassword)) {
                 return response('Staging access requires credentials.', 401, [
-                    'WWW-Authenticate' => 'Basic realm="DeviceCare staging"',
+                    'WWW-Authenticate' => 'Basic realm="mydeviceservice staging"',
                 ]);
             }
         }

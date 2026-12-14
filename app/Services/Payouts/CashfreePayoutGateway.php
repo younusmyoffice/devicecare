@@ -78,7 +78,7 @@ class CashfreePayoutGateway implements PayoutGateway
             'amount' => round($payout['amount'] / 100, 2),
             'transferId' => $payout['reference'],
             'transferMode' => ! empty($payout['vpa']) ? 'upi' : 'banktransfer',
-            'remarks' => $payout['notes'] ?? 'DeviceCare payout',
+            'remarks' => $payout['notes'] ?? 'mydeviceservice payout',
         ];
 
         $response = $this->client()->post('/payout/v1.2/requestTransfer', $payload)->json();

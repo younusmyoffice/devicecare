@@ -47,3 +47,7 @@ Thumbs.db
 
 /storage/coverage.xml
 /storage/*-results/
+
+# Local kit archive, never committed
+project-ai-kit/
+project-ai-kit.zip

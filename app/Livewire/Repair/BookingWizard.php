@@ -13,13 +13,15 @@ use App\Models\TimeSlot;
 use App\Models\User;
 use App\Services\CartService;
 use App\Services\OtpService;
+use App\Services\PickupArea;
 use App\Services\PricingService;
 use App\Services\RepairService;
 use App\Services\ServiceabilityService;
+use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Auth;
-use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Validation\Rule;
 use Illuminate\Validation\ValidationException;
+use Livewire\Attributes\Locked;
 use Livewire\Attributes\Url;
 use Livewire\Component;
 
@@ -56,6 +58,8 @@ class BookingWizard extends Component
 
     public bool $serviceable = false;
 
+    public ?string $pickupNotice = null;
+
     public string $addressLine1 = '';
 
     public string $addressLine2 = '';
@@ -70,6 +74,11 @@ class BookingWizard extends Component
 
     public string $phone = '';
 
+    public string $email = '';
+
+    #[Locked]
+    public int $reviewedCharge = 0;
+
     public string $otp = '';
 
     public bool $otpSent = false;
@@ -82,18 +91,19 @@ class BookingWizard extends Component
     {
         $this->categorySlug = $this->category;
         if ($this->category) {
-            $this->categoryId = DeviceCategory::where('slug', $this->category)->value('id');
+            $this->categoryId = DeviceCategory::repairable()->where('slug', $this->category)->value('id');
         }
         if ($this->brand && $this->categoryId) {
             $this->brandId = Brand::where('slug', $this->brand)->value('id');
         }
         if ($this->model && $this->brandId) {
-            $this->modelId = DeviceModel::where('brand_id', $this->brandId)->where('slug', $this->model)->value('id');
+            $this->modelId = DeviceModel::active()->where('category_id', $this->categoryId)->where('brand_id', $this->brandId)->where('slug', $this->model)->value('id');
         }
 
         $this->slotDate = now()->addDay()->toDateString();
         $this->serviceMode = ServiceMode::default()->value;
         $this->name = Auth::user()?->name ?? '';
+        $this->email = Auth::user()?->email ?? '';
         $this->phone = Auth::user()?->phone ?? '';
     }
 
@@ -101,6 +111,7 @@ class BookingWizard extends Component
 
     public function selectCategory(int $id): void
     {
+        abort_unless(DeviceCategory::repairable()->whereKey($id)->exists(), 404);
         $this->categoryId = $id;
         $this->brandId = null;
         $this->modelId = null;
@@ -165,6 +176,8 @@ class BookingWizard extends Component
     public function checkPincode(ServiceabilityService $serviceability): void
     {
         $mode = $this->selectedMode();
+        $this->pickupNotice = null;
+
         if (! $mode->requiresAddress()) {
             $this->serviceable = true;
 
@@ -172,11 +185,33 @@ class BookingWizard extends Component
         }
 
         $this->validate(['pincode' => ['required', 'digits:6']]);
+
+        if ($mode === ServiceMode::PickupDrop) {
+            $this->serviceable = app(PickupArea::class)->covered($this->pincode);
+
+            if (! $this->serviceable) {
+                $this->fallBackToShopVisit();
+            }
+
+            return;
+        }
+
         $this->serviceable = $serviceability->check($this->pincode, $mode->serviceabilityKey());
 
         if (! $this->serviceable) {
             $this->addError('pincode', 'We do not serve this pincode yet. Please call us and we will try to help.');
         }
+    }
+
+    /**
+     * Pickup and drop is offered only where the owner covers it. Everyone can
+     * still bring the device to the shop, so switch the booking to a shop visit.
+     */
+    private function fallBackToShopVisit(): void
+    {
+        $this->pickupNotice = 'Sorry, we do not offer pickup and drop in this pincode. You can still bring the device to our shop — a shop visit is open to every pincode.';
+        $this->serviceMode = ServiceMode::WalkIn->value;
+        $this->serviceable = false;
     }
 
     public function continueToSlot(): void
@@ -194,6 +229,22 @@ class BookingWizard extends Component
             'addressLine1' => ['required', 'string', 'max:191'],
         ]);
 
+        $this->pickupNotice = null;
+
+        if ($mode === ServiceMode::PickupDrop) {
+            $this->serviceable = app(PickupArea::class)->covered($this->pincode);
+
+            if (! $this->serviceable) {
+                $this->fallBackToShopVisit();
+
+                return;
+            }
+
+            $this->step = 7;
+
+            return;
+        }
+
         $this->serviceable = app(ServiceabilityService::class)->check($this->pincode, $mode->serviceabilityKey());
 
         if (! $this->serviceable) {
@@ -208,10 +259,15 @@ class BookingWizard extends Component
     public function continueToVerify(): void
     {
         $this->validate([
-            'slotDate' => ['required', 'date', 'after_or_equal:today'],
+            'slotDate' => ['required', 'date', 'after_or_equal:today', function (string $attribute, mixed $value, \Closure $fail) {
+                if (shop_is_closed_on(Carbon::parse($value))) {
+                    $fail('We are closed on Sunday. Please pick another day.');
+                }
+            }],
             'timeSlotId' => ['required', 'exists:time_slots,id'],
         ], [], ['slotDate' => 'date', 'timeSlotId' => 'time slot']);
 
+        $this->reviewedCharge = app(PickupArea::class)->charge();
         $this->step = 8;
     }
 
@@ -222,34 +278,66 @@ class BookingWizard extends Component
             'phone' => ['required', 'regex:/^[6-9]\d{9}$/'],
         ], [], ['phone' => 'mobile number']);
 
-        $key = 'otp-send:'.$otp->normalise($this->phone);
-
-        if (RateLimiter::tooManyAttempts($key, (int) config('brand.otp_send_limit', 3))) {
-            $this->addError('phone', 'Too many OTP requests. Try again in a few minutes.');
-
-            return;
+        if ($this->usesEmail()) {
+            $this->email = Auth::user()?->email ?: $otp->normaliseEmail($this->email);
+            $this->validate(['email' => 'required|email|max:190']);
+            $otp->sendEmail($this->email, OtpPurpose::Booking);
+        } else {
+            $otp->send($this->phone, OtpPurpose::Booking);
         }
-
-        $otp->send($this->phone, OtpPurpose::Booking);
         $this->otpSent = true;
-        session()->flash('otp_sent', 'OTP sent to '.$this->phone.'. In local mode use 123456.');
+        session()->flash('otp_sent', __('OTP sent.'));
+    }
+
+    private function usesEmail(): bool
+    {
+        return config('services.otp.driver') === 'email';
     }
 
     public function book(OtpService $otp, RepairService $repairs, CartService $carts): void
     {
         $mode = $this->selectedMode();
 
-        if (! in_array($mode->value, ServiceMode::values(), true)) {
+        if (! in_array($this->serviceMode, ServiceMode::values(), true)) {
             $this->addError('serviceMode', 'That service mode is not available. Please choose another.');
 
             return;
         }
 
+        if ($mode === ServiceMode::PickupDrop && ! app(PickupArea::class)->covered($this->pincode)) {
+            $this->addError('serviceMode', 'Pickup and drop is not available in this pincode. Please choose a shop visit.');
+
+            return;
+        }
+
+        if ($mode === ServiceMode::PickupDrop && $this->reviewedCharge !== app(PickupArea::class)->charge()) {
+            $this->reviewedCharge = app(PickupArea::class)->charge();
+            $this->addError('otp', __('The pickup charge changed. Review it before confirming again.'));
+
+            return;
+        }
+
+        $this->validate([
+            'name' => ['required', 'string', 'max:100'],
+            'phone' => ['required', 'regex:/^[6-9]\d{9}$/'],
+            'categoryId' => ['required', 'integer'],
+            'brandId' => ['required', 'exists:brands,id'],
+            'serviceIds' => ['required', 'array', 'min:1'],
+            'serviceIds.*' => ['integer', 'distinct'],
+            'timeSlotId' => ['required', Rule::exists('time_slots', 'id')->where('is_active', true)->where('service_type', 'repair')],
+            'slotDate' => ['required', 'date', 'after_or_equal:today', 'before_or_equal:'.now()->addDays(14)->toDateString()],
+            'addressLine1' => [Rule::requiredIf($mode->requiresAddress()), 'string', 'max:191'],
+            'notes' => ['nullable', 'string', 'max:1000'],
+        ]);
         $this->validate([
             'otp' => ['required', 'digits:6'],
         ], [], ['otp' => 'OTP']);
 
-        if (! $otp->verify($this->phone, $this->otp, OtpPurpose::Booking)) {
+        $email = Auth::user()?->email ?: $otp->normaliseEmail($this->email);
+        $valid = $this->usesEmail()
+            ? $email !== '' && $otp->verifyEmail($email, $this->otp, OtpPurpose::Booking)
+            : $otp->verify($this->phone, $this->otp, OtpPurpose::Booking);
+        if (! $valid) {
             $this->addError('otp', 'That OTP is incorrect or expired.');
 
             return;
@@ -259,10 +347,17 @@ class BookingWizard extends Component
 
         if (! $user) {
             $normalised = $otp->normalise($this->phone);
-            $user = User::firstOrCreate(
-                ['phone' => $normalised],
-                ['name' => $this->name, 'type' => 'customer', 'is_active' => true, 'phone_verified_at' => now()]
-            );
+            $identity = $this->usesEmail() ? ['email' => $email] : ['phone' => $normalised];
+            $user = User::firstOrCreate($identity, [
+                'name' => $this->name, 'type' => 'customer', 'is_active' => true,
+                'phone' => $this->usesEmail() && User::where('phone', $normalised)->exists() ? null : $normalised,
+                ($this->usesEmail() ? 'email_verified_at' : 'phone_verified_at') => now(),
+            ]);
+            if (! $user->is_active) {
+                $this->addError('otp', __('This account is disabled. Please contact support.'));
+
+                return;
+            }
             Auth::login($user);
             $carts->mergeForUser($user);
         }
@@ -314,7 +409,7 @@ class BookingWizard extends Component
             $this->bookingCode = $job->code;
             $this->step = 9;
         } catch (ValidationException $e) {
-            $this->addError('timeSlotId', collect($e->errors())->flatten()->first() ?? 'That slot is no longer available.');
+            $this->addError('otp', collect($e->errors())->flatten()->first() ?? 'That slot is no longer available.');
         }
     }
 
@@ -330,12 +425,12 @@ class BookingWizard extends Component
 
     public function render()
     {
-        $category = $this->categoryId ? DeviceCategory::find($this->categoryId) : null;
+        $category = $this->categoryId ? DeviceCategory::repairable()->find($this->categoryId) : null;
         $brand = $this->brandId ? Brand::find($this->brandId) : null;
-        $deviceModel = $this->modelId ? DeviceModel::find($this->modelId) : null;
+        $deviceModel = $this->modelId ? DeviceModel::active()->where('category_id', $this->categoryId)->where('brand_id', $this->brandId)->find($this->modelId) : null;
 
         $services = $category
-            ? Service::active()->where(fn ($q) => $q->where('category_id', $category->id)->orWhereNull('category_id'))->get()
+            ? Service::availableForRepair()->where(fn ($q) => $q->where('category_id', $category->id)->orWhereNull('category_id'))->get()
             : collect();
 
         $pricing = app(PricingService::class);
@@ -348,9 +443,9 @@ class BookingWizard extends Component
         $estimate = $pricing->estimateForServices($this->serviceIds, $deviceModel, $cityId);
 
         return view('livewire.repair.booking-wizard', [
-            'categories' => DeviceCategory::active()->get(),
-            'brands' => $this->categoryId ? Brand::active()->whereHas('models', fn ($q) => $q->where('category_id', $this->categoryId))->get() : collect(),
-            'models' => $this->brandId ? DeviceModel::active()->where('brand_id', $this->brandId)->orderBy('name')->get() : collect(),
+            'categories' => DeviceCategory::repairable()->get(),
+            'brands' => $category ? Brand::active()->whereHas('models', fn ($q) => $q->where('category_id', $this->categoryId))->get() : collect(),
+            'models' => $category && $this->brandId ? DeviceModel::active()->where('category_id', $this->categoryId)->where('brand_id', $this->brandId)->orderBy('name')->get() : collect(),
             'categoryModel' => $category,
             'brandModel' => $brand,
             'deviceModel' => $deviceModel,
@@ -360,6 +455,9 @@ class BookingWizard extends Component
             'slots' => TimeSlot::active()->where('service_type', 'repair')->get(),
             'modes' => ServiceMode::available(),
             'requiresAddress' => $this->selectedMode()->requiresAddress(),
+            'pickupCharge' => $this->step === 8 ? $this->reviewedCharge : app(PickupArea::class)->charge(),
+            'emailOtp' => $this->usesEmail(),
+            'shopHours' => shop_hours(),
             'city' => current_city(),
         ]);
     }

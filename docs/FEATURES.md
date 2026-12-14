@@ -18,5 +18,7 @@ Implementation baseline on dev at 53b46a5. Paths below are relative to app/ and 
 | Access role-specific panels and audit records | Filament, Policies | PanelAccessTest, AuditLogTest |
 | Use the API, install the PWA or switch language | Http/Controllers/Api, Http/Controllers/PwaController.php, Http/Middleware/SetLocale.php | ApiGateTest, PwaTest, LocalizationTest |
 | Read policies, articles and submit enquiries | Http/Controllers/PageController.php, BlogController.php and ContactController.php in the same directory | LegalPagesTest, PublicPagesTest |
+| Get pickup and drop only in covered pincodes | Services/PickupArea.php, Livewire/Repair/BookingWizard.php, Filament/Admin/Pages/ServiceAreaSettings.php | ServiceAreaTest |
+| Publish the approved repair FAQ | Console/Commands/PublishFaq.php, docs/FAQ-DRAFT.md | PublishFaqTest |
 
 All rows describe implemented capabilities. [Testing](TESTING.md) records verification scope. AI support and CRM remain planned.

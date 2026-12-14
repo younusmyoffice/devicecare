@@ -6,6 +6,7 @@ use App\Http\Middleware\RecordVisit;
 use App\Http\Middleware\SecurityHeaders;
 use App\Http\Middleware\SetLocale;
 use App\Http\Middleware\StagingAccess;
+use Illuminate\Contracts\Auth\Middleware\AuthenticatesRequests;
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
 use Illuminate\Foundation\Configuration\Middleware;
@@ -35,6 +36,8 @@ return Application::configure(basePath: dirname(__DIR__))
         $middleware->api(append: [
             SecurityHeaders::class,
         ]);
+
+        $middleware->prependToPriorityList(AuthenticatesRequests::class, EnsureFeatureEnabled::class);
 
         $middleware->alias([
             'role' => RoleMiddleware::class,

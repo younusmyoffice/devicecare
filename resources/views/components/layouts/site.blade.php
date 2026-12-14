@@ -124,6 +124,12 @@
             'telephone' => brand('phone'),
             'email' => brand('email'),
             'priceRange' => '₹₹',
+            'openingHoursSpecification' => [[
+                '@type' => 'OpeningHoursSpecification',
+                'dayOfWeek' => ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'],
+                'opens' => '09:00',
+                'closes' => '20:00',
+            ]],
             'address' => array_filter([
                 '@type' => 'PostalAddress',
                 'streetAddress' => brand('address'),

@@ -27,7 +27,8 @@ the booking.
 
 1. Open the job and add the fault you found. Put the details in the job notes.
 2. Add each part you need and the labour. The total is the quote.
-3. Set the warranty: **30, 90 or 180 days**. Use the period shown for that service.
+3. Warranty is fixed by policy: **30 days** for every paid repair. Diagnosis, data
+   backup and data recovery carry **no warranty**. You cannot change the period.
    If you are not sure, ask the manager before you send the quote.
 4. Tap **Send quote**. The customer gets a link to approve or decline.
 5. **Never start paid work until the job shows Approved.**
@@ -67,7 +68,7 @@ If the customer declines, the diagnosis is free. Return the device and close the
 
 ## 6. Handle a warranty claim
 
-1. Open the job and check the warranty end date. Cover is 30, 90 or 180 days from
+1. Open the job and check the warranty end date. Cover is 30 days from
    handover.
 2. Open **Warranty claims** and read the customer's description and photos.
 3. Inspect the device. Cover includes the replaced part and our workmanship.

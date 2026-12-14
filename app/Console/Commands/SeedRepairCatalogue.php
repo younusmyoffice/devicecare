@@ -160,7 +160,7 @@ class SeedRepairCatalogue extends Command
             $this->line($stats['prices_updated'].' existing default price row(s) updated; names, descriptions and status were preserved.');
         }
 
-        $this->line('All prices are owner-to-confirm in whole rupees and were converted to paise.');
+        $this->line('All prices are the owner-approved standard prices in whole rupees, converted to paise.');
 
         return self::SUCCESS;
     }

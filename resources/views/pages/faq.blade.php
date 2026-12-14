@@ -1,4 +1,4 @@
-<x-layouts.site title="Frequently asked questions" description="Answers about repairs, buyback, scrap rates, warranties and data safety.">
+<x-layouts.site :title="__('Frequently asked questions')" :description="__('Answers about repairs, warranties and data safety.')">
     <div class="container-page py-10">
         <div class="mx-auto max-w-3xl">
             <h1 class="text-3xl font-bold">{{ __("Frequently asked questions") }}</h1>

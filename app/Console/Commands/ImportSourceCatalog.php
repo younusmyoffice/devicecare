@@ -56,7 +56,7 @@ class ImportSourceCatalog extends Command
                     'effective_from' => $rates['checked_on']], ['rate' => $row['rate_paise']]);
             }
         });
-        $this->info('Source scrap items and rates imported inactive for review; Delhi is a reference market, not confirmed DeviceCare coverage.');
+        $this->info('Source scrap items and rates imported inactive for review; Delhi is a reference market, not confirmed mydeviceservice coverage.');
         $this->info($created.' source products created as inactive drafts. Existing records preserved. Stock 0 means unavailable for checkout, not a measured count.');
 
         return self::SUCCESS;

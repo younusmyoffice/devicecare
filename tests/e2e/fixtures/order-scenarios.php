@@ -10,7 +10,7 @@ use Illuminate\Support\Facades\DB;
 require __DIR__.'/../../../vendor/autoload.php';
 $app = require __DIR__.'/../../../bootstrap/app.php';
 $app->make(Kernel::class)->bootstrap();
-if (DB::connection()->getDatabaseName() !== 'devicecare_e2e' || ! app()->environment('testing')) {
+if (DB::connection()->getDatabaseName() !== (getenv('MDS_ISOLATED') === '1' ? 'mydeviceservice_e2e' : 'devicecare_e2e') || ! app()->environment('testing')) {
     throw new RuntimeException('Only the isolated browser-test database can hold these fixtures.');
 }
 

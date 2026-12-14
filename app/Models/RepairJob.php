@@ -5,6 +5,7 @@ namespace App\Models;
 use App\Enums\PaymentStatus;
 use App\Enums\RepairStatus;
 use App\Enums\ServiceMode;
+use App\Support\RepairWarranty;
 use Database\Factories\RepairJobFactory;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -95,6 +96,16 @@ class RepairJob extends Model
             'amount_paid' => 'integer',
             'rating' => 'integer',
         ];
+    }
+
+    protected static function booted(): void
+    {
+        // The repair policy decides the period, never a form or an import.
+        static::saving(function (RepairJob $job) {
+            if ($job->isDirty('warranty_days')) {
+                $job->warranty_days = RepairWarranty::normalise($job->warranty_days);
+            }
+        });
     }
 
     public function getRouteKeyName(): string
@@ -214,12 +225,12 @@ class RepairJob extends Model
 
     public function canBill(): bool
     {
-        return ! in_array($this->status, [RepairStatus::Booked, RepairStatus::TechnicianAssigned, RepairStatus::PickedUp, RepairStatus::Diagnosed, RepairStatus::QuoteSent], true);
+        return ! in_array($this->status, [RepairStatus::Cancelled, RepairStatus::Booked, RepairStatus::TechnicianAssigned, RepairStatus::PickedUp, RepairStatus::Diagnosed, RepairStatus::QuoteSent], true);
     }
 
     public function invoiceTotal(): int
     {
-        return $this->quoteWasDeclined() ? $this->inspection_fee : max($this->total, (int) $this->quote_amount);
+        return $this->quoteWasDeclined() ? $this->inspection_fee : (int) ($this->quote_amount ?: $this->total);
     }
 
     public function recalculateTotals(): void

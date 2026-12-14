@@ -301,7 +301,7 @@ class AccountController extends Controller
         activity()->performedOn($user)->withProperties(['type' => 'data_export'])->log('Personal data exported');
 
         return response()->json($payload, 200, [
-            'Content-Disposition' => 'attachment; filename="devicecare-data-'.now()->format('Ymd').'.json"',
+            'Content-Disposition' => 'attachment; filename="mydeviceservice-data-'.now()->format('Ymd').'.json"',
         ]);
     }
 

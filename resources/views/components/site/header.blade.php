@@ -1,5 +1,5 @@
 @php
-    $navCategories = cache()->remember('nav.categories', 3600, fn () => \App\Models\DeviceCategory::active()->get());
+    $navCategories = cache()->remember('nav.categories.'.(int) feature_enabled('mobile_repair'), 3600, fn () => \App\Models\DeviceCategory::repairable()->get());
     $navBrands = cache()->remember('nav.brands', 3600, fn () => \App\Models\Brand::active()->take(8)->get());
     $cartCount = feature_enabled('shop') && \Illuminate\Support\Facades\Auth::check()
         ? \App\Models\Cart::where('user_id', auth()->id())->withCount('items')->first()?->items_count ?? 0

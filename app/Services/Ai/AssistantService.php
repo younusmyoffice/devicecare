@@ -71,6 +71,9 @@ class AssistantService
             if ($unavailable->isNotEmpty()) {
                 $serviceNote .= ' Not offered: '.$unavailable->implode(', ').'. Do not offer these.';
             }
+            if (repair_only()) {
+                $serviceNote .= ' Only laptops, MacBooks and desktops are supported. Offer shop visits or eligible Bengaluru pickup and drop only. Verify the PIN using check_pincode.';
+            }
             $system = [['type' => 'text', 'text' => file_get_contents(resource_path('prompts/assistant.md'))."\n\n".$serviceNote, 'cacheControl' => ['type' => 'ephemeral']]];
             for ($round = 0; ; $round++) {
                 if ($this->overBudget($options)) {
@@ -94,6 +97,9 @@ class AssistantService
                     'max_tokens' => 'Please ask a shorter question or contact our team at /contact.',
                     default => self::BUSY,
                 };
+                if (repair_only() && preg_match('~\b(?:buyback|scrap|e-?waste|amc|doorstep|refurbished|recycling|mobile repair|phone repair|tablet|smartphone)\b|/(?:business|laptops|sell|compare|checkout|cart|repair/mobile)\b~i', $result)) {
+                    $result = __('We repair laptops, MacBooks and desktops. Choose a shop visit or check your pincode for pickup and drop.');
+                }
                 if ($reason === 'refusal') {
                     Log::info('Assistant refusal', ['category' => $response['stop_details']['category'] ?? 'unknown']);
                 }

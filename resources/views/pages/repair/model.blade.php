@@ -5,7 +5,7 @@
         <div class="mt-2 flex flex-wrap items-end justify-between gap-4">
             <div>
                 <h1 class="text-3xl font-bold">{{ $brand->name }} {{ $model->name }} repair</h1>
-                <p class="mt-1 text-sm text-slate-600">{{ __("Fixed prices. Free diagnosis. 30–180 day warranty depending on the repair.") }}</p>
+                <p class="mt-1 text-sm text-slate-600">{{ __("Free diagnosis. The final price is set by a written quote after diagnosis.") }}</p>
             </div>
             <a href="{{ route('repair.book', ['model' => $model->slug]) }}" class="btn-primary">{{ __("Book this model") }}</a>
         </div>
