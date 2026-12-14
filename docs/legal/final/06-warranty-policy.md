@@ -4,7 +4,7 @@ This policy explains the warranty on repair work by Mydeviceservice.com. It sits
 
 **Repair warranty**
 
-Repair cover is **30, 90 or 180 days** for the service shown on the quote and invoice, measured from handover. It covers the replaced part and our workmanship. If a covered repair fails, we will inspect it and repair or replace the failed part free of charge. The period is set per service when you book. Batteries, adapters and other consumables carry the same period as the repair they belong to, unless the quote states a shorter period.
+Repair cover is **30 days** from handover for the service shown on the quote and invoice. Diagnosis, data backup and data recovery carry no warranty period; the quote and invoice show "no warranty" for them. It covers the replaced part and our workmanship. If a covered repair fails, we will inspect it and repair or replace the failed part free of charge. Batteries, adapters and other consumables carry the same 30-day period as the repair they belong to.
 
 **What is not covered**
 
@@ -21,10 +21,10 @@ Bring the device to our shop, or ask for pickup and drop where offered. Pickup a
 
 **How to claim**
 
-Raise a claim from **My repairs**, or contact **support@mydeviceservice.com** / **+91 85530 92000 / +91 78995 63568** with the job code, serial number, a description and photos where possible. Keep the invoice and any repair report. A claim is accepted only after we inspect the device and confirm cover.
+Raise a claim from **My repairs**, or contact **contact@mydeviceservice.com** / **+91 85530 92000 / +91 78995 63568** with the job code, serial number, a description and photos where possible. Keep the invoice and any repair report. A claim is accepted only after we inspect the device and confirm cover.
 
 **Your rights**
 
-This warranty is in addition to your statutory consumer rights. Nothing here excludes a right that cannot be excluded by law. If you disagree with a coverage decision, ask for a review by the proprietor at **support@mydeviceservice.com**.
+This warranty is in addition to your statutory consumer rights. Nothing here excludes a right that cannot be excluded by law. If you disagree with a coverage decision, ask for a review by the proprietor at **contact@mydeviceservice.com**.
 
-*Effective date: 13 December 2026.*
+*Effective date: 14 December 2026.*

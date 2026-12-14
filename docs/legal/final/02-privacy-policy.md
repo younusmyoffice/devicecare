@@ -1,6 +1,6 @@
 # Privacy Policy
 
-**Mydeviceservice.com, a sole proprietorship** ("Mydeviceservice.com", "we") is the controller of personal data described in this notice. Registered address: **Coles Road, Frazer Town, Bengaluru, Karnataka 560005**. Privacy contact: **support@mydeviceservice.com**. Grievance officer: **the proprietor, Mydeviceservice.com — support@mydeviceservice.com**.
+**Mydeviceservice.com, a sole proprietorship** ("Mydeviceservice.com", "we") is the controller of personal data described in this notice. Registered address: **Coles Road, Frazer Town, Bengaluru, Karnataka 560005**. Privacy contact: **contact@mydeviceservice.com**. Grievance officer: **the proprietor, Mydeviceservice.com — contact@mydeviceservice.com**.
 
 This notice explains what we collect, why, where it is processed, how long we keep it and the choices you have. It applies to our website, support chat, staff-assisted service and email. We currently offer laptop and desktop computer repair only.
 
@@ -10,7 +10,7 @@ This notice explains what we collect, why, where it is processed, how long we ke
 - **Verification and security data:** email verification and email one-time-password challenges, optional two-factor secrets, session identifiers, IP address, user agent and security logs.
 - **Address and location data:** recipient name and phone, address lines, landmark, city, area, pincode and, if you drop a map pin, latitude and longitude.
 - **Payment data:** amounts, billing details, Cashfree payment references, and payment and refund status. Card numbers, CVV, UPI PINs and net-banking credentials are entered on the payment gateway and are not stored by us.
-- **Repair data:** device details and serial number, fault description, diagnosis, quote and acceptance, services and parts, inspection fee, totals, warranty, technician notes, photos, rating and comments.
+- **Repair data:** device details and serial number, fault description, diagnosis, quote and acceptance, services and parts, totals, warranty, technician notes, photos, rating and comments.
 - **Support data:** chat messages and tool actions, tickets and replies, attachments, inbound email content, contact details, service activity, satisfaction scores and masked analytics text.
 - **Marketing data:** lead source, contact details, follow-up notes, tags and segments, only where we have a lawful basis.
 - **Invoice and tax data:** invoice and credit-note records and the related repair.
@@ -36,7 +36,7 @@ We share data with processors who help us run the service:
 | Zoho Mail (zoho.in) | Sending and receiving email, including login codes | India |
 | Backblaze B2 | Encrypted off-site backups | Netherlands (EU) |
 
-We also share data with our professional advisers, and with authorities where the law requires. Staff access is role-based and logged. We do not use SMS, WhatsApp, courier, AI, address-lookup or analytics providers at launch; if we add one, we will update this notice first. Our encrypted backups are stored outside India, in the Netherlands, as permitted by law.
+We also share data with our professional advisers, and with authorities where the law requires. Staff access is role-based and logged. We do not use SMS, WhatsApp, courier, AI, address-lookup or analytics providers at launch; if we add one, we will update this notice first. Our encrypted backups are stored outside India in the Netherlands in compliance with Section 16 of the Digital Personal Data Protection Act, 2023.
 
 We do not sell personal data. We do not use your data for third-party advertising.
 
@@ -53,7 +53,8 @@ The support chat on our website is answered by our staff. It does not use an AI 
 | OTP challenges | 10 minutes |
 | Login sessions | 120 minutes of inactivity |
 | Backups | 7 most recent, 16 daily and 8 weekly copies, then expiry under the backup schedule |
-| Financial, order, repair, warranty and tax records | Retained for the period required by applicable tax, accounting, consumer-protection and warranty law for **10 years** from the end of the financial year in which the record was created |
+| Financial, invoice and tax records | **10 years** from the end of the financial year in which the record was created, as required by tax and accounting law |
+| Repair job and warranty records (device, quote and acceptance, work done, warranty claims) | **10 years** from the end of the financial year in which the repair was completed; a record linked to an open claim or dispute is kept until it is closed |
 | Marketing consent and withdrawal records | For as long as we rely on the consent and the period needed to evidence it |
 | Security and audit logs | For the configured log period and, where linked to a record, with that record |
 
@@ -69,7 +70,7 @@ We use access controls, role-based staff permissions, TLS in transit, hashed pas
 
 **Children**
 
-Our services are for adults. We do not knowingly collect personal data from children. If you believe a child has provided data, contact **support@mydeviceservice.com** and we will take appropriate steps.
+Our services are for adults. You must be 18 or older to use the service; we do not permit accounts for children. We do not knowingly collect personal data from children. If you believe a child has provided data, contact **contact@mydeviceservice.com** and we will take appropriate steps.
 
 **Cookies and local storage**
 
@@ -79,6 +80,6 @@ We use essential cookies and local storage for login sessions, security tokens a
 
 **Changes and contact**
 
-We may update this notice for legal, security or service changes and will post the effective date. Material changes will be communicated where required. Privacy requests: **support@mydeviceservice.com**. Grievance officer: **the proprietor, Mydeviceservice.com — support@mydeviceservice.com**. Postal address: **Coles Road, Frazer Town, Bengaluru, Karnataka 560005**.
+We may update this notice for legal, security or service changes and will post the effective date. Material changes will be communicated where required. Privacy requests: **contact@mydeviceservice.com**. Grievance officer: **the proprietor, Mydeviceservice.com — contact@mydeviceservice.com**. Postal address: **Coles Road, Frazer Town, Bengaluru, Karnataka 560005**.
 
-*Effective date: 13 December 2026.*
+*Effective date: 14 December 2026.*

@@ -2,6 +2,8 @@
 
 **For:** the lawyer · **From:** Mydeviceservice.com
 
+**Status: approved by the lawyer on 14 December 2026.** The six texts were copied unchanged to `docs/legal/final/`.
+
 These six files are the full texts to approve. They include your review comments of
 14 December 2026. This README lists **every** change since the drafts you first reviewed,
 so your approval covers exactly what will be published.

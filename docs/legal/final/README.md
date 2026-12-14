@@ -1,6 +1,6 @@
 # Approved legal pages
 
-Approved by the owner's lawyer on 13 December 2026, for the laptop and computer repair launch. Publish these exact texts on the website.
+First approved by the owner's lawyer on 13 December 2026; this revision (contact@ email, single 30-day warranty, custody limit, uncertain-outcome repairs, unclaimed devices, Karnataka pickup area, 10-year retention) approved on 14 December 2026, effective 14 December 2026. Publish these exact texts on the website.
 
 | File | Page title | URL |
 | --- | --- | --- |
@@ -11,4 +11,4 @@ Approved by the owner's lawyer on 13 December 2026, for the laptop and computer 
 | 05-shipping-and-delivery-policy.md | Service Delivery Policy | /shipping-policy |
 | 06-warranty-policy.md | Warranty Policy | /warranty |
 
-Review history and the lawyer's decisions are in `../for-lawyer/00-cover-note-and-questions.md`. Any change to these texts needs the lawyer's approval again.
+Review history: `../for-lawyer/00-cover-note-and-questions.md` (first approval) and `../for-lawyer/revision-2026-12-14/README.md` (this revision, every change listed). Any change to these texts needs the lawyer's approval again.
