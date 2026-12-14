@@ -10,7 +10,7 @@ so your approval covers exactly what will be published.
 |---|---|---|---|
 | 01-terms-of-service.md | Terms of Service | Amend | B2, B4, B5, B6, B8, B16 |
 | 02-privacy-policy.md | Privacy Policy | Amend | B3, B4, B7, B9, B10, B11 |
-| 03-refund-and-returns-policy.md | Refund Policy | Amend | B4 (B12 declined by owner) |
+| 03-refund-and-returns-policy.md | Refund Policy | Amend | B4, B12 (upfront warning instead of a refund) |
 | 04-cancellation-policy.md | Cancellation Policy | Accept | B4 only (email and date) |
 | 05-shipping-and-delivery-policy.md | Service Delivery Policy | Amend | B1, B13, B14 |
 | 06-warranty-policy.md | Warranty Policy | Amend | B2, B4, B16 (B15 declined by owner) |
@@ -68,9 +68,13 @@ Effective date on all six pages: **14 December 2026**.
 11. **Grievance officer** (02), your point 9: kept as "the proprietor, Mydeviceservice.com
     — contact@mydeviceservice.com", as you said this is enough. If you want the
     proprietor's full name printed, tell us and we will add it.
-12. **Refund safety valve** (03), your point 14: **declined by the owner.** The Refund
-    Policy keeps "not refundable" for completed, approved work; a failed repair is fixed
-    again free of charge under the warranty. Please advise in writing on the risk (C1).
+12. **Refund safety valve** (03), your point 14: **replaced by an upfront warning.** The
+    owner does not want refunds. Instead, a new section "Repairs with an uncertain
+    outcome" says that when the technician judges a repair doubtful, staff tell the
+    customer before the quote is approved, explain why, and mark the quote "uncertain
+    outcome". The customer can decline and pay nothing; if they approve, the charge is not
+    refundable, the 30-day warranty still covers the part and workmanship, and staff
+    advise honestly before charging for further work on a fault that keeps returning.
 13. **Unclaimed devices** (05), your point 18: abandoned after six months and three
     reminders, then 30 days' written notice before disposal or recycling.
 14. **Custody cross-reference** (05), your point 19: points to the cap in the Terms
@@ -88,9 +92,10 @@ a business decision).
 
 ## C. Please give these decisions in writing
 
-1. The no-refund rule for completed, approved repairs, **without** the safety valve you
-   proposed (B12), is enforceable under the Consumer Protection Act, 2019 and acceptable
-   to Cashfree; or tell us the minimum wording you require.
+1. The no-refund rule for completed, approved repairs, with the upfront "uncertain
+   outcome" warning (B12) **instead of** the refund you proposed, is enforceable under the
+   Consumer Protection Act, 2019 and acceptable to Cashfree; or tell us the minimum
+   wording you require.
 2. The custody liability cap (B5) is enforceable **without insurance or declared-value
    cover**.
 3. The unclaimed-device process and notice (B13) is valid under bailment law.
