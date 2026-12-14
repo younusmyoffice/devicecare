@@ -17,22 +17,18 @@
 
 ## Production repair catalogue, 13 December 2026
 
-- **Every catalogue price is owner-to-confirm.** The 53 service ranges in
-  [docs/REPAIR-CATALOGUE.md](docs/REPAIR-CATALOGUE.md) and
-  `database/data/repair-catalogue.php` are planning figures, not approved prices.
-  The owner must approve or amend them before the real
-  `php artisan app:seed-repair-catalogue` run.
+- **Catalogue prices approved (14 December 2026).** The owner kept the standard prices
+  in [docs/REPAIR-CATALOGUE.md](docs/REPAIR-CATALOGUE.md); they are loaded on production
+  (53 services). Staff may still adjust single prices in the admin panel.
 - **Warranty assignment needs approval.** The approved policy allows 30, 90 or 180
   days. The catalogue uses 30 or 90 days and no service is assigned 180 days yet.
-  Confirm each service, especially the 90-day MacBook rows and the 30-day hinge and
-  liquid-damage rows.
-- **Pickup and drop coverage needs the real pincodes and charge.** The approved
-  Service Delivery Policy gives Bengaluru city limits and shop hours Mon–Sat
-  9:00–20:00. The booking copy still needs the pickup/drop pincodes and any pickup
-  charge (₹0 at launch unless stated).
-- **The catalogue command has not run on production.** The owner's other assistant
-  deploys. Follow [PRODUCTION-DEPLOY.md](docs/PRODUCTION-DEPLOY.md): backup,
-  `--dry-run`, then the real run. Running it does not approve the prices above.
+- **Service area decided; pickup wording needs the lawyer.** The owner serves
+  Bengaluru and up to **50 km outside Bengaluru** (decided 14 December 2026). Shop
+  visits are open to anyone. The approved Service Delivery Policy says pickup and drop
+  is available "across Bengaluru city limits", so pickup/drop beyond the city must not
+  be offered until the lawyer approves the replacement sentence in
+  [docs/legal/for-lawyer/09-service-area-change.md](docs/legal/for-lawyer/09-service-area-change.md).
+  Pickup charge: ₹0 at launch unless the owner sets one.
 
 ## Repair-only launch handoff, 12 December 2026
 

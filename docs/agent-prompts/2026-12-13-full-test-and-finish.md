@@ -66,9 +66,22 @@ Run all of these and keep the exact numbers:
    `docs/legal/final` in `docs/FAQ-DRAFT.md` and an idempotent
    `app:publish-faq {--dry-run}` command that loads them only when run. Do not run it on
    any server; the owner approves the text first.
-9. **Pickup/drop area setting.** If pincodes and the pickup charge are hard-coded or
-   missing, make them admin-editable settings (default: Bengaluru city limits, ₹0) and
-   show them in the booking wizard. Record the real values as an owner blocker.
+9. **Pickup/drop area setting (owner decided 14 December 2026).** The service area is
+   Bengaluru **plus up to 50 km outside Bengaluru**. Make the pickup/drop area and charge
+   admin-editable settings (charge default ₹0). Implement it as an editable pincode
+   allowlist, seeded with all Bengaluru Urban pincodes plus pincodes whose post office is
+   within 50 km of the shop (Coles Road, Frazer Town, 560005); list the seeded pincodes
+   with place names in `docs/SERVICE-AREA.md` for the owner to check. The booking wizard
+   checks the pincode: covered → pickup/drop offered; not covered → shop visit only,
+   with a polite message. **Keep a separate on/off setting "pickup beyond city limits",
+   default OFF**, because the approved policy still says "across Bengaluru city limits"
+   until the lawyer approves `docs/legal/for-lawyer/09-service-area-change.md`. While it
+   is off, only city pincodes get pickup/drop. Shop visits stay open to every pincode.
+   Tests for covered, uncovered, beyond-city on/off, and the charge shown before
+   confirmation.
+10. **Prices are approved.** The owner kept the standard catalogue prices. Remove any
+    "owner-to-confirm" / "planning figure" wording from public pages (keep the "final
+    price is set by a written quote after diagnosis" line).
 
 ## Part C: handoff
 Update `PROGRESS.md`, `BLOCKERS.md` and `docs/STATUS.md`. Push to `dev`. Report: commits;

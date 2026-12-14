@@ -8,7 +8,7 @@ Last updated: 13 December 2026.
 
 ### 1. Agent work
 - [ ] Give the agent the repair catalogue prompt.
-- [ ] When it reports back, check the **price list** and correct any prices.
+- [x] Price list: keep the standard prices (decided 14 December 2026).
 - [ ] Tell Claude "agent done". **(tell Claude)**
 
 ### 2. Cashfree (payments)
@@ -29,7 +29,7 @@ Last updated: 13 December 2026.
   - full name as proprietor
   - grievance officer's name and email
   - shop opening hours
-  - areas covered by pickup and drop
+  - areas covered by pickup and drop: **Bengaluru plus 50 km outside it** (decided 14 December 2026; lawyer to approve the policy sentence)
   - how many days a customer has to collect a device
   - effective date
 
