@@ -93,3 +93,14 @@ Phase C passed all six gates. Private buyback IDs, signed partner invitations, m
 Phase D passed all six gates. Clover line coverage was 80.70% (10,824/13,412 executable lines).
 
 Launch hardening deployed to staging at d278190. A fresh database backup passed compression, table and checksum checks. The new staging workflow, heartbeat, scheduled worker, nightly archive and sitemap passed verification. See FINAL_REPORT.md.
+
+### 14 December 2026 — owner decisions
+
+Commit `a3f0559` on `dev` applies items 2–7 of `docs/agent-prompts/2026-12-14-remaining-work.md`:
+a single 30-day warranty rule in code, free diagnosis that no stored fee can override,
+no insurance or refund of a completed repair, pickup inside Karnataka only, one
+`contact@` address, and shop hours with Sunday closed enforced at booking.
+Six new tests cover these rules (`BrandEmailTest`, `LaunchDecisionsTest` and updates
+to the existing suites). Pest passed 722 of 726; the 4 failures were stale tests that
+expected the old fee and address, and each passed after the update. Pint and PHPStan
+are clean, `npm run build` passed and the AI docs check passed. Items 8–32 are not done.

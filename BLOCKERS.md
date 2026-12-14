@@ -99,3 +99,20 @@ Production cutover is held until the owner explicitly replies **go live**. Live 
 Both a fresh private dump and the scheduled nightly archive passed an isolated restore. Each contained 95 tables. Every restored table's row count matched its own dump and all table integrity checks passed. See FINAL_REPORT.md for the measured preflight and archive details.
 
 The staging preflight identifies four demo accounts and six accounts with the known default password. Preserve these staging fixtures behind the staging access guard. Production must use separate credentials and data. Engineering owns the final checks on the production environment after authorization.
+
+## 14 December 2026 — owner decisions and what is still open
+
+The lawyer-approved pages in `docs/legal/final` now say 30 days and use
+`contact@mydeviceservice.com`, so the earlier copy divergence is closed. The app
+matches them: one warranty rule, free diagnosis, no insurance, no refund of a
+finished repair, one public address, and Sunday closed.
+
+Still open, and none of it can be finished in code alone:
+
+| Item | Owner action | Effect until then |
+|---|---|---|
+| Cashfree live account | Supply the client ID, secret and webhook signing secret through the deployment secret store. | Online payment stays on the sandbox. Cash and UPI at the shop work. |
+| Email delivery | Fix the Zoho 554 rejection for `contact@mydeviceservice.com`, or supply working SMTP credentials. | OTP and customer emails do not leave the server. |
+| Grievance and privacy contacts | Confirm who is the grievance officer and the reply address. | The page and form use `contact@mydeviceservice.com` as a placeholder. |
+| Staff trial | Confirm the launch staff accounts and sign off the trial. | Production must not go live with demo accounts. |
+| Items 8–32 of `docs/agent-prompts/2026-12-14-remaining-work.md` | None of these is blocked by the owner; they are engineering work not yet done. | The launch checklist in that file is only partly complete. |
