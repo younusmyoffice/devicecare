@@ -75,7 +75,7 @@ Run all of these and keep the exact numbers:
    checks the pincode: covered → pickup/drop offered; not covered → shop visit only,
    with a polite message. **Keep a separate on/off setting "pickup beyond city limits",
    default OFF**, because the approved policy still says "across Bengaluru city limits"
-   until the lawyer approves `docs/legal/for-lawyer/09-service-area-change.md`. While it
+   until the lawyer approves `docs/legal/for-lawyer/revision-2026-12-14/README.md`. While it
    is off, only city pincodes get pickup/drop. Shop visits stay open to every pincode.
    Tests for covered, uncovered, beyond-city on/off, and the charge shown before
    confirmation.

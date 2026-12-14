@@ -22,12 +22,19 @@
   (53 services). Staff may still adjust single prices in the admin panel.
 - **Warranty assignment needs approval.** The approved policy allows 30, 90 or 180
   days. The catalogue uses 30 or 90 days and no service is assigned 180 days yet.
+- **Policy revision with the lawyer (14 December 2026).** The owner is replacing
+  support@mydeviceservice.com with **contact@mydeviceservice.com** everywhere, widening
+  pickup to 50 km, and adding no-warranty wording for diagnosis and data services. The
+  revised texts are in `docs/legal/for-lawyer/revision-2026-12-14/`. After approval: copy
+  them into `docs/legal/final`, set the effective date, change `BRAND_EMAIL`,
+  `MAIL_FROM_ADDRESS`, the `brand.email` setting and every support@ in code and
+  templates to contact@, then run `app:publish-legal-pages`.
 - **Service area decided; pickup wording needs the lawyer.** The owner serves
   Bengaluru and up to **50 km outside Bengaluru** (decided 14 December 2026). Shop
   visits are open to anyone. The approved Service Delivery Policy says pickup and drop
   is available "across Bengaluru city limits", so pickup/drop beyond the city must not
   be offered until the lawyer approves the replacement sentence in
-  [docs/legal/for-lawyer/09-service-area-change.md](docs/legal/for-lawyer/09-service-area-change.md).
+  [docs/legal/for-lawyer/revision-2026-12-14/](docs/legal/for-lawyer/revision-2026-12-14/README.md).
   Pickup charge: ₹0 at launch unless the owner sets one.
 
 ## Repair-only launch handoff, 12 December 2026
