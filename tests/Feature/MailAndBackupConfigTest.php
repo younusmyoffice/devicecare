@@ -1,5 +1,7 @@
 <?php
 
+use Dotenv\Dotenv;
+
 // Empty env lines (MAIL_URL=, MAIL_EHLO_DOMAIN=) broke production SMTP on 13 December 2026.
 
 function reloadConfigFile(string $name): array
@@ -74,6 +76,35 @@ it('preserves operational defaults when optional environment lines are empty', f
             ->and(reloadConfigFile('logging')['deprecations']['channel'])->toBe('null')
             ->and(reloadConfigFile('brand')['state'])->toBe('Karnataka')
             ->and(reloadConfigFile('brand')['state_code'])->toBe('29');
+    } finally {
+        foreach ($originals as $key => $value) {
+            if ($value === null) {
+                putenv($key);
+                unset($_ENV[$key], $_SERVER[$key]);
+            } else {
+                setTestEnv($key, (string) $value);
+            }
+        }
+    }
+});
+
+it('parses the production template and uses the shop address and hours when overrides are empty', function () {
+    $template = Dotenv::parse(file_get_contents(base_path('.env.production.example')));
+    $expected = ['BRAND_ADDRESS' => 'Coles Road, Frazer Town, Bengaluru, Karnataka 560005', 'BRAND_HOURS' => 'Mon–Sat, 9:00–20:00'];
+    $originals = [];
+    try {
+        foreach (array_keys($expected) as $key) {
+            $originals[$key] = env($key);
+            expect($template)->toHaveKey($key);
+            setTestEnv($key, (string) $template[$key]);
+        }
+        $brand = reloadConfigFile('brand');
+        expect($brand['address'])->toBe($expected['BRAND_ADDRESS'])
+            ->and($brand['hours'])->toBe($expected['BRAND_HOURS']);
+        setTestEnv('BRAND_ADDRESS', 'Test location');
+        setTestEnv('BRAND_HOURS', 'Test hours');
+        $custom = reloadConfigFile('brand');
+        expect($custom['address'])->toBe('Test location')->and($custom['hours'])->toBe('Test hours');
     } finally {
         foreach ($originals as $key => $value) {
             if ($value === null) {
