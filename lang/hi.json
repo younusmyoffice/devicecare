@@ -815,5 +815,9 @@
     "Tell us which detail is wrong and what it should be.": "बताएँ कौन सी जानकारी गलत है और सही जानकारी क्या है।",
     "Choose which consent you withdraw.": "चुनें कि आप कौन सी सहमति वापस लेते हैं।",
     "Give the nominee name and phone number.": "नामित व्यक्ति का नाम और फ़ोन नंबर दें।",
-    "Please confirm that you understand this repair may not last and the charge is not refundable.": "कृपया पुष्टि करें कि आप जानते हैं कि मरम्मत टिकाऊ नहीं हो सकती और शुल्क वापस नहीं होगा।"
+    "Please confirm that you understand this repair may not last and the charge is not refundable.": "कृपया पुष्टि करें कि आप जानते हैं कि मरम्मत टिकाऊ नहीं हो सकती और शुल्क वापस नहीं होगा।",
+    "Payment receipt": "भुगतान रसीद",
+    "We received :amount for repair :code. Your receipt is attached.": "मरम्मत :code के लिए हमें :amount मिले। आपकी रसीद संलग्न है।",
+    "Job card PDF": "जॉब कार्ड पीडीएफ़",
+    "Not registered under GST": "जीएसटी के तहत पंजीकृत नहीं"
 }

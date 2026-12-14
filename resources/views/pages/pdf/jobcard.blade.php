@@ -43,5 +43,6 @@
     @if ($job->uncertainOutcomeLine())
         <p class="muted" style="margin-top:14px"><strong>{{ $job->uncertainOutcomeLine() }}</strong>@if ($job->uncertain_reason)<br>{{ $job->uncertain_reason }}@endif</p>
     @endif
-    <p class="muted" style="margin-top:20px">Warranty: {{ max(30, (int) $job->warranty_days) }} days from handover. Repair charges are not refundable once approved work is done. Customer signature: ____________________</p>
+    <p class="muted" style="margin-top:20px">@if($job->warranty_days && !$job->quoteWasDeclined()) Warranty: 30 days from handover. @else {{ __('No warranty') }}. @endif Repair charges are not refundable once approved work is done. Customer signature: ____________________</p>
+@if(!gst_registered())<p class="muted">{{ __('Not registered under GST') }}</p>@endif
 </body></html>

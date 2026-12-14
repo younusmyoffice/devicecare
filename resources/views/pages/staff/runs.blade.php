@@ -1,6 +1,7 @@
 <x-layouts.site title="Pickup and drop sheet" noindex>
 <main class="container-page max-w-3xl py-6">
 <h1 class="text-2xl font-bold">Pickup and drop sheet</h1>
+@if($agents->isNotEmpty())<a href="{{ route('staff.receipts',['day'=>$day]) }}" class="underline">Daily receipts</a>@endif
 <form class="my-4 flex flex-wrap items-end gap-2"><label>Date<input class="input" type="date" name="day" value="{{ $day }}"></label><button class="btn-primary">Show runs</button></form>
 @if($errors->any())<p role="alert">{{ $errors->first() }}</p>@endif
 @if(session('status'))<p role="status">{{ session('status') }}</p>@endif

@@ -22,6 +22,7 @@ use App\Http\Controllers\PayoutReceiptController;
 use App\Http\Controllers\PrivacyController;
 use App\Http\Controllers\PushSubscriptionController;
 use App\Http\Controllers\PwaController;
+use App\Http\Controllers\ReceiptController;
 use App\Http\Controllers\RepairController;
 use App\Http\Controllers\ScrapController;
 use App\Http\Controllers\SeoController;
@@ -55,6 +56,8 @@ Route::get('/panel-manifests/{panel}.webmanifest', [PwaController::class, 'staff
     ->name('pwa.staff-manifest');
 Route::get('/push/key', [PushSubscriptionController::class, 'key'])->name('push.key');
 Route::middleware(['auth', 'feature:repairs'])->group(function () {
+    Route::get('/staff/receipts', [ReceiptController::class, 'report'])->name('staff.receipts');
+    Route::get('/receipts/{receipt}', [ReceiptController::class, 'download'])->name('receipt.download');
     Route::get('/staff/runs', [DispatchController::class, 'index'])->name('staff.runs');
     Route::post('/staff/runs/{job:code}', [DispatchController::class, 'update'])->middleware('throttle:30,1')->name('staff.runs.update');
 });

@@ -16,6 +16,10 @@ Pulled dev fast-forward only at 30f28da. Preserved the intake, quote, reminders,
 
 **16–17 · staff operations.** Added booking, decision, capture, contact and warranty alerts plus the 08:30 summary, restricted run sheet, audited assignment, pickup and single-use delivery code. Dispatch, handover, lifecycle and launch tests passed 16 tests and 110 assertions. Next add cash and UPI receipts, daily totals, document wording and customer follow-up. Mail uses local fakes only.
 
+**18–19 · documents.** Record receipt numbers under the payment lock, attach PDFs to email and report by staff and method. New document tests exposed a missing quote token on historic jobs and a missing receipt relation. Fixed both and the incorrect warranty minimum on non-repairs. Rerun the receipt checks, then complete status messages and review invitations.
+
+**20–21 · customer updates.** Receipt and launch checks passed 6 tests and 72 assertions, including both payment methods, totals and all four document types. Next check status events against the timeline and verify the blank review-link default.
+
 ## 14 December 2026 · mydeviceservice verification complete
 
 Completed the [13 December request](docs/agent-prompts/2026-12-13-full-test-and-finish.md) on dev. The checkout received the approved policies in b227c13 and the combined implementation in a3f0559 during the work. Verified 6cfed72 plus the exact changes in 6db907e and 3a54f2f in an isolated copy. Other in-progress work in the shared checkout is outside these measurements.

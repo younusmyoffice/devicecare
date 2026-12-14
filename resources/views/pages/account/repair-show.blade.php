@@ -17,6 +17,12 @@
                 <p><span class="text-slate-500">{{ __("Total:") }}</span> {{ $job->invoiceTotal() ? money($job->invoiceTotal()) : '—' }}</p>
             </div>
 
+            <div class="mt-4 flex flex-wrap gap-3">
+                <a href="{{ route('repair.jobcard',$job) }}" class="underline">{{ __('Job card PDF') }}</a>
+                @foreach($job->receipts as $receipt)
+                    <a href="{{ route('receipt.download',$receipt) }}" class="underline">{{ __('Payment receipt') }} {{ $receipt->number() }}</a>
+                @endforeach
+            </div>
             @if ($job->canBill() && $job->amount_paid < $job->invoiceTotal())
                 <a href="{{ route('payables.pay', ['repair', $job->code]) }}" class="btn-accent mt-4">{{ __('Pay online now') }}</a>
             @endif

@@ -13,7 +13,7 @@
 <body>
     <table style="margin-top:0"><tr>
         <td style="border:none">
-            @php($taxInvoice = ($invoice->cgst + $invoice->sgst + $invoice->igst) > 0)
+            @php($taxInvoice = gst_registered() && ($invoice->cgst + $invoice->sgst + $invoice->igst) > 0)
             <h1>{{ $taxInvoice ? 'TAX INVOICE' : 'INVOICE' }}</h1>
             <p class="muted" style="margin:4px 0 0">{{ brand('name') }}<br>{{ brand('address') }}@if ($taxInvoice && brand('gstin'))<br>GSTIN: {{ brand('gstin') }}@endif</p>
         </td>
@@ -28,7 +28,7 @@
         <td style="border:none; width:50%">
             <strong>Billed to</strong><br>
             {{ $invoice->customer_name }}<br>
-            @if ($invoice->customer_gstin) GSTIN: {{ $invoice->customer_gstin }}<br>@endif
+            @if ($taxInvoice && $invoice->customer_gstin) GSTIN: {{ $invoice->customer_gstin }}<br>@endif
             @isset($order)
                 {{ $order->shipping_address['line1'] ?? '' }}<br>
                 {{ $order->shipping_address['city'] ?? '' }} — {{ $order->shipping_address['pincode'] ?? '' }}
@@ -92,10 +92,11 @@
 
     <p class="muted" style="margin-top:24px">This is a computer-generated invoice.@if ($taxInvoice) Prices are inclusive of GST.@endif
         @isset($job)
-            Repair charges are not refundable once you approve the work and we complete it. A failed repair is redone free under the Warranty Policy ({{ max(30, (int) $job->warranty_days) }} days from handover).
+            Repair charges are not refundable once you approve the work and we complete it. @if($job->warranty_days && !$job->quoteWasDeclined()) A failed repair is redone free under the Warranty Policy (30 days from handover). @else {{ __('No warranty') }}. @endif
         @else
             Goods once sold are subject to our warranty and returns policy.
         @endisset
-        Questions: {{ brand('support_email') ?: brand('email') }}.
+        Questions: {{ brand('email') }}.
     </p>
+@if(!gst_registered())<p class="muted">{{ __('Not registered under GST') }}</p>@endif
 </body></html>

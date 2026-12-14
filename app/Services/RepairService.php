@@ -7,6 +7,7 @@ use App\Enums\PaymentStatus;
 use App\Enums\RepairStatus;
 use App\Enums\ServiceMode;
 use App\Events\RepairStatusChanged;
+use App\Mail\ShopReceipt;
 use App\Models\Address;
 use App\Models\City;
 use App\Models\DeviceCategory;
@@ -19,6 +20,7 @@ use App\Models\User;
 use App\Support\CodeGenerator;
 use App\Support\RepairWarranty;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\Str;
 use Illuminate\Validation\ValidationException;
@@ -363,6 +365,13 @@ class RepairService
 
             if ($actor) {
                 activity()->causedBy($actor)->performedOn($job)->withProperties(['method' => $method->value, 'paise' => $amountPaise])->log('Repair payment recorded');
+            }
+
+            if (in_array($method, [PaymentMethod::Cash, PaymentMethod::Upi], true)) {
+                $receipt = $job->receipts()->create(['amount' => $amountPaise, 'method' => $method->value, 'staff_id' => $actor?->id]);
+                if ($job->user?->email) {
+                    Mail::to($job->user->email)->queue((new ShopReceipt($receipt))->afterCommit());
+                }
             }
 
             if ($paid >= $total && $job->status === RepairStatus::Delivered) {

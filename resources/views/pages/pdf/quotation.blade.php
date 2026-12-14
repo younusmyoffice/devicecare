@@ -25,7 +25,10 @@
             The fault may return. This charge is not refundable. The 30-day warranty still covers the replaced part and our workmanship. Refund Policy: {{ route('pages.show', 'refund-policy') }}</td></tr>
         </table>
     @endif
+    @if($job->approval_token)
     <p style="margin-top:14px">Approve online: {{ route('repair.quote.show', [$job->code, $job->approval_token]) }}</p>
-    <p class="muted">Diagnosis is free. Quote valid for 7 days. No work begins until you approve. Warranty of {{ max(30, (int) $job->warranty_days) }} days from handover applies to the replaced part and workmanship. Repair charges are not refundable once approved work is done.</p>
-    <p class="muted">Questions: {{ brand('support_email') ?: brand('email') }} · {{ brand('phone') }}</p>
+    @endif
+    <p class="muted">Diagnosis is free. Quote valid for 7 days. No work begins until you approve. @if($job->warranty_days && !$job->quoteWasDeclined()) Warranty of 30 days from handover applies to the replaced part and workmanship. @else {{ __('No warranty') }}. @endif Repair charges are not refundable once approved work is done.</p>
+    <p class="muted">Questions: {{ brand('email') }} · {{ brand('phone') }}</p>
+@if(!gst_registered())<p class="muted">{{ __('Not registered under GST') }}</p>@endif
 </body></html>

@@ -268,6 +268,12 @@ class RepairJob extends Model
         return $this->warranty_until !== null && $this->warranty_until->isFuture();
     }
 
+    /** @return HasMany<RepairReceipt,$this> */
+    public function receipts(): HasMany
+    {
+        return $this->hasMany(RepairReceipt::class);
+    }
+
     public function isUncollected(): bool
     {
         return $this->status === RepairStatus::Ready && $this->abandoned_at === null;
