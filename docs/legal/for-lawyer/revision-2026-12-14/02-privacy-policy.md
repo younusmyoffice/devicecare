@@ -36,7 +36,7 @@ We share data with processors who help us run the service:
 | Zoho Mail (zoho.in) | Sending and receiving email, including login codes | India |
 | Backblaze B2 | Encrypted off-site backups | Netherlands (EU) |
 
-We also share data with our professional advisers, and with authorities where the law requires. Staff access is role-based and logged. We do not use SMS, WhatsApp, courier, AI, address-lookup or analytics providers at launch; if we add one, we will update this notice first. Our encrypted backups are stored outside India, in the Netherlands, as permitted by law.
+We also share data with our professional advisers, and with authorities where the law requires. Staff access is role-based and logged. We do not use SMS, WhatsApp, courier, AI, address-lookup or analytics providers at launch; if we add one, we will update this notice first. Our encrypted backups are stored outside India in the Netherlands in compliance with Section 16 of the Digital Personal Data Protection Act, 2023.
 
 We do not sell personal data. We do not use your data for third-party advertising.
 
@@ -53,7 +53,8 @@ The support chat on our website is answered by our staff. It does not use an AI 
 | OTP challenges | 10 minutes |
 | Login sessions | 120 minutes of inactivity |
 | Backups | 7 most recent, 16 daily and 8 weekly copies, then expiry under the backup schedule |
-| Financial, order, repair, warranty and tax records | Retained for the period required by applicable tax, accounting, consumer-protection and warranty law for **10 years** from the end of the financial year in which the record was created |
+| Financial, invoice and tax records | **10 years** from the end of the financial year in which the record was created, as required by tax and accounting law |
+| Repair job and warranty records (device, quote and acceptance, work done, warranty claims) | Until the warranty period ends, then **[2 years — lawyer to confirm]** to answer consumer claims; a record linked to an open claim or dispute is kept until it is closed |
 | Marketing consent and withdrawal records | For as long as we rely on the consent and the period needed to evidence it |
 | Security and audit logs | For the configured log period and, where linked to a record, with that record |
 
@@ -69,7 +70,7 @@ We use access controls, role-based staff permissions, TLS in transit, hashed pas
 
 **Children**
 
-Our services are for adults. We do not knowingly collect personal data from children. If you believe a child has provided data, contact **contact@mydeviceservice.com** and we will take appropriate steps.
+Our services are for adults. You must be 18 or older to use the service; we do not permit accounts for children. We do not knowingly collect personal data from children. If you believe a child has provided data, contact **contact@mydeviceservice.com** and we will take appropriate steps.
 
 **Cookies and local storage**
 
@@ -81,4 +82,4 @@ We use essential cookies and local storage for login sessions, security tokens a
 
 We may update this notice for legal, security or service changes and will post the effective date. Material changes will be communicated where required. Privacy requests: **contact@mydeviceservice.com**. Grievance officer: **the proprietor, Mydeviceservice.com — contact@mydeviceservice.com**. Postal address: **Coles Road, Frazer Town, Bengaluru, Karnataka 560005**.
 
-*Effective date: [date of approval].*
+*Effective date: 14 December 2026.*

@@ -66,19 +66,19 @@ Run all of these and keep the exact numbers:
    `docs/legal/final` in `docs/FAQ-DRAFT.md` and an idempotent
    `app:publish-faq {--dry-run}` command that loads them only when run. Do not run it on
    any server; the owner approves the text first.
-9. **Pickup/drop area setting (owner decided 14 December 2026).** The service area is
-   Bengaluru **plus up to 50 km outside Bengaluru**. Make the pickup/drop area and charge
-   admin-editable settings (charge default ₹0). Implement it as an editable pincode
-   allowlist, seeded with all Bengaluru Urban pincodes plus pincodes whose post office is
-   within 50 km of the shop (Coles Road, Frazer Town, 560005); list the seeded pincodes
-   with place names in `docs/SERVICE-AREA.md` for the owner to check. The booking wizard
-   checks the pincode: covered → pickup/drop offered; not covered → shop visit only,
-   with a polite message. **Keep a separate on/off setting "pickup beyond city limits",
-   default OFF**, because the approved policy still says "across Bengaluru city limits"
-   until the lawyer approves `docs/legal/for-lawyer/revision-2026-12-14/README.md`. While it
-   is off, only city pincodes get pickup/drop. Shop visits stay open to every pincode.
-   Tests for covered, uncovered, beyond-city on/off, and the charge shown before
-   confirmation.
+9. **Pickup/drop area setting (updated 14 December 2026 after legal review).** Pickup and
+   drop covers Bengaluru **and nearby areas within Karnataka only** (no 50 km radius, no
+   Tamil Nadu addresses such as Hosur). Make the area and charge admin-editable settings
+   (charge default ₹0) as an editable pincode allowlist: seed all Bengaluru Urban
+   pincodes, plus a second, separately switchable group of nearby Karnataka pincodes
+   (for example Bengaluru Rural, Hoskote, Anekal, Devanahalli, Nelamangala) listed with
+   place names in `docs/SERVICE-AREA.md` for the owner to check. **The "nearby areas"
+   group is OFF by default** until the lawyer approves
+   `docs/legal/for-lawyer/revision-2026-12-14/`. Never accept a non-Karnataka pincode for
+   pickup. The booking wizard checks the pincode: covered → pickup/drop offered; not
+   covered → shop visit only, with a polite message. Shop visits stay open to every
+   pincode. Tests for covered, uncovered, nearby on/off, non-Karnataka and the charge
+   shown before confirmation.
 10. **Prices are approved.** The owner kept the standard catalogue prices. Remove any
     "owner-to-confirm" / "planning figure" wording from public pages (keep the "final
     price is set by a written quote after diagnosis" line).

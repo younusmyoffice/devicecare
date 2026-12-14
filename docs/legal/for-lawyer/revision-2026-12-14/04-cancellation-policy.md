@@ -26,4 +26,4 @@ If you cancel before the work is done, any advance for work not performed is ret
 
 Staff may adjust a charge or refund only within their documented authority. If you are offered an exception, ask for it in writing. A verbal estimate is not a final decision. Escalate an unresolved cancellation to the proprietor at **contact@mydeviceservice.com**.
 
-*Effective date: [date of approval].*
+*Effective date: 14 December 2026.*

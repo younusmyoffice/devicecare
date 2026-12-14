@@ -8,9 +8,11 @@ These terms govern your use of Mydeviceservice.com's website and services. Mydev
 
 **Parts and workmanship.** We use new or serviceable refurbished parts appropriate to the repair and tell you when a part is refurbished. Repair warranty periods are 30, 90 or 180 days as shown on the quote and invoice, measured from handover. Diagnosis, data backup and data recovery are not repairs and carry no warranty period. The warranty covers the replaced part and our workmanship. It does not cover new physical or liquid damage, misuse, unauthorised repair or normal wear after the repair.
 
-**Replaced parts.** Parts we remove from your device are yours. Ask for them before handover and we will return them with the device. Otherwise, we dispose of them through an authorised e-waste recycler, as required by the E-Waste (Management) Rules.
+**Replaced parts.** Parts we remove from your device are yours. Ask for them before handover and we will return them with the device. Otherwise, we dispose of them through an authorised e-waste recycler where such a service is available to us.
 
 **Device data.** Back up your data before handing over a device. We take reasonable care but cannot guarantee recovery of data, and data recovery is not guaranteed unless we agree in writing. Where a repair requires erasure or reinstallation, we will tell you first where practicable. You confirm you are entitled to hand over the device and any data on it.
+
+**Your device in our custody.** Our liability for loss of or damage to your device while it is in our custody, including during pickup and drop, is limited to the reasonable repair or replacement value of the device as recorded at intake, except where the loss or damage is caused by our gross negligence. We recommend insuring high-value devices; we will offer declared-value cover on request at a fee.
 
 **Payments, collection and cancellation.** The quote shows the price of the work and parts before you accept it. We are not registered for GST, so no GST is charged. Online payments are processed by our payment gateway, Cashfree; we do not store card or UPI credentials. Getting your device back, cancellation and payments follow the Service Delivery, Cancellation and Refund policies. We may refuse or cancel a booking affected by a pricing error, suspected fraud or service unavailability, and will refund any amount captured.
 
@@ -24,4 +26,4 @@ These terms govern your use of Mydeviceservice.com's website and services. Mydev
 
 **Contact and grievance.** Questions: **contact@mydeviceservice.com** · **+91 85530 92000 / +91 78995 63568**. Grievance officer: **the proprietor, Mydeviceservice.com — contact@mydeviceservice.com**. We aim to acknowledge a grievance within **2 working days** and resolve it within **30 days**, subject to law.
 
-*Effective date: [date of approval].*
+*Effective date: 14 December 2026.*

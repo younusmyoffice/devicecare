@@ -17,7 +17,7 @@ Repair cover is **30, 90 or 180 days** for the service shown on the quote and in
 
 **Transport for claims**
 
-Bring the device to our shop, or ask for pickup and drop where offered. Pickup and drop for a warranty claim is charged the same way as a normal booking. A covered failure is repaired again free of charge; repair charges are not refunded (see the Refund Policy).
+Bring the device to our shop, or ask for pickup and drop where offered. Pickup and drop for a warranty claim is charged the same way as a normal booking. A covered failure is repaired again free of charge; repair charges are not refunded, unless the fault cannot be fixed, in which case the Refund Policy applies.
 
 **How to claim**
 
@@ -27,4 +27,4 @@ Raise a claim from **My repairs**, or contact **contact@mydeviceservice.com** / 
 
 This warranty is in addition to your statutory consumer rights. Nothing here excludes a right that cannot be excluded by law. If you disagree with a coverage decision, ask for a review by the proprietor at **contact@mydeviceservice.com**.
 
-*Effective date: [date of approval].*
+*Effective date: 14 December 2026.*

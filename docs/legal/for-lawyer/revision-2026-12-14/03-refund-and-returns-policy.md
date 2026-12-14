@@ -17,6 +17,8 @@ We return money only in these cases:
 - **Duplicate or wrong payment:** you were charged twice, or more than the approved quote.
 - **Advance for work not done:** you paid in advance and we did not carry out the work. For example, a part was unavailable or the fault could not be repaired.
 
+If a fault we repaired cannot be fixed after repeated attempts within the repair warranty period, we will refund the repair charge for that repair and return your device.
+
 **Timing and method**
 
 When one of these cases applies, we initiate the return within **five working days**. Online payments go back to the original payment method through Cashfree. Your bank then takes its own time to post the credit. Cash paid at our shop is refunded in cash, with a receipt. UPI payments made at the shop are refunded to the same UPI account.
@@ -29,4 +31,4 @@ Contact **contact@mydeviceservice.com** / **+91 85530 92000 / +91 78995 63568** 
 
 Please contact us before raising a chargeback. We may give the payment provider the booking, quote, approval and job records. Nothing here prevents you from using a statutory remedy.
 
-*Effective date: [date of approval].*
+*Effective date: 14 December 2026.*

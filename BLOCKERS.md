@@ -24,18 +24,21 @@
   days. The catalogue uses 30 or 90 days and no service is assigned 180 days yet.
 - **Policy revision with the lawyer (14 December 2026).** The owner is replacing
   support@mydeviceservice.com with **contact@mydeviceservice.com** everywhere, widening
-  pickup to 50 km, and adding no-warranty wording for diagnosis and data services. The
+  pickup to nearby Karnataka areas (the lawyer refused a 50 km radius and Hosur), and adding no-warranty wording for diagnosis and data services. The
   revised texts are in `docs/legal/for-lawyer/revision-2026-12-14/`. After approval: copy
   them into `docs/legal/final`, set the effective date, change `BRAND_EMAIL`,
   `MAIL_FROM_ADDRESS`, the `brand.email` setting and every support@ in code and
   templates to contact@, then run `app:publish-legal-pages`.
-- **Service area decided; pickup wording needs the lawyer.** The owner serves
-  Bengaluru and up to **50 km outside Bengaluru** (decided 14 December 2026). Shop
-  visits are open to anyone. The approved Service Delivery Policy says pickup and drop
-  is available "across Bengaluru city limits", so pickup/drop beyond the city must not
-  be offered until the lawyer approves the replacement sentence in
-  [docs/legal/for-lawyer/revision-2026-12-14/](docs/legal/for-lawyer/revision-2026-12-14/README.md).
-  Pickup charge: ₹0 at launch unless the owner sets one.
+- **Service area: Bengaluru plus nearby Karnataka areas.** The owner asked for 50 km;
+  the lawyer limited pickup to "Bengaluru and nearby areas within Karnataka" (GST
+  place-of-supply and staff reach). Shop visits are open to anyone. Until the revised
+  Service Delivery Policy is approved and published, pickup/drop stays within Bengaluru
+  city limits. Pickup charge: ₹0 at launch.
+- **Site password removed, 14 December 2026.** Production Basic Auth is off at the
+  owner's request; `APP_STAGING_NOINDEX=true` still keeps search engines out, and
+  `APP_ENV` is still `staging`. Because `PAYMENT_MODE=fake`, `/pay/*` is blocked with a
+  403 in `public_html/.htaccess` (marked TEMPORARY) until the Cashfree live keys are in.
+  Email (and email OTP sign-in) still fails at Zoho with "554 Access Restricted".
 
 ## Repair-only launch handoff, 12 December 2026
 

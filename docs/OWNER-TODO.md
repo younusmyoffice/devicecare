@@ -29,7 +29,7 @@ Last updated: 13 December 2026.
   - full name as proprietor
   - grievance officer's name and email
   - shop opening hours
-  - areas covered by pickup and drop: **Bengaluru plus 50 km outside it** (decided 14 December 2026; lawyer to approve the policy sentence)
+  - areas covered by pickup and drop: **Bengaluru plus nearby areas within Karnataka** (lawyer, 14 December 2026; no Hosur)
   - how many days a customer has to collect a device
   - effective date
 
