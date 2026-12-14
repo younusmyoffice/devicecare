@@ -156,7 +156,15 @@ test('repair-only email sign-in, three repairs, invoices, payments, handovers an
                 await submit();
                 await expect(row).toContainText(next);
             };
-            if (category !== 'Laptop') await status('picked_up');
+            if (category !== 'Laptop') {
+                await action('Assign');
+                await dialog.getByRole('button', {name:'Technician'}).click();
+                await staff.getByRole('option',{name:'Ravi Kumar',exact:true}).click();
+                await submit();
+                await expect(row).toContainText('technician_assigned');
+                await status('picked_up');
+                message('repair_picked_up',code);
+            }
             await status('diagnosed');
             await action('Send quote');
             await dialog.getByLabel('Quote amount (₹)').fill('4200');

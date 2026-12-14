@@ -15,6 +15,15 @@ if (DB::connection()->getDatabaseName() !== (getenv('MDS_ISOLATED') === '1' ? 'm
     throw new RuntimeException('Only the isolated browser-test database can hold these fixtures.');
 }
 
+// The full-service admin journey refunds the seeded order. Grant exactly
+// that limit here, without changing any application or launch defaults.
+if (($argv[1] ?? '') === '--seeded-refund') {
+    $order = Order::where('razorpay_order_id', 'like', 'order_demo_%')->firstOrFail();
+    Setting::set('authority.admin.refund_limit', (int) $order->total, 'authority', 'integer');
+
+    exit(0);
+}
+
 Setting::set('authority.admin.refund_limit', 10000, 'authority', 'integer');
 $buyer = User::where('phone', '9000000004')->firstOrFail();
 $fixtures = DB::transaction(function () use ($buyer) {

@@ -18,6 +18,7 @@ it('notifies once at every customer milestone and shows claim status only in the
     $user = User::factory()->create();
     $s = app(RepairService::class);
     $job = $s->book(['service_mode' => 'walk_in'], $user);
+    $job = $s->assignTechnician($job, User::role('technician')->firstOrFail());
     foreach ([RepairStatus::PickedUp, RepairStatus::Diagnosed] as $status) {
         $job = $s->transition($job, $status);
     }
@@ -30,7 +31,7 @@ it('notifies once at every customer milestone and shows claim status only in the
     $claim->update(['status' => 'approved']);
     $claim->update(['resolution' => 'Replace part']);
     $emails = NotificationLog::where('recipient', $user->email)->where('channel', 'email')->get();
-    foreach (['repair_booked', 'repair_picked_up', 'repair_diagnosed', 'quote_sent', 'repair_approved', 'repair_in_progress', 'repair_quality_check', 'repair_ready', 'repair_delivered'] as $key) {
+    foreach (['repair_booked', 'technician_assigned', 'repair_picked_up', 'repair_diagnosed', 'quote_sent', 'repair_approved', 'repair_in_progress', 'repair_quality_check', 'repair_ready', 'repair_delivered'] as $key) {
         $mail = $emails->where('template_key', $key)->sole();
         expect($mail->subject.$mail->body)->toContain($job->code)->not->toMatch('/buyback|scrap|insurance|doorstep|AMC|90.day warranty/i');
     }

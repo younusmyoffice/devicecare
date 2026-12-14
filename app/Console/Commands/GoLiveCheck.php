@@ -215,6 +215,7 @@ class GoLiveCheck extends Command
         $disks = config('backup.backup.destination.disks', []);
         $this->check('Backup destination configured', $disks !== [], implode(', ', $disks));
         $commands = collect(app(Schedule::class)->events())->pluck('command')->filter();
+        $allDatabasesFresh = $disks !== [];
         foreach (['Database' => '', 'Files' => '-uploads'] as $type => $suffix) {
             $option = $suffix ? '--only-files --config=upload_backup' : '--only-db';
             $this->check($type.' backup scheduled', $commands->contains(fn ($command) => str_contains($command, 'backup:run '.$option)), $option);
@@ -222,12 +223,19 @@ class GoLiveCheck extends Command
                 try {
                     $destination = BackupDestination::create($disk, config('backup.backup.name').$suffix);
                     $latest = $destination->isReachable() ? $destination->newestBackup()?->date() : null;
+                    if (! $suffix && (! $latest || ! $latest->betweenIncluded(now()->subHours(48), now()))) {
+                        $allDatabasesFresh = false;
+                    }
                     $this->check($type.' backup fresh on '.$disk, $latest && $latest->gte(now()->subHours((int) config('monitoring.backup_max_age_hours', 48))) && $latest->lte(now()), $latest?->toDateTimeString() ?? 'Missing or unreachable');
                 } catch (\Throwable) {
+                    if (! $suffix) {
+                        $allDatabasesFresh = false;
+                    }
                     $this->check($type.' backup fresh on '.$disk, false, 'Cannot read backup destination');
                 }
             }
         }
+        $this->check('A backup exists from the last 48 hours', $allDatabasesFresh, 'Database archives on all configured disks');
     }
 
     protected function checkLaunchOperations(): void

@@ -68,7 +68,7 @@ it('keeps historical GST invoices unchanged and renders new ones as plain invoic
 
     $html = view('pages.pdf.invoice', ['invoice' => $taxed, 'intraState' => true])->render();
 
-    expect($html)->toContain('TAX INVOICE')
+    expect($html)->toContain('TAX INVOICE')->not->toContain('Not registered under GST')
         ->and($html)->toContain('CGST')
         ->and($html)->toContain('GSTIN: 29ABCDE1234F1Z5');
 

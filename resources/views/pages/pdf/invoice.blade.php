@@ -13,7 +13,7 @@
 <body>
     <table style="margin-top:0"><tr>
         <td style="border:none">
-            @php($taxInvoice = gst_registered() && ($invoice->cgst + $invoice->sgst + $invoice->igst) > 0)
+            @php($taxInvoice = ($invoice->cgst + $invoice->sgst + $invoice->igst) > 0)
             <h1>{{ $taxInvoice ? 'TAX INVOICE' : 'INVOICE' }}</h1>
             <p class="muted" style="margin:4px 0 0">{{ brand('name') }}<br>{{ brand('address') }}@if ($taxInvoice && brand('gstin'))<br>GSTIN: {{ brand('gstin') }}@endif</p>
         </td>
@@ -98,5 +98,5 @@
         @endisset
         Questions: {{ brand('email') }}.
     </p>
-@if(!gst_registered())<p class="muted">{{ __('Not registered under GST') }}</p>@endif
+@if(!$taxInvoice && !gst_registered())<p class="muted">{{ __('Not registered under GST') }}</p>@endif
 </body></html>

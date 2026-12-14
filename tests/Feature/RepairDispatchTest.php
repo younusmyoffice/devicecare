@@ -6,9 +6,12 @@ use App\Models\ContactMessage;
 use App\Models\NotificationLog;
 use App\Models\User;
 use App\Models\WarrantyClaim;
+use App\Services\DeviceIntakeService;
 use App\Services\RepairService;
 use App\Services\ShopAlerts;
+use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Mail;
+use Illuminate\Support\Facades\Storage;
 
 beforeEach(function () {
     $this->seed();
@@ -53,4 +56,19 @@ it('limits an assigned run to its agent and requires intake and a valid single-u
     $this->post($url, ['action' => 'deliver', 'otp' => $code])->assertRedirect()->assertSessionHasNoErrors();
     expect($job->fresh()->delivery_otp)->toBeNull()->and($job->fresh()->status)->toBe(RepairStatus::Delivered);
     $this->post($url, ['action' => 'deliver', 'otp' => $code])->assertStatus(409);
+});
+
+it('requires assignment to a technician as well as a runner before confirming pickup', function () {
+    $job = $this->job;
+    $job->forceFill(['pickup_agent_id' => $this->agent->id])->save();
+    Storage::fake('local');
+    app(DeviceIntakeService::class)->record($job, 'intake', [
+        'condition_notes' => 'Intact', 'visible_damage' => 'None', 'accessories' => 'Charger', 'serial_number' => 'SN002', 'estimated_value' => 12000,
+        'photos' => [UploadedFile::fake()->image('front.jpg'), UploadedFile::fake()->image('back.jpg')],
+    ], $this->agent);
+    $url = route('staff.runs.update', $job);
+    $this->actingAs($this->agent)->post($url, ['action' => 'pickup'])->assertSessionHasErrors('technician');
+    app(RepairService::class)->assignTechnician($job, User::role('technician')->firstOrFail());
+    $this->post($url, ['action' => 'pickup'])->assertRedirect()->assertSessionHasNoErrors();
+    expect($job->fresh()->status)->toBe(RepairStatus::PickedUp);
 });

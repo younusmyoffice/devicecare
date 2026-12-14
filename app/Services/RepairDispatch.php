@@ -85,6 +85,9 @@ class RepairDispatch
                 if (! $job->intakes()->where('stage', 'intake')->exists()) {
                     throw ValidationException::withMessages(['intake' => 'Record the device intake first.']);
                 }
+                if ($job->status !== RepairStatus::TechnicianAssigned) {
+                    throw ValidationException::withMessages(['technician' => 'Assign a technician in Repair jobs before confirming pickup.']);
+                }
                 app(RepairService::class)->transition($job, RepairStatus::PickedUp, $actor);
 
                 return;

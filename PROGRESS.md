@@ -34,6 +34,10 @@ Pulled dev fast-forward only at 30f28da. Preserved the intake, quote, reminders,
 
 **31 · full verification.** Modal regression red then green. Launch, readiness, policy and assistant checks passed 32 tests with 243 assertions. The new complete repair and two-sided chat journeys passed all four desktop and 390 px checks in 6.6 minutes in an isolated clone. Next run the full suite with bash storage/logs/mds32/gates from this checkout. Read storage/logs/mds32/{final,isolated1,isolated2,isolated3,lighthouse}.log for progress. Run one suite at a time. Record any failures, fix and rerun on the final code. Then finish item 32.
 
+**31 · first complete Pest run.** 777 passed and 4 failed. Restored the existing technician assignment requirement, preserved historical tax documents, and retained the 48-hour database summary alongside the independent disk checks. No tests relaxed. Rerun the matrix, dispatch, historical invoices, operations and readiness checks, then the entire gate script on the corrected commit.
+
+**31 · corrected gate run.** The affected suites passed 39 tests with 798 assertions. Both launch viewports now assign a technician before pickup. The existing full-service refund test also needs a nonzero admin limit. Its isolated fixture grants exactly the seeded order total, leaving all application defaults at zero. Run the complete gates in sequence and review each result before the documentation handoff.
+
 ## 14 December 2026 · mydeviceservice verification complete
 
 Completed the [13 December request](docs/agent-prompts/2026-12-13-full-test-and-finish.md) on dev. The checkout received the approved policies in b227c13 and the combined implementation in a3f0559 during the work. Verified 6cfed72 plus the exact changes in 6db907e and 3a54f2f in an isolated copy. Other in-progress work in the shared checkout is outside these measurements.
