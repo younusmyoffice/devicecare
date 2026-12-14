@@ -5,6 +5,7 @@
             <h1 class="text-2xl font-bold">{{ __("My profile") }}</h1>
             @if (session('status'))<div class="mt-3 rounded-xl bg-emerald-50 px-4 py-3 text-sm text-emerald-700">{{ session('status') }}</div>@endif
             @if (session('error'))<div class="mt-3 rounded-xl bg-rose-50 px-4 py-3 text-sm text-rose-700">{{ session('error') }}</div>@endif
+            <a class="mt-3 inline-block underline" href="{{ route('factor.show') }}">{{ __('Two-factor authentication') }}</a>
             <form method="POST" action="{{ route('account.profile.update') }}" class="card-pad mt-4">
                 @csrf
                 <div class="grid gap-3 sm:grid-cols-2">

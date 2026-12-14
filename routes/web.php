@@ -12,6 +12,7 @@ use App\Http\Controllers\CertificateController;
 use App\Http\Controllers\ChatHistoryController;
 use App\Http\Controllers\ContactController;
 use App\Http\Controllers\DispatchController;
+use App\Http\Controllers\FactorController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\InboundSupportController;
 use App\Http\Controllers\LocationController;
@@ -179,6 +180,10 @@ Route::get('/sitemap.xml', [SeoController::class, 'sitemap'])->name('sitemap');
 Route::get('/robots.txt', [SeoController::class, 'robots'])->name('robots');
 
 /* ------------------------------- Auth ---------------------------------- */
+Route::middleware('auth')->group(function () {
+    Route::get('/account/authenticator', [FactorController::class, 'show'])->name('factor.show');
+    Route::post('/account/authenticator', [FactorController::class, 'verify'])->middleware('throttle:5,1')->name('factor.verify');
+});
 Route::get('/login', Login::class)->middleware('guest')->name('login');
 Route::post('/logout', LogoutController::class)->middleware('auth')->name('logout');
 

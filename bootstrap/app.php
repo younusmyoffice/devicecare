@@ -3,6 +3,7 @@
 use App\Http\Middleware\EnsureApiEnabled;
 use App\Http\Middleware\EnsureFeatureEnabled;
 use App\Http\Middleware\RecordVisit;
+use App\Http\Middleware\RequireStaffFactor;
 use App\Http\Middleware\SecurityHeaders;
 use App\Http\Middleware\SetLocale;
 use App\Http\Middleware\StagingAccess;
@@ -26,6 +27,7 @@ return Application::configure(basePath: dirname(__DIR__))
             SecurityHeaders::class,
             SetLocale::class,
             StagingAccess::class,
+            RequireStaffFactor::class,
             RecordVisit::class,
         ]);
 

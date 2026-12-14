@@ -33,7 +33,9 @@ use Spatie\Permission\Traits\HasRoles;
  * @property-read Collection<int, RewardTransaction> $rewardTransactions
  * @property Carbon $email_verified_at
  * @property Carbon $phone_verified_at
- * @property Carbon $two_factor_confirmed_at
+ * @property Carbon|null $staff_mfa_due_at
+ * @property int|null $last_totp_step
+ * @property Carbon|null $two_factor_confirmed_at
  * @property bool $is_active
  * @property int $reward_points
  * @property UserType $type
@@ -46,8 +48,7 @@ class User extends Authenticatable implements FilamentUser, HasName
     protected $fillable = [
         'name', 'phone', 'email', 'password', 'type', 'company_name', 'gstin',
         'city_id', 'avatar_path', 'is_active', 'reward_points', 'referral_code',
-        'referred_by_id', 'phone_verified_at', 'email_verified_at', 'two_factor_secret',
-        'two_factor_recovery_codes', 'two_factor_confirmed_at',
+        'referred_by_id', 'phone_verified_at', 'email_verified_at',
         'deletion_requested_at', 'deletion_reason',
     ];
 
@@ -59,6 +60,7 @@ class User extends Authenticatable implements FilamentUser, HasName
             'email_verified_at' => 'datetime',
             'phone_verified_at' => 'datetime',
             'deletion_requested_at' => 'datetime',
+            'staff_mfa_due_at' => 'datetime',
             'two_factor_confirmed_at' => 'datetime',
             'password' => 'hashed',
             'is_active' => 'boolean',

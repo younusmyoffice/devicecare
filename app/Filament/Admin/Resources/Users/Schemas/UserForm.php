@@ -7,7 +7,6 @@ use App\Models\User;
 use Closure;
 use Filament\Forms\Components\DateTimePicker;
 use Filament\Forms\Components\Select;
-use Filament\Forms\Components\Textarea;
 use Filament\Forms\Components\TextInput;
 use Filament\Forms\Components\Toggle;
 use Filament\Schemas\Schema;
@@ -60,13 +59,6 @@ class UserForm
                     ->relationship('referrer', 'name')
                     ->searchable()
                     ->preload(),
-                Textarea::make('two_factor_secret')
-                    ->default(null)
-                    ->columnSpanFull(),
-                Textarea::make('two_factor_recovery_codes')
-                    ->default(null)
-                    ->columnSpanFull(),
-                DateTimePicker::make('two_factor_confirmed_at'),
                 Select::make('roles')
                     ->label('Roles')
                     ->relationship('roles', 'name')

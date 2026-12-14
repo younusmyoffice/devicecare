@@ -8,6 +8,7 @@ use App\Http\Controllers\Controller;
 use App\Http\Resources\UserResource;
 use App\Models\User;
 use App\Services\OtpService;
+use App\Services\StaffFactor;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Validation\ValidationException;
@@ -126,7 +127,13 @@ class AuthController extends Controller
             $user->update(['name' => $data['name']]);
         }
 
-        $token = $user->createToken('mobile-app', ['*'], now()->addDays(90));
+        $factor = app(StaffFactor::class);
+        $abilities = ['*'];
+        if ($factor->enrolled($user) || $factor->due($user)) {
+            $factor->verify($user, (string) $request->input('factor', ''));
+            $abilities[] = 'factor-verified';
+        }
+        $token = $user->createToken('mobile-app', $abilities, now()->addDays(90));
 
         return response()->json([
             'token' => $token->plainTextToken,

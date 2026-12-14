@@ -39,6 +39,7 @@ class SecurityHeaders
             "connect-src 'self' https://api.razorpay.com https://lumberjack.razorpay.com {$cashfree}",
             "frame-src 'self' https://api.razorpay.com https://checkout.razorpay.com {$cashfree}",
             "form-action 'self' https://api.razorpay.com {$cashfree}",
+            "frame-ancestors 'self'",
             "base-uri 'self'",
             "object-src 'none'",
         ]));

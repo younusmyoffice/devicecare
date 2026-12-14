@@ -856,5 +856,11 @@
     "Your repaired device is waiting — {{code}}": "आपका डिवाइस तैयार है — {{code}}",
     "Your device for repair {{code}} is ready and waiting at our shop. Please collect it during shop hours. If you need a pickup and drop, reply to this email.": "डिवाइस {{code}} तैयार है। कृपया दुकान के कार्य समय में ले जाएँ। पिकअप और डिलीवरी के लिए इस ईमेल का जवाब दें।",
     "Notice about your uncollected device — {{code}}": "डिवाइस प्राप्त करने की सूचना — {{code}}",
-    "Our records show your device for repair {{code}} is still with us. Please contact us within 30 days to arrange collection. If you do not, we may dispose of or recycle the device under our Service Delivery Policy.": "डिवाइस {{code}} अभी हमारे पास है। कृपया 30 दिनों के भीतर संपर्क करके इसे ले जाएँ। अन्यथा सेवा वितरण नीति के अनुसार इसका निपटान या पुनर्चक्रण किया जा सकता है।"
+    "Our records show your device for repair {{code}} is still with us. Please contact us within 30 days to arrange collection. If you do not, we may dispose of or recycle the device under our Service Delivery Policy.": "डिवाइस {{code}} अभी हमारे पास है। कृपया 30 दिनों के भीतर संपर्क करके इसे ले जाएँ। अन्यथा सेवा वितरण नीति के अनुसार इसका निपटान या पुनर्चक्रण किया जा सकता है।",
+    "Set up an authenticator in your browser first.": "पहले ब्राउज़र में प्रमाणक ऐप सेट करें।",
+    "Use a new authenticator code or an unused recovery code.": "प्रमाणक का नया कोड या अप्रयुक्त रिकवरी कोड डालें।",
+    "Two-factor authentication": "दो चरणों में सत्यापन",
+    "Store these single-use recovery codes somewhere safe. They are shown only once.": "एक बार इस्तेमाल होने वाले इन रिकवरी कोड को सुरक्षित रखें। ये केवल एक बार दिखाई देंगे।",
+    "Add a time-based account in your authenticator app with this setup key.": "इस कुंजी से प्रमाणक ऐप में समय-आधारित खाता जोड़ें।",
+    "Authenticator or recovery code": "प्रमाणक या रिकवरी कोड"
 }

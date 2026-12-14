@@ -13,6 +13,7 @@ use App\Http\Controllers\Api\V1\RepairBookingController;
 use App\Http\Controllers\Api\V1\ScrapPickupController;
 use App\Http\Controllers\Api\V1\StaffController;
 use App\Http\Controllers\Api\V1\TrackController as ApiTrackController;
+use App\Http\Middleware\RequireStaffFactor;
 use Illuminate\Support\Facades\Route;
 
 Route::prefix('v1')->name('api.v1.')->group(function () {
@@ -41,7 +42,7 @@ Route::prefix('v1')->name('api.v1.')->group(function () {
 
     Route::get('track/{code}', [ApiTrackController::class, 'show'])->name('track.show');
 
-    Route::middleware('auth:sanctum')->group(function () {
+    Route::middleware(['auth:sanctum', RequireStaffFactor::class])->group(function () {
         Route::post('auth/logout', [AuthController::class, 'logout'])->name('auth.logout');
 
         Route::get('me', [AccountController::class, 'show'])->name('me');

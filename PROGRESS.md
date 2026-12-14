@@ -22,6 +22,8 @@ Pulled dev fast-forward only at 30f28da. Preserved the intake, quote, reminders,
 
 **23–24 · security review.** The status tests caught a second email on claim notes. Now only creation and a changed status notify. Focused run passed 19 tests and 161 assertions and PHPStan level 5 passed. Next require staff two-factor across panels, web and API and check uploads, authorisation and response headers. No hosted systems in scope.
 
+**23 · staff authentication.** Enforce enrolment after seven days with encrypted TOTP keys, replay protection and eight single-use recovery codes. Apply to authenticated web, panel and API access, customers optional. Removed factor fields from user editing. Staff, API, CRUD and permissions passed 42 tests and 301 assertions. Next protect stored documents, repair photos, tracking and panel actions.
+
 ## 14 December 2026 · mydeviceservice verification complete
 
 Completed the [13 December request](docs/agent-prompts/2026-12-13-full-test-and-finish.md) on dev. The checkout received the approved policies in b227c13 and the combined implementation in a3f0559 during the work. Verified 6cfed72 plus the exact changes in 6db907e and 3a54f2f in an isolated copy. Other in-progress work in the shared checkout is outside these measurements.
