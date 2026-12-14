@@ -1,6 +1,7 @@
 <?php
 
 use App\Services\Crm\LeadCapture;
+use App\Services\ShopAlerts;
 use Illuminate\Support\Facades\Schedule;
 
 Schedule::call(fn () => cache()->put('scheduler_last_run', now(), now()->addDay()))->everyMinute()->name('scheduler-heartbeat');
@@ -31,3 +32,5 @@ Schedule::command('app:health-check')->everyFiveMinutes()->withoutOverlapping();
 Schedule::command('app:audit-report')->weeklyOn(1, '04:30')->withoutOverlapping();
 
 Schedule::command('privacy:prune-challenges')->everyMinute()->withoutOverlapping();
+
+Schedule::call(fn () => app(ShopAlerts::class)->summary())->dailyAt('08:30')->timezone('Asia/Kolkata')->name('daily-repair-summary')->withoutOverlapping();

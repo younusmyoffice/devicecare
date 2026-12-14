@@ -4,7 +4,9 @@ namespace App\Providers;
 
 use App\Contracts\PaymentGateway;
 use App\Contracts\ShippingProvider;
+use App\Models\ContactMessage;
 use App\Models\Setting;
+use App\Models\WarrantyClaim;
 use App\Services\Ai\AiClient;
 use App\Services\Ai\AnthropicAiClient;
 use App\Services\Ai\FakeAiClient;
@@ -29,6 +31,7 @@ use App\Services\Crm\LeadCapture;
 use App\Services\Payments\PaymentManager;
 use App\Services\Shipping\FakeShippingProvider;
 use App\Services\Shipping\ShiprocketShippingProvider;
+use App\Services\ShopAlerts;
 use App\Services\VisitFunnel;
 use Illuminate\Cache\RateLimiting\Limit;
 use Illuminate\Database\Eloquent\Model;
@@ -82,6 +85,8 @@ class AppServiceProvider extends ServiceProvider
 
     public function boot(): void
     {
+        WarrantyClaim::created(fn ($claim) => app(ShopAlerts::class)->send('New warranty claim', $claim->repairJob?->code.' #'.$claim->id));
+        ContactMessage::created(fn ($message) => app(ShopAlerts::class)->send('New contact message', 'Inbox reference #'.$message->id));
         if ($this->app->environment('production')) {
             URL::forceScheme('https');
             $this->guardProductionServices();

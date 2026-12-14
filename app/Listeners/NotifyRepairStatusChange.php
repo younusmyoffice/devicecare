@@ -5,6 +5,7 @@ namespace App\Listeners;
 use App\Enums\RepairStatus;
 use App\Events\RepairStatusChanged;
 use App\Services\NotificationService;
+use App\Services\ShopAlerts;
 
 class NotifyRepairStatusChange
 {
@@ -12,6 +13,15 @@ class NotifyRepairStatusChange
 
     public function handle(RepairStatusChanged $event): void
     {
+        $alert = match ($event->to) {
+            RepairStatus::Booked => 'New repair booking',
+            RepairStatus::Approved => 'Quote approved',
+            RepairStatus::Rejected => 'Quote declined',
+            default => null,
+        };
+        if ($alert) {
+            app(ShopAlerts::class)->send($alert, $event->job->code);
+        }
         $key = match ($event->to) {
             RepairStatus::Booked => 'repair_booked',
             RepairStatus::TechnicianAssigned => 'technician_assigned',

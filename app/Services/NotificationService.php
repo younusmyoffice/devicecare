@@ -22,6 +22,7 @@ class NotificationService
         $emailCopy = match ($key) {
             'repair_booked' => ['Booking confirmed — {{code}}', 'Repair {{code}} is booked. Track it here: {{track_url}}'],
             'quote_sent' => ['Your repair quote — {{code}}', 'Review the written quote for {{code}} ({{amount}}): {{approve_url}}'],
+            'repair_out_for_drop' => ['Out for drop — {{code}}', 'Your device is on its way. Share your delivery code only when you receive it. {{track_url}}'],
             'repair_ready' => ['Ready for handover — {{code}}', 'Your repair {{code}} is ready. We will send your handover code separately. {{track_url}}'],
             'repair_delivery_otp' => ['Handover code — {{repair_code}}', 'Your handover code for {{repair_code}} is {{code}}. Valid for {{minutes}} minutes. Share it only when you receive your device.'],
             'repair_unclaimed' => ['Your repaired device is waiting — {{code}}', 'Your device for repair {{code}} is ready and waiting at our shop. Please collect it during shop hours. If you need a pickup and drop, reply to this email.'],

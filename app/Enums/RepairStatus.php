@@ -58,7 +58,7 @@ enum RepairStatus: string
     public function allowedTransitions(): array
     {
         return match ($this) {
-            self::Booked => [self::TechnicianAssigned, self::Diagnosed, self::Cancelled],
+            self::Booked => [self::TechnicianAssigned, self::PickedUp, self::Diagnosed, self::Cancelled],
             self::TechnicianAssigned => [self::PickedUp, self::Diagnosed, self::OnHold, self::Cancelled],
             self::PickedUp => [self::Diagnosed, self::OnHold, self::Cancelled],
             self::Diagnosed => [self::QuoteSent, self::InProgress, self::Ready, self::Cancelled],

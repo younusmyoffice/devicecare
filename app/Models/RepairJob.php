@@ -34,6 +34,9 @@ use Illuminate\Validation\ValidationException;
  * @property-read Collection<int, Payment> $payments
  * @property-read Collection<int, Payout> $payouts
  * @property-read Collection<int, Invoice> $invoice
+ * @property Carbon|null $drop_at
+ * @property Carbon|null $out_for_drop_at
+ * @property Carbon|null $review_requested_at
  * @property int|null $pickup_agent_id
  * @property RepairStatus $status
  * @property ServiceMode $service_mode
@@ -92,6 +95,7 @@ class RepairJob extends Model
     protected function casts(): array
     {
         return [
+            'drop_at' => 'datetime', 'out_for_drop_at' => 'datetime', 'review_requested_at' => 'datetime',
             'status' => RepairStatus::class,
             'service_mode' => ServiceMode::class,
             'payment_status' => PaymentStatus::class,

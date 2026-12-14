@@ -14,6 +14,8 @@ Pulled dev fast-forward only at 30f28da. Preserved the intake, quote, reminders,
 
 **12–15 · privacy and consent.** Linked account and guest cases to staff follow-up, added grievance deadlines, versioned consent, retention floors and cleanup. Two initial fixture failures needed an actual staff member and a phone for a phone-only customer. Launch and permission checks passed 44 tests and 360 assertions. After localisation and assignment fixes, the seven affected suites passed 39 tests and 231 assertions, with PHPStan level 5 clean. Next implement the daily operations desk and receipts. External mail remains unverified.
 
+**16–17 · staff operations.** Added booking, decision, capture, contact and warranty alerts plus the 08:30 summary, restricted run sheet, audited assignment, pickup and single-use delivery code. Dispatch, handover, lifecycle and launch tests passed 16 tests and 110 assertions. Next add cash and UPI receipts, daily totals, document wording and customer follow-up. Mail uses local fakes only.
+
 ## 14 December 2026 · mydeviceservice verification complete
 
 Completed the [13 December request](docs/agent-prompts/2026-12-13-full-test-and-finish.md) on dev. The checkout received the approved policies in b227c13 and the combined implementation in a3f0559 during the work. Verified 6cfed72 plus the exact changes in 6db907e and 3a54f2f in an isolated copy. Other in-progress work in the shared checkout is outside these measurements.

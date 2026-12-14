@@ -4,8 +4,10 @@ namespace App\Filament\Admin\Actions;
 
 use App\Enums\PaymentMethod;
 use App\Enums\RepairStatus;
+use App\Enums\ServiceMode;
 use App\Models\RepairJob;
 use App\Models\User;
+use App\Services\RepairDispatch;
 use App\Services\RepairService;
 use App\Services\StaffAuthorityService;
 use App\Services\UnclaimedDeviceService;
@@ -43,6 +45,7 @@ class RepairActions
     public static function make(): array
     {
         return [
+            Action::make('runs')->label('Pickup and drop sheet')->url(fn (RepairJob $record) => route('staff.runs', ['day' => ($record->drop_at ?? $record->slot_date)?->toDateString()]))->visible(fn (RepairJob $record) => $record->service_mode === ServiceMode::PickupDrop && RepairDispatch::allowed(auth()->user())),
             Action::make('assignTechnician')
                 ->label('Assign')
                 ->icon('heroicon-o-user-plus')

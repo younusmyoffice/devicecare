@@ -11,6 +11,7 @@ use App\Http\Controllers\BuybackIdentityController;
 use App\Http\Controllers\CertificateController;
 use App\Http\Controllers\ChatHistoryController;
 use App\Http\Controllers\ContactController;
+use App\Http\Controllers\DispatchController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\InboundSupportController;
 use App\Http\Controllers\LocationController;
@@ -53,6 +54,10 @@ Route::get('/panel-manifests/{panel}.webmanifest', [PwaController::class, 'staff
     ->whereIn('panel', ['technician', 'agent'])
     ->name('pwa.staff-manifest');
 Route::get('/push/key', [PushSubscriptionController::class, 'key'])->name('push.key');
+Route::middleware(['auth', 'feature:repairs'])->group(function () {
+    Route::get('/staff/runs', [DispatchController::class, 'index'])->name('staff.runs');
+    Route::post('/staff/runs/{job:code}', [DispatchController::class, 'update'])->middleware('throttle:30,1')->name('staff.runs.update');
+});
 Route::get('/staff/devices/{job:code}/{stage?}', DeviceIntakeForm::class)
     ->whereIn('stage', ['intake', 'handover'])
     ->middleware('auth')

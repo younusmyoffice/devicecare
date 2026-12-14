@@ -3,6 +3,7 @@
 use App\Enums\OtpPurpose;
 use App\Enums\PaymentMethod;
 use App\Enums\RepairStatus;
+use App\Mail\OperationsAlert;
 use App\Models\NotificationLog;
 use App\Models\RepairJob;
 use App\Models\Setting;
@@ -13,6 +14,7 @@ use App\Services\PickupArea;
 use App\Services\RepairService;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Http;
+use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Validation\ValidationException;
 
@@ -88,6 +90,7 @@ it('includes the booked pickup fee in the approved quote and collects the balanc
 it('offers the correct unpaid balance in the account and handles signed Cashfree repair captures once', function () {
     config(['payments.mode' => 'live', 'payments.cashfree.webhook_secret' => 'local-fixture-signing-only']);
     Http::preventStrayRequests();
+    Mail::fake();
     $owner = User::factory()->create();
     $job = RepairJob::factory()->for($owner, 'user')->create([
         'status' => RepairStatus::Delivered, 'quote_amount' => 179900, 'amount_paid' => 0, 'total' => 270000,
@@ -111,6 +114,7 @@ it('offers the correct unpaid balance in the account and handles signed Cashfree
     expect($job->fresh()->amount_paid)->toBe(0);
     $notify(time() * 1000)->assertOk();
     $notify(time() * 1000)->assertOk();
+    Mail::assertQueued(OperationsAlert::class, fn ($mail) => $mail->subjectLine === 'Online payment received' && str_contains($mail->bodyText, $job->code));
     expect($job->fresh()->amount_paid)->toBe(179900)
         ->and($job->fresh()->status)->toBe(RepairStatus::Completed)
         ->and($payment->fresh()->gateway_id)->toBe('test-repair-capture')

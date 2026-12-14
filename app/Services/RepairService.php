@@ -19,6 +19,7 @@ use App\Models\User;
 use App\Support\CodeGenerator;
 use App\Support\RepairWarranty;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\Str;
 use Illuminate\Validation\ValidationException;
 
@@ -304,13 +305,21 @@ class RepairService
     /** Marks the job delivered once the customer's hand-over code matches. */
     public function deliver(RepairJob $job, string $code, ?User $actor = null): RepairJob
     {
-        if (! $this->verifyDeliveryOtp($job, $code)) {
-            throw ValidationException::withMessages([
-                'otp' => 'That delivery code is incorrect or has expired. Send a new code and try again.',
-            ]);
-        }
+        return DB::transaction(function () use ($job, $code, $actor) {
+            $job = RepairJob::lockForUpdate()->findOrFail($job->id);
+            $limit = 'delivery-attempts:'.$job->id;
+            if (! $job->isUncollected() || RateLimiter::tooManyAttempts($limit, 5) || ! $this->verifyDeliveryOtp($job, $code)) {
+                RateLimiter::hit($limit, 600);
+                throw ValidationException::withMessages([
+                    'otp' => 'That delivery code is incorrect or has expired. Send a new code and try again.',
+                ]);
+            }
 
-        return $this->transition($job, RepairStatus::Delivered, $actor, 'Delivered with customer sign-off code');
+            RateLimiter::clear($limit);
+            $job->update(['delivery_otp' => null, 'delivery_otp_expires_at' => null]);
+
+            return $this->transition($job, RepairStatus::Delivered, $actor, 'Delivered with customer sign-off code');
+        });
     }
 
     /** The verified return and signed webhook may arrive in either order. */
@@ -323,6 +332,7 @@ class RepairService
                 return;
             }
             $payment->update(['status' => PaymentStatus::Paid, 'gateway_id' => $gatewayId, 'raw' => $raw]);
+            app(ShopAlerts::class)->send('Online payment received', $job->code.' '.money($payment->amount));
             if (! $job->canBill() || $job->invoiceTotal() - $job->amount_paid !== $payment->amount) {
                 activity()->performedOn($job)->withProperties(['payment_id' => $payment->id])->log('Unexpected repair capture requires reconciliation');
 
@@ -398,6 +408,9 @@ class RepairService
                 default => [],
             };
 
+            if ($next === RepairStatus::Ready && $job->service_mode === ServiceMode::PickupDrop) {
+                $job->forceFill(['drop_at' => RepairDispatch::nextDrop()]);
+            }
             $job->update($attributes);
 
             event(new RepairStatusChanged($job->fresh(), $from, $next, $actor, $note));
