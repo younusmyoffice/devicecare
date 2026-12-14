@@ -2,6 +2,17 @@
 
 Newest first. Server details and the full procedure are in [PRODUCTION-DEPLOY.md](PRODUCTION-DEPLOY.md).
 
+## 15 December 2026 — release ff719aa (items 8–31)
+
+- Deployed the launch follow-up: intake records with private photos, uncertain-outcome quotes, collection reminders, staff limits (all zero by default), privacy and grievance cases, shop alerts and the 08:30 summary, pickup run sheet, numbered cash/UPI receipts, staff two-step login, private repair files, live staff chat (AI stays off) and separate upload backups.
+- Database backup taken first; 10 migrations applied (`2026_12_14_000100` to `000900`). `composer.lock` changed (laravel/framework 12.77.0, league/commonmark, nesbot/carbon, spomky-labs/pki-framework): vendor hard-linked from `b227c13`, then `composer install --no-dev --prefer-dist --no-scripts` replaced only those four packages; `package:discover`, `optimize`, `queue:restart`, `sitemap:generate`.
+- Afterwards removed `~/.cache/composer` (293 MB) and the `.git` folders the install left in `vendor`.
+- **Staff two-step login:** the one staff account must enrol an authenticator at `/account/authenticator` within seven days of the deploy, or panel access is blocked.
+- New schedule entries: upload backup 02:15 and cleanup 03:00, unclaimed reminders 09:15, privacy deadlines 09:30, daily summary 08:30 IST, review requests 10:00 IST (no review link set, so none send). Scheduler heartbeat confirmed.
+- Upload backup run once by hand: copied to `local` and `s3` (Backblaze B2).
+- Checks: home, `/repair`, `/refund-policy`, `/warranty`, `/admin/login` 200; `/shop` 404; `/pay/*` 403; no support@ on the home page. `app:health-check` cannot finish its run because its alert email fails (Zoho free plan, "554 Access Restricted"). `app:go-live-check` fails only on APP_ENV, noindex, payment mode and the three Cashfree keys — all owner decisions.
+- Rollback: point `devicecare/current` at `releases/b227c13`. The new migrations only add tables and columns, so the old release runs on the new schema.
+
 ## 14 December 2026 — release b227c13
 
 - Lawyer-approved policy revision published (`app:publish-legal-pages`, 6 pages, effective 14 December 2026).
