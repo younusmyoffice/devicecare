@@ -5,8 +5,17 @@ Copy everything below the line into your coding agent.
 ---
 
 Continue `docs/agent-prompts/2026-12-14-remaining-work.md` from **item 8** to the end
-(items 8–32). Items 1–7 are done (`a3f0559`, `3dac10f`). Pull `dev` first
-(`git pull --ff-only`).
+(items 8–32). Items 1–7 and the full-test prompt are done (latest pushed commit
+`292de46`). Pull `dev` first (`git pull --ff-only`).
+
+**Start with the unfinished work already in this checkout:** about 59 changed files
+(for example `app/Filament/Admin/Actions/RepairActions.php` and `OrderActions.php`) are
+uncommitted from your earlier start on these items. Finish that work, test it and commit
+it before anything else; do not discard it.
+
+**One test run at a time.** Never run Pest or Playwright in parallel with another run on
+the same test database (`devicecare_test`): parallel runs deadlock and produce false
+failures.
 
 Work **non-stop**. Do not stop after a part, do not ask me between items, and do not
 send a report until item 32 is finished. If an item needs an owner decision or a secret,
