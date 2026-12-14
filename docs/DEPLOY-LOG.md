@@ -2,6 +2,14 @@
 
 Newest first. Server details and the full procedure are in [PRODUCTION-DEPLOY.md](PRODUCTION-DEPLOY.md).
 
+## 15 December 2026 — website email moved to Brevo
+
+- Zoho's free plan refuses SMTP ("554 Access Restricted"), so outgoing website email now goes through **Brevo** (free plan, 300 emails a day). contact@ stays on Zoho free for receiving and replying in the browser.
+- Brevo: domain mydeviceservice.com authenticated (Brevo code TXT, DKIM `brevo1`/`brevo2._domainkey` CNAMEs, `_dmarc` p=none); Zoho MX and SPF left as they were. Sender contact@mydeviceservice.com verified.
+- `shared/.env`: `MAIL_HOST=smtp-relay.brevo.com`, `MAIL_PORT=587`, `MAIL_SCHEME=smtp`, `MAIL_USERNAME` is the Brevo SMTP login; `MAIL_PASSWORD` (SMTP key) set by the owner through `deploy/set-production-env.sh`. Backup of the previous file in `shared/.env.bak-202612142043`.
+- **Key expiry:** the SMTP key expires on 15 December 2027 at the latest, and Brevo also expires it after 90 days with no sending. Generate a new key and rerun the script before either happens.
+- Test email to contact@ accepted; `app:health-check` 8/8 PASS.
+
 ## 15 December 2026 — release ff719aa (items 8–31)
 
 - Deployed the launch follow-up: intake records with private photos, uncertain-outcome quotes, collection reminders, staff limits (all zero by default), privacy and grievance cases, shop alerts and the 08:30 summary, pickup run sheet, numbered cash/UPI receipts, staff two-step login, private repair files, live staff chat (AI stays off) and separate upload backups.

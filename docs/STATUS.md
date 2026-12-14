@@ -8,7 +8,7 @@ New in this release: intake records with private photos and a job card; uncertai
 
 Verification on `ff719aa`: Pest passed 782 tests with 4,281 assertions in an isolated database. Pint, PHPStan level 5, both dependency audits, the Vite build and the AI docs check passed. Two consecutive isolated Playwright runs passed: the first 85/85 mobile, the second 85/85 desktop. On production, the database and upload backups reached both disks and the scheduler heartbeat is current. The legacy file inventory found 0 public files. Public pages return 200, hidden services 404 and `/pay` 403.
 
-Open items are in [BLOCKERS.md](../BLOCKERS.md): Zoho blocks outgoing email on the free plan, so OTP sign-in, alerts and customer messages do not send; Cashfree live keys; staff two-step enrolment; staff limits; the review link; FAQ approval; nearby pickup routes; and the decision to open publicly.
+Open items are in [BLOCKERS.md](../BLOCKERS.md): website email now goes through Brevo (confirm real messages arrive); Cashfree live keys; staff two-step enrolment; staff limits; the review link; FAQ approval; nearby pickup routes; and the decision to open publicly.
 
 ### Previous measurements
 
