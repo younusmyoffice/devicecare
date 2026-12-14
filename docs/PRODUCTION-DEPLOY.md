@@ -159,8 +159,10 @@ The seeder corrects the two older placeholder titles (`Returns & Refunds Policy`
 ```
 
 Database `u972902690_dcprod` (user of the same name) on 127.0.0.1. Cron (Hostinger API):
-`schedule:run` and `queue:work --stop-when-empty --max-time=50` every minute from
-`devicecare/current`. Let's Encrypt certificate covers the apex and `www`.
+`schedule:run`, `queue:work --stop-when-empty --max-time=50` (default queue) and
+`queue:work --queue=notifications --stop-when-empty --max-time=50` every minute from
+`devicecare/current`. Every customer email and OTP uses the `notifications` queue, so that
+worker is required. Let's Encrypt certificate covers the apex and `www`.
 
 Secrets (database, Basic Auth, admin and backup-archive passwords) are kept outside git in
 the owner's private file on the deploy Mac and in `shared/.env` on the server.

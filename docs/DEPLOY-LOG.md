@@ -9,6 +9,7 @@ Newest first. Server details and the full procedure are in [PRODUCTION-DEPLOY.md
 - `shared/.env`: `MAIL_HOST=smtp-relay.brevo.com`, `MAIL_PORT=587`, `MAIL_SCHEME=smtp`, `MAIL_USERNAME` is the Brevo SMTP login; `MAIL_PASSWORD` (SMTP key) set by the owner through `deploy/set-production-env.sh`. Backup of the previous file in `shared/.env.bak-202612142043`.
 - **Key expiry:** the SMTP key expires on 15 December 2027 at the latest, and Brevo also expires it after 90 days with no sending. Generate a new key and rerun the script before either happens.
 - Test email to contact@ accepted; `app:health-check` 8/8 PASS.
+- **Fixed: customer emails were never sent.** `SendNotificationJob` (OTP, quotes, status messages) uses the `notifications` queue, but the only worker cron listened to `default`. Added a Hostinger cron (uid `VjU0yBB4tI`) running `queue:work --queue=notifications` every minute. A live email sign-in request to contact@ was then sent within a minute with no errors.
 
 ## 15 December 2026 — release ff719aa (items 8–31)
 
