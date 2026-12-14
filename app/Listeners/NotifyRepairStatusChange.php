@@ -39,6 +39,9 @@ class NotifyRepairStatusChange
             'approve_url' => $job->approval_token ? route('repair.quote.show', ['job' => $job->code, 'token' => $job->approval_token]) : $trackUrl,
             'amount' => money((int) ($job->quote_amount ?? $job->total)),
             'technician' => $job->technician?->name ?? 'Our technician',
+            'outcome_warning' => $event->to === RepairStatus::QuoteSent && $job->isOutcomeUncertain()
+                ? "Uncertain outcome: {$job->uncertain_reason} The fault may return. This charge is not refundable. The 30-day warranty still covers the replaced part and workmanship. Refund Policy: ".route('pages.show', 'refund-policy')
+                : '',
         ]);
     }
 }

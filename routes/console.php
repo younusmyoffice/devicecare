@@ -7,6 +7,8 @@ Schedule::call(fn () => cache()->put('scheduler_last_run', now(), now()->addDay(
 Schedule::command('orders:expire-pending')->everyFifteenMinutes()->withoutOverlapping();
 Schedule::command('payouts:poll')->everyTenMinutes()->withoutOverlapping();
 Schedule::command('amc:send-expiry-reminders')->dailyAt('09:00')->withoutOverlapping();
+Schedule::command('repairs:unclaimed-reminders')->dailyAt('09:15')->withoutOverlapping();
+Schedule::command('privacy:check-deadlines')->dailyAt('09:30')->withoutOverlapping();
 Schedule::command('amc:schedule-visits')->dailyAt('01:30')->withoutOverlapping();
 Schedule::command('backup:run --only-db')->dailyAt('02:00')->withoutOverlapping();
 Schedule::command('backup:run --only-files --config=upload_backup')->dailyAt('02:15')->withoutOverlapping();
@@ -27,3 +29,5 @@ Schedule::command('buyback:prune-proofs')->dailyAt('03:55')->withoutOverlapping(
 
 Schedule::command('app:health-check')->everyFiveMinutes()->withoutOverlapping();
 Schedule::command('app:audit-report')->weeklyOn(1, '04:30')->withoutOverlapping();
+
+Schedule::command('privacy:prune-challenges')->everyMinute()->withoutOverlapping();

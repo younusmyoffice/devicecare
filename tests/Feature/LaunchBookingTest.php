@@ -7,10 +7,13 @@ use App\Models\NotificationLog;
 use App\Models\RepairJob;
 use App\Models\Setting;
 use App\Models\User;
+use App\Services\DeviceIntakeService;
 use App\Services\OtpService;
 use App\Services\PickupArea;
 use App\Services\RepairService;
+use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Http;
+use Illuminate\Support\Facades\Storage;
 use Illuminate\Validation\ValidationException;
 
 beforeEach(function () {
@@ -54,11 +57,18 @@ it('keeps email OTPs single-use, purpose-specific, expiring and rate limited wit
 });
 
 it('includes the booked pickup fee in the approved quote and collects the balance once', function () {
+    $this->seed();
     Setting::set(PickupArea::CHARGE_KEY, 125);
     $customer = User::factory()->create();
     $repairs = app(RepairService::class);
     $job = $repairs->book(['service_mode' => 'pickup_drop', 'pincode' => '560005'], $customer);
     Setting::set(PickupArea::CHARGE_KEY, 250);
+    expect(fn () => $repairs->transition($job, RepairStatus::Diagnosed))->toThrow(ValidationException::class);
+    Storage::fake('local');
+    app(DeviceIntakeService::class)->record($job, 'intake', [
+        'condition_notes' => 'Screen cracked', 'visible_damage' => 'Crack', 'accessories' => ['Charger'], 'serial_number' => 'SN001', 'estimated_value' => 12000,
+        'photos' => [UploadedFile::fake()->image('front.jpg'), UploadedFile::fake()->image('back.jpg')],
+    ], User::role('super_admin')->firstOrFail());
     $job = $repairs->sendQuote($repairs->transition($job, RepairStatus::Diagnosed), 200000);
     expect($job->quote_amount)->toBe(212500)->and($job->inspection_fee)->toBe(0);
     $job = $repairs->transition($repairs->approveQuote($job), RepairStatus::InProgress);

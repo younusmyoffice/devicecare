@@ -26,9 +26,27 @@
                 <p class="mt-1 text-xs text-slate-600">{{ __("Download a JSON copy of your account, orders, repairs, buybacks and pickups, or ask us to delete your account.") }}</p>
                 <div class="mt-3 flex flex-wrap gap-3">
                     <a href="{{ route('account.data.export') }}" class="btn btn-secondary">{{ __("Download my data") }}</a>
+                    <a href="{{ route('privacy.request') }}" class="btn btn-outline">{{ __("Privacy request") }}</a>
                     <button type="button" id="enable-push" class="btn btn-outline">{{ __("Enable status notifications") }}</button>
                 </div>
                 <p id="push-status" class="mt-2 text-xs text-slate-500"></p>
+
+                <div class="mt-4 border-t border-slate-100 pt-3">
+                    <p class="text-sm font-semibold">{{ __('Marketing messages') }}</p>
+                    @if ($user->marketing_opt_in_at && ! $user->marketing_opt_out_at)
+                        <p class="mt-1 text-xs text-slate-600">{{ __('You are on the list. We may send offers and updates.') }}</p>
+                        <form method="POST" action="{{ route('account.marketing.withdraw') }}" class="mt-2">
+                            @csrf
+                            <button class="btn-outline text-rose-700">{{ __('Turn off marketing messages') }}</button>
+                        </form>
+                    @else
+                        <p class="mt-1 text-xs text-slate-600">{{ __('You are not on the marketing list. Repair and payment emails still reach you.') }}</p>
+                        <form method="POST" action="{{ route('account.marketing.opt-in') }}" class="mt-2">
+                            @csrf
+                            <button class="btn-outline">{{ __('Turn on marketing messages') }}</button>
+                        </form>
+                    @endif
+                </div>
 
                 @if ($user->deletion_requested_at)
                     <p class="mt-3 rounded-lg bg-amber-50 px-3 py-2 text-xs text-amber-800">{{ __('Deletion requested on :date. Our privacy team will contact you.', ['date' => $user->deletion_requested_at->format('d M Y')]) }}</p>

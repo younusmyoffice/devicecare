@@ -84,6 +84,12 @@
         <tr><td><strong>Total</strong></td><td class="right"><strong>{{ money($invoice->total) }}</strong></td></tr>
     </table>
 
+    @isset($job)
+        @if ($job->uncertainOutcomeLine())
+            <p class="muted" style="margin-top:10px">{{ $job->uncertainOutcomeLine() }}</p>
+        @endif
+    @endisset
+
     <p class="muted" style="margin-top:24px">This is a computer-generated invoice.@if ($taxInvoice) Prices are inclusive of GST.@endif
         @isset($job)
             Repair charges are not refundable once you approve the work and we complete it. A failed repair is redone free under the Warranty Policy ({{ max(30, (int) $job->warranty_days) }} days from handover).

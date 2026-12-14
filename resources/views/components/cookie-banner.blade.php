@@ -40,8 +40,19 @@
 
             banner.querySelectorAll('[data-cookie-value]').forEach(function (button) {
                 button.addEventListener('click', function () {
-                    window.dcConsent.set(button.getAttribute('data-cookie-value'));
+                    var value = button.getAttribute('data-cookie-value');
+                    window.dcConsent.set(value);
                     banner.hidden = true;
+
+                    fetch('{{ route('consent.cookie') }}', {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json',
+                            'Accept': 'application/json',
+                            'X-CSRF-TOKEN': document.querySelector('meta[name=csrf-token]').content,
+                        },
+                        body: JSON.stringify({ value: value }),
+                    }).catch(function () {});
                 });
             });
 

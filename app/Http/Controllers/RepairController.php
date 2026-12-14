@@ -10,6 +10,7 @@ use App\Models\Faq;
 use App\Models\RepairJob;
 use App\Models\Service;
 use App\Services\PricingService;
+use App\Services\RepairDocumentService;
 use App\Services\RepairService;
 use Barryvdh\DomPDF\Facade\Pdf;
 use Illuminate\Http\RedirectResponse;
@@ -100,12 +101,24 @@ class RepairController extends Controller
         return view('pages.repair.quote', ['job' => $job->load('services', 'parts', 'user')]);
     }
 
-    public function approveQuote(RepairJob $job, string $token, RepairService $repairs): RedirectResponse
+    public function approveQuote(Request $request, RepairJob $job, string $token, RepairService $repairs): RedirectResponse
     {
         abort_unless(hash_equals((string) $job->approval_token, $token), 403);
 
         if ($job->status === RepairStatus::QuoteSent) {
-            $repairs->approveQuote($job);
+            if ($job->isOutcomeUncertain() && ! $request->boolean('outcome_ack')) {
+                return back()->withErrors([
+                    'outcome_ack' => __('Please confirm that you understand this repair may not last and the charge is not refundable.'),
+                ]);
+            }
+
+            $job = $repairs->approveQuote(
+                $job,
+                'online',
+                $request->ip(),
+                null,
+                $request->boolean('outcome_ack'),
+            );
         }
 
         return redirect()->route('repair.quote.show', [$job->code, $token])
@@ -128,12 +141,8 @@ class RepairController extends Controller
     {
         Gate::authorize('downloadJobCard', $job);
 
-        $job->load('services', 'parts', 'technician', 'user', 'brand', 'deviceModel');
-
-        $pdf = Pdf::loadView('pages.pdf.jobcard', ['job' => $job])
-            ->setPaper('a4');
-
-        return $pdf->download("job-card-{$job->code}.pdf");
+        return app(RepairDocumentService::class)->jobCard($job)
+            ->download("job-card-{$job->code}.pdf");
     }
 
     public function quotePdf(RepairJob $job, string $token): Response

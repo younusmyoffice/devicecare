@@ -16,7 +16,7 @@ class PruneTickets extends Command
 
     public function handle(): void
     {
-        $cutoff = now()->subDays(max(1, (int) Setting::get('ai.ticket_retention_days', 365)));
+        $cutoff = now()->subDays(max(365, (int) Setting::get('ai.ticket_retention_days', 365)));
         $eligible = fn () => Ticket::whereIn('status', ['closed', 'resolved'])->where('updated_at', '<', $cutoff)->whereDoesntHave('messages', fn ($q) => $q->where('created_at', '>=', $cutoff));
         $count = 0;
         $eligible()->select('id')->chunkById(200, function ($rows) use ($eligible, &$count) {

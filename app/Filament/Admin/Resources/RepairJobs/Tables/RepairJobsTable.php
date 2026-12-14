@@ -11,6 +11,7 @@ use Filament\Actions\ForceDeleteBulkAction;
 use Filament\Actions\RestoreBulkAction;
 use Filament\Actions\ViewAction;
 use Filament\Tables\Columns\TextColumn;
+use Filament\Tables\Filters\Filter;
 use Filament\Tables\Filters\TrashedFilter;
 use Filament\Tables\Table;
 
@@ -48,6 +49,11 @@ class RepairJobsTable
                 TextColumn::make('status')
                     ->badge()
                     ->searchable(),
+                TextColumn::make('outcome_uncertain')
+                    ->label('Uncertain outcome')
+                    ->badge()
+                    ->formatStateUsing(fn ($state) => $state ? 'Uncertain' : 'Standard')
+                    ->color(fn ($state) => $state ? 'warning' : 'gray'),
                 TextColumn::make('quote_amount')
                     ->numeric()
                     ->sortable(),
@@ -116,6 +122,12 @@ class RepairJobsTable
                     ->openUrlInNewTab(),
             ])
             ->filters([
+                Filter::make('outcome_uncertain')
+                    ->label('Uncertain outcome')
+                    ->query(fn ($query) => $query->where('outcome_uncertain', true)),
+                Filter::make('uncertain_returned')
+                    ->label('Uncertain repairs returned under warranty')
+                    ->query(fn ($query) => $query->where('outcome_uncertain', true)->whereHas('warrantyClaims')),
                 TrashedFilter::make(),
             ])
             ->recordActions([

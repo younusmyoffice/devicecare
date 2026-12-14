@@ -12,6 +12,7 @@ return [
     'gst_registered' => (bool) env('BUSINESS_GST_REGISTERED', true),
     'gstin' => env('BRAND_GSTIN', '29ABCDE1234F1Z5'),
     'address' => env('BRAND_ADDRESS') ?: 'Coles Road, Frazer Town, Bengaluru, Karnataka 560005',
+    'consent_version' => '2026-12-14',
     'state' => env('BRAND_STATE') ?: 'Karnataka',
     'state_code' => env('BRAND_STATE_CODE') ?: '29',
     'primary_color' => '#0F766E',

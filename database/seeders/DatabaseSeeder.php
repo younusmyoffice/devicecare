@@ -119,6 +119,21 @@ class DatabaseSeeder extends Seeder
 
     public function seedServiceArea(): void
     {
+        // Owner must set the rupee limits for exceptions; zero means nobody may do it.
+        foreach (['admin', 'store_manager'] as $role) {
+            foreach (['waive', 'refund'] as $action) {
+                $key = "authority.{$role}.{$action}_limit";
+                if (! Setting::where('key', $key)->exists()) {
+                    Setting::set($key, '0', 'authority', 'integer');
+                }
+            }
+        }
+
+        // The owner has not approved the abandonment steps yet, so they stay off.
+        if (! Setting::where('key', 'repairs.unclaimed_process')->exists()) {
+            Setting::set('repairs.unclaimed_process', '0', 'repairs', 'boolean');
+        }
+
         foreach ([
             PickupArea::PINCODES_KEY => [app(PickupArea::class)->defaults(), 'json'],
             PickupArea::CHARGE_KEY => [0, 'integer'],

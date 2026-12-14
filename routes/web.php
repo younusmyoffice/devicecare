@@ -18,6 +18,7 @@ use App\Http\Controllers\PageController;
 use App\Http\Controllers\PartnerController;
 use App\Http\Controllers\PayablePaymentController;
 use App\Http\Controllers\PayoutReceiptController;
+use App\Http\Controllers\PrivacyController;
 use App\Http\Controllers\PushSubscriptionController;
 use App\Http\Controllers\PwaController;
 use App\Http\Controllers\RepairController;
@@ -31,6 +32,7 @@ use App\Livewire\Scrap\PickupWizard;
 use App\Livewire\Sell\QuoteWizard;
 use App\Livewire\Shop\CartPage;
 use App\Livewire\Shop\CheckoutPage;
+use App\Livewire\Staff\DeviceIntakeForm;
 use Illuminate\Foundation\Http\Middleware\VerifyCsrfToken;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
@@ -51,6 +53,11 @@ Route::get('/panel-manifests/{panel}.webmanifest', [PwaController::class, 'staff
     ->whereIn('panel', ['technician', 'agent'])
     ->name('pwa.staff-manifest');
 Route::get('/push/key', [PushSubscriptionController::class, 'key'])->name('push.key');
+Route::get('/staff/devices/{job:code}/{stage?}', DeviceIntakeForm::class)
+    ->whereIn('stage', ['intake', 'handover'])
+    ->middleware('auth')
+    ->name('staff.devices.record');
+
 Route::middleware('auth')->group(function () {
     Route::post('/push/subscribe', [PushSubscriptionController::class, 'store'])->name('push.subscribe');
     Route::delete('/push/subscribe', [PushSubscriptionController::class, 'destroy'])->name('push.unsubscribe');
@@ -153,6 +160,13 @@ Route::post('/become-a-partner', [PartnerController::class, 'store'])->middlewar
 
 Route::get('/verify/{number}', [CertificateController::class, 'verify'])->name('certificates.verify');
 
+/* -------------------------- Privacy and grievance ----------------------- */
+Route::get('/grievance', [PrivacyController::class, 'grievanceForm'])->name('grievance');
+Route::post('/grievance', [PrivacyController::class, 'grievanceStore'])->middleware('throttle:forms')->name('grievance.store');
+Route::get('/privacy-request', [PrivacyController::class, 'requestForm'])->name('privacy.request');
+Route::post('/privacy-request', [PrivacyController::class, 'requestStore'])->middleware('throttle:forms')->name('privacy.request.store');
+Route::post('/consent/cookie', [PrivacyController::class, 'recordCookieConsent'])->middleware('throttle:forms')->name('consent.cookie');
+
 Route::get('/sitemap.xml', [SeoController::class, 'sitemap'])->name('sitemap');
 Route::get('/robots.txt', [SeoController::class, 'robots'])->name('robots');
 
@@ -198,6 +212,8 @@ Route::prefix('account')->name('account.')->middleware('auth')->group(function (
     Route::get('/profile', [AccountController::class, 'profile'])->name('profile');
     Route::get('/data-export', [AccountController::class, 'exportData'])->name('data.export');
     Route::post('/delete-request', [AccountController::class, 'requestDeletion'])->name('delete-request');
+    Route::post('/marketing/opt-in', [PrivacyController::class, 'optInMarketing'])->name('marketing.opt-in');
+    Route::post('/marketing/withdraw', [PrivacyController::class, 'withdrawMarketing'])->name('marketing.withdraw');
     Route::post('/profile', [AccountController::class, 'updateProfile'])->name('profile.update');
 });
 

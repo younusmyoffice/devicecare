@@ -51,6 +51,8 @@
                 @foreach (['terms' => __('Terms'), 'privacy-policy' => __('Privacy'), 'refund-policy' => __('Refunds'), 'warranty' => __('Warranty'), 'shipping-policy' => __('Service delivery'), 'cancellation-policy' => __('Cancellation')] as $slug => $label)
                     <li><a href="{{ route('pages.show', $slug) }}" class="hover:text-white">{{ $label }}</a></li>
                 @endforeach
+                <li><a href="{{ route('grievance') }}" class="hover:text-white">{{ __('Grievance') }}</a></li>
+                <li><a href="{{ route('privacy.request') }}" class="hover:text-white">{{ __('Privacy request') }}</a></li>
             </ul>
         </div>
         <div>

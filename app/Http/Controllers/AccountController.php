@@ -21,6 +21,7 @@ use App\Models\WarrantyClaim;
 use App\Services\BuybackService;
 use App\Services\InvoiceService;
 use App\Services\OrderService;
+use App\Services\PrivacyCaseService;
 use App\Services\SupportPrivacy;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -298,6 +299,8 @@ class AccountController extends Controller
             'reward_transactions' => $user->rewardTransactions,
         ] + app(SupportPrivacy::class)->export($user);
 
+        $cases = app(PrivacyCaseService::class);
+        $cases->complete($cases->open(['type' => 'export'], $user, request()->ip()), $user);
         activity()->performedOn($user)->withProperties(['type' => 'data_export'])->log('Personal data exported');
 
         return response()->json($payload, 200, [
@@ -310,6 +313,7 @@ class AccountController extends Controller
         $data = $request->validate(['reason' => ['nullable', 'string', 'max:500']]);
         $user = auth()->user();
 
+        app(PrivacyCaseService::class)->open(['type' => 'deletion', 'details' => $data['reason'] ?? ''], $user, $request->ip());
         $user->update([
             'deletion_requested_at' => now(),
             'deletion_reason' => $data['reason'] ?? null,

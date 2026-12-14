@@ -17,6 +17,7 @@ use App\Models\DeviceCategory;
 use App\Models\Order;
 use App\Models\Product;
 use App\Models\RepairJob;
+use App\Models\Setting;
 use App\Models\User;
 use Filament\Facades\Filament;
 use Filament\Forms\Components\Field;
@@ -123,6 +124,7 @@ it('blocks the create form when the role lacks the permission', function () {
 });
 
 it('offers staff a partial Cashfree refund using the captured payment', function () {
+    Setting::set('authority.admin.refund_limit', '100000', 'authority', 'integer');
     $order = Order::factory()->paid()->create(['payment_method' => 'cashfree', 'payment_gateway' => 'cashfree']);
     $order->payments()->create(['gateway' => 'cashfree', 'method' => 'cashfree', 'gateway_id' => 'cf_ref', 'amount' => $order->total, 'status' => 'paid']);
     Livewire::test(ListOrders::class)
@@ -131,6 +133,17 @@ it('offers staff a partial Cashfree refund using the captured payment', function
         ->assertHasNoFormErrors();
     expect($order->fresh()->payment_status)->toBe(PaymentStatus::PartiallyRefunded)
         ->and($order->payments()->where('refund_reason', 'Damaged accessory')->firstOrFail()->amount)->toBe(250);
+});
+
+it('refuses a refund above the staff authority limit', function () {
+    Setting::set('authority.admin.refund_limit', '100', 'authority', 'integer');
+    $order = Order::factory()->paid()->create(['payment_method' => 'cashfree', 'payment_gateway' => 'cashfree']);
+    $order->payments()->create(['gateway' => 'cashfree', 'method' => 'cashfree', 'gateway_id' => 'cf_ref2', 'amount' => $order->total, 'status' => 'paid']);
+
+    Livewire::test(ListOrders::class)
+        ->callTableAction('refund', $order, ['amount' => 250, 'reason' => 'Goodwill', 'request_key' => (string) str()->uuid()]);
+
+    expect($order->fresh()->payment_status)->not->toBe(PaymentStatus::PartiallyRefunded);
 });
 
 it('keeps order and payment status out of the editable order form', function () {

@@ -24,6 +24,8 @@ class NotificationService
             'quote_sent' => ['Your repair quote — {{code}}', 'Review the written quote for {{code}} ({{amount}}): {{approve_url}}'],
             'repair_ready' => ['Ready for handover — {{code}}', 'Your repair {{code}} is ready. We will send your handover code separately. {{track_url}}'],
             'repair_delivery_otp' => ['Handover code — {{repair_code}}', 'Your handover code for {{repair_code}} is {{code}}. Valid for {{minutes}} minutes. Share it only when you receive your device.'],
+            'repair_unclaimed' => ['Your repaired device is waiting — {{code}}', 'Your device for repair {{code}} is ready and waiting at our shop. Please collect it during shop hours. If you need a pickup and drop, reply to this email.'],
+            'repair_abandonment_notice' => ['Notice about your uncollected device — {{code}}', 'Our records show your device for repair {{code}} is still with us. Please contact us within 30 days to arrange collection. If you do not, we may dispose of or recycle the device under our Service Delivery Policy.'],
             default => null,
         };
         if ($emailCopy && ! $templates->whereIn('channel', ['email', 'mail'])->count()) {
@@ -60,6 +62,11 @@ class NotificationService
             }
 
             $rendered = $template->render($data);
+
+            // A quote with an uncertain outcome always carries the warning, whatever the template says.
+            if (! empty($data['outcome_warning']) && in_array($template->channel, ['mail', 'email'], true)) {
+                $rendered['body'] .= "\n\n".$data['outcome_warning'];
+            }
 
             $log = NotificationLog::create([
                 'user_id' => $user?->id,

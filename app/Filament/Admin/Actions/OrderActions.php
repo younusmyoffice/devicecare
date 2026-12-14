@@ -7,6 +7,7 @@ use App\Models\Order;
 use App\Models\ProductUnit;
 use App\Services\OrderRefunds;
 use App\Services\OrderService;
+use App\Services\StaffAuthorityService;
 use Filament\Actions\Action;
 use Filament\Forms\Components\Hidden;
 use Filament\Forms\Components\Select;
@@ -76,7 +77,7 @@ class OrderActions
                 ->color('danger')
                 ->requiresConfirmation()
                 ->visible(fn (Order $record) => Gate::allows('order.refund') && in_array($record->payment_status->value, ['paid', 'partially_refunded'], true)
-                    && app(OrderRefunds::class)->captured($record) !== null)
+                    && app(StaffAuthorityService::class)->limitFor(auth()->user(), 'refund') > 0 && app(OrderRefunds::class)->captured($record) !== null)
                 ->schema([
                     Hidden::make('request_key')->default(fn () => (string) Str::uuid())->required()->rules(['uuid']),
                     TextInput::make('amount')->label('Refund amount (paise)')->default(fn (Order $record) => app(OrderRefunds::class)->available($record))->required()->integer()->minValue(1),
@@ -85,6 +86,12 @@ class OrderActions
                 ->action(function (Order $record, array $data) {
                     Gate::authorize('order.refund');
                     try {
+                        app(StaffAuthorityService::class)->assert(
+                            auth()->user(),
+                            StaffAuthorityService::REFUND,
+                            (int) $data['amount'],
+                            (string) $data['reason'],
+                        );
                         app(OrderService::class)->refund($record, (int) $data['amount'], $data['request_key'], $data['reason']);
                         Notification::make()->success()->title('Refund initiated')->send();
                     } catch (ValidationException $exception) {

@@ -3,6 +3,7 @@
 use App\Models\Order;
 use App\Models\Product;
 use App\Models\RepairJob;
+use App\Models\Setting;
 use App\Models\User;
 use Illuminate\Contracts\Console\Kernel;
 use Illuminate\Support\Facades\DB;
@@ -14,6 +15,7 @@ if (DB::connection()->getDatabaseName() !== (getenv('MDS_ISOLATED') === '1' ? 'm
     throw new RuntimeException('Only the isolated browser-test database can hold these fixtures.');
 }
 
+Setting::set('authority.admin.refund_limit', 10000, 'authority', 'integer');
 $buyer = User::where('phone', '9000000004')->firstOrFail();
 $fixtures = DB::transaction(function () use ($buyer) {
     $pending = Order::factory()->for($buyer)->create([

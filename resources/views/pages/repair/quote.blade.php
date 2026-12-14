@@ -29,6 +29,15 @@
                     </div>
                 @endif
 
+                @if ($job->isOutcomeUncertain())
+                    <div class="mt-4 rounded-xl border border-amber-300 bg-amber-50 p-4 text-sm text-amber-900" role="alert">
+                        <p class="font-semibold">{{ __('Uncertain outcome') }}</p>
+                        <p class="mt-1">{{ $job->uncertain_reason }}</p>
+                        <p class="mt-2">{{ __('The fault may return. This charge is not refundable. The 30-day warranty still covers the replaced part and our workmanship.') }}</p>
+                        <a href="{{ route('pages.show', 'refund-policy') }}" class="mt-2 inline-block font-semibold underline">{{ __('Refund Policy') }}</a>
+                    </div>
+                @endif
+
                 @if ($job->services->isNotEmpty())
                     <table class="mt-4 w-full text-sm">
                         <tbody class="divide-y divide-slate-100">
@@ -41,8 +50,15 @@
 
                 @if ($job->status === \App\Enums\RepairStatus::QuoteSent)
                     <div class="mt-6 flex flex-wrap gap-3">
-                        <form method="POST" action="{{ route('repair.quote.approve', [$job->code, $job->approval_token]) }}">
+                        <form method="POST" action="{{ route('repair.quote.approve', [$job->code, $job->approval_token]) }}" class="w-full">
                             @csrf
+                            @if ($job->isOutcomeUncertain())
+                                <label class="mb-3 flex items-start gap-2 rounded-lg bg-amber-50 p-3 text-sm text-amber-900">
+                                    <input type="checkbox" name="outcome_ack" value="1" class="mt-1" required>
+                                    <span>{{ __('I understand this repair may not last and the charge is not refundable.') }}</span>
+                                </label>
+                                @error('outcome_ack') <p class="mb-2 text-sm text-red-600">{{ $message }}</p> @enderror
+                            @endif
                             <button class="btn-primary">{{ __('Approve & start repair') }}</button>
                         </form>
                         <form method="POST" action="{{ route('repair.quote.reject', [$job->code, $job->approval_token]) }}">

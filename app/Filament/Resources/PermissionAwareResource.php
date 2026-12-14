@@ -21,6 +21,7 @@ use App\Models\DeviceCategory;
 use App\Models\DeviceModel;
 use App\Models\Enquiry;
 use App\Models\Faq;
+use App\Models\Grievance;
 use App\Models\InventoryUnit;
 use App\Models\Invoice;
 use App\Models\NewsletterSubscriber;
@@ -35,6 +36,7 @@ use App\Models\Payout;
 use App\Models\Pincode;
 use App\Models\Post;
 use App\Models\PostCategory;
+use App\Models\PrivacyRequest;
 use App\Models\Product;
 use App\Models\ProductUnit;
 use App\Models\Purchase;
@@ -133,6 +135,8 @@ abstract class PermissionAwareResource extends Resource
         ContactMessage::class => 'content.manage',
         Enquiry::class => 'content.manage',
         NewsletterSubscriber::class => 'content.manage',
+        PrivacyRequest::class => 'users.manage',
+        Grievance::class => 'support.manage',
         PartnerApplication::class => 'content.manage',
 
         // Settings

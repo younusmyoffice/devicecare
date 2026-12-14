@@ -15,7 +15,7 @@ class PruneChats extends Command
 
     public function handle(): void
     {
-        $cutoff = now()->subDays(max(1, (int) Setting::get('ai.chat_retention_days', 180)));
+        $cutoff = now()->subDays(max(180, (int) Setting::get('ai.chat_retention_days', 180)));
         $eligible = fn () => AiConversation::where('updated_at', '<', $cutoff)->whereDoesntHave('messages', fn ($q) => $q->where('created_at', '>=', $cutoff))
             ->where(fn ($q) => $q->whereNull('ticket_id')->orWhereNotIn('ticket_id', DB::table('tickets')->whereNotIn('status', ['closed', 'resolved'])->select('id')));
         $count = 0;

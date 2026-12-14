@@ -15,6 +15,7 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\MorphMany;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Support\Carbon;
+use Illuminate\Validation\ValidationException;
 
 /**
  * @property-read User|null $user
@@ -24,6 +25,7 @@ use Illuminate\Support\Carbon;
  * @property-read DeviceModel|null $deviceModel
  * @property-read Address|null $address
  * @property-read TimeSlot|null $timeSlot
+ * @property-read Collection<int, DeviceIntake> $intakes
  * @property-read Collection<int, RepairJobService> $services
  * @property-read Collection<int, RepairJobPart> $parts
  * @property-read Collection<int, RepairStatusLog> $statusLogs
@@ -32,6 +34,7 @@ use Illuminate\Support\Carbon;
  * @property-read Collection<int, Payment> $payments
  * @property-read Collection<int, Payout> $payouts
  * @property-read Collection<int, Invoice> $invoice
+ * @property int|null $pickup_agent_id
  * @property RepairStatus $status
  * @property ServiceMode $service_mode
  * @property PaymentStatus $payment_status
@@ -45,6 +48,16 @@ use Illuminate\Support\Carbon;
  * @property Carbon|null $rejected_at
  * @property Carbon $assigned_at
  * @property Carbon $completed_at
+ * @property Carbon|null $ready_at
+ * @property Carbon|null $last_unclaimed_reminder_at
+ * @property Carbon|null $abandonment_notice_at
+ * @property Carbon|null $abandoned_at
+ * @property Carbon|null $outcome_acknowledged_at
+ * @property Carbon|null $waived_at
+ * @property int $unclaimed_reminders_sent
+ * @property int $waived_amount
+ * @property string|null $uncertain_reason
+ * @property string|null $outcome_ack_channel
  * @property string|null $delivery_otp
  * @property Carbon|null $delivery_otp_expires_at
  * @property int $quote_amount
@@ -65,10 +78,15 @@ class RepairJob extends Model
     protected $fillable = [
         'code', 'user_id', 'device_category_id', 'brand_id', 'device_model_id', 'device_details',
         'service_mode', 'address_id', 'address_snapshot', 'pincode', 'slot_date', 'time_slot_id',
-        'technician_id', 'status', 'diagnosis', 'quote_amount', 'quote_sent_at', 'approved_at',
+        'technician_id', 'status', 'diagnosis', 'outcome_uncertain', 'uncertain_reason',
+        'outcome_acknowledged_at', 'outcome_ack_channel', 'outcome_acknowledged_by', 'outcome_ack_ip',
+        'quote_amount', 'quote_sent_at', 'approved_at',
         'rejected_at', 'inspection_fee', 'services_total', 'parts_total', 'total', 'payment_status',
         'payment_method', 'amount_paid', 'warranty_days', 'warranty_until', 'rating', 'rating_comment',
         'approval_token', 'delivery_otp', 'delivery_otp_expires_at', 'notes', 'photos', 'cancelled_reason', 'assigned_at', 'completed_at',
+        'waived_amount', 'waived_reason', 'waived_by', 'waived_at',
+        'ready_at', 'unclaimed_reminders_sent', 'last_unclaimed_reminder_at', 'abandonment_notice_at',
+        'abandonment_notice_by', 'abandoned_at', 'abandoned_reason', 'abandoned_by',
     ];
 
     protected function casts(): array
@@ -82,11 +100,20 @@ class RepairJob extends Model
             'photos' => 'array',
             'slot_date' => 'date',
             'warranty_until' => 'date',
+            'outcome_uncertain' => 'boolean',
+            'outcome_acknowledged_at' => 'datetime',
             'quote_sent_at' => 'datetime',
             'approved_at' => 'datetime',
             'rejected_at' => 'datetime',
             'assigned_at' => 'datetime',
             'completed_at' => 'datetime',
+            'waived_amount' => 'integer',
+            'waived_at' => 'datetime',
+            'ready_at' => 'datetime',
+            'unclaimed_reminders_sent' => 'integer',
+            'last_unclaimed_reminder_at' => 'datetime',
+            'abandonment_notice_at' => 'datetime',
+            'abandoned_at' => 'datetime',
             'delivery_otp_expires_at' => 'datetime',
             'quote_amount' => 'integer',
             'inspection_fee' => 'integer',
@@ -102,6 +129,9 @@ class RepairJob extends Model
     {
         // The repair policy decides the period, never a form or an import.
         static::saving(function (RepairJob $job) {
+            if ($job->getRawOriginal('outcome_acknowledged_at') && $job->isDirty(['outcome_uncertain', 'uncertain_reason', 'outcome_acknowledged_at', 'outcome_ack_channel', 'outcome_acknowledged_by', 'outcome_ack_ip'])) {
+                throw ValidationException::withMessages(['outcome_ack' => 'An acknowledged warning cannot be changed.']);
+            }
             if ($job->isDirty('warranty_days')) {
                 $job->warranty_days = RepairWarranty::normalise($job->warranty_days);
             }
@@ -173,6 +203,22 @@ class RepairJob extends Model
         return $this->hasMany(RepairStatusLog::class)->latest();
     }
 
+    /** @return HasMany<DeviceIntake, $this> */
+    public function intakes(): HasMany
+    {
+        return $this->hasMany(DeviceIntake::class)->orderBy('recorded_at');
+    }
+
+    public function intakeRecord(): ?DeviceIntake
+    {
+        return $this->intakes->firstWhere('stage', DeviceIntake::STAGE_INTAKE);
+    }
+
+    public function handoverRecord(): ?DeviceIntake
+    {
+        return $this->intakes->firstWhere('stage', DeviceIntake::STAGE_HANDOVER);
+    }
+
     /** @return HasMany<WarrantyClaim, $this> */
     public function warrantyClaims(): HasMany
     {
@@ -218,6 +264,38 @@ class RepairJob extends Model
         return $this->warranty_until !== null && $this->warranty_until->isFuture();
     }
 
+    public function isUncollected(): bool
+    {
+        return $this->status === RepairStatus::Ready && $this->abandoned_at === null;
+    }
+
+    public function daysSinceReady(): int
+    {
+        return $this->ready_at ? (int) $this->ready_at->diffInDays(now()) : 0;
+    }
+
+    public function isOutcomeUncertain(): bool
+    {
+        return (bool) $this->outcome_uncertain;
+    }
+
+    public function outcomeWasAcknowledged(): bool
+    {
+        return $this->outcome_acknowledged_at !== null;
+    }
+
+    /** The line printed on the invoice and the job card after acceptance. */
+    public function uncertainOutcomeLine(): ?string
+    {
+        if (! $this->isOutcomeUncertain()) {
+            return null;
+        }
+
+        return $this->outcomeWasAcknowledged()
+            ? 'Uncertain outcome (customer acknowledged on '.$this->outcome_acknowledged_at->format('d M Y').')'
+            : 'Uncertain outcome (customer not yet acknowledged)';
+    }
+
     public function quoteWasDeclined(): bool
     {
         return $this->rejected_at !== null || $this->status === RepairStatus::Rejected;
@@ -230,7 +308,9 @@ class RepairJob extends Model
 
     public function invoiceTotal(): int
     {
-        return $this->quoteWasDeclined() ? $this->inspection_fee : (int) ($this->quote_amount ?: $this->total);
+        $base = $this->quoteWasDeclined() ? $this->inspection_fee : (int) ($this->quote_amount ?: $this->total);
+
+        return max(0, $base - (int) $this->waived_amount);
     }
 
     public function recalculateTotals(): void

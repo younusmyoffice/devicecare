@@ -7,12 +7,16 @@ use App\Enums\RepairStatus;
 use App\Models\RepairJob;
 use App\Models\User;
 use App\Services\RepairService;
+use App\Services\StaffAuthorityService;
+use App\Services\UnclaimedDeviceService;
 use Filament\Actions\Action;
+use Filament\Forms\Components\Checkbox;
 use Filament\Forms\Components\FileUpload;
 use Filament\Forms\Components\Select;
 use Filament\Forms\Components\Textarea;
 use Filament\Forms\Components\TextInput;
 use Filament\Notifications\Notification;
+use Filament\Schemas\Components\Get;
 use Illuminate\Validation\ValidationException;
 
 class RepairActions
@@ -72,6 +76,8 @@ class RepairActions
                         ->minValue(1)
                         ->required()
                         ->prefix('₹'),
+                    Checkbox::make('uncertain')->label('Uncertain outcome')->live(),
+                    Textarea::make('warning_reason')->label('Reason the fault may return')->required(fn (Get $get) => (bool) $get('uncertain'))->visible(fn (Get $get) => (bool) $get('uncertain'))->maxLength(1000),
                     Textarea::make('diagnosis')
                         ->rows(3)
                         ->maxLength(2000)
@@ -79,6 +85,9 @@ class RepairActions
                 ])
                 ->action(function (RepairJob $record, array $data) {
                     try {
+                        if ($data['uncertain'] ?? false) {
+                            $record = app(RepairService::class)->flagUncertain($record, $data['warning_reason'], auth()->user());
+                        }
                         app(RepairService::class)->sendQuote($record, (int) round($data['amount'] * 100), [], $data['diagnosis'] ?? null);
                         Notification::make()->success()->title('Quote sent to the customer')->send();
                     } catch (ValidationException $exception) {
@@ -183,6 +192,176 @@ class RepairActions
                     app(RepairService::class)->recordPayment($record, PaymentMethod::from($data['method']),
                         $record->invoiceTotal() - $record->amount_paid, auth()->user());
                     Notification::make()->success()->title('Payment recorded')->send();
+                }),
+
+            Action::make('flagUncertain')
+                ->label('Uncertain outcome')
+                ->icon('heroicon-o-exclamation-triangle')
+                ->color('warning')
+                ->visible(fn (RepairJob $record) => auth()->user()?->hasAnyRole(['super_admin', 'admin', 'store_manager', 'technician'])
+                    && ! $record->outcomeWasAcknowledged()
+                    && ! in_array($record->status, [RepairStatus::Approved, RepairStatus::InProgress, RepairStatus::Ready, RepairStatus::Delivered, RepairStatus::Completed], true))
+                ->schema([
+                    Select::make('outcome_uncertain')
+                        ->label('Outcome')
+                        ->options(['1' => 'Uncertain — warn the customer before approval', '0' => 'Clear the uncertain-outcome flag'])
+                        ->default('1')
+                        ->required(),
+                    Textarea::make('uncertain_reason')
+                        ->label('Why is the outcome uncertain?')
+                        ->rows(3)
+                        ->maxLength(1000)
+                        ->required(fn (Get $get) => $get('outcome_uncertain') === '1'),
+                ])
+                ->action(function (RepairJob $record, array $data): void {
+                    try {
+                        if (($data['outcome_uncertain'] ?? '0') === '1') {
+                            app(RepairService::class)->flagUncertain($record, (string) $data['uncertain_reason'], auth()->user());
+                            Notification::make()->success()->title('Customer will see the uncertain-outcome warning')->send();
+                        } else {
+                            app(RepairService::class)->clearUncertain($record, auth()->user());
+                            Notification::make()->success()->title('Uncertain-outcome flag cleared')->send();
+                        }
+                    } catch (ValidationException $exception) {
+                        Notification::make()->danger()->title('Not changed')->body(collect($exception->errors())->flatten()->first())->send();
+                    }
+                }),
+
+            Action::make('approveForCustomer')
+                ->label('Approve (customer present)')
+                ->icon('heroicon-o-check-circle')
+                ->color('success')
+                ->visible(fn (RepairJob $record) => auth()->user()?->hasAnyRole(['super_admin', 'admin', 'store_manager', 'technician'])
+                    && $record->status === RepairStatus::QuoteSent)
+                ->schema([
+                    Select::make('channel')
+                        ->label('How did the customer approve?')
+                        ->options(['shop' => 'At the shop', 'phone' => 'On the phone'])
+                        ->required(),
+                    Checkbox::make('ack')
+                        ->label('Customer was told the outcome is uncertain')
+                        ->visible(fn (RepairJob $record) => $record->isOutcomeUncertain())
+                        ->required(fn (RepairJob $record) => $record->isOutcomeUncertain()),
+                ])
+                ->action(function (RepairJob $record, array $data): void {
+                    try {
+                        app(RepairService::class)->approveQuote($record, (string) $data['channel'], null, auth()->user(), (bool) ($data['ack'] ?? false));
+                        Notification::make()->success()->title('Approval recorded')->send();
+                    } catch (ValidationException $exception) {
+                        Notification::make()->danger()->title('Approval not recorded')->body(collect($exception->errors())->flatten()->first())->send();
+                    }
+                }),
+
+            Action::make('recordIntake')
+                ->label('Intake record')
+                ->icon('heroicon-o-clipboard-document-check')
+                ->color('gray')
+                ->visible(fn (RepairJob $record) => auth()->user()?->can('repair.update')
+                    && $record->intakes()->where('stage', 'intake')->doesntExist())
+                ->url(fn (RepairJob $record) => route('staff.devices.record', [$record->code, 'intake']))
+                ->openUrlInNewTab(),
+
+            Action::make('recordHandover')
+                ->label('Handover record')
+                ->icon('heroicon-o-arrow-left-on-rectangle')
+                ->color('gray')
+                ->visible(fn (RepairJob $record) => auth()->user()?->can('repair.update')
+                    && in_array($record->status, [RepairStatus::Ready, RepairStatus::Delivered], true)
+                    && $record->intakes()->where('stage', 'handover')->doesntExist())
+                ->url(fn (RepairJob $record) => route('staff.devices.record', [$record->code, 'handover']))
+                ->openUrlInNewTab(),
+
+            Action::make('authoriseReturn')->label('Authorise extra payment return')
+                ->visible(fn () => app(StaffAuthorityService::class)->limitFor(auth()->user(), 'refund') > 0)
+                ->modalDescription('Verify the separate payment first. This records authority for finance and does not transfer funds or refund a repair charge.')
+                ->schema([
+                    Select::make('kind')->options(['duplicate' => 'Duplicate payment', 'wrong' => 'Wrong payment', 'unused_advance' => 'Unused advance'])->required(),
+                    TextInput::make('reference')->label('Separate payment reference')->maxLength(120)->required(),
+                    TextInput::make('amount')->label('Amount (₹)')->numeric()->minValue(0.01)->required(),
+                    Textarea::make('reason')->maxLength(500)->required(),
+                ])->action(fn (RepairJob $record, array $data) => app(StaffAuthorityService::class)->authoriseReturn($record, $data['kind'], $data['reference'], (int) round($data['amount'] * 100), $data['reason'], auth()->user())),
+
+            Action::make('waiveCharge')
+                ->label('Waive charge')
+                ->icon('heroicon-o-scissors')
+                ->color('gray')
+                ->visible(function (RepairJob $record) {
+                    $authority = app(StaffAuthorityService::class);
+
+                    return auth()->user()?->can('repair.update')
+                        && $authority->limitFor(auth()->user(), StaffAuthorityService::WAIVE) > 0
+                        && ! in_array($record->status, [RepairStatus::Cancelled, RepairStatus::Rejected], true)
+                        && $record->invoiceTotal() > 0;
+                })
+                ->schema([
+                    TextInput::make('amount')
+                        ->label('Amount to waive (₹)')
+                        ->numeric()
+                        ->minValue(1)
+                        ->required()
+                        ->helperText(fn () => 'Your limit: '.money(app(StaffAuthorityService::class)->limitFor(auth()->user(), StaffAuthorityService::WAIVE)).'.'),
+                    Textarea::make('reason')
+                        ->label('Reason for this exception')
+                        ->required()
+                        ->maxLength(1000),
+                ])
+                ->action(function (RepairJob $record, array $data): void {
+                    try {
+                        app(StaffAuthorityService::class)->waiveRepairCharge(
+                            $record, (int) round(((float) $data['amount']) * 100), (string) $data['reason'], auth()->user(),
+                        );
+                        Notification::make()->success()->title('Charge waived')->send();
+                    } catch (ValidationException $exception) {
+                        Notification::make()->danger()->title('Not waived')->body(collect($exception->errors())->flatten()->first())->send();
+                    }
+                }),
+
+            Action::make('sendAbandonmentNotice')
+                ->label('Send abandonment notice')
+                ->icon('heroicon-o-envelope-open')
+                ->color('warning')
+                ->requiresConfirmation()
+                ->modalDescription('Sends the written notice to the customer email and opens a call task. Only after six months with three reminders.')
+                ->visible(function (RepairJob $record) {
+                    $service = app(UnclaimedDeviceService::class);
+
+                    return auth()->user()?->hasAnyRole(['admin', 'super_admin', 'store_manager']) && $service->processEnabled()
+                        && $record->status === RepairStatus::Ready
+                        && $record->abandonment_notice_at === null
+                        && $record->ready_at !== null
+                        && $record->ready_at->copy()->addMonthsNoOverflow(6)->isPast()
+                        && $record->unclaimed_reminders_sent >= 3;
+                })
+                ->action(function (RepairJob $record): void {
+                    try {
+                        app(UnclaimedDeviceService::class)->sendAbandonmentNotice($record, auth()->user());
+                        Notification::make()->success()->title('Abandonment notice sent')->send();
+                    } catch (ValidationException $exception) {
+                        Notification::make()->danger()->title('Notice not sent')->body(collect($exception->errors())->flatten()->first())->send();
+                    }
+                }),
+
+            Action::make('markAbandoned')
+                ->label('Mark abandoned')
+                ->icon('heroicon-o-trash')
+                ->color('danger')
+                ->visible(fn (RepairJob $record) => auth()->user()?->hasAnyRole(['super_admin', 'admin'])
+                    && $record->abandoned_at === null
+                    && $record->abandonment_notice_at !== null
+                    && $record->abandonment_notice_at->copy()->addDays(30)->isPast())
+                ->schema([
+                    Textarea::make('reason')
+                        ->label('Reason and where the device went')
+                        ->required()
+                        ->maxLength(1000),
+                ])
+                ->action(function (RepairJob $record, array $data): void {
+                    try {
+                        app(UnclaimedDeviceService::class)->markAbandoned($record, (string) $data['reason'], auth()->user());
+                        Notification::make()->success()->title('Device marked abandoned')->send();
+                    } catch (ValidationException $exception) {
+                        Notification::make()->danger()->title('Not changed')->body(collect($exception->errors())->flatten()->first())->send();
+                    }
                 }),
 
             Action::make('printJobCard')

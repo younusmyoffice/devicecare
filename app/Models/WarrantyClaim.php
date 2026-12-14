@@ -11,7 +11,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
  */
 class WarrantyClaim extends Model
 {
-    protected $fillable = ['repair_job_id', 'user_id', 'issue', 'status', 'resolution'];
+    protected $fillable = ['repair_job_id', 'user_id', 'issue', 'status', 'resolution', 'uncertain_offer'];
 
     protected function casts(): array
     {

@@ -175,9 +175,92 @@ class RepairService
         });
     }
 
-    public function approveQuote(RepairJob $job): RepairJob
+    /**
+     * Mark a quote as an uncertain outcome. The customer must accept this before
+     * approval, and the flag cannot be cleared once approval is recorded.
+     */
+    public function flagUncertain(RepairJob $job, string $reason, User $actor): RepairJob
     {
-        return $this->transition($job, RepairStatus::Approved, $job->user, 'Quote approved by customer');
+        return DB::transaction(function () use ($job, $reason, $actor) {
+            $job = RepairJob::lockForUpdate()->findOrFail($job->id);
+            if (! $actor->is_active || ! ($actor->hasAnyRole(['admin', 'super_admin', 'store_manager']) || ($actor->hasRole('technician') && $job->technician_id === $actor->id))) {
+                throw ValidationException::withMessages(['outcome_ack' => 'Not authorised for this repair.']);
+            }
+            if (trim($reason) === '') {
+                throw ValidationException::withMessages(['uncertain_reason' => 'Give the reason the outcome is uncertain.']);
+            }
+
+            if ($job->outcomeWasAcknowledged() || in_array($job->status, [
+                RepairStatus::Approved, RepairStatus::InProgress, RepairStatus::Ready,
+                RepairStatus::Delivered, RepairStatus::Completed,
+            ], true)) {
+                throw ValidationException::withMessages(['outcome_uncertain' => 'The customer has already accepted this repair; the uncertain-outcome flag cannot change now.']);
+            }
+
+            $job->update(['outcome_uncertain' => true, 'uncertain_reason' => trim($reason)]);
+            activity()->causedBy($actor)->performedOn($job)->withProperties(['reason' => trim($reason)])->log('Quote marked as uncertain outcome');
+
+            return $job->fresh();
+        });
+    }
+
+    public function clearUncertain(RepairJob $job, User $actor): RepairJob
+    {
+        return DB::transaction(function () use ($job, $actor) {
+            $job = RepairJob::lockForUpdate()->findOrFail($job->id);
+            if (! $actor->is_active || ! ($actor->hasAnyRole(['admin', 'super_admin', 'store_manager']) || ($actor->hasRole('technician') && $job->technician_id === $actor->id))) {
+                throw ValidationException::withMessages(['outcome_ack' => 'Not authorised for this repair.']);
+            }
+            if ($job->outcomeWasAcknowledged() || $job->status !== RepairStatus::QuoteSent) {
+                throw ValidationException::withMessages(['outcome_uncertain' => 'The uncertain-outcome flag cannot be cleared after approval.']);
+            }
+
+            $job->update(['outcome_uncertain' => false, 'uncertain_reason' => null]);
+            activity()->causedBy($actor)->performedOn($job)->log('Uncertain-outcome flag cleared before approval');
+
+            return $job->fresh();
+        });
+    }
+
+    /**
+     * Record the customer's acceptance. Online approval needs the acknowledgement
+     * tick; a staff-recorded approval needs the channel and a recorded acceptance.
+     */
+    public function approveQuote(RepairJob $job, string $channel = 'online', ?string $ip = null, ?User $actor = null, bool $acknowledged = false): RepairJob
+    {
+        return DB::transaction(function () use ($job, $channel, $ip, $actor, $acknowledged) {
+            $job = RepairJob::lockForUpdate()->findOrFail($job->id);
+            if ($actor && ! ($actor->hasAnyRole(['admin', 'super_admin', 'store_manager']) || ($actor->hasRole('technician') && $job->technician_id === $actor->id))) {
+                throw ValidationException::withMessages(['outcome_ack' => 'Not authorised for this repair.']);
+            }
+            if ($job->status !== RepairStatus::QuoteSent || ($actor ? ! in_array($channel, ['phone', 'shop'], true) : $channel !== 'online')) {
+                throw ValidationException::withMessages(['outcome_ack' => 'The approval is invalid or already recorded.']);
+            }
+            if ($job->isOutcomeUncertain()) {
+                if (! $acknowledged) {
+                    throw ValidationException::withMessages([
+                        'outcome_ack' => 'The customer must accept that the outcome is uncertain before this repair can start.',
+                    ]);
+                }
+
+                if (! in_array($channel, ['online', 'shop', 'phone'], true)) {
+                    throw ValidationException::withMessages(['outcome_ack_channel' => 'Record how the customer accepted.']);
+                }
+
+                $job->update([
+                    'outcome_acknowledged_at' => now(),
+                    'outcome_ack_channel' => $channel,
+                    'outcome_acknowledged_by' => $actor?->id ?? $job->user_id,
+                    'outcome_ack_ip' => $ip,
+                ]);
+
+                activity()->causedBy($actor ?? $job->user)->performedOn($job)->withProperties([
+                    'channel' => $channel, 'ip' => $ip,
+                ])->log('Customer accepted the uncertain outcome');
+            }
+
+            return $this->transition($job, RepairStatus::Approved, $job->user, $actor ? 'Quote approved by customer (recorded by staff)' : 'Quote approved by customer');
+        });
     }
 
     public function rejectQuote(RepairJob $job, ?string $reason = null): RepairJob
@@ -282,39 +365,48 @@ class RepairService
 
     public function transition(RepairJob $job, RepairStatus $next, ?User $actor = null, ?string $note = null): RepairJob
     {
-        if ($job->status === $next) {
-            return $job;
-        }
+        return DB::transaction(function () use ($job, $next, $actor, $note) {
+            $job = RepairJob::lockForUpdate()->findOrFail($job->id);
+            if (repair_only() && in_array($next, [RepairStatus::PickedUp, RepairStatus::Diagnosed], true)
+                && $job->intakes()->where('stage', 'intake')->doesntExist()) {
+                throw ValidationException::withMessages(['status' => 'Record the device intake before pickup or diagnosis.']);
+            }
+            if ($next === RepairStatus::Approved && $job->isOutcomeUncertain() && ! $job->outcomeWasAcknowledged()) {
+                throw ValidationException::withMessages(['outcome_ack' => 'The warning must be acknowledged before approval.']);
+            }
+            if ($job->status === $next) {
+                return $job;
+            }
 
-        if (! $job->status->canTransitionTo($next)) {
-            throw ValidationException::withMessages([
-                'status' => "Cannot change status from {$job->status->label()} to {$next->label()}.",
-            ]);
-        }
+            if (! $job->status->canTransitionTo($next)) {
+                throw ValidationException::withMessages([
+                    'status' => "Cannot change status from {$job->status->label()} to {$next->label()}.",
+                ]);
+            }
 
-        $from = $job->status;
+            $from = $job->status;
 
-        DB::transaction(function () use ($job, $next, $note) {
             $attributes = ['status' => $next];
 
             $attributes += match ($next) {
                 RepairStatus::Approved => ['approved_at' => now()],
+                RepairStatus::Ready => ['ready_at' => $job->ready_at ?? now()],
                 RepairStatus::Rejected => ['rejected_at' => now(), 'total' => $job->inspection_fee],
-                RepairStatus::Delivered => ['completed_at' => now(), 'warranty_until' => now()->addDays($job->warranty_days)->toDateString()],
-                RepairStatus::Completed => ['completed_at' => now(), 'warranty_until' => now()->addDays($job->warranty_days)->toDateString()],
+                RepairStatus::Delivered, RepairStatus::Completed => ['completed_at' => $job->completed_at ?? now(),
+                    'warranty_until' => $job->warranty_until ?? ($job->warranty_days && ! $job->quoteWasDeclined() ? ($job->completed_at ?? now())->copy()->addDays($job->warranty_days)->toDateString() : null)],
                 RepairStatus::Cancelled => ['cancelled_reason' => $note],
                 default => [],
             };
 
             $job->update($attributes);
+
+            event(new RepairStatusChanged($job->fresh(), $from, $next, $actor, $note));
+
+            if ($next === RepairStatus::Ready && $job->delivery_otp === null) {
+                $this->issueDeliveryOtp($job->fresh());
+            }
+
+            return $job->fresh();
         });
-
-        event(new RepairStatusChanged($job->fresh(), $from, $next, $actor, $note));
-
-        if ($next === RepairStatus::Ready && $job->delivery_otp === null) {
-            $this->issueDeliveryOtp($job->fresh());
-        }
-
-        return $job->fresh();
     }
 }

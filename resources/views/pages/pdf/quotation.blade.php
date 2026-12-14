@@ -19,6 +19,12 @@
         <tr><td><strong>Total</strong></td><td><strong>{{ money($job->quote_amount) }}</strong></td></tr>
         </tbody>
     </table>
+    @if ($job->isOutcomeUncertain())
+        <table style="margin-top:12px; border:1px solid #b45309; background:#fffbeb">
+            <tr><td style="border:none"><strong>Uncertain outcome.</strong> {{ $job->uncertain_reason }}<br>
+            The fault may return. This charge is not refundable. The 30-day warranty still covers the replaced part and our workmanship. Refund Policy: {{ route('pages.show', 'refund-policy') }}</td></tr>
+        </table>
+    @endif
     <p style="margin-top:14px">Approve online: {{ route('repair.quote.show', [$job->code, $job->approval_token]) }}</p>
     <p class="muted">Diagnosis is free. Quote valid for 7 days. No work begins until you approve. Warranty of {{ max(30, (int) $job->warranty_days) }} days from handover applies to the replaced part and workmanship. Repair charges are not refundable once approved work is done.</p>
     <p class="muted">Questions: {{ brand('support_email') ?: brand('email') }} · {{ brand('phone') }}</p>
