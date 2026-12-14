@@ -71,6 +71,9 @@ class Widget extends Component
             return;
         }
         $reply = app(AssistantService::class)->reply($chat, trim($this->message));
+        if (repair_only() && ! in_array($reply->reason, ['end_turn', 'handed_off'], true) && $chat->refresh()->status === 'active') {
+            app(StaffChat::class)->receive($chat, trim($this->message), $this->replyEmail, in_array($reply->reason, ['provider_error', 'unverified'], true));
+        }
         $this->notice = in_array($reply->reason, ['end_turn', 'refusal', 'max_tokens'], true) ? '' : $reply->text;
         $this->message = '';
     }

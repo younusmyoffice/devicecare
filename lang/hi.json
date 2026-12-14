@@ -868,5 +868,11 @@
     "A staff member will reply.": "हमारी टीम का सदस्य जवाब देगा।",
     "We are closed now. Staff will reply during the next opening hours, :hours (IST).": "अभी दुकान बंद है। टीम अगले कार्य समय में जवाब देगी। :hours (भारतीय समय)।",
     "Email for replies if you leave (optional)": "चैट छोड़ने पर जवाब के लिए ईमेल (वैकल्पिक)",
-    "Thanks for getting in touch. Which device needs repair?": "संपर्क करने के लिए धन्यवाद। किस डिवाइस की मरम्मत चाहिए?"
+    "Thanks for getting in touch. Which device needs repair?": "संपर्क करने के लिए धन्यवाद। किस डिवाइस की मरम्मत चाहिए?",
+    "A staff member will reply. You can also reach us through /contact.": "हमारी टीम जवाब देगी। आप /contact से भी संपर्क कर सकते हैं।",
+    "Repairs have a :days-day warranty from handover. Diagnosis, data backup and recovery have no warranty.": "डिवाइस मिलने से मरम्मत पर :days दिन की वारंटी है। जाँच, डेटा बैकअप और रिकवरी पर वारंटी नहीं है।",
+    "Diagnosis is free.": "जाँच मुफ़्त है।",
+    "Pickup and drop is available for this pincode.": "इस पिनकोड में पिकअप और डिलीवरी उपलब्ध है।",
+    "Please share your six-digit pincode to check pickup and drop.": "पिकअप और डिलीवरी जाँचने के लिए छह अंकों का पिनकोड दें।",
+    "We confirm the final quote after diagnosis.": "जाँच के बाद अंतिम अनुमान की पुष्टि करेंगे।"
 }

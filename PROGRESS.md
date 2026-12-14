@@ -28,6 +28,8 @@ Pulled dev fast-forward only at 30f28da. Preserved the intake, quote, reminders,
 
 **25 · staff chat.** Added customer and staff polling, a restricted inbox with a waiting count and optional sound, canned replies, ticket transfer and delayed email for unread replies. A guest fixture now supplies the actual session and checks cross-session denial. Chat, privacy and launch checks passed 21 tests and 141 assertions. Browser coverage for both sides is in zz-launch. Next ground the optional assistant and document the approval gate. AI stays off.
 
+**26–27 · optional AI.** Launch answers are local and bounded to approved data. Unverified questions go to staff. Only ambiguous supported topics may use the masked classifier with no tools. No live calls. Added activation and proposed privacy wording outside protected policies. Assistant and handoff tests passed 55 tests and 256 assertions. Removed two unreachable branches reported by PHPStan. Next extend the public crawl, journeys and readiness command.
+
 ## 14 December 2026 · mydeviceservice verification complete
 
 Completed the [13 December request](docs/agent-prompts/2026-12-13-full-test-and-finish.md) on dev. The checkout received the approved policies in b227c13 and the combined implementation in a3f0559 during the work. Verified 6cfed72 plus the exact changes in 6db907e and 3a54f2f in an isolated copy. Other in-progress work in the shared checkout is outside these measurements.
