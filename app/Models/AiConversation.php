@@ -12,6 +12,8 @@ use Illuminate\Support\Str;
  */
 class AiConversation extends Model
 {
+    protected $hidden = ['reply_email', 'session_id', 'verified_phone_hash'];
+
     protected $fillable = ['user_id', 'session_id', 'channel', 'locale'];
 
     protected static function booted(): void
@@ -23,7 +25,7 @@ class AiConversation extends Model
 
     protected function casts(): array
     {
-        return ['verified_until' => 'datetime'];
+        return ['verified_until' => 'datetime', 'staff_chat' => 'boolean', 'waiting_at' => 'datetime', 'reply_email' => 'encrypted'];
     }
 
     /** @return HasMany<AiMessage, $this> */

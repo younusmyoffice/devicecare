@@ -862,5 +862,11 @@
     "Two-factor authentication": "दो चरणों में सत्यापन",
     "Store these single-use recovery codes somewhere safe. They are shown only once.": "एक बार इस्तेमाल होने वाले इन रिकवरी कोड को सुरक्षित रखें। ये केवल एक बार दिखाई देंगे।",
     "Add a time-based account in your authenticator app with this setup key.": "इस कुंजी से प्रमाणक ऐप में समय-आधारित खाता जोड़ें।",
-    "Authenticator or recovery code": "प्रमाणक या रिकवरी कोड"
+    "Authenticator or recovery code": "प्रमाणक या रिकवरी कोड",
+    "Support replied": "सहायता टीम ने जवाब दिया",
+    "Our team replied to your chat. Reopen Support in the same browser to read the message.": "हमारी टीम ने चैट का जवाब दिया है। पढ़ने के लिए उसी ब्राउज़र में सहायता फिर से खोलें।",
+    "A staff member will reply.": "हमारी टीम का सदस्य जवाब देगा।",
+    "We are closed now. Staff will reply during the next opening hours, :hours (IST).": "अभी दुकान बंद है। टीम अगले कार्य समय में जवाब देगी। :hours (भारतीय समय)।",
+    "Email for replies if you leave (optional)": "चैट छोड़ने पर जवाब के लिए ईमेल (वैकल्पिक)",
+    "Thanks for getting in touch. Which device needs repair?": "संपर्क करने के लिए धन्यवाद। किस डिवाइस की मरम्मत चाहिए?"
 }

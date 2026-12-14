@@ -3,12 +3,12 @@
 namespace App\Livewire\Chat;
 
 use App\Models\AiConversation;
-use App\Models\Setting;
 use App\Models\Ticket;
 use App\Services\Ai\AssistantService;
 use App\Services\Ai\ConversationAccess;
 use App\Services\Ai\ToolRegistry;
 use App\Services\Ai\Tools\VerifyCustomer;
+use App\Services\StaffChat;
 use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\View\View;
 use Livewire\Attributes\Locked;
@@ -18,6 +18,8 @@ class Widget extends Component
 {
     #[Locked]
     public int $conversationId;
+
+    public string $replyEmail = '';
 
     public string $message = '';
 
@@ -37,7 +39,7 @@ class Widget extends Component
 
     private function ensureEnabled(): void
     {
-        abort_unless(Setting::get('ai.enabled', config('ai.enabled')), 404);
+        abort_unless(StaffChat::available(), 404);
     }
 
     private function chat(): AiConversation
@@ -59,6 +61,14 @@ class Widget extends Component
         }
         foreach ($keys as $key) {
             RateLimiter::hit($key, 60);
+        }
+        if ($chat->staff_chat || ! StaffChat::automated()) {
+            $this->validate(['replyEmail' => 'nullable|email|max:191']);
+            app(StaffChat::class)->receive($chat, trim($this->message), $this->replyEmail);
+            $this->message = '';
+            $this->notice = __('A staff member will reply.');
+
+            return;
         }
         $reply = app(AssistantService::class)->reply($chat, trim($this->message));
         $this->notice = in_array($reply->reason, ['end_turn', 'refusal', 'max_tokens'], true) ? '' : $reply->text;
@@ -104,7 +114,11 @@ class Widget extends Component
     {
         $chat = $this->chat();
 
-        return view('livewire.chat.widget', ['chat' => $chat, 'ticket' => $chat->status === 'handed_off' ? Ticket::with(['messages' => fn ($query) => $query->where('is_internal', false)->orderBy('id')])->find($chat->ticket_id) : null, 'messages' => $chat->messages()->where(fn ($q) => $q
+        if ($chat->staff_chat) {
+            cache()->put('staff-chat-read:'.$chat->id, (int) $chat->messages()->max('id'), now()->addDay());
+        }
+
+        return view('livewire.chat.widget', ['staffMode' => $chat->staff_chat || ! StaffChat::automated(), 'chat' => $chat, 'ticket' => $chat->status === 'handed_off' ? Ticket::with(['messages' => fn ($query) => $query->where('is_internal', false)->orderBy('id')])->find($chat->ticket_id) : null, 'messages' => $chat->messages()->where(fn ($q) => $q
             ->whereNull('stop_reason')->orWhere('stop_reason', '!=', 'tool_use'))->orderBy('id')->get()]);
     }
 }

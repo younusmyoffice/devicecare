@@ -1,6 +1,9 @@
-<section wire:cloak class="space-y-4">
+<section wire:cloak class="space-y-4" @if($staffMode && $chat->status==='active') wire:poll.visible.4s @endif>
     <h1 class="text-xl font-bold">{{ __('Support') }}</h1>
     <p class="text-sm">{{ __('This chat is saved for customer support.') }} <a class="underline" target="_blank" rel="noopener" href="{{ url('/privacy-policy') }}">{{ __('Privacy policy') }}</a></p>
+    @if($staffMode && \App\Services\StaffChat::outsideHours())
+        <p class="rounded bg-amber-50 p-3 text-sm">{{ __('We are closed now. Staff will reply during the next opening hours, :hours (IST).',['hours'=>shop_hours()]) }}</p>
+    @endif
     <div role="log" aria-live="polite" class="space-y-2">
         @foreach ($messages as $entry)
             <article wire:key="message-{{ $entry->id }}" class="rounded-lg bg-slate-100 p-3">
@@ -27,6 +30,7 @@
     @endif
     <p role="status">{{ $notice }}</p>
     @if ($chat->status === 'active')
+        @unless($staffMode)
         <div class="flex flex-wrap gap-2">
             @php
                 $chips = [];
@@ -41,21 +45,27 @@
             @endforeach
             <button type="button" class="rounded border px-2 py-1" wire:click="handoff">{{ __('Talk to a person') }}</button>
         </div>
+        @endunless
         <form wire:submit="send">
+            @if($staffMode && !auth()->check())
+                <label for="reply-email">{{ __('Email for replies if you leave (optional)') }}</label>
+                <input class="mb-2 w-full rounded border p-2" wire:model="replyEmail" type="email" id="reply-email">
+                @error('replyEmail')<p role="alert">{{ $message }}</p>@enderror
+            @endif
             <label for="chat-message">{{ __('Message') }}</label>
             <textarea id="chat-message" wire:model="message" maxlength="4000" required class="w-full rounded border p-2"></textarea>
             @error('message') <p role="alert">{{ $message }}</p> @enderror
             <button class="btn-primary">{{ __('Send') }}</button>
-            <span wire:loading wire:target="send" role="status">{{ __('Writing a reply…') }}</span>
+            <span wire:loading wire:target="send" role="status">{{ $staffMode?__('Sending…'):__('Writing a reply…') }}</span>
         </form>
-        @guest
+        @if(!$staffMode && !auth()->check())
             <details wire:ignore.self><summary>{{ __('Verify phone for tracking') }}</summary>
                 <form wire:submit="verifyPhone"><label>{{ __('Mobile number') }} <input wire:model="phone" type="tel" required></label><button>{{ __('Send verification code') }}</button></form>
                 @error('phone') <p role="alert">{{ $message }}</p> @enderror
                 <form wire:submit="confirmPhone"><label>{{ __('Verification code') }} <input wire:model="code" inputmode="numeric" autocomplete="one-time-code" maxlength="6" required></label><button>{{ __('Verify') }}</button></form>
                 @error('code') <p role="alert">{{ $message }}</p> @enderror
             </details>
-        @endguest
+        @endif
     @endif
     @if ($chat->status !== 'closed')
         <details><summary>{{ __('End and rate chat') }}</summary>

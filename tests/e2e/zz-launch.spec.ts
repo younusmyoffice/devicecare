@@ -188,3 +188,33 @@ test('repair-only email sign-in, three repairs, invoices, payments, handovers an
     }
     await staff.close();
 });
+
+test('guest staff chat resumes, receives a canned reply and continues in a private ticket with AI off',async ({page,browser})=>{
+    test.setTimeout(180_000);
+    await page.goto('/');
+    const consent=page.getByRole('button',{name:'Essential only'});
+    if(await consent.isVisible())await consent.click();
+    const open=async()=>page.getByRole('button',{name:'Support',exact:true}).click();
+    await open();
+    const chat=page.frameLocator('#support-dialog iframe');
+    await chat.locator('#reply-email').fill('chat-guest@example.test');
+    await chat.locator('#chat-message').fill('Screen flickers while charging');
+    await chat.getByRole('button',{name:'Send',exact:true}).click();
+    await expect(chat.getByRole('log')).toContainText('Screen flickers while charging');
+    await page.getByRole('button',{name:'Close chat'}).click();
+    const staff=await browser.newPage({baseURL:url,viewport:page.viewportSize()});
+    await loginStaff(staff,'admin','admin');
+    await staff.goto('/admin/live-chats');
+    await staff.getByRole('button',{name:/Chat #\d+ · Waiting/}).first().click();
+    await expect(staff.getByText('Screen flickers while charging',{exact:false})).toBeVisible();
+    await staff.getByRole('button',{name:'Device question'}).click();
+    await expect(staff.locator('#staff-reply')).toHaveValue(/Which device needs repair/);
+    await staff.getByRole('button',{name:'Send reply'}).click();
+    await expect(staff.getByRole('button',{name:/Chat #\d+ · Replied/})).toBeVisible();
+    await open();
+    await expect(chat.getByRole('log')).toContainText('Which device needs repair');
+    await staff.getByRole('button',{name:'Hand off to ticket'}).click();
+    await expect(staff.getByText(/Support ticket TKT-/)).toBeVisible();
+    await expect(chat.getByText(/Support ticket TKT-/)).toBeVisible({timeout:30000});
+    await staff.close();
+});

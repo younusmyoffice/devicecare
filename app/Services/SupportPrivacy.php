@@ -40,7 +40,7 @@ class SupportPrivacy
             $ids = (clone $chats)->select('id');
             DB::table('ai_messages')->whereIn('conversation_id', $ids)->update(['content' => json_encode('[removed]'), 'analytics_text' => null]);
             Lead::where('source_type', AiConversation::class)->whereIn('source_id', $ids)->delete();
-            $chats->update(['user_id' => null, 'session_id' => null, 'verified_phone_hash' => null, 'verified_until' => null, 'ticket_id' => null, 'status' => 'closed']);
+            $chats->update(['user_id' => null, 'session_id' => null, 'reply_email' => null, 'waiting_at' => null, 'verified_phone_hash' => null, 'verified_until' => null, 'ticket_id' => null, 'status' => 'closed']);
             $tickets = Ticket::where('user_id', $user->id);
             DB::table('support_attachments')->whereIn('ticket_message_id', DB::table('ticket_messages')->select('id')->whereIn('ticket_id', (clone $tickets)->select('id')))->delete();
             DB::table('inbound_support_receipts')->whereIn('ticket_id', (clone $tickets)->select('id'))->delete();
