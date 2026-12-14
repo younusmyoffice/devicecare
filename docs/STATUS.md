@@ -2,7 +2,7 @@
 
 ## Current
 
-15 December 2026 · Production runs `ff719aa`, with launch follow-up items 8–32 complete. The site is still private: `APP_ENV=staging`, noindex, simulated payments. See [the deploy log](DEPLOY-LOG.md).
+15 December 2026 · Production runs `ff719aa`, with launch follow-up items 8–32 complete. Since 15 December the site is public and indexable (release `358fe28`); `APP_ENV=staging` and simulated payments remain until the Cashfree live keys, with online-pay links hidden. See [the deploy log](DEPLOY-LOG.md).
 
 New in this release: intake records with private photos and a job card; uncertain-outcome quotes with a locked customer acknowledgement; collection reminders on days 7, 30 and 90, with notice and disposal switched off; staff waiver and refund limits, all ₹0 until the owner sets them; grievance and privacy cases with deadlines; consent and retention rules; shop alerts and the 08:30 summary; a pickup and drop run sheet with single-use handover codes; numbered cash and UPI receipts with daily totals; staff two-step login (enrolment due seven days after deploy); private repair photos and invoices; live staff chat with AI off; and separate daily upload backups to the local disk and B2. The [feature inventory](FEATURES.md) maps each item to code and tests. The [staff guide](STAFF-GUIDE.md) covers the shop workflow.
 

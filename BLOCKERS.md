@@ -16,7 +16,7 @@ The launch covers laptop, MacBook and desktop repairs. Standard prices for all 5
 | Owner | Approve the [11 draft FAQs](docs/FAQ-DRAFT.md) before any publication. They remain unpublished. The import refuses production and was exercised only against a disposable local test database. |
 | Owner | Website email now sends through Brevo from contact@mydeviceservice.com (see [the deploy log](docs/DEPLOY-LOG.md)); the test message and health check passed. Confirm the test email arrived in contact@, then check one real customer sign-in code, a quote and a ready message before opening. Renew the Brevo SMTP key before 15 December 2027, or sooner if the site sends nothing for 90 days. |
 | Owner and payment administrator | Configure live Cashfree credentials privately and explicitly authorise a controlled payment and transfer verification. Only local fakes and signed fixtures were used here. Keep the temporary hosted payment block while payments are simulated. |
-| Owner | Decide when to open publicly. Production runs `ff719aa` since 15 December (see [the deploy log](docs/DEPLOY-LOG.md)): migrations applied, upload and database backups reach local and B2, scheduler and queue running. `app:go-live-check` fails only on `APP_ENV=staging`, noindex, `PAYMENT_MODE=fake` and the three Cashfree keys. Switching to production mode and removing noindex waits for the owner. |
+| Owner | The site is public since 15 December (indexing on). Production mode waits only for the Cashfree live keys: then set `APP_ENV=production`, `PAYMENT_MODE=live`, `PAYMENT_SHOW_ONLINE_LINKS=true` and remove the `/pay` block (see [the deploy log](docs/DEPLOY-LOG.md)). |
 
 ## Historical handoffs
 

@@ -2,6 +2,13 @@
 
 Newest first. Server details and the full procedure are in [PRODUCTION-DEPLOY.md](PRODUCTION-DEPLOY.md).
 
+## 15 December 2026 — public launch, release 358fe28
+
+- Owner approved going public. `APP_STAGING_NOINDEX=false`: no noindex header or meta tag, `robots.txt` now comes from the app (static `public/robots.txt` removed) and lists the sitemap (99 URLs) and the private areas.
+- `APP_ENV` stays `staging` on purpose: the app refuses to boot in production mode while `PAYMENT_MODE=fake` and the Cashfree keys are missing. Switch to `APP_ENV=production` together with `PAYMENT_MODE=live`, the three Cashfree keys, `PAYMENT_SHOW_ONLINE_LINKS=true` and removal of the `/pay` block in `public_html/.htaccess`.
+- New `PAYMENT_SHOW_ONLINE_LINKS=false`: quote and repair pages say "Pay by cash or UPI when you collect your device" instead of "Pay online now".
+- Deployed with a hard-linked vendor from `ff719aa` (lock unchanged), no migrations. Health check 8/8 PASS. Removed release `b227c13`; rollback is `ff719aa`.
+
 ## 15 December 2026 — website email moved to Brevo
 
 - Zoho's free plan refuses SMTP ("554 Access Restricted"), so outgoing website email now goes through **Brevo** (free plan, 300 emails a day). contact@ stays on Zoho free for receiving and replying in the browser.
