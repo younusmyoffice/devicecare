@@ -2,11 +2,17 @@
 
 namespace App\Console\Commands;
 
+use App\Http\Middleware\RequireStaffFactor;
 use App\Models\User;
 use App\Services\Payments\PaymentManager;
+use App\Services\PickupArea;
+use App\Services\StaffChat;
+use App\Services\UnclaimedDeviceService;
 use Illuminate\Console\Command;
+use Illuminate\Console\Scheduling\Schedule;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\Schema;
 use Illuminate\Support\Facades\Storage;
 use Spatie\Backup\BackupDestination\BackupDestination;
 
@@ -54,6 +60,7 @@ class GoLiveCheck extends Command
         $this->checkSitemap();
         $this->checkPolicies();
         $this->checkRepairOnlyScope();
+        $this->checkLaunchOperations();
 
         $this->newLine();
         $this->table(['Check', 'Status', 'Detail'], array_map(fn ($row) => [
@@ -207,19 +214,36 @@ class GoLiveCheck extends Command
     {
         $disks = config('backup.backup.destination.disks', []);
         $this->check('Backup destination configured', $disks !== [], implode(', ', $disks));
-        $this->check('Backup schedule registered', true, 'backup:run --only-db daily at 02:00');
+        $commands = collect(app(Schedule::class)->events())->pluck('command')->filter();
+        foreach (['Database' => '', 'Files' => '-uploads'] as $type => $suffix) {
+            $option = $suffix ? '--only-files --config=upload_backup' : '--only-db';
+            $this->check($type.' backup scheduled', $commands->contains(fn ($command) => str_contains($command, 'backup:run '.$option)), $option);
+            foreach ($disks as $disk) {
+                try {
+                    $destination = BackupDestination::create($disk, config('backup.backup.name').$suffix);
+                    $latest = $destination->isReachable() ? $destination->newestBackup()?->date() : null;
+                    $this->check($type.' backup fresh on '.$disk, $latest && $latest->gte(now()->subHours((int) config('monitoring.backup_max_age_hours', 48))) && $latest->lte(now()), $latest?->toDateTimeString() ?? 'Missing or unreachable');
+                } catch (\Throwable) {
+                    $this->check($type.' backup fresh on '.$disk, false, 'Cannot read backup destination');
+                }
+            }
+        }
+    }
 
-        $name = (string) config('backup.backup.name');
-        $latest = collect($disks)
-            ->map(fn (string $disk) => BackupDestination::create($disk, $name)->newestBackup()?->date()->timestamp)
-            ->max();
+    protected function checkLaunchOperations(): void
+    {
+        $this->check('Brand email set', (bool) filter_var(brand('email'), FILTER_VALIDATE_EMAIL));
+        $this->check('Shop hours set', filled(brand('hours')), shop_hours());
+        $guarded = collect(['staff.runs', 'filament.admin.pages.dashboard', 'filament.technician.pages.dashboard', 'filament.agent.pages.dashboard'])->every(function ($name) {
+            $route = app('router')->getRoutes()->getByName($name);
 
-        $fresh = $latest !== null && (time() - $latest) <= 48 * 3600;
-        $this->check(
-            'A backup exists from the last 48 hours',
-            $fresh,
-            $latest ? 'Latest: '.date('Y-m-d H:i', $latest) : 'No backup found — run backup:run --only-db',
-        );
+            return $route && in_array(RequireStaffFactor::class, app('router')->gatherRouteMiddleware($route), true);
+        });
+        $this->check('Staff 2FA enforced', $guarded && Schema::hasColumn('users', 'staff_mfa_due_at'), 'Seven-day grace and recovery codes');
+        foreach (['Unclaimed-device process' => app(UnclaimedDeviceService::class)->processEnabled(), 'Pickup beyond city' => app(PickupArea::class)->beyondCityEnabled()] as $label => $state) {
+            $this->check($label, true, $state ? 'On — confirm approval' : 'Off by owner decision');
+        }
+        $this->check('AI off', ! config('ai.enabled') && ! StaffChat::automated(), StaffChat::automated() ? 'Enabled' : 'Staff answer chats');
     }
 
     protected function checkSitemap(): void

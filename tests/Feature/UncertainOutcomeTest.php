@@ -1,15 +1,18 @@
 <?php
 
 use App\Enums\RepairStatus;
+use App\Filament\Admin\Resources\RepairJobs\Pages\ListRepairJobs;
 use App\Models\NotificationLog;
 use App\Models\Service;
 use App\Models\User;
 use App\Services\InvoiceService;
 use App\Services\RepairDocumentService;
 use App\Services\RepairService;
+use Filament\Facades\Filament;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Validation\ValidationException;
+use Livewire\Livewire;
 
 uses(RefreshDatabase::class);
 
@@ -119,4 +122,15 @@ it('prevents direct approval and changing or replacing a recorded acceptance', f
     expect(fn () => $approved->update(['outcome_uncertain' => false]))->toThrow(ValidationException::class);
     expect(fn () => $service->approveQuote($job, 'shop', null, $staff, true))->toThrow(ValidationException::class);
     expect($job->fresh()->outcome_ack_channel)->toBe('phone');
+});
+
+it('mounts the actual Filament quote modal and validates a conditional reason', function () {
+    $this->actingAs(User::role('super_admin')->firstOrFail());
+    Filament::setCurrentPanel(Filament::getPanel('admin'));
+    $job = app(RepairService::class)->book(['service_mode' => 'walk_in'], User::factory()->create());
+    $job = app(RepairService::class)->transition($job, RepairStatus::Diagnosed);
+    Livewire::test(ListRepairJobs::class)
+        ->callTableAction('sendQuote', $job, ['amount' => 4200, 'uncertain' => true, 'warning_reason' => '', 'diagnosis' => 'Screen'])
+        ->assertHasTableActionErrors(['warning_reason' => 'required']);
+    expect($job->refresh()->status)->toBe(RepairStatus::Diagnosed);
 });

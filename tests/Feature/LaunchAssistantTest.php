@@ -22,7 +22,7 @@ it('grounds answers in live entries and sends unverified and payment questions t
     foreach (['Hours' => '09:00', 'Warranty' => '30-day', 'diagnosis' => 'free', 'price of Example screen service' => money(122200), 'pickup 560005' => 'available', 'privacy policy' => 'privacy-policy'] as $question => $expected) {
         expect($this->assistant->reply(AiConversation::create([]), $question)->text)->toContain($expected);
     }
-    foreach (['Do you pay insurance?', 'payment status', 'legal terms', 'Can you fix my tablet?', 'Something unknown', 'complaint'] as $q) {
+    foreach (['Do you pay insurance?', 'Is pickup insured?', 'payment status', 'legal terms', 'Can you fix my tablet?', 'Something unknown', 'complaint'] as $q) {
         $chat = AiConversation::create([]);
         expect($this->assistant->reply($chat, $q)->text)->toContain('staff member')->and($chat->refresh()->staff_chat)->toBeTrue();
     }

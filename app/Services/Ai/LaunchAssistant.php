@@ -20,7 +20,7 @@ final class LaunchAssistant
     {
         $chat->messages()->create(['role' => 'user', 'content' => $text]);
         $query = mb_strtolower(trim($text));
-        if (preg_match('/payment|charged|cashfree|upi|refund|insurance|legal|complain|dispute|lawyer|card number|password|otp|bank|भुगतान|बीमा|शिकायत|कानूनी|रिफंड/iu', $query)) {
+        if (preg_match('/payment|charged|cashfree|upi|refund|insur\w*|legal|complain|dispute|lawyer|card number|password|otp|bank|भुगतान|बीमा|शिकायत|कानूनी|रिफंड/iu', $query)) {
             return $this->staff($chat);
         }
         if (preg_match('/buyback|scrap|e-waste|amc\b|doorstep|refurbished|mobile|phone repair|tablet|smartphone|मोबाइल|टैबलेट/iu', $query)) {
@@ -53,7 +53,7 @@ final class LaunchAssistant
             $services = Service::availableForRepair()->with('category')->get()->filter(function ($service) use ($query) {
                 $name = mb_strtolower(trim($service->name));
 
-                return $name !== '' && str_contains($query, $name) && ! preg_match('/mobile|phone|tablet|doorstep|insurance|refund|amc\b|scrap|buyback/i', $name);
+                return $name !== '' && str_contains($query, $name) && ! preg_match('/mobile|phone|tablet|doorstep|insur\w*|refund|amc\b|scrap|buyback/i', $name);
             });
             $matching = $services->filter(fn ($service) => $service->category && str_contains($query, mb_strtolower($service->category->name)));
             if ($matching->isNotEmpty()) {
@@ -111,12 +111,12 @@ final class LaunchAssistant
         DB::transaction(function () use ($chat, $text, $reason, $cost, $tokens, $model) {
             $chat->messages()->create(['role' => 'assistant', 'content' => $text, 'stop_reason' => $reason, 'model' => $model, 'cost_paise' => $cost, 'input_tokens' => $tokens]);
             $chat->increment('total_tokens', $tokens);
-            $chat->increment('total_cost_paise',$cost);
+            $chat->increment('total_cost_paise', $cost);
             if ($reason !== 'end_turn') {
                 $chat->forceFill(['staff_chat' => true, 'waiting_at' => now()])->save();
             }
         });
 
-        return new AssistantReply($text,$reason);
+        return new AssistantReply($text, $reason);
     }
 }

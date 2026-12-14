@@ -101,10 +101,10 @@ test('repair-only email sign-in, three repairs, invoices, payments, handovers an
             await act(button(new RegExp(model)));
             await act(button(new RegExp(service)));
             await act(button('Continue'));
-            if (category === 'MacBook') await page.getByRole('radio', { name: /Pickup & Drop/ }).check();
+            if (category !== 'Laptop') await page.getByRole('radio', { name: /Pickup & Drop/ }).check();
             else await expect(page.getByRole('radio', { name: /Shop Visit/ })).toBeChecked();
             await act(page.locator('[wire\\:click="continueToAddress"]'));
-            if (category === 'MacBook') {
+            if (category !== 'Laptop') {
                 await page.locator('#pincode').fill('560005');
                 await button('Check').click();
                 await expect(page.getByText(/We serve this pincode/)).toBeVisible();
@@ -126,6 +126,20 @@ test('repair-only email sign-in, three repairs, invoices, payments, handovers an
             const code = (await page.getByText(/^RPR-\d+$/).first().innerText()).trim();
             expect(code).toMatch(/^RPR-\d+$/);
             message('repair_booked', code);
+            await staff.goto('/staff/devices/'+code+'/intake');
+            await staff.locator('#conditionNotes').fill('Screen flicker at intake');
+            await staff.locator('#visibleDamage').fill('Small scratch on the case');
+            await staff.locator('#accessories').fill('Power cable, case');
+            await staff.locator('#serialNumber').fill('TEST-'+code);
+            await staff.locator('#estimatedValue').fill('31000');
+            await staff.getByLabel('Device photos').setInputFiles(['public/icons/icon-192.png','public/icons/icon-512.png']);
+            await expect(staff.getByText('2 new photo(s) selected.')).toBeVisible({timeout:30000});
+            expect(await staff.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth)).toBe(true);
+            await staff.getByRole('button',{name:'Save record'}).click();
+            await expect(staff.getByText(/Intake recorded/)).toBeVisible({timeout:30000});
+            const card=await page.request.get('/repair/job-card/'+code);
+            expect(card.status()).toBe(200);
+            expect((await card.body()).subarray(0,5).toString()).toBe('%PDF-');
             await staff.goto('/admin/repair-jobs');
             const row = staff.locator('table tbody tr', { hasText: code });
             const action = async (name: string) => {
@@ -142,15 +156,28 @@ test('repair-only email sign-in, three repairs, invoices, payments, handovers an
                 await submit();
                 await expect(row).toContainText(next);
             };
+            if (category !== 'Laptop') await status('picked_up');
             await status('diagnosed');
             await action('Send quote');
             await dialog.getByLabel('Quote amount (₹)').fill('4200');
+            if(category==='MacBook'){
+                await dialog.getByLabel('Uncertain outcome').check();
+                await dialog.getByLabel('Reason the fault may return').fill('Intermittent connector failure');
+            }
             await dialog.getByLabel('Diagnosis').fill('Fault confirmed on bench.');
             await submit();
             await expect(row).toContainText('quote_sent');
             message('quote_sent', code);
             await page.goto('/account/repairs/'+code);
             await page.getByRole('link', { name: /Review & approve/ }).click();
+            if(category==='MacBook'){
+                await expect(page.getByText('Intermittent connector failure')).toBeVisible();
+                expect(message('quote_sent',code)).toContain('The fault may return');
+                const ack=page.locator('input[name=outcome_ack]');
+                await expect(ack).toHaveAttribute('required','');
+                await ack.check();
+                expect(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth)).toBe(true);
+            }
             await button(/Approve & start/).click();
             await expect(page.getByText(/This quote is approved/)).toBeVisible();
             await staff.reload();
@@ -181,11 +208,32 @@ test('repair-only email sign-in, three repairs, invoices, payments, handovers an
             }
             expect(sql("select concat(payment_method,':',payment_status,':',amount_paid) from repair_jobs where code='"+code+"'")).toBe(method+':paid:420000');
             await page.goto('/account/repairs/'+code);
+            if (category==='MacBook') expect(sql("select outcome_ack_channel from repair_jobs where code='"+code+"'")).toBe('online');
+            if (method!=='cashfree'){
+                const receipt=page.getByRole('link',{name:/Payment receipt RCPT-/});
+                await expect(receipt).toBeVisible();
+                const response=await page.request.get((await receipt.getAttribute('href'))!);
+                expect(response.status()).toBe(200);
+                expect((await response.body()).subarray(0,5).toString()).toBe('%PDF-');
+            }
             await page.locator('textarea[name="issue"]').fill('The same issue has returned after handover.');
             await button('Submit claim').click();
             await expect(page.getByText(/Warranty claim raised/i)).toBeVisible();
         });
     }
+    await page.goto('/grievance');
+    await page.locator('#g-subject').fill('Service follow-up');
+    await page.locator('#g-message').fill('Please confirm the next visit date.');
+    await button('Send grievance').click();
+    await expect(page.getByText(/Your grievance is recorded/)).toBeVisible();
+    await page.goto('/account/profile');
+    const [download]=await Promise.all([page.waitForEvent('download'),page.getByRole('link',{name:'Download my data'}).click()]);
+    expect(download.suggestedFilename()).toMatch(/\.json$/);
+    page.once('dialog',popup=>popup.accept());
+    await button('Request account deletion').click();
+    await page.goto('/privacy-request');
+    await expect(page.getByText(/PRV-.*Deletion/)).toBeVisible();
+    await expect(page.getByText(/PRV-.*Data export/)).toBeVisible();
     await staff.close();
 });
 

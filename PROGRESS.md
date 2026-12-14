@@ -30,6 +30,10 @@ Pulled dev fast-forward only at 30f28da. Preserved the intake, quote, reminders,
 
 **26–27 · optional AI.** Launch answers are local and bounded to approved data. Unverified questions go to staff. Only ambiguous supported topics may use the masked classifier with no tools. No live calls. Added activation and proposed privacy wording outside protected policies. Assistant and handoff tests passed 55 tests and 256 assertions. Removed two unreachable branches reported by PHPStan. Next extend the public crawl, journeys and readiness command.
 
+**28–30 · launch journeys.** Expanded the public route crawl, both sides of staff chat, all three intake and payment flows and go-live checks. Desktop staff chat passed. Opening the quote form returned HTTP 419. The focused modal test reproduced a type error in the Filament getter. Corrected the import and broadened the assistant handoff for cover-related requests. Next rerun the focused suites and both launch viewports before the full gates.
+
+**31 · full verification.** Modal regression red then green. Launch, readiness, policy and assistant checks passed 32 tests with 243 assertions. The new complete repair and two-sided chat journeys passed all four desktop and 390 px checks in 6.6 minutes in an isolated clone. Next run the full suite with bash storage/logs/mds32/gates from this checkout. Read storage/logs/mds32/{final,isolated1,isolated2,isolated3,lighthouse}.log for progress. Run one suite at a time. Record any failures, fix and rerun on the final code. Then finish item 32.
+
 ## 14 December 2026 · mydeviceservice verification complete
 
 Completed the [13 December request](docs/agent-prompts/2026-12-13-full-test-and-finish.md) on dev. The checkout received the approved policies in b227c13 and the combined implementation in a3f0559 during the work. Verified 6cfed72 plus the exact changes in 6db907e and 3a54f2f in an isolated copy. Other in-progress work in the shared checkout is outside these measurements.

@@ -2,6 +2,7 @@
 
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Artisan;
+use Illuminate\Support\Facades\Storage;
 
 uses(RefreshDatabase::class);
 
@@ -42,4 +43,24 @@ it('treats disabled SMS, WhatsApp, shipping and other services as decisions, not
     foreach (['SMS', 'WhatsApp', 'Courier shipping', 'Shop is off', 'Buyback is off', 'Scrap and e-waste is off'] as $item) {
         expect(preg_match('/  - .*'.preg_quote($item, '/').'/', $output))->toBe(0);
     }
+});
+
+it('reports the actual launch switches, MFA and the freshness of each disk independently', function () {
+    config(['backup.backup.name' => 'LaunchCheck', 'backup.backup.destination.disks' => ['local', 's3'], 'ai.enabled' => false]);
+    foreach (['local', 's3'] as $disk) {
+        $store = Storage::fake($disk);
+        $store->put('LaunchCheck/db.zip', 'db');
+        if ($disk === 'local') {
+            $store->put('LaunchCheck-uploads/files.zip', 'files');
+        }
+    }
+    Artisan::call('app:go-live-check');
+    $out = Artisan::output();
+    foreach (['Database backup scheduled', 'Files backup scheduled', 'Files backup fresh on local', 'Staff 2FA enforced', 'Brand email set', 'Shop hours set', 'AI off', 'Unclaimed-device process', 'Pickup beyond city'] as $label) {
+        expect($out)->toMatch('/'.preg_quote($label, '/').'[^\\n]*PASS/');
+    }
+    expect($out)->toMatch('/Files backup fresh on s3[^\\n]*FAIL/');
+    config(['ai.enabled' => true]);
+    Artisan::call('app:go-live-check');
+    expect(Artisan::output())->toMatch('/AI off[^\\n]*FAIL/');
 });
