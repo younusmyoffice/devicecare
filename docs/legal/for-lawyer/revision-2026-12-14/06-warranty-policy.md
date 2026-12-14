@@ -4,7 +4,7 @@ This policy explains the warranty on repair work by Mydeviceservice.com. It sits
 
 **Repair warranty**
 
-Repair cover is **30, 90 or 180 days** for the service shown on the quote and invoice, measured from handover. Diagnosis, data backup and data recovery carry no warranty period; the quote and invoice show "no warranty" for them. It covers the replaced part and our workmanship. If a covered repair fails, we will inspect it and repair or replace the failed part free of charge. The period is set per service when you book. Batteries, adapters and other consumables carry the same period as the repair they belong to, unless the quote states a shorter period.
+Repair cover is **30 days** from handover for the service shown on the quote and invoice. Diagnosis, data backup and data recovery carry no warranty period; the quote and invoice show "no warranty" for them. It covers the replaced part and our workmanship. If a covered repair fails, we will inspect it and repair or replace the failed part free of charge. Batteries, adapters and other consumables carry the same 30-day period as the repair they belong to.
 
 **What is not covered**
 
@@ -17,7 +17,7 @@ Repair cover is **30, 90 or 180 days** for the service shown on the quote and in
 
 **Transport for claims**
 
-Bring the device to our shop, or ask for pickup and drop where offered. Pickup and drop for a warranty claim is charged the same way as a normal booking. A covered failure is repaired again free of charge; repair charges are not refunded, unless the fault cannot be fixed, in which case the Refund Policy applies.
+Bring the device to our shop, or ask for pickup and drop where offered. Pickup and drop for a warranty claim is charged the same way as a normal booking. A covered failure is repaired again free of charge; repair charges are not refunded (see the Refund Policy).
 
 **How to claim**
 

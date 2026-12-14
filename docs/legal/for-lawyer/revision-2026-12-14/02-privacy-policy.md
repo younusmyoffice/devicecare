@@ -54,7 +54,7 @@ The support chat on our website is answered by our staff. It does not use an AI 
 | Login sessions | 120 minutes of inactivity |
 | Backups | 7 most recent, 16 daily and 8 weekly copies, then expiry under the backup schedule |
 | Financial, invoice and tax records | **10 years** from the end of the financial year in which the record was created, as required by tax and accounting law |
-| Repair job and warranty records (device, quote and acceptance, work done, warranty claims) | Until the warranty period ends, then **[2 years — lawyer to confirm]** to answer consumer claims; a record linked to an open claim or dispute is kept until it is closed |
+| Repair job and warranty records (device, quote and acceptance, work done, warranty claims) | **10 years** from the end of the financial year in which the repair was completed; a record linked to an open claim or dispute is kept until it is closed |
 | Marketing consent and withdrawal records | For as long as we rely on the consent and the period needed to evidence it |
 | Security and audit logs | For the configured log period and, where linked to a record, with that record |
 
