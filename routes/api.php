@@ -40,9 +40,10 @@ Route::prefix('v1')->name('api.v1.')->group(function () {
         ->middleware(['feature:buyback', 'auth:sanctum'])->name('buyback.store');
     Route::post('scrap/pickups', [ScrapPickupController::class, 'store'])->middleware('feature:scrap')->name('scrap.pickups.store');
 
-    Route::get('track/{code}', [ApiTrackController::class, 'show'])->name('track.show');
+    Route::get('track/{code}', [ApiTrackController::class, 'show'])->middleware(['web', 'throttle:30,1'])->name('track.show');
 
     Route::middleware(['auth:sanctum', RequireStaffFactor::class])->group(function () {
+        Route::get('staff/jobs/{code}/photos/{index}', [StaffController::class, 'photo'])->whereNumber('index')->middleware('feature:repairs')->name('staff.repair-photo');
         Route::post('auth/logout', [AuthController::class, 'logout'])->name('auth.logout');
 
         Route::get('me', [AccountController::class, 'show'])->name('me');

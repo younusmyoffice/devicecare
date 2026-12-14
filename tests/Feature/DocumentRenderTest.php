@@ -19,6 +19,7 @@ uses(RefreshDatabase::class);
 
 beforeEach(function () {
     $this->seed();
+    Storage::fake('local');
     Storage::fake('public');
 });
 
@@ -33,14 +34,16 @@ it('renders the GST invoice for a shop order', function () {
     $invoice = app(InvoiceService::class)->forOrder($order);
 
     expect($invoice->number)->not->toBeEmpty();
-    pdfIsValid(Storage::disk('public')->get($invoice->pdf_path));
+    pdfIsValid(Storage::disk('local')->get($invoice->pdf_path));
+    Storage::disk('public')->assertMissing($invoice->pdf_path);
 });
 
 it('renders the invoice for a repair job', function () {
     $job = RepairJob::query()->whereNotNull('quote_amount')->firstOrFail();
     $invoice = app(InvoiceService::class)->forRepair($job);
 
-    pdfIsValid(Storage::disk('public')->get($invoice->pdf_path));
+    pdfIsValid(Storage::disk('local')->get($invoice->pdf_path));
+    Storage::disk('public')->assertMissing($invoice->pdf_path);
 });
 
 it('renders the job card and the repair quotation for the right people only', function () {
@@ -102,4 +105,20 @@ it('renders the branded email layout with brand details', function () {
     expect($html)->toContain('Your repair is ready')
         ->toContain('RPR-1')
         ->toContain(brand('name'));
+});
+
+it('only moves legacy files after explicit application and retains the original on a hash mismatch', function () {
+    $public = Storage::disk('public');
+    $local = Storage::disk('local');
+    $path = 'invoices/INV-1234567.pdf';
+    $public->put($path, 'invoice proof');
+    $this->artisan('repairs:private-files')->assertSuccessful();
+    $public->assertExists($path);
+    $local->put($path, 'different content');
+    $this->artisan('repairs:private-files --apply')->assertFailed();
+    $public->assertExists($path);
+    $local->delete($path);
+    $this->artisan('repairs:private-files --apply')->assertSuccessful();
+    expect($local->get($path))->toBe('invoice proof');
+    $public->assertMissing($path);
 });

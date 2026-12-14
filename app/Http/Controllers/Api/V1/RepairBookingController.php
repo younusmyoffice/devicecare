@@ -86,11 +86,12 @@ class RepairBookingController extends Controller
             ->with(['services', 'statusLogs', 'deviceModel', 'brand'])
             ->firstOrFail();
 
-        if ($request->user()) {
-            abort_unless($job->user_id === null || $job->user_id === $request->user()->id, 403);
+        $user = $request->user('sanctum');
+        if ($job->user_id) {
+            abort_unless($user && $user->is_active && $job->user_id === $user->id, 403);
         } else {
             $phone = $request->query('phone');
-            abort_unless($phone && hash_equals((string) ($job->address_snapshot['phone'] ?? ''), app(OtpService::class)->normalise((string) $phone)), 403);
+            abort_unless(is_string($phone) && app(OtpService::class)->isValidIndianMobile($phone) && hash_equals((string) ($job->address_snapshot['phone'] ?? ''), app(OtpService::class)->normalise((string) $phone)), 403);
         }
 
         return new RepairJobResource($job);

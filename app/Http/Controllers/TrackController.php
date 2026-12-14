@@ -74,7 +74,7 @@ class TrackController extends Controller
             abort(404);
         }
 
-        return response()->download(storage_path('app/public/'.$invoice->pdf_path));
+        return $invoices->download($invoice);
     }
 
     protected function find(string $code)

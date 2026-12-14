@@ -88,7 +88,9 @@ class OtpService
             'ip' => request()->ip(),
         ]);
 
-        Cache::put('otp-last:'.$limiter, $code, now()->addMinutes(10));
+        if (app()->environment(['testing', 'local'])) {
+            Cache::put('otp-last:'.$limiter, $code, now()->addMinutes(10));
+        }
 
         Log::info('OTP generated', ['purpose' => $purpose->value, 'channel' => $channel]);
 

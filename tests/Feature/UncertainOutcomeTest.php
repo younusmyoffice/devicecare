@@ -88,7 +88,8 @@ it('prints the acknowledgement on the invoice and the job card', function () {
     expect($job->uncertainOutcomeLine())->toContain('Uncertain outcome (customer acknowledged on');
 
     $invoice = app(InvoiceService::class)->forRepair($job);
-    expect(Storage::disk('public')->exists($invoice->pdf_path))->toBeTrue();
+    expect(Storage::disk('local')->exists($invoice->pdf_path))->toBeTrue();
+    Storage::disk('public')->assertMissing($invoice->pdf_path);
 
     $pdf = app(RepairDocumentService::class)->jobCard($job)->output();
     expect(strlen($pdf))->toBeGreaterThan(1000);

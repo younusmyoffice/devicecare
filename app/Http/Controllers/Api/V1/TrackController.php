@@ -9,16 +9,28 @@ use App\Models\Order;
 use App\Models\RepairJob;
 use App\Models\RepairStatusLog;
 use App\Models\ScrapPickup;
+use Illuminate\Database\Eloquent\Model;
 use Illuminate\Http\JsonResponse;
 
 class TrackController extends Controller
 {
+    private function verified(Model $record): bool
+    {
+        $user = request()->user('sanctum');
+
+        return session('track.'.$record->getAttribute('code')) === true || ($user && $user->is_active && $record->getAttribute('user_id') === $user->id);
+    }
+
     public function show(string $code): JsonResponse
     {
         $code = strtoupper($code);
 
         if (str_starts_with($code, 'RPR-') && feature_enabled('repairs')) {
             $job = RepairJob::where('code', $code)->with('services')->firstOrFail();
+
+            if (! $this->verified($job)) {
+                return response()->json(['code' => $code, 'type' => 'repair', 'verification_required' => true]);
+            }
 
             return response()->json([
                 'type' => 'repair',
@@ -37,6 +49,10 @@ class TrackController extends Controller
 
         if (str_starts_with($code, 'ORD-') && feature_enabled('shop')) {
             $order = Order::where('code', $code)->firstOrFail();
+
+            if (! $this->verified($order)) {
+                return response()->json(['code' => $code, 'type' => 'order', 'verification_required' => true]);
+            }
 
             return response()->json([
                 'type' => 'order',
@@ -58,6 +74,10 @@ class TrackController extends Controller
         if (str_starts_with($code, 'SEL-') && feature_enabled('buyback')) {
             $request = BuybackRequest::where('code', $code)->firstOrFail();
 
+            if (! $this->verified($request)) {
+                return response()->json(['code' => $code, 'type' => 'buyback', 'verification_required' => true]);
+            }
+
             return response()->json([
                 'type' => 'buyback',
                 'code' => $request->code,
@@ -69,6 +89,10 @@ class TrackController extends Controller
 
         if (str_starts_with($code, 'SCR-') && feature_enabled('scrap')) {
             $pickup = ScrapPickup::where('code', $code)->firstOrFail();
+
+            if (! $this->verified($pickup)) {
+                return response()->json(['code' => $code, 'type' => 'scrap', 'verification_required' => true]);
+            }
 
             return response()->json([
                 'type' => 'scrap',

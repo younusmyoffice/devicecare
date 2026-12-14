@@ -45,7 +45,7 @@ class InvoiceForm
                     ->required()
                     ->numeric()
                     ->default(0),
-                TextInput::make('pdf_path')
+                TextInput::make('pdf_path')->disabled()->dehydrated(false)
                     ->default(null),
                 DateTimePicker::make('issued_at'),
             ]);

@@ -96,14 +96,14 @@ class RepairController extends Controller
 
     public function quote(RepairJob $job, string $token): View
     {
-        abort_unless(hash_equals((string) $job->approval_token, $token), 403);
+        abort_unless(hash_equals((string) $job->approval_token, $token) && (! auth()->check() || ! $job->user_id || auth()->id() === $job->user_id || auth()->user()->can('repair.quote')), 403);
 
         return view('pages.repair.quote', ['job' => $job->load('services', 'parts', 'user')]);
     }
 
     public function approveQuote(Request $request, RepairJob $job, string $token, RepairService $repairs): RedirectResponse
     {
-        abort_unless(hash_equals((string) $job->approval_token, $token), 403);
+        abort_unless(hash_equals((string) $job->approval_token, $token) && (! auth()->check() || ! $job->user_id || auth()->id() === $job->user_id), 403);
 
         if ($job->status === RepairStatus::QuoteSent) {
             if ($job->isOutcomeUncertain() && ! $request->boolean('outcome_ack')) {
@@ -127,7 +127,7 @@ class RepairController extends Controller
 
     public function rejectQuote(Request $request, RepairJob $job, string $token, RepairService $repairs): RedirectResponse
     {
-        abort_unless(hash_equals((string) $job->approval_token, $token), 403);
+        abort_unless(hash_equals((string) $job->approval_token, $token) && (! auth()->check() || ! $job->user_id || auth()->id() === $job->user_id), 403);
 
         if ($job->status === RepairStatus::QuoteSent) {
             $repairs->rejectQuote($job, $request->input('reason'));
@@ -147,7 +147,7 @@ class RepairController extends Controller
 
     public function quotePdf(RepairJob $job, string $token): Response
     {
-        abort_unless(hash_equals((string) $job->approval_token, $token), 403);
+        abort_unless(hash_equals((string) $job->approval_token, $token) && (! auth()->check() || ! $job->user_id || auth()->id() === $job->user_id || auth()->user()->can('repair.quote')), 403);
         abort_if($job->quote_amount === null, 404);
 
         $job->load('services', 'parts', 'user', 'brand', 'deviceModel');

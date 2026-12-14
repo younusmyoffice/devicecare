@@ -113,7 +113,7 @@ class RepairJobForm
                 Textarea::make('notes')
                     ->default(null)
                     ->columnSpanFull(),
-                Textarea::make('photos')
+                Textarea::make('photos')->disabled()->dehydrated(false)
                     ->default(null)
                     ->columnSpanFull(),
                 TextInput::make('cancelled_reason')

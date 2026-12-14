@@ -140,7 +140,7 @@ class AccountController extends Controller
 
         $invoice = $invoices->forOrder($order);
 
-        return response()->download(storage_path('app/public/'.$invoice->pdf_path));
+        return $invoices->download($invoice);
     }
 
     public function buybacks(): View

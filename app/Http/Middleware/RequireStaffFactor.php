@@ -18,6 +18,7 @@ class RequireStaffFactor
             return $next($request);
         }
         abort_unless($user->is_active, 403);
+        // Resolve the current factor state for each request, including long-lived workers.
         $enrolled = $this->factor->enrolled($user);
         if (! $enrolled && ! $this->factor->due($user)) {
             return $next($request);

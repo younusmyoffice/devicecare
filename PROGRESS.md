@@ -24,6 +24,8 @@ Pulled dev fast-forward only at 30f28da. Preserved the intake, quote, reminders,
 
 **23 · staff authentication.** Enforce enrolment after seven days with encrypted TOTP keys, replay protection and eight single-use recovery codes. Apply to authenticated web, panel and API access, customers optional. Removed factor fields from user editing. Staff, API, CRUD and permissions passed 42 tests and 301 assertions. Next protect stored documents, repair photos, tracking and panel actions.
 
+**24 · access review.** Checked OTP expiry and throttles, Cashfree signatures and replay, CSRF, CSP, HSTS, panel permissions, customer downloads and isolation. Restricted API tracking details and assigned photos. Moved new repair photos and generated invoices to private storage and strengthened PDF tests to assert both valid private files and public absence. Added a dry-run inventory and hash-verified legacy move for operations. Security checks passed 67 tests and 361 assertions, then 23 tests and 131 assertions including migration and cross-staff denial. Next finish staff chat and safeguard optional AI. No legacy files moved on servers.
+
 ## 14 December 2026 · mydeviceservice verification complete
 
 Completed the [13 December request](docs/agent-prompts/2026-12-13-full-test-and-finish.md) on dev. The checkout received the approved policies in b227c13 and the combined implementation in a3f0559 during the work. Verified 6cfed72 plus the exact changes in 6db907e and 3a54f2f in an isolated copy. Other in-progress work in the shared checkout is outside these measurements.

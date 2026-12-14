@@ -7,6 +7,7 @@ use App\Enums\RepairStatus;
 use App\Enums\ServiceMode;
 use App\Models\RepairJob;
 use App\Models\User;
+use App\Services\DeviceIntakeService;
 use App\Services\RepairDispatch;
 use App\Services\RepairService;
 use App\Services\StaffAuthorityService;
@@ -138,11 +139,15 @@ class RepairActions
                         ->multiple()
                         ->maxFiles(8)
                         ->maxSize(5120)
-                        ->disk('public')
+                        ->disk('local')->visibility('private')->preventFilePathTampering()
                         ->directory(fn (RepairJob $record) => 'repairs/'.$record->code)
                         ->required(),
                 ])
                 ->action(function (RepairJob $record, array $data): void {
+                    abort_unless(auth()->user()->can('repair.update') && DeviceIntakeService::canRecord($record, auth()->user()), 403);
+                    if (count($record->photos ?? []) + count($data['photos'] ?? []) > 8) {
+                        throw ValidationException::withMessages(['photos' => 'Maximum eight repair photos.']);
+                    }
                     $record->update([
                         'photos' => array_values(array_merge($record->photos ?? [], $data['photos'] ?? [])),
                     ]);

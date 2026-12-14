@@ -1,5 +1,8 @@
 <?php
 
+use App\Models\RepairJob;
+use App\Models\User;
+
 it('sends security headers on public web responses', function () {
     $response = $this->get('/');
 
@@ -11,6 +14,7 @@ it('sends security headers on public web responses', function () {
 
     $csp = (string) $response->headers->get('Content-Security-Policy');
     expect($csp)->toContain("default-src 'self'")
+        ->and($csp)->toContain("frame-ancestors 'self'")
         ->and($csp)->toContain("object-src 'none'")
         ->and($csp)->toContain('https://checkout.razorpay.com');
 });
@@ -42,4 +46,15 @@ it('only sends HSTS over https', function () {
 
     $secure = $this->withServerVariables(['HTTPS' => 'on'])->get('https://localhost/');
     $secure->assertHeader('Strict-Transport-Security', 'max-age=31536000; includeSubDomains');
+});
+
+it('withholds private tracking and quotation information from a different customer', function () {
+    $this->seed();
+    $job = RepairJob::whereNotNull('approval_token')->whereNotNull('user_id')->firstOrFail();
+    $other = User::factory()->create();
+    $this->getJson('/api/v1/track/'.$job->code)->assertOk()->assertJsonMissingPath('timeline')->assertJsonMissingPath('amount');
+    $this->actingAs($other)->get(route('repair.quote.show', [$job, $job->approval_token]))->assertForbidden();
+    $this->get(route('repair.quote.pdf', [$job, $job->approval_token]))->assertForbidden();
+    $this->get(route('repair.jobcard', $job))->assertForbidden();
+    $this->getJson('/api/v1/repair/bookings/'.$job->code)->assertForbidden();
 });

@@ -81,7 +81,8 @@ it('refuses job actions to customers and non-assigned technicians', function () 
     $this->patchJson('/api/v1/staff/jobs/RPR-STAFF1/status', ['status' => 'picked_up'])->assertForbidden();
 });
 
-it('stores technician photos on the public disk', function () {
+it('stores technician photos privately and restricts the download to assigned staff', function () {
+    Storage::fake('local');
     Storage::fake('public');
     Sanctum::actingAs($this->technician);
 
@@ -89,6 +90,11 @@ it('stores technician photos on the public disk', function () {
         'photos' => [UploadedFile::fake()->image('before.jpg')],
     ])->assertCreated()->assertJsonCount(1, 'data.photos');
 
+    Storage::disk('public')->assertMissing($this->job->fresh()->photos[0]);
+    Storage::disk('local')->assertExists($this->job->fresh()->photos[0]);
+    $this->getJson('/api/v1/staff/jobs/RPR-STAFF1/photos/0')->assertDownload();
+    Sanctum::actingAs($this->otherTechnician);
+    $this->getJson('/api/v1/staff/jobs/RPR-STAFF1/photos/0')->assertForbidden();
     expect($this->job->fresh()->photos)->toHaveCount(1);
 });
 
@@ -168,6 +174,7 @@ it('weighs a scrap pickup and pays it through the fake payout driver', function 
 });
 
 it('rejects invalid, oversized and excessive repair photos without saving any file', function () {
+    Storage::fake('local');
     Storage::fake('public');
     Sanctum::actingAs($this->technician);
     $endpoint = '/api/v1/staff/jobs/RPR-STAFF1/photos';
@@ -177,6 +184,7 @@ it('rejects invalid, oversized and excessive repair photos without saving any fi
     }
     $this->postJson($endpoint, ['photos' => array_fill(0, 9, UploadedFile::fake()->image('valid.jpg'))])
         ->assertUnprocessable()->assertJsonValidationErrors('photos');
+    expect(Storage::disk('local')->allFiles())->toBeEmpty();
     expect(Storage::disk('public')->allFiles())->toBeEmpty()
         ->and($this->job->fresh()->photos)->toBeEmpty();
 });

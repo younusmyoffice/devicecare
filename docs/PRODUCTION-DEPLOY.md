@@ -246,3 +246,7 @@ belong in an archive manifest.
 2. Select the matching database and uploads archives for the restore point. Verify checksums against the backup inventory, decrypt with the separately stored key and test both ZIPs in an isolated directory. Refuse absolute, parent-traversal and symlink entries.
 3. Restore the database into an empty isolated schema. Extract the uploads archive outside the web root. Restore its private and public trees to the corresponding shared storage/app folders. Preserve the existing environment and backup directories. Keep private files inaccessible over HTTP.
 4. Compare record counts and referenced file hashes. Check an authorised job card with photos, a ticket attachment and an invoice. Verify a different customer cannot fetch them. Reconcile writes between the two snapshots before switching. Restore the public storage symlink only, run health checks, and resume workers and writes after approval.
+
+### Private repair files
+
+In maintenance mode, after a verified database and uploads backup, inventory legacy public invoices and technician photos with `./bin/php artisan repairs:private-files`. Review the count. Run `./bin/php artisan repairs:private-files --apply` on the deployment host, using the host PHP binary. This verifies each copy by SHA-256 before removing the public file. A conflicting destination or unfamiliar file stops the command. Resolve any conflict and repeat the inventory until zero. Check authorised downloads and invalidate cached public copies. New uploads and PDFs use the private disk.

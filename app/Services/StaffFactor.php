@@ -17,7 +17,7 @@ class StaffFactor
 
     public function due(User $user): bool
     {
-        if (! $user->isStaff() && ! $user->roles->whereNotIn('name', ['customer', 'business_customer'])->count() && $user->permissions->isEmpty()) {
+        if (! $user->isStaff() && ! $user->loadMissing(['roles', 'permissions'])->roles->whereNotIn('name', ['customer', 'business_customer'])->count() && $user->permissions->isEmpty()) {
             return false;
         }
 

@@ -16,6 +16,7 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Validation\ValidationException;
+use Symfony\Component\HttpFoundation\StreamedResponse;
 
 /**
  * Staff (technician / pickup agent) endpoints used by the mobile staff mode.
@@ -100,15 +101,28 @@ class StaffController extends Controller
         ]);
 
         $job = $this->findJob($request, $code);
+        if (count($job->photos ?? []) + count($request->file('photos')) > 8) {
+            throw ValidationException::withMessages(['photos' => 'Maximum eight repair photos.']);
+        }
         $paths = $job->photos ?? [];
 
         foreach ($request->file('photos') as $photo) {
-            $paths[] = Storage::disk('public')->url($photo->store('repairs/'.$job->code, 'public'));
+            $paths[] = $photo->store('repairs/'.$job->code, 'local');
         }
 
         $job->update(['photos' => array_values($paths)]);
 
-        return response()->json(['data' => ['photos' => $job->photos]], 201);
+        return response()->json(['data' => ['photos' => collect($job->photos)->keys()->map(fn ($index) => route('api.v1.staff.repair-photo', [$job->code, $index]))]], 201);
+    }
+
+    public function photo(Request $request, string $code, int $index): StreamedResponse
+    {
+        $this->ensureStaff($request);
+        $job = $this->findJob($request, $code);
+        $path = $job->photos[$index] ?? '';
+        abort_unless(is_string($path) && preg_match('~^repairs/'.preg_quote($job->code, '~').'/[a-zA-Z0-9_-]+\.(jpg|jpeg|png|webp)$~iD', $path) && Storage::disk('local')->exists($path), 404);
+
+        return Storage::disk('local')->download($path, null, ['Cache-Control' => 'private, no-store']);
     }
 
     public function visits(Request $request): JsonResponse

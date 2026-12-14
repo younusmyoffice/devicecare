@@ -8,6 +8,7 @@ use App\Models\RepairJob;
 use Barryvdh\DomPDF\Facade\Pdf;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
+use Symfony\Component\HttpFoundation\BinaryFileResponse;
 
 class InvoiceService
 {
@@ -109,9 +110,21 @@ class InvoiceService
         $pdf = Pdf::loadView($view, $data)->setPaper('a4');
 
         $path = 'invoices/'.$invoice->number.'.pdf';
-        Storage::disk('public')->put($path, $pdf->output());
+        if (! Storage::disk('local')->put($path, $pdf->output())) {
+            throw new \RuntimeException('Invoice storage failed.');
+        }
 
         $invoice->update(['pdf_path' => $path]);
+    }
+
+    public function download(Invoice $invoice): BinaryFileResponse
+    {
+        $path = 'invoices/'.$invoice->number.'.pdf';
+        abort_unless(preg_match('/^[a-zA-Z0-9_-]+$/D', $invoice->number) && $invoice->pdf_path === $path, 404);
+        $disk = Storage::disk('local')->exists($path) ? 'local' : 'public';
+        abort_unless(Storage::disk($disk)->exists($path), 404);
+
+        return response()->download(Storage::disk($disk)->path($path), basename($path), ['Cache-Control' => 'private, no-store']);
     }
 
     protected function normaliseState(?string $state): string
