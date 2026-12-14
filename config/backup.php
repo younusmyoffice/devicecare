@@ -54,7 +54,8 @@ return [
                  * Set to `null` to include complete absolute path
                  * Example: base_path()
                  */
-                'relative_path' => null,
+                // Spatie's ZIP writer reads the base config even for --config overrides.
+                'relative_path' => realpath(storage_path('app')) ?: storage_path('app'),
             ],
 
             /*

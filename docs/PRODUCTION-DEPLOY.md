@@ -233,3 +233,16 @@ by pointing `current` at the previous release (restore the database too if the s
 4. `app:go-live-check` must pass; then submit the sitemap.
 5. Keep shop, buyback and scrap off until their stock, payouts and legal inputs are
    approved; enabling a flag restores its routes, menus, sitemap entries and AI tools.
+
+## Restore customer files and database together
+
+The 02:00 database archive retains its original directory. At 02:15 the scheduler runs
+`backup:run --only-files --config=upload_backup` to the same disks, under the app name
+with an `-uploads` suffix. Cleanup runs separately at 03:00. Health requires both sets
+on every disk. Keep the existing private Netherlands B2 destination. No credentials
+belong in an archive manifest.
+
+1. Pause writes, queue workers and scheduled changes. Make a verified rollback copy of the database and both upload directories.
+2. Select the matching database and uploads archives for the restore point. Verify checksums against the backup inventory, decrypt with the separately stored key and test both ZIPs in an isolated directory. Refuse absolute, parent-traversal and symlink entries.
+3. Restore the database into an empty isolated schema. Extract the uploads archive outside the web root. Restore its private and public trees to the corresponding shared storage/app folders. Preserve the existing environment and backup directories. Keep private files inaccessible over HTTP.
+4. Compare record counts and referenced file hashes. Check an authorised job card with photos, a ticket attachment and an invoice. Verify a different customer cannot fetch them. Reconcile writes between the two snapshots before switching. Restore the public storage symlink only, run health checks, and resume workers and writes after approval.

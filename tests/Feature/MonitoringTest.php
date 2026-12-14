@@ -7,11 +7,13 @@ use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\Process;
 use Illuminate\Support\Facades\Storage;
 use League\Flysystem\AwsS3V3\AwsS3V3Adapter;
+use Spatie\Backup\Config\Config;
 
 function healthyBackup(string $disk = 'drill'): void
 {
     Storage::fake($disk);
     config(['backup.backup.destination.disks' => [$disk], 'backup.backup.name' => 'DeviceCare']);
+    Storage::disk($disk)->put('DeviceCare-uploads/'.now()->format('Y-m-d-H-i-s').'.zip', 'fixture');
     Storage::disk($disk)->put('DeviceCare/'.now()->format('Y-m-d-H-i-s').'.zip', 'fixture');
 }
 
@@ -48,6 +50,9 @@ it('requires a recent backup on every configured disk', function () {
     ]);
     $backup = 'DeviceCare/'.now()->format('Y-m-d-H-i-s').'.zip';
     Storage::disk('local')->put($backup, 'fixture');
+    foreach (['local', 's3'] as $disk) {
+        Storage::disk($disk)->put('DeviceCare-uploads/'.basename($backup), 'fixture');
+    }
     Storage::disk('s3')->put($backup, 'fixture');
 
     $this->artisan('app:health-check')->assertSuccessful();
@@ -205,4 +210,50 @@ it('marks the audit report incomplete when a tool cannot run', function () {
     $this->artisan('app:audit-report')->assertFailed();
 
     Mail::assertSent(OperationsAlert::class, fn (OperationsAlert $mail) => str_contains($mail->subjectLine, 'incomplete'));
+});
+
+it('fails health for a missing or stale upload archive independently of database dumps', function () {
+    healthySignals();
+    $disk = Storage::disk('drill');
+    $disk->deleteDirectory('DeviceCare-uploads');
+    $this->artisan('app:health-check')->expectsOutputToContain('Last files backup')->assertFailed();
+    $old = 'DeviceCare-uploads/'.now()->subWeek()->format('Y-m-d-H-i-s').'.zip';
+    $disk->put($old, 'fixture');
+    touch($disk->path($old), now()->subWeek()->timestamp);
+    $this->artisan('app:health-check')->assertFailed();
+});
+
+it('backs up both upload roots without recursively copying archives, logs or generated assets', function () {
+    foreach (['local', 'public', 's3'] as $disk) {
+        Storage::fake($disk);
+    }
+    $private = Storage::disk('local');
+    $public = Storage::disk('public');
+    $private->put('device-intakes/sample.jpg', 'intake');
+    $private->put('MyTest/previous.zip', 'old');
+    $public->put('invoices/test.pdf', 'invoice');
+    $private->put('logs/app.log', 'log');
+    $public->put('build/script.js', 'asset');
+    $config = config('upload_backup');
+    $config['backup']['name'] = 'MyTest-uploads';
+    $config['backup']['destination']['disks'] = ['local', 's3'];
+    $config['backup']['password'] = null;
+    $files = &$config['backup']['source']['files'];
+    $files['include'] = [$private->path(''), $public->path('')];
+    $files['relative_path'] = dirname(rtrim($private->path(''), '/'));
+    $files['exclude'] = [$private->path('MyTest'), $private->path('logs'), $public->path('build')];
+    config(['upload_backup' => $config, 'backup.backup.source.files.relative_path' => $files['relative_path']]);
+    app()->forgetInstance(Config::class);
+    $this->artisan('backup:run', ['--only-files' => true, '--config' => 'upload_backup', '--disable-notifications' => true])->assertSuccessful();
+    foreach (['local', 's3'] as $disk) {
+        $archive = collect(Storage::disk($disk)->files('MyTest-uploads'))->sole();
+        $zip = new ZipArchive;
+        expect($zip->open(Storage::disk($disk)->path($archive)))->toBeTrue();
+        expect($zip->getFromName('local/device-intakes/sample.jpg'))->toBe('intake')
+            ->and($zip->getFromName('public/invoices/test.pdf'))->toBe('invoice')
+            ->and(collect(range(0, $zip->numFiles - 1))->map(fn ($i) => $zip->getNameIndex($i))
+                ->reject(fn ($path) => str_ends_with($path, '/'))->values()->all())
+            ->toEqualCanonicalizing(['local/device-intakes/sample.jpg', 'public/invoices/test.pdf']);
+        $zip->close();
+    }
 });

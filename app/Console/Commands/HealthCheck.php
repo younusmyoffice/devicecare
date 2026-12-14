@@ -145,16 +145,22 @@ class HealthCheck extends Command
 
     protected function checkBackup(): void
     {
+        $this->checkArchive('Last database backup', '');
+        $this->checkArchive('Last files backup', '-uploads');
+    }
+
+    protected function checkArchive(string $label, string $suffix): void
+    {
         $disks = config('backup.backup.destination.disks', []);
 
         if ($disks === []) {
-            $this->record('Last database backup', false, 'No backup disk configured');
+            $this->record($label, false, 'No backup disk configured');
 
             return;
         }
 
         try {
-            $name = (string) config('backup.backup.name');
+            $name = (string) config('backup.backup.name').$suffix;
             $maxAge = (int) config('monitoring.backup_max_age_hours');
             $fresh = true;
             $details = [];
@@ -183,12 +189,12 @@ class HealthCheck extends Command
                 $fresh = $fresh && (time() - (int) $latest) <= $maxAge * 3600;
             }
         } catch (\Throwable $exception) {
-            $this->record('Last database backup', false, $exception->getMessage());
+            $this->record($label, false, $exception->getMessage());
 
             return;
         }
 
-        $this->record('Last database backup', $fresh, implode('; ', $details));
+        $this->record($label, $fresh, implode('; ', $details));
     }
 
     protected function checkStorage(): void

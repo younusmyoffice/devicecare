@@ -9,6 +9,8 @@ Schedule::command('payouts:poll')->everyTenMinutes()->withoutOverlapping();
 Schedule::command('amc:send-expiry-reminders')->dailyAt('09:00')->withoutOverlapping();
 Schedule::command('amc:schedule-visits')->dailyAt('01:30')->withoutOverlapping();
 Schedule::command('backup:run --only-db')->dailyAt('02:00')->withoutOverlapping();
+Schedule::command('backup:run --only-files --config=upload_backup')->dailyAt('02:15')->withoutOverlapping();
+Schedule::command('backup:clean --config=upload_backup')->dailyAt('03:00')->withoutOverlapping();
 Schedule::command('backup:clean')->dailyAt('02:30')->withoutOverlapping();
 Schedule::command('backup:monitor')->dailyAt('06:00')->withoutOverlapping();
 Schedule::command('sitemap:generate')->dailyAt('03:15')->withoutOverlapping();

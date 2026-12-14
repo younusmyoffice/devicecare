@@ -4,6 +4,12 @@ Status: ✅ done and verified · 🟡 partial · ⛔ not built
 
 _Last updated: 2026-12-14_
 
+## 14 December 2026 · launch follow-up, items 8–32
+
+Pulled dev fast-forward only at 30f28da. Preserved the intake, quote, reminders, staff limits and privacy work from this checkout. Begin with item 22, daily backups of uploads and per-disk health, before checking items 8–15. Use one isolated test run at a time. Keep all providers and servers untouched. Decisions are tracked in BLOCKERS.md.
+
+**22 · uploads.** Added separate 02:15 upload backups and cleanup using the existing destination list. Health checks both archive sets on each disk. Corrected ZIP path handling after the first test exposed absolute paths. Monitoring passed 12 tests and 41 assertions on fake disks. Restore procedure in docs/PRODUCTION-DEPLOY.md. Next check intake, acknowledgement, reminders and limits in the existing work.
+
 ## 14 December 2026 · mydeviceservice verification complete
 
 Completed the [13 December request](docs/agent-prompts/2026-12-13-full-test-and-finish.md) on dev. The checkout received the approved policies in b227c13 and the combined implementation in a3f0559 during the work. Verified 6cfed72 plus the exact changes in 6db907e and 3a54f2f in an isolated copy. Other in-progress work in the shared checkout is outside these measurements.
