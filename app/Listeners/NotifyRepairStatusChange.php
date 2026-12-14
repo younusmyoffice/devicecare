@@ -25,17 +25,19 @@ class NotifyRepairStatusChange
         $key = match ($event->to) {
             RepairStatus::Booked => 'repair_booked',
             RepairStatus::TechnicianAssigned => 'technician_assigned',
+            RepairStatus::PickedUp => 'repair_picked_up',
+            RepairStatus::Diagnosed => 'repair_diagnosed',
+            RepairStatus::Approved => 'repair_approved',
+            RepairStatus::Rejected => 'repair_rejected',
+            RepairStatus::InProgress => 'repair_in_progress',
+            RepairStatus::QualityCheck => 'repair_quality_check',
+            RepairStatus::OnHold => 'repair_on_hold',
             RepairStatus::QuoteSent => 'quote_sent',
             RepairStatus::Ready => 'repair_ready',
             RepairStatus::Delivered => 'repair_delivered',
             RepairStatus::Completed => 'repair_completed',
             RepairStatus::Cancelled => 'repair_cancelled',
-            default => null,
         };
-
-        if (! $key) {
-            return;
-        }
 
         $job = $event->job;
         $trackUrl = route('track.show', ['code' => $job->code]);
@@ -50,7 +52,7 @@ class NotifyRepairStatusChange
             'amount' => money((int) ($job->quote_amount ?? $job->total)),
             'technician' => $job->technician?->name ?? 'Our technician',
             'outcome_warning' => $event->to === RepairStatus::QuoteSent && $job->isOutcomeUncertain()
-                ? "Uncertain outcome: {$job->uncertain_reason} The fault may return. This charge is not refundable. The 30-day warranty still covers the replaced part and workmanship. Refund Policy: ".route('pages.show', 'refund-policy')
+                ? __('Uncertain outcome').': '.$job->uncertain_reason.' '.__('The fault may return. This charge is not refundable. The 30-day warranty still covers the replaced part and workmanship.').' '.__('Refund Policy').': '.route('pages.show', 'refund-policy')
                 : '',
         ]);
     }

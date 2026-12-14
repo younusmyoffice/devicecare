@@ -6,6 +6,7 @@ The launch covers laptop, MacBook and desktop repairs. Standard prices for all 5
 
 | Who | Still needed before release |
 | --- | --- |
+| Owner | Which Google Business review URL should receive ratings? Review invitations stay off while the link is blank. |
 | Owner | What are the waiver and refund limits for an admin and a store manager, in rupees? All four are ₹0 until authorised. Should the unclaimed-device notice and disposal process be enabled? It stays off. Reminders still run. |
 | Owner | Confirm who handles grievances and privacy replies at contact@mydeviceservice.com. Confirm the staff accounts and sign off the trial. Record staff authority for charge and refund exceptions. The [approved policies](docs/legal/final/README.md) were revised in b227c13. They now specify contact@mydeviceservice.com and a 30-day repair warranty from handover. Diagnosis and data services have no warranty. |
 | Release engineer | Verify the website, templates and stored settings against the 14 December texts before publication. Check uncertain-outcome quote disclosure, warranty and claim eligibility, including non-repair services. The catalogue has 45 repairs at 30 days and 8 diagnosis or data entries at zero. |

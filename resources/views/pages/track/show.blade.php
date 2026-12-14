@@ -28,6 +28,12 @@
                         </div>
                         <div>
                             <h2 class="text-sm font-semibold">{{ __("Timeline") }}</h2>
+                            @if($record->out_for_drop_at)
+                                <p class="my-2 text-sm">{{ __('Out for drop') }} · {{ $record->out_for_drop_at->format('d M, h:i A') }}</p>
+                            @endif
+                            @foreach($record->warrantyClaims as $claim)
+                                <p class="my-2 text-sm">{{ __('Warranty claim') }} #{{ $claim->id }} · {{ __($claim->status->label()) }} · {{ $claim->updated_at->format('d M, h:i A') }}</p>
+                            @endforeach
                             <ol class="mt-2 space-y-3 border-l border-slate-200 pl-4">
                                 @forelse ($record->statusLogs as $log)
                                     <li class="relative">

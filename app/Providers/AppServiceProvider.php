@@ -28,6 +28,7 @@ use App\Services\Ai\Tools\TrackRepair;
 use App\Services\Ai\Tools\VerifyCustomer;
 use App\Services\Crm\CustomerTimeline;
 use App\Services\Crm\LeadCapture;
+use App\Services\NotificationService;
 use App\Services\Payments\PaymentManager;
 use App\Services\Shipping\FakeShippingProvider;
 use App\Services\Shipping\ShiprocketShippingProvider;
@@ -85,6 +86,20 @@ class AppServiceProvider extends ServiceProvider
 
     public function boot(): void
     {
+        $notifyClaim = function (WarrantyClaim $claim): void {
+            $job = $claim->repairJob;
+            if ($job) {
+                app(NotificationService::class)->send('warranty_update', $job->user, [
+                    'code' => $job->code, 'status' => __($claim->status->label()), 'track_url' => route('track.show', $job->code),
+                ]);
+            }
+        };
+        WarrantyClaim::created($notifyClaim);
+        WarrantyClaim::updated(function (WarrantyClaim $claim) use ($notifyClaim): void {
+            if ($claim->wasChanged('status')) {
+                $notifyClaim($claim);
+            }
+        });
         WarrantyClaim::created(fn ($claim) => app(ShopAlerts::class)->send('New warranty claim', $claim->repairJob?->code.' #'.$claim->id));
         ContactMessage::created(fn ($message) => app(ShopAlerts::class)->send('New contact message', 'Inbox reference #'.$message->id));
         if ($this->app->environment('production')) {

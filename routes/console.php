@@ -34,3 +34,5 @@ Schedule::command('app:audit-report')->weeklyOn(1, '04:30')->withoutOverlapping(
 Schedule::command('privacy:prune-challenges')->everyMinute()->withoutOverlapping();
 
 Schedule::call(fn () => app(ShopAlerts::class)->summary())->dailyAt('08:30')->timezone('Asia/Kolkata')->name('daily-repair-summary')->withoutOverlapping();
+
+Schedule::command('repairs:request-reviews')->dailyAt('10:00')->timezone('Asia/Kolkata')->withoutOverlapping();

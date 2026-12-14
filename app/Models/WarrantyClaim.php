@@ -7,6 +7,7 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 /**
+ * @property WarrantyClaimStatus $status
  * @property-read RepairJob|null $repairJob
  */
 class WarrantyClaim extends Model

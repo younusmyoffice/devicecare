@@ -2,6 +2,7 @@
 
 namespace App\Filament\Admin\Pages;
 
+use App\Console\Commands\RequestRepairReviews;
 use App\Models\Setting;
 use Filament\Forms\Components\TextInput;
 use Filament\Forms\Components\Toggle;
@@ -36,6 +37,7 @@ class RepairSettings extends Page
         foreach (self::LIMITS as $field => $key) {
             $values[$field] = (int) Setting::get($key, 0);
         }
+        $values['review_url'] = Setting::get('repairs.google_review_url', '');
         $this->form->fill($values);
     }
 
@@ -45,6 +47,8 @@ class RepairSettings extends Page
         foreach (self::LIMITS as $field => $key) {
             $fields[] = TextInput::make($field)->label(ucfirst(str_replace('_', ' ', $field)).' limit (paise)')->required()->integer()->minValue(0)->maxValue(999999999);
         }
+
+        $fields[] = TextInput::make('review_url')->label('Google Business review URL')->url()->maxLength(1000)->rules(['nullable', RequestRepairReviews::URL_RULE])->helperText('Blank disables review invitations.');
 
         return $schema->components($fields)->statePath('data');
     }
@@ -57,6 +61,7 @@ class RepairSettings extends Page
             foreach (self::LIMITS as $field => $key) {
                 Setting::set($key, (int) $state[$field], 'authority', 'integer');
             }
+            Setting::set('repairs.google_review_url', trim((string) ($state['review_url'] ?? '')), 'repairs');
             Setting::set('repairs.unclaimed_process', (int) $state['unclaimed'], 'repairs', 'boolean');
             activity()->causedBy(auth()->user())->withProperties($state)->log('Repair settings changed');
         });
