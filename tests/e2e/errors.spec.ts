@@ -10,7 +10,10 @@ for (const code of codes) {
         await expect(page.getByRole('link', { name: 'Mydeviceservice.com', exact: true })).toBeVisible();
         await expect(page.getByRole('link', { name: 'Go to the home page' })).toBeVisible();
         await expect(page.getByRole('link', { name: 'Contact support' })).toBeVisible();
-        await expect(page.getByText('support@mydeviceservice.com')).toBeVisible();
+        const email = page.getByRole('link', { name: 'contact@mydeviceservice.com', exact: true });
+        await expect(email).toBeVisible();
+        await expect(email).toHaveAttribute('href', 'mailto:contact@mydeviceservice.com');
+        await expect(page.locator('body')).not.toContainText('support@mydeviceservice.com');
 
         const overflow = await page.evaluate(
             () => document.documentElement.scrollWidth - document.documentElement.clientWidth,

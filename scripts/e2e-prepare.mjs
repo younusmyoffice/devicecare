@@ -16,7 +16,8 @@ const mysql = existsSync('/Applications/XAMPP/xamppfiles/bin/mysql')
     ? '/Applications/XAMPP/xamppfiles/bin/mysql'
     : 'mysql';
 
-const env = { ...process.env, DB_CONNECTION: 'mysql', DB_HOST: '127.0.0.1', DB_PORT: '3306', DB_SOCKET: '', DB_URL: '', DB_DATABASE: DB, APP_ENV: 'local' };
+const env = { ...process.env, DB_CONNECTION: 'mysql', DB_HOST: '127.0.0.1', DB_PORT: '3306', DB_SOCKET: '', DB_URL: '', DB_DATABASE: DB, APP_ENV: 'local',
+    BRAND_EMAIL: 'contact@mydeviceservice.com', BRAND_SUPPORT_EMAIL: 'contact@mydeviceservice.com' };
 const run = (command) => execSync(command, { stdio: 'inherit', env });
 
 console.log(`[e2e] re-creating ${DB}`);

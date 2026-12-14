@@ -58,6 +58,38 @@ it('bills nothing after a quote is declined, whatever fee is stored', function (
     expect(Payment::whereMorphedTo('payable', $job)->exists())->toBeFalse();
 });
 
+it('retains the original amount on legacy jobs when a quote is declined', function (int $fee) {
+    Storage::fake('public');
+    $owner = User::factory()->create();
+    $repairs = app(RepairService::class);
+    $job = $repairs->book(['service_ids' => [Service::firstOrFail()->id]], $owner);
+    // Historic jobs may have been booked before free diagnosis took effect.
+    expect($job->inspection_fee)->toBe(0);
+    $job->update(['inspection_fee' => $fee]);
+    Setting::set('brand.inspection_fee', 0, 'brand', 'integer');
+    expect($job->fresh()->inspection_fee)->toBe($fee);
+    $job = $repairs->transition($job, RepairStatus::Diagnosed);
+    $job = $repairs->sendQuote($job, 150000);
+    $this->actingAs($owner)->get(route('track.invoice', $job->code))->assertNotFound();
+    $this->get(route('payables.pay', ['repair', $job->code]))->assertNotFound();
+
+    $job = $repairs->rejectQuote($job);
+    $job = $repairs->transition($job, RepairStatus::Completed);
+    $job->recalculateTotals();
+    expect($job->quote_amount)->toBe(150000)->and($job->total)->toBe($fee);
+    expect(fn () => $repairs->recordPayment($job, PaymentMethod::Cash, 150000))
+        ->toThrow(ValidationException::class);
+    $invoice = app(InvoiceService::class)->forRepair($job);
+    expect($invoice->total)->toBe($fee);
+    if ($fee === 0) {
+        $this->get(route('payables.pay', ['repair', $job->code]))->assertNotFound();
+        expect(Payment::whereMorphedTo('payable', $job)->exists())->toBeFalse();
+    } else {
+        $this->get(route('payables.pay', ['repair', $job->code]))->assertOk();
+        expect(Payment::whereMorphedTo('payable', $job)->sole()->amount)->toBe($fee);
+    }
+})->with([0, 29900]);
+
 it('schedules the agreed annual visit count on purchase without duplicates on rerun', function (string $slug, int $count) {
     $this->travelTo(now()->startOfMonth());
     $plan = AmcPlan::where('slug', $slug)->sole();

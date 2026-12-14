@@ -61,6 +61,8 @@ export default defineConfig({
             APP_URL: baseURL,
             OTP_DRIVER: 'log',
             MAIL_MAILER: 'array',
+            BRAND_EMAIL: 'contact@mydeviceservice.com',
+            BRAND_SUPPORT_EMAIL: 'contact@mydeviceservice.com',
             PAYMENT_MODE: 'fake',
             SMS_DRIVER: 'log',
             WHATSAPP_DRIVER: 'log',
