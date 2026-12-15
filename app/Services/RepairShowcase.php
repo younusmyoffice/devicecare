@@ -25,7 +25,7 @@ class RepairShowcase
         ['key' => 'battery', 'title' => 'Battery replacement', 'copy' => 'Battery that drains fast, swells or will not charge.', 'match' => ['battery'], 'except' => ['cmos']],
         ['key' => 'keyboard', 'title' => 'Keyboard & touchpad', 'copy' => 'Missing, sticky or dead keys and unresponsive touchpads.', 'match' => ['keyboard', 'touchpad', 'trackpad']],
         ['key' => 'charging', 'title' => 'Charging & power', 'copy' => 'Charging port, DC jack, MagSafe and adapter problems.', 'match' => ['charging', 'adapter', 'power socket', 'smps']],
-        ['key' => 'motherboard', 'title' => 'Motherboard & chip-level', 'copy' => 'No power, no display or board faults diagnosed at component level.', 'match' => ['motherboard', 'logic board', 'gpu']],
+        ['key' => 'motherboard', 'title' => 'Motherboard & chip-level', 'copy' => 'No power, no display or board faults diagnosed at component level.', 'match' => ['motherboard', 'logic board']],
         ['key' => 'liquid', 'title' => 'Liquid damage', 'copy' => 'Water, tea or coffee spills cleaned and treated as soon as possible.', 'match' => ['liquid']],
         ['key' => 'cooling', 'title' => 'Overheating & fan', 'copy' => 'Dust cleaning, fan service and fresh thermal paste.', 'match' => ['overheating', 'fan']],
         ['key' => 'upgrade', 'title' => 'SSD & RAM upgrade', 'copy' => 'Faster start-up and multitasking with an SSD or more memory.', 'match' => ['ssd', 'ram']],
