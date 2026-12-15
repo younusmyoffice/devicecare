@@ -2,6 +2,13 @@
 
 Newest first. Server details and the full procedure are in [PRODUCTION-DEPLOY.md](PRODUCTION-DEPLOY.md).
 
+## 15 December 2026 — FAQ, nearby pickup and service images, release 4234cbd
+
+- Owner approved the repair FAQ. `app:publish-faq` created all 11 answers (shown on `/repair`, the home page and `/faq`). Answer 6 now says cash or UPI at collection; restore the Cashfree wording when online payment goes live.
+- Owner approved nearby pickup: `service_area.pickup_beyond_city=true`. Pickup now covers 135 PINs (102 city + 33 nearby Karnataka) at the same ₹0 charge; Hosur and other out-of-state PINs stay excluded.
+- Every service on device pages, model price tables and the booking form shows its repair illustration; booking step 1 shows device pictures.
+- Database backup first, no migrations, vendor hard-linked from `3f4060b`. Health check 8/8 PASS. Releases kept: `4234cbd` (live) and `3f4060b` (rollback).
+
 ## 15 December 2026 — blue repair landing, release 3f4060b (+ d076a95)
 
 - Blue theme across the site, emails, PDFs, app manifest and staff panels. New repair landing on `/` and `/repair`: 12 illustrated repair groups with each group's lowest catalogue price, devices, 14 brands, why us, shop visit or pickup, how it works and shop details. Invented home statistics removed.

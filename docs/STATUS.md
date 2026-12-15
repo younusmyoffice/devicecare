@@ -2,13 +2,13 @@
 
 ## Current
 
-15 December 2026 · Production runs `ff719aa`, with launch follow-up items 8–32 complete. Since 15 December the site is public and indexable, with the blue repair landing (release `3f4060b`); `APP_ENV=staging` and simulated payments remain until the Cashfree live keys, with online-pay links hidden. See [the deploy log](DEPLOY-LOG.md).
+15 December 2026 · Production runs `ff719aa`, with launch follow-up items 8–32 complete. Since 15 December the site is public and indexable, with the blue repair landing, published repair FAQs and nearby Karnataka pickup (release `4234cbd`); `APP_ENV=staging` and simulated payments remain until the Cashfree live keys, with online-pay links hidden. See [the deploy log](DEPLOY-LOG.md).
 
 New in this release: intake records with private photos and a job card; uncertain-outcome quotes with a locked customer acknowledgement; collection reminders on days 7, 30 and 90, with notice and disposal switched off; staff waiver and refund limits, all ₹0 until the owner sets them; grievance and privacy cases with deadlines; consent and retention rules; shop alerts and the 08:30 summary; a pickup and drop run sheet with single-use handover codes; numbered cash and UPI receipts with daily totals; staff two-step login (enrolment due seven days after deploy); private repair photos and invoices; live staff chat with AI off; and separate daily upload backups to the local disk and B2. The [feature inventory](FEATURES.md) maps each item to code and tests. The [staff guide](STAFF-GUIDE.md) covers the shop workflow.
 
 Verification on `ff719aa`: Pest passed 782 tests with 4,281 assertions in an isolated database. Pint, PHPStan level 5, both dependency audits, the Vite build and the AI docs check passed. Two consecutive isolated Playwright runs passed: the first 85/85 mobile, the second 85/85 desktop. On production, the database and upload backups reached both disks and the scheduler heartbeat is current. The legacy file inventory found 0 public files. Public pages return 200, hidden services 404 and `/pay` 403.
 
-Open items are in [BLOCKERS.md](../BLOCKERS.md): website email now goes through Brevo (confirm real messages arrive); Cashfree live keys; staff two-step enrolment; staff limits; the review link; FAQ approval; nearby pickup routes; and the decision to open publicly.
+Open items are in [BLOCKERS.md](../BLOCKERS.md): website email now goes through Brevo (confirm real messages arrive); Cashfree live keys; staff two-step enrolment; staff limits; the review link; and the decision to open publicly.
 
 ### Previous measurements
 

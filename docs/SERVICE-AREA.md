@@ -2,7 +2,7 @@
 
 The shop accepts visits from every pincode. Pickup and drop uses an exact list, with a ₹0 default charge. Admin → Settings → Service area controls the list and charge. Removing a pincode takes it out of service even if an older delivery table contains it. An empty list closes pickup. Re-running the seeder preserves saved choices.
 
-The nearby group stays **off** until the owner confirms each route. The [14 December revision](legal/final/README.md) records legal approval for nearby service within Karnataka. Its entries cannot be promoted into the city group through the form. No Tamil Nadu or other out-of-state PIN is eligible. There is no distance calculation.
+The owner switched the nearby group **on** on 15 December 2026, so pickup covers all 135 PINs below. The [14 December revision](legal/final/README.md) records legal approval for nearby service within Karnataka. Its entries cannot be promoted into the city group through the form. No Tamil Nadu or other out-of-state PIN is eligible. There is no distance calculation.
 
 Source — [Department of Posts, All India Pincode Directory](https://www.data.gov.in/resource/all-india-pincode-directory-till-last-month), [CSV](https://www.data.gov.in/sites/default/files/dataurl03122020/pincode.csv) checked on 14 December 2026. One representative post office is shown per PIN. The union includes all Bengaluru Urban records in that file. Non-city 562 codes including Anekal, mixed districts, airport and special offices are held with Bengaluru Rural and selected adjacent Karnataka towns for owner review. Confirm actual pickup feasibility, especially special offices, before enabling. New codes require checking the directory and updating `config/pickup.php` first.
 
@@ -113,7 +113,7 @@ Source — [Department of Posts, All India Pincode Directory](https://www.data.g
 | 560115 | Kannamangala |
 | 560116 | Kaggalipura P.O |
 
-## Nearby Karnataka, disabled by default (33)
+## Nearby Karnataka, enabled 15 December 2026 (33)
 
 | PIN | Post office |
 | --- | --- |
