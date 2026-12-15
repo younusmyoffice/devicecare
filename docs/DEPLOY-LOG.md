@@ -2,6 +2,13 @@
 
 Newest first. Server details and the full procedure are in [PRODUCTION-DEPLOY.md](PRODUCTION-DEPLOY.md).
 
+## 15 December 2026 — blue repair landing, release 3f4060b (+ d076a95)
+
+- Blue theme across the site, emails, PDFs, app manifest and staff panels. New repair landing on `/` and `/repair`: 12 illustrated repair groups with each group's lowest catalogue price, devices, 14 brands, why us, shop visit or pickup, how it works and shop details. Invented home statistics removed.
+- Database backup first, no migrations, vendor hard-linked from `358fe28` (lock unchanged). Health check 8/8 PASS. Full local Pest before release: 787 passed, 4,308 assertions.
+- `d076a95` (motherboard card priced from board repairs only, now from ₹4,000) was copied into `releases/3f4060b` as a single file and `optimize` rerun.
+- Releases kept: `3f4060b` (live) and `358fe28` (rollback); `ff719aa` removed.
+
 ## 15 December 2026 — public launch, release 358fe28
 
 - Owner approved going public. `APP_STAGING_NOINDEX=false`: no noindex header or meta tag, `robots.txt` now comes from the app (static `public/robots.txt` removed) and lists the sitemap (99 URLs) and the private areas.
