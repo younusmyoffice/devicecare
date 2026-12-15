@@ -5,7 +5,7 @@
 ```
 ~/domains/mydeviceservice.com/staging/current         -> releases/<sha>
 ~/domains/mydeviceservice.com/staging/releases/<sha>  release; .env and storage link to ../../shared
-~/domains/mydeviceservice.com/staging/shared/.env     staging settings (DB u972902690_mdsstaging)
+~/domains/mydeviceservice.com/staging/shared/.env     staging settings (DB u972902690_dcstage)
 ~/domains/mydeviceservice.com/staging/shared/storage  uploads, private files, logs
 ~/domains/mydeviceservice.com/public_html/staging     subdomain root: .htaccess + public -> staging/current/public
 ```
