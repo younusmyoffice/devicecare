@@ -70,8 +70,8 @@ class BrandingSettings extends Page
                     FileUpload::make('og_image')->image()->disk('public')->directory('brand'),
                 ]),
                 Section::make('Colours')->columns(2)->schema([
-                    ColorPicker::make('primary_color')->default('#0F766E'),
-                    ColorPicker::make('accent_color')->default('#F59E0B'),
+                    ColorPicker::make('primary_color')->default('#1D4ED8'),
+                    ColorPicker::make('accent_color')->default('#0EA5E9'),
                 ]),
                 Section::make('Contact & compliance')->columns(2)->schema([
                     TextInput::make('phone')->tel(),

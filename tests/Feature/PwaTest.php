@@ -19,7 +19,7 @@ it('serves a branding-driven manifest with installable icons', function () {
     expect($manifest['name'])->toBe(brand('name'))
         ->and($manifest['start_url'])->toBe('/?source=pwa')
         ->and($manifest['display'])->toBe('standalone')
-        ->and($manifest['theme_color'])->toBe(brand('primary_color', '#0F766E'))
+        ->and($manifest['theme_color'])->toBe(brand('primary_color', '#1D4ED8'))
         ->and(collect($manifest['icons'])->pluck('purpose'))->toContain('maskable')
         ->and(file_exists(public_path('icons/icon-maskable-512.png')))->toBeTrue()
         ->and(file_exists(public_path('icons/icon-192.png')))->toBeTrue();

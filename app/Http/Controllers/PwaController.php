@@ -19,7 +19,7 @@ class PwaController extends Controller
             'display' => 'standalone',
             'orientation' => 'portrait',
             'background_color' => '#ffffff',
-            'theme_color' => brand('primary_color', '#0F766E'),
+            'theme_color' => brand('primary_color', '#1D4ED8'),
             'categories' => feature_enabled('shop') ? ['shopping', 'business'] : ['business'],
             'shortcuts' => array_values(array_filter([
                 'repairs' => ['name' => 'Book a repair', 'url' => '/repair/book', 'icons' => [['src' => '/icons/icon-192.png', 'sizes' => '192x192']]],
@@ -41,14 +41,14 @@ class PwaController extends Controller
                 'name' => brand('name').' Technician',
                 'short_name' => 'MDS Technician',
                 'description' => feature_enabled('amc') ? 'Assigned repair jobs, status updates, AMC visits and delivery OTP.' : 'Assigned repair jobs, status updates and delivery OTP.',
-                'color' => brand('primary_color', '#0F766E'),
+                'color' => brand('primary_color', '#1D4ED8'),
                 'start' => '/technician',
             ],
             'agent' => [
                 'name' => brand('name').' Pickup Agent',
                 'short_name' => 'MDS Agent',
                 'description' => 'Assigned collections and status updates.',
-                'color' => '#F59E0B',
+                'color' => '#0EA5E9',
                 'start' => '/agent',
             ],
         ];

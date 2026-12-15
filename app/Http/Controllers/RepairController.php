@@ -12,6 +12,7 @@ use App\Models\Service;
 use App\Services\PricingService;
 use App\Services\RepairDocumentService;
 use App\Services\RepairService;
+use App\Services\RepairShowcase;
 use Barryvdh\DomPDF\Facade\Pdf;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -23,20 +24,13 @@ class RepairController extends Controller
 {
     public function __construct(protected PricingService $pricing) {}
 
-    public function index(): View
+    public function index(RepairShowcase $showcase): View
     {
-        $services = Service::availableForRepair()
-            ->whereIn('category_id', DeviceCategory::repairable()->pluck('id'))
-            ->get()
-            ->unique('name')
-            ->take(8)
-            ->values();
-
         return view('pages.repair.index', [
-            'categories' => DeviceCategory::repairable()->withCount('models')->get(),
-            'services' => $services,
+            'categories' => $showcase->categories(),
+            'brands' => $showcase->brands(),
+            'serviceGroups' => $showcase->serviceGroups(),
             'faqs' => Faq::visible()->where('page', 'repair')->orderBy('sort_order')->get(),
-            'startingPrice' => (int) Service::availableForRepair()->where('base_price', '>', 0)->min('base_price'),
         ]);
     }
 

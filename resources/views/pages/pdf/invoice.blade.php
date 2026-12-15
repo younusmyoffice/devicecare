@@ -2,7 +2,7 @@
 <html><head><meta charset="utf-8"><title>{{ $invoice->number }}</title>
 <style>
     body { font-family: DejaVu Sans, sans-serif; font-size: 11px; color: #0f172a; margin: 28px; }
-    h1 { font-size: 18px; margin: 0; color: #0F766E; }
+    h1 { font-size: 18px; margin: 0; color: #1D4ED8; }
     table { width: 100%; border-collapse: collapse; margin-top: 14px; }
     th, td { border-bottom: 1px solid #e2e8f0; padding: 7px 6px; text-align: left; }
     th { background: #f8fafc; font-size: 10px; text-transform: uppercase; color: #475569; }

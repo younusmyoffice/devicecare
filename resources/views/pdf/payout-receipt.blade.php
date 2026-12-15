@@ -11,7 +11,7 @@
         th, td { text-align: left; padding: 8px; border-bottom: 1px solid #e2e8f0; }
         th { width: 36%; color: #475569; font-weight: normal; }
         .total { font-size: 16px; font-weight: bold; }
-        .header { border-bottom: 3px solid #0F766E; padding-bottom: 10px; margin-bottom: 18px; }
+        .header { border-bottom: 3px solid #1D4ED8; padding-bottom: 10px; margin-bottom: 18px; }
         .footer { margin-top: 28px; font-size: 10px; color: #64748b; }
     </style>
 </head>

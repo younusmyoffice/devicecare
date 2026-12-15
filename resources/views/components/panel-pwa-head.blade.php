@@ -2,7 +2,7 @@
 
 @php
     $manifestUrl = route('pwa.staff-manifest', $panel);
-    $themeColor = $panel === 'agent' ? '#F59E0B' : brand('primary_color', '#0F766E');
+    $themeColor = $panel === 'agent' ? '#0EA5E9' : brand('primary_color', '#1D4ED8');
 @endphp
 
 <link rel="manifest" href="{{ $manifestUrl }}">

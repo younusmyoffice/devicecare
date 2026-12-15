@@ -33,7 +33,7 @@ class AdminPanelProvider extends PanelProvider
             ->brandName(config('brand.name').' Admin')
             ->favicon(asset('favicon.svg'))
             ->colors([
-                'primary' => '#0F766E',
+                'primary' => '#1D4ED8',
                 'warning' => Color::Amber,
             ])
             ->discoverResources(in: app_path('Filament/Admin/Resources'), for: 'App\\Filament\\Admin\\Resources')

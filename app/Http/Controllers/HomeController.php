@@ -4,19 +4,18 @@ namespace App\Http\Controllers;
 
 use App\Models\AmcPlan;
 use App\Models\Banner;
-use App\Models\Brand;
-use App\Models\DeviceCategory;
 use App\Models\Faq;
 use App\Models\Post;
 use App\Models\Product;
 use App\Models\ScrapItem;
 use App\Models\Testimonial;
+use App\Services\RepairShowcase;
 use App\Services\ScrapService;
 use Illuminate\View\View;
 
 class HomeController extends Controller
 {
-    public function __invoke(ScrapService $scrap): View
+    public function __invoke(ScrapService $scrap, RepairShowcase $showcase): View
     {
         if (request()->filled('ref')) {
             session(['ref' => request()->string('ref')->toString()]);
@@ -29,8 +28,9 @@ class HomeController extends Controller
             : collect();
 
         return view('pages.home', [
-            'categories' => feature_enabled('repairs') ? DeviceCategory::repairable()->withCount('models')->get() : collect(),
-            'brands' => feature_enabled('repairs') ? Brand::active()->take(10)->get() : collect(),
+            'categories' => feature_enabled('repairs') ? $showcase->categories() : collect(),
+            'brands' => feature_enabled('repairs') ? $showcase->brands() : collect(),
+            'serviceGroups' => feature_enabled('repairs') ? $showcase->serviceGroups() : collect(),
             'featured' => feature_enabled('shop')
                 ? Product::active()->inStock()->with('brand')->orderByDesc('is_featured')->latest()->take(6)->get()
                 : collect(),
@@ -41,12 +41,6 @@ class HomeController extends Controller
             'posts' => Post::published()->with('category')->latest('published_at')->take(3)->get(),
             'banners' => Banner::where('is_active', true)->where('position', 'home')->orderBy('sort_order')->get(),
             'scrapItems' => feature_enabled('scrap') ? ScrapItem::where('is_active', true)->count() : 0,
-            'stats' => [
-                'customers' => setting('stats.customers', '25,000+'),
-                'rating' => setting('stats.rating', '4.8'),
-                'repairs' => setting('stats.repairs', '48,000+'),
-                'cities' => setting('stats.cities', '6'),
-            ],
         ]);
     }
 }

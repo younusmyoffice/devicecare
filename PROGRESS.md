@@ -4,6 +4,10 @@ Status: ✅ done and verified · 🟡 partial · ⛔ not built
 
 _Last updated: 2026-12-15_
 
+## 15 December 2026 · blue repair landing
+
+Owner asked for a detailed repair-only site in blue, modelled on the structure of a large repair marketplace's laptop page. The theme, logo, favicon, emails, PDFs, installable app and staff panels now use blue (`#1D4ED8`, accent sky). The home page and `/repair` share new sections: 12 repair groups with original illustrations and each group's lowest catalogue price, device picker, brand tiles linking to the right category, why choose us, shop visit or pickup, how it works and shop details. All new text has Hindi. Removed the invented home statistics (25,000+ customers, 48,000+ repairs, 4.8 rating, 6 cities) and fixed the old repair cards that showed the cheapest catalogue price on every service. Claims match the approved policies: free diagnosis, written quote first, 30-day warranty with data services excluded, pickup charge shown before booking.
+
 ## 15 December 2026 · items 31–32 closed and production deploy
 
 **31 · gates on ff719aa.** Full Pest passed 782 tests with 4,281 assertions in 525 s on the isolated database. Isolated Playwright run 1 passed 85/85 mobile and run 2 passed 85/85 desktop. Pint, PHPStan level 5, Composer and npm audits, the Vite build and the docs check passed.

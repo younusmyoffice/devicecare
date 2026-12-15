@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html><head><meta charset="utf-8"><title>Quotation {{ $job->code }}</title>
-<style>body{font-family:DejaVu Sans,sans-serif;font-size:11px;margin:30px;color:#0f172a} h1{font-size:17px;color:#0F766E;margin:0} table{width:100%;border-collapse:collapse;margin-top:12px} th,td{border-bottom:1px solid #e2e8f0;padding:6px;text-align:left} th{background:#f8fafc;font-size:10px;text-transform:uppercase;color:#475569} .muted{color:#64748b}</style></head>
+<style>body{font-family:DejaVu Sans,sans-serif;font-size:11px;margin:30px;color:#0f172a} h1{font-size:17px;color:#1D4ED8;margin:0} table{width:100%;border-collapse:collapse;margin-top:12px} th,td{border-bottom:1px solid #e2e8f0;padding:6px;text-align:left} th{background:#f8fafc;font-size:10px;text-transform:uppercase;color:#475569} .muted{color:#64748b}</style></head>
 <body>
     <h1>Repair quotation</h1>
     <p class="muted">{{ brand('name') }} · {{ $job->code }} · {{ now()->format('d M Y') }}</p>

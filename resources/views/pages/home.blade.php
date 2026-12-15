@@ -1,22 +1,23 @@
 <x-layouts.site>
-    <section class="relative overflow-hidden bg-gradient-to-br from-brand-900 via-brand-800 to-brand-700 text-white">
-        <div class="container-page grid gap-10 py-14 lg:grid-cols-2 lg:items-center lg:py-20">
+    <section class="relative overflow-hidden bg-gradient-to-br from-brand-950 via-brand-800 to-brand-600 text-white">
+        <div class="container-page grid gap-10 py-12 lg:grid-cols-2 lg:items-center lg:py-20">
             <div>
                 <p class="inline-flex items-center gap-2 rounded-full bg-white/10 px-3 py-1 text-xs font-semibold uppercase tracking-wide text-accent-300">
                     {{ __("Laptop, MacBook and desktop repair in Bengaluru") }}
                 </p>
                 <h1 class="mt-5 text-3xl font-extrabold leading-tight sm:text-4xl lg:text-5xl">
-                    Expert laptop repair and maintenance — <span class="text-accent-400">{{ feature_enabled('doorstep_repair') ? __("at your doorstep.") : __("at our Bengaluru workshop.") }}</span>
+                    {{ __('Laptop repair you can trust,') }} <span class="text-accent-300">{{ feature_enabled('doorstep_repair') ? __("at your doorstep.") : __("at our Bengaluru workshop.") }}</span>
                 </h1>
                 <p class="mt-4 max-w-xl text-base text-white/80">
-                    Upfront starting prices, a written quote before work begins and a written warranty. Book by {{ repair_service_modes_label() }}.
+                    {{ __('Free diagnosis, a written quote before any work begins and a 30-day warranty on repairs. Visit our shop or book a pickup and drop.') }}
                 </p>
                 <div class="mt-7 flex flex-wrap gap-3">
                     @if (feature_enabled('repairs'))
-                        <a href="{{ route('repair.index') }}" class="btn-accent">{{ __("Book a repair") }}</a>
+                        <a href="{{ route('repair.book') }}" class="btn-accent">{{ __("Book a repair") }}</a>
+                        <a href="#services" class="btn bg-white text-brand-900 hover:bg-brand-50">{{ __('See repair prices') }}</a>
                     @endif
                     @if (feature_enabled('amc'))
-                        <a href="{{ route('business') }}" class="btn bg-white text-brand-900 hover:bg-slate-100">{{ __("Business & AMC") }}</a>
+                        <a href="{{ route('business') }}" class="btn border border-white/30 text-white hover:bg-white/10">{{ __("Business & AMC") }}</a>
                     @endif
                     @if (feature_enabled('buyback'))
                         <a href="{{ route('sell.index') }}" class="btn border border-white/30 text-white hover:bg-white/10">{{ __("Get buyback price") }}</a>
@@ -25,14 +26,11 @@
                         <a href="{{ route('laptops.index') }}" class="btn border border-white/30 text-white hover:bg-white/10">{{ __("Buy a laptop") }}</a>
                     @endif
                 </div>
-                <dl class="mt-8 grid grid-cols-2 gap-4 sm:grid-cols-4">
-                    @foreach ([['customers', 'Happy customers'], ['repairs', 'Devices repaired'], ['rating', 'Average rating'], ['cities', 'Cities served']] as [$key, $label])
-                        <div>
-                            <dt class="text-xl font-bold text-accent-300">{{ $stats[$key] }}</dt>
-                            <dd class="text-[11px] uppercase tracking-wide text-white/60">{{ $label }}</dd>
-                        </div>
+                <ul class="mt-8 grid max-w-xl grid-cols-2 gap-3 text-sm">
+                    @foreach (['Free diagnosis', 'Written quote first', '30-day warranty', 'Pickup and drop'] as $point)
+                        <li class="flex items-center gap-2 rounded-xl bg-white/10 px-3 py-2 font-medium"><span class="text-accent-300" aria-hidden="true">✓</span>{{ __($point) }}</li>
                     @endforeach
-                </dl>
+                </ul>
             </div>
             <div class="relative">
                 @if (feature_enabled('scrap') && $rates->isNotEmpty())
@@ -48,44 +46,42 @@
                         </ul>
                         <a href="{{ route('scrap.rates') }}" class="mt-4 inline-flex text-xs font-semibold text-accent-300 hover:underline">{{ __("See full rate card →") }}</a>
                     </div>
-                @elseif (feature_enabled('repairs'))
-                    <div class="rounded-3xl bg-white/15 p-6">
-                        <p class="text-sm font-semibold text-accent-300">{{ __("Why book with us") }}</p>
-                        <ul class="mt-3 space-y-3 text-sm text-white/85">
-                            <li>{{ __("Quote approved by you before any work begins.") }}</li>
-                            <li>{{ __("Written warranty on parts and workmanship.") }}</li>
-                            <li>{{ ucfirst(repair_service_modes_label()) }}.</li>
-                            <li>{{ __("Free diagnosis before you commit to a repair.") }}</li>
-                        </ul>
-                        <a href="{{ route('repair.index') }}" class="mt-4 inline-flex text-xs font-semibold text-accent-300 hover:underline">{{ __("See repair services →") }}</a>
-                    </div>
+                @else
+                    <img src="/images/repair/hero.svg" alt="" width="480" height="360" class="mx-auto w-full max-w-md lg:max-w-lg">
                 @endif
             </div>
         </div>
+        @if (feature_enabled('repairs') && $categories->isNotEmpty())
+            <div class="border-t border-white/10 bg-brand-950/40">
+                <div class="container-page flex flex-wrap items-center gap-3 py-4 text-sm">
+                    <span class="font-semibold text-white/80">{{ __('What needs repair?') }}</span>
+                    @foreach ($categories as $category)
+                        <a href="{{ route('repair.category', $category) }}" class="rounded-full bg-white px-4 py-1.5 font-semibold text-brand-800 hover:bg-brand-50">{{ $category->name }}</a>
+                    @endforeach
+                </div>
+            </div>
+        @endif
     </section>
 
     @php
-        $services = [];
-        if (feature_enabled('repairs')) {
-            $services[] = ['Repair', 'Screen, battery, keyboard, motherboard and data recovery with a written quote and warranty.', route('repair.index'), 'M12 3v18M5 8h14M5 16h14'];
-        }
+        $others = [];
         if (feature_enabled('amc')) {
-            $services[] = ['AMC for business', 'Preventive maintenance and priority support for your office devices.', route('business'), 'M4 7h16v13H4zM8 7V4h8v3'];
+            $others[] = ['AMC for business', 'Preventive maintenance and priority support for your office devices.', route('business'), 'M4 7h16v13H4zM8 7V4h8v3'];
         }
         if (feature_enabled('shop')) {
-            $services[] = ['Buy refurbished', 'Grade-A refurbished laptops with 6-month warranty and invoice.', route('laptops.index'), 'M3 6h18v10H3zM2 20h20'];
+            $others[] = ['Buy refurbished', 'Grade-A refurbished laptops with 6-month warranty and invoice.', route('laptops.index'), 'M3 6h18v10H3zM2 20h20'];
         }
         if (feature_enabled('buyback')) {
-            $services[] = ['Sell your device', 'Instant online quote, free doorstep pickup and same-day payout.', route('sell.index'), 'M12 3v12m0 0 4-4m-4 4-4-4M4 19h16'];
+            $others[] = ['Sell your device', 'Instant online quote, free doorstep pickup and same-day payout.', route('sell.index'), 'M12 3v12m0 0 4-4m-4 4-4-4M4 19h16'];
         }
         if (feature_enabled('scrap')) {
-            $services[] = ['Recycle e-waste', 'Certified recycling with data destruction and a compliance certificate.', route('ewaste.index'), 'M4 7h16M9 7V5h6v2M6 7l1 13h10l1-13'];
+            $others[] = ['Recycle e-waste', 'Certified recycling with data destruction and a compliance certificate.', route('ewaste.index'), 'M4 7h16M9 7V5h6v2M6 7l1 13h10l1-13'];
         }
     @endphp
-    @if ($services !== [])
+    @if ($others !== [])
         <section class="container-page py-12">
             <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-                @foreach ($services as [$title, $copy, $link, $path])
+                @foreach ($others as [$title, $copy, $link, $path])
                     <a href="{{ $link }}" class="card group p-5 transition hover:-translate-y-0.5 hover:shadow-lg">
                         <span class="flex h-10 w-10 items-center justify-center rounded-xl bg-brand-50 text-brand-700">
                             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" class="h-5 w-5"><path d="{{ $path }}"/></svg>
@@ -99,30 +95,12 @@
     @endif
 
     @if (feature_enabled('repairs'))
-    <section class="bg-slate-50 py-12">
-        <div class="container-page">
-            <div class="flex flex-wrap items-end justify-between gap-3">
-                <div>
-                    <h2 class="text-2xl font-bold">{{ __("Repair what you own") }}</h2>
-                    <p class="mt-1 text-sm text-slate-600">{{ __("Pick your device — transparent pricing for every model.") }}</p>
-                </div>
-                <a href="{{ route('repair.index') }}" class="btn-outline btn-sm">{{ __("All services") }}</a>
-            </div>
-            <div class="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
-                @foreach ($categories as $category)
-                    <a href="{{ route('repair.category', $category) }}" class="card px-4 py-6 text-center text-sm font-semibold hover:border-brand-600 hover:text-brand-700">
-                        {{ $category->name }}
-                        <span class="mt-1 block text-[11px] font-normal text-slate-500">{{ $category->models_count }} models</span>
-                    </a>
-                @endforeach
-            </div>
-            <div class="mt-4 flex flex-wrap gap-2">
-                @foreach ($brands as $brand)
-                    <a href="{{ route('repair.index') }}" class="rounded-full border border-slate-200 bg-white px-3 py-1 text-xs font-medium text-slate-600 hover:border-brand-600 hover:text-brand-700">{{ $brand->name }}</a>
-                @endforeach
-            </div>
-        </div>
-    </section>
+        <x-repair.services :groups="$serviceGroups" />
+        <x-repair.devices :categories="$categories" />
+        <x-repair.brands :brands="$brands" />
+        <x-repair.why />
+        <x-repair.modes />
+        <x-repair.steps />
     @endif
 
     @if ($featured->isNotEmpty())
@@ -169,7 +147,7 @@
 
     @if ($testimonials->isNotEmpty())
         <section class="container-page py-12">
-            <h2 class="text-2xl font-bold">Loved by {{ $stats['customers'] }} customers</h2>
+            <h2 class="text-2xl font-bold">{{ __('What our customers say') }}</h2>
             <div class="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
                 @foreach ($testimonials as $testimonial)
                     <figure class="card p-5">
@@ -225,8 +203,12 @@
         <x-pwa-install-section />
     </section>
 
+    @if (feature_enabled('repairs'))
+        <x-repair.visit />
+    @endif
+
     <section class="container-page pb-16">
-        <div class="rounded-3xl bg-accent-50 px-6 py-10 text-center">
+        <div class="rounded-3xl bg-brand-50 px-6 py-10 text-center">
             <h2 class="text-2xl font-bold">{{ __("Need a hand deciding?") }}</h2>
             <p class="mx-auto mt-2 max-w-xl text-sm text-slate-700">{{ feature_enabled('buyback') || feature_enabled('scrap') ? __("Tell us the device and the problem. We'll suggest the most economical option.") : __("Tell us the device and the problem and our team will recommend the right repair.") }}</p>
             <div class="mt-5 flex flex-wrap justify-center gap-3">

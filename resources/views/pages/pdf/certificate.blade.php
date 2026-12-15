@@ -2,8 +2,8 @@
 <html><head><meta charset="utf-8"><title>{{ $certificate->number }}</title>
 <style>
     body { font-family: DejaVu Sans, sans-serif; font-size: 12px; color: #0f172a; margin: 40px; }
-    .border { border: 4px solid #0F766E; padding: 36px; }
-    h1 { font-size: 22px; color: #0F766E; margin: 0 0 4px; text-align: center; }
+    .border { border: 4px solid #1D4ED8; padding: 36px; }
+    h1 { font-size: 22px; color: #1D4ED8; margin: 0 0 4px; text-align: center; }
     h2 { font-size: 13px; color: #64748b; font-weight: normal; text-align: center; margin: 0 0 28px; }
     p { line-height: 1.6; }
     table { width: 100%; margin-top: 20px; border-collapse: collapse; }

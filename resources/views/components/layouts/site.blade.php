@@ -60,7 +60,7 @@
         <link rel="icon" href="{{ asset('favicon.svg') }}" type="image/svg+xml">
     @endif
     <link rel="manifest" href="{{ route('pwa.manifest') }}">
-    <meta name="theme-color" content="{{ brand('primary_color', '#0F766E') }}">
+    <meta name="theme-color" content="{{ brand('primary_color', '#1D4ED8') }}">
 
     {{-- Consent gate. Essential cookies always work. Nothing optional may
          load unless the visitor chose "Accept all": add optional tags as

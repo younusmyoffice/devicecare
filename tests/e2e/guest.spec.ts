@@ -8,7 +8,7 @@ test.describe('Guest storefront', () => {
         await expect(page.getByRole('heading', { level: 1 }).first()).toBeVisible();
         await expect(page.getByRole('heading', { name: 'Install our app' })).toBeVisible();
         await expect(page.locator('link[rel="manifest"]')).toHaveCount(1);
-        await expect(page.getByRole('heading', { name: 'Repair what you own' })).toBeVisible();
+        await expect(page.getByRole('heading', { name: 'What we repair' })).toBeVisible();
 
         await expectNoHorizontalScroll(page);
         await shot(page, testInfo, '01-home');

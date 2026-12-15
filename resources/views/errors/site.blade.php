@@ -23,19 +23,19 @@
             font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
             line-height: 1.55;
         }
-        header { background: #0f766e; padding: 18px 20px; }
+        header { background: #1D4ED8; padding: 18px 20px; }
         header a { color: #fff; font-size: 20px; font-weight: 800; text-decoration: none; letter-spacing: -0.3px; }
         main { flex: 1; display: flex; align-items: center; justify-content: center; padding: 32px 16px; }
         .card { width: 100%; max-width: 560px; background: #fff; border: 1px solid #e2e8f0; border-radius: 16px; padding: 28px 22px; }
-        .code { margin: 0; color: #0f766e; font-size: 44px; line-height: 1; font-weight: 800; }
+        .code { margin: 0; color: #1D4ED8; font-size: 44px; line-height: 1; font-weight: 800; }
         h1 { margin: 12px 0 0; font-size: 22px; line-height: 1.3; }
         p { margin: 12px 0 0; font-size: 15px; color: #475569; }
         .actions { margin-top: 22px; display: flex; flex-wrap: wrap; gap: 10px; }
         .btn { display: inline-block; border-radius: 10px; padding: 11px 16px; font-size: 14px; font-weight: 700; text-decoration: none; }
-        .primary { background: #0f766e; color: #fff; }
-        .secondary { background: #fff; color: #0f766e; border: 1px solid #99f6e4; }
+        .primary { background: #1D4ED8; color: #fff; }
+        .secondary { background: #fff; color: #1D4ED8; border: 1px solid #99f6e4; }
         footer { padding: 18px 16px 28px; text-align: center; font-size: 12px; color: #64748b; overflow-wrap: anywhere; }
-        footer a { color: #0f766e; }
+        footer a { color: #1D4ED8; }
         @media (max-width: 420px) {
             .card { padding: 24px 18px; }
             .code { font-size: 38px; }

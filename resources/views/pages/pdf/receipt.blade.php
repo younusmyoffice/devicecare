@@ -1,5 +1,5 @@
 <!doctype html><html><head><meta charset="utf-8"><title>{{ $receipt->number() }}</title>
-<style>body{font:13px DejaVu Sans,sans-serif;color:#0f172a;margin:36px}h1{color:#0f766e}p{padding:6px 0}</style></head>
+<style>body{font:13px DejaVu Sans,sans-serif;color:#0f172a;margin:36px}h1{color:#1D4ED8}p{padding:6px 0}</style></head>
 <body>
 <h1>{{ __('Payment receipt') }} · {{ $receipt->number() }}</h1>
 <p>{{ brand('name') }} · {{ brand('address') }} · {{ brand('email') }}</p>

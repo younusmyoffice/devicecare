@@ -60,7 +60,7 @@
                         description: @json('Order '.$order->code),
                         order_id: @json($gatewayOrder['id']),
                         prefill: { name: @json($order->customer_name), contact: @json($order->customer_phone), email: @json($order->customer_email) },
-                        theme: { color: @json(brand('primary_color', '#0F766E')) },
+                        theme: { color: @json(brand('primary_color', '#1D4ED8')) },
                         handler: function (response) {
                             const form = document.createElement('form');
                             form.method = 'POST';

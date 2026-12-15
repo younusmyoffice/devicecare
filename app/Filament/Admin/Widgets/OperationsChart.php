@@ -35,8 +35,8 @@ class OperationsChart extends ChartWidget
 
         return [
             'datasets' => [
-                ['label' => 'Repair bookings', 'data' => $repairs, 'borderColor' => '#0F766E', 'backgroundColor' => 'rgba(15,118,110,0.15)', 'fill' => true],
-                ['label' => 'Shop orders', 'data' => $orders, 'borderColor' => '#F59E0B', 'backgroundColor' => 'rgba(245,158,11,0.12)', 'fill' => true],
+                ['label' => 'Repair bookings', 'data' => $repairs, 'borderColor' => '#1D4ED8', 'backgroundColor' => 'rgba(15,118,110,0.15)', 'fill' => true],
+                ['label' => 'Shop orders', 'data' => $orders, 'borderColor' => '#0EA5E9', 'backgroundColor' => 'rgba(245,158,11,0.12)', 'fill' => true],
                 ['label' => 'Scrap pickups', 'data' => $pickups, 'borderColor' => '#6366F1', 'backgroundColor' => 'rgba(99,102,241,0.10)', 'fill' => true],
             ],
             'labels' => $labels,

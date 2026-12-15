@@ -20,6 +20,7 @@ Only laptop, MacBook and desktop repairs in Bengaluru are enabled for launch. Cu
 | 25 | Live staff chat, waiting queue, replies and ticket transfer | Livewire/Chat/Widget, Services/StaffChat, Filament/Admin/Pages/LiveChats, Jobs/NotifyAwayChat | StaffChatTest, ChatWidgetTest, ChatHandoffTest |
 | 26–27 | [Optional assistant](AI-ASSISTANT.md), disabled at launch | Services/Ai/LaunchAssistant, Services/Ai/AssistantService | LaunchAssistantTest, AssistantEvaluationTest |
 | 28–30 | Public scope, customer and staff journeys, local preflight checks | `routes/web.php`, Console/Commands/GoLiveCheck | LaunchScopeTest, LaunchBookingTest, GoLiveCheckTest, `tests/e2e/zz-launch.spec.ts` |
+| — | Blue repair landing on the home page and `/repair`: 12 repair groups with their own illustration and lowest catalogue price, devices, brands, why us, shop visit or pickup, steps and shop details | Services/RepairShowcase, `resources/views/components/repair/*`, `public/images/repair/*` | RepairShowcaseTest, HindiCoverageTest |
 
 ## Wider application
 
