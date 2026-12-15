@@ -126,7 +126,7 @@
                 <h2 class="text-lg font-semibold">{{ __("How should we repair it?") }}</h2>
                 <div class="mt-4 grid gap-3">
                     @foreach ($modes as $mode)
-                        <label class="flex cursor-pointer items-start gap-3 rounded-xl border px-4 py-3 transition {{ $serviceMode === $mode->value ? 'border-brand-600 bg-brand-50' : 'border-slate-200' }}">
+                        <label class="flex cursor-pointer items-start gap-3 rounded-xl border px-4 py-3 border-slate-200 transition has-[:checked]:border-brand-600 has-[:checked]:bg-brand-50">
                             <input type="radio" wire:model="serviceMode" value="{{ $mode->value }}" class="mt-1 border-slate-300 text-brand-700">
                             <span>
                                 <span class="block text-sm font-semibold text-slate-900">{{ __($mode->label()) }}</span>
@@ -214,7 +214,7 @@
                     <span class="label">{{ __("Time slot") }}</span>
                     <div class="grid grid-cols-2 gap-2 sm:grid-cols-3">
                         @foreach ($slots as $slot)
-                            <label class="cursor-pointer rounded-xl border px-3 py-2 text-sm focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-brand-800 {{ $timeSlotId === $slot->id ? 'border-brand-600 bg-brand-50 font-semibold' : 'border-slate-200' }}">
+                            <label class="cursor-pointer rounded-xl border px-3 py-2 text-sm focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-brand-800 border-slate-200 transition has-[:checked]:border-brand-600 has-[:checked]:bg-brand-50 has-[:checked]:font-semibold">
                                 <input type="radio" wire:model="timeSlotId" value="{{ $slot->id }}" class="sr-only">
                                 {{ $slot->label() }}
                             </label>
