@@ -2,6 +2,13 @@
 
 Newest first. Server details and the full procedure are in [PRODUCTION-DEPLOY.md](PRODUCTION-DEPLOY.md).
 
+## 15 December 2026 — release 7553073 on production and staging
+
+- Production: `7553073` lightens `brand-50` to `#f6faff` so small grey text passes WCAG AA (4.55:1; axe had flagged 4.37:1). Browser suites before release: desktop 85/85, mobile 85/85; Pest 788 passed. Backup first, no migrations. Releases kept: `7553073` (live) and `7ccf4ad` (rollback). Health 8/8.
+- Staging (`digiscrap.mytechpark.com`, Basic Auth on): moved from `ad892bd` to the same `7553073` package. Backup first; 11 migrations ran. Vendor hard-linked from the production release (same lock), release storage copied from `ad892bd`, `releases/dev` and `public` switched atomically. Rollback: `releases/ad892bd`.
+- **Disk quota incident.** The staging copy filled the shared account quota; ~/.cache/composer had grown back to 832 MB. Staging returned 500 and production logged one "Disk quota exceeded" cache write before the cache was cleared. Clear `~/.cache/composer` before every deploy, not only after.
+- Staging health still fails Queue, Scheduler heartbeat and Files backup: no staging cron runs (oldest waiting job one week old). These predate this release.
+
 ## 15 December 2026 — live test: city and booking slots added
 
 - Live click-through found the booking time-slot step empty: production had no city and no time slots (`ProductionSeeder` leaves them to the owner, and they were never added). Customers could not complete a booking.
