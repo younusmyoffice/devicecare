@@ -150,18 +150,18 @@ The seeder corrects the two older placeholder titles (`Returns & Refunds Policy`
 ```text
 ~/domains/mydeviceservice.com/
   public_html/.htaccess      PHP 8.3, HTTPS and www→apex redirects, rewrite to public/
-  public_html/public  ->     devicecare/current/public
-  devicecare/current  ->     releases/<sha>
-  devicecare/releases/<sha>  full release with its own vendor (no shared vendor)
-  devicecare/shared/.env     600; linked into each release
-  devicecare/shared/storage  linked into each release; public/storage -> shared/storage/app/public
-  devicecare/hostinger-default/  Hostinger's placeholder page, moved aside
+  public_html/public  ->     mydeviceservice/current/public
+  mydeviceservice/current  ->     releases/<sha>
+  mydeviceservice/releases/<sha>  full release with its own vendor (no shared vendor)
+  mydeviceservice/shared/.env     600; linked into each release
+  mydeviceservice/shared/storage  linked into each release; public/storage -> shared/storage/app/public
+  mydeviceservice/hostinger-default/  Hostinger's placeholder page, moved aside
 ```
 
 Database `u972902690_dcprod` (user of the same name) on 127.0.0.1. Cron (Hostinger API):
 `schedule:run`, `queue:work --stop-when-empty --max-time=50` (default queue) and
 `queue:work --queue=notifications --stop-when-empty --max-time=50` every minute from
-`devicecare/current`. Every customer email and OTP uses the `notifications` queue, so that
+`mydeviceservice/current`. Every customer email and OTP uses the `notifications` queue, so that
 worker is required. Let's Encrypt certificate covers the apex and `www`.
 
 Secrets (database, Basic Auth, admin and backup-archive passwords) are kept outside git in
@@ -219,8 +219,8 @@ missing S3 backup, and cleanup of old backups on both disks.
 ## Next release
 
 Build locally from `main` (`git archive`, `npm ci && npm run build`, `composer install --no-dev -o`),
-upload, extract to `devicecare/releases/<sha>`, link `.env`, `storage` and `public/storage`, take and
-verify a backup, `migrate --force` (never seed), `optimize`, then switch `devicecare/current`. Roll back
+upload, extract to `mydeviceservice/releases/<sha>`, link `.env`, `storage` and `public/storage`, take and
+verify a backup, `migrate --force` (never seed), `optimize`, then switch `mydeviceservice/current`. Roll back
 by pointing `current` at the previous release (restore the database too if the schema changed).
 
 ## Going public

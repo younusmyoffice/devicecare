@@ -1,3 +1,21 @@
+# Hostinger staging
+
+**Current (from 15 December 2026).** Staging is https://staging.mydeviceservice.com (Basic Auth on, noindex, `APP_ENV=staging`, mail/SMS/WhatsApp `log` drivers). It mirrors the production layout:
+
+```
+~/domains/mydeviceservice.com/staging/current         -> releases/<sha>
+~/domains/mydeviceservice.com/staging/releases/<sha>  release; .env and storage link to ../../shared
+~/domains/mydeviceservice.com/staging/shared/.env     staging settings (DB u972902690_mdsstaging)
+~/domains/mydeviceservice.com/staging/shared/storage  uploads, private files, logs
+~/domains/mydeviceservice.com/public_html/staging     subdomain root: .htaccess + public -> staging/current/public
+```
+
+The subdomain's `.htaccess` returns 404 for any other host, so `mydeviceservice.com/staging/` never serves staging. Crons: `schedule:run`, the default queue and the `notifications` queue, each from `staging/current`. Deploy a release exactly like production, but into `staging/`, and set secrets with `TARGET=staging bash deploy/set-production-env.sh KEY`.
+
+The old staging at `digiscrap.mytechpark.com` was removed on 15 December 2026 (files, subdomain, crons and database). Its final database dump is `~/backups/digiscrap-final-20261215.sql.gz`. Everything below is the history of that old staging.
+
+---
+
 # Hostinger staging deployment — 2026-11-30
 
 Site: https://digiscrap.mytechpark.com/
