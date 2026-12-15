@@ -252,3 +252,7 @@ belong in an archive manifest.
 ### Private repair files
 
 In maintenance mode, after a verified database and uploads backup, inventory legacy public invoices and technician photos with `./bin/php artisan repairs:private-files`. Review the count. Run `./bin/php artisan repairs:private-files --apply` on the deployment host, using the host PHP binary. This verifies each copy by SHA-256 before removing the public file. A conflicting destination or unfamiliar file stops the command. Resolve any conflict and repeat the inventory until zero. Check authorised downloads and invalidate cached public copies. New uploads and PDFs use the private disk.
+
+## Reference data the seeder does not create
+
+`ProductionSeeder` creates CMS pages only. A new production database also needs at least one active city and active `repair` time slots, or the booking wizard shows no slots and nobody can book. Add them in Admin → Cities and Admin → Time slots, then click through `/repair/book` to the slot step.

@@ -2,6 +2,13 @@
 
 Newest first. Server details and the full procedure are in [PRODUCTION-DEPLOY.md](PRODUCTION-DEPLOY.md).
 
+## 15 December 2026 — live test: city and booking slots added
+
+- Live click-through found the booking time-slot step empty: production had no city and no time slots (`ProductionSeeder` leaves them to the owner, and they were never added). Customers could not complete a booking.
+- With the owner's approval, after a fresh database backup: city Bengaluru (Coles Road, Frazer Town 560005, +91 85530 92000) and five repair slots 09–11, 11–13, 14–16, 16–18, 18–20 at capacity 8. Change them in Admin → Time slots.
+- Rechecked live: the city picker shows Bengaluru and the slot step lists all five slots. All 99 sitemap URLs return 200; nearby pickup accepts 562123 and refuses 635109; no console errors on desktop or mobile.
+- Known small issue: on the mode step the highlight stays on the old choice until Continue; the selected radio is still saved.
+
 ## 15 December 2026 — FAQ, nearby pickup and service images, release 4234cbd
 
 - Owner approved the repair FAQ. `app:publish-faq` created all 11 answers (shown on `/repair`, the home page and `/faq`). Answer 6 now says cash or UPI at collection; restore the Cashfree wording when online payment goes live.
