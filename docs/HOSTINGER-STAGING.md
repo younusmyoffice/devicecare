@@ -1,6 +1,6 @@
 # Hostinger staging
 
-**Current (from 15 December 2026).** Staging is https://staging.mydeviceservice.com (Basic Auth on, noindex, `APP_ENV=staging`, mail/SMS/WhatsApp `log` drivers). It mirrors the production layout:
+**Current (from 15 December 2026).** Staging is https://staging.mydeviceservice.com (no site password since 15 December 2026 at the owner's request; every page still sends `X-Robots-Tag: noindex`; `APP_ENV=staging`, mail/SMS/WhatsApp `log` drivers). It mirrors the production layout:
 
 ```
 ~/domains/mydeviceservice.com/staging/current         -> releases/<sha>
