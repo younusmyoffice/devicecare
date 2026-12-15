@@ -19,8 +19,13 @@
                     @foreach ($prices as $row)
                         <tr>
                             <td class="px-4 py-3">
-                                <p class="font-medium">{{ $row['service']->name }}</p>
-                                <p class="text-xs text-slate-500">{{ $row['service']->description }}</p>
+                                <div class="flex items-start gap-3">
+                                    <img src="{{ $row['service']->imageUrl() }}" alt="" width="64" height="48" loading="lazy" class="h-12 w-16 shrink-0 rounded-lg">
+                                    <div>
+                                        <p class="font-medium">{{ $row['service']->name }}</p>
+                                        <p class="text-xs text-slate-500">{{ $row['service']->description }}</p>
+                                    </div>
+                                </div>
                             </td>
                             <td class="px-4 py-3 font-semibold">{{ money($row['price']['min']) }} – {{ money($row['price']['max']) }}</td>
                             <td class="px-4 py-3 text-xs text-slate-600">{{ $row['service']->turnaround ?: '3–5 days' }}</td>

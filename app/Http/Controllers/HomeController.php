@@ -37,7 +37,7 @@ class HomeController extends Controller
             'rates' => $rateCard,
             'amcPlans' => feature_enabled('amc') ? AmcPlan::where('is_active', true)->orderBy('price_per_device')->take(3)->get() : collect(),
             'testimonials' => Testimonial::visible()->orderByDesc('is_featured')->latest()->take(6)->get(),
-            'faqs' => Faq::visible()->where('page', 'home')->orderBy('sort_order')->take(6)->get(),
+            'faqs' => Faq::visible()->whereIn('page', ['home', 'repair'])->orderBy('sort_order')->take(6)->get(),
             'posts' => Post::published()->with('category')->latest('published_at')->take(3)->get(),
             'banners' => Banner::where('is_active', true)->where('position', 'home')->orderBy('sort_order')->get(),
             'scrapItems' => feature_enabled('scrap') ? ScrapItem::where('is_active', true)->count() : 0,

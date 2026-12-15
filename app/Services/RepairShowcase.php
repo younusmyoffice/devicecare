@@ -105,6 +105,26 @@ class RepairShowcase
     }
 
     /**
+     * Illustration for any catalogue service: its group's image, with extra
+     * keywords for services that are priced outside the landing groups.
+     */
+    public static function imageFor(string $serviceName): string
+    {
+        $name = strtolower($serviceName);
+        $extra = ['battery' => ['cmos'], 'software' => ['bios', 'firmware', 'password'], 'motherboard' => ['gpu', 'component']];
+
+        foreach (self::GROUPS as $group) {
+            foreach (array_merge($group['match'], $extra[$group['key']] ?? []) as $word) {
+                if (str_contains($name, $word)) {
+                    return '/images/repair/'.$group['key'].'.svg';
+                }
+            }
+        }
+
+        return '/images/repair/diagnosis.svg';
+    }
+
+    /**
      * @param  array{match: list<string>, except?: list<string>}  $group
      */
     protected function matches(string $name, array $group): bool

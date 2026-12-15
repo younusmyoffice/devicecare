@@ -14,10 +14,18 @@
             <h2 class="mt-10 text-xl font-bold">{{ __("Services offered") }}</h2>
             <div class="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
                 @foreach ($services as $service)
-                    <div class="card p-4">
-                        <p class="text-sm font-semibold">{{ $service->name }}</p>
-                        <p class="mt-1 text-xs text-slate-600">{{ $service->description }}</p>
-                    </div>
+                    <a href="{{ route('repair.book') }}" class="card flex gap-4 p-4 transition hover:border-brand-400 hover:shadow-md">
+                        <img src="{{ $service->imageUrl() }}" alt="" width="96" height="72" loading="lazy" class="h-[72px] w-24 shrink-0 rounded-xl">
+                        <div>
+                            <p class="text-sm font-semibold text-slate-900">{{ $service->name }}</p>
+                            <p class="mt-1 text-xs text-slate-600">{{ $service->description }}</p>
+                            @if ((int) $service->base_price > 0)
+                                <p class="mt-2 text-xs text-slate-500">{{ __('Starting from') }} <span class="font-bold text-brand-700">{{ money($service->base_price) }}</span></p>
+                            @else
+                                <p class="mt-2 text-xs font-bold text-brand-700">{{ __('Free') }}</p>
+                            @endif
+                        </div>
+                    </a>
                 @endforeach
             </div>
         @endif

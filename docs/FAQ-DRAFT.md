@@ -1,10 +1,12 @@
-# Repair FAQ — draft for owner approval
+# Repair FAQ — approved and published
 
 Prepared 14 December 2026 for the repair-only launch (laptop, MacBook and desktop
-repair). The text follows the approved policies in [legal/final](legal/final). It is a
-**draft**: nothing here is published.
+repair). The text follows the approved policies in [legal/final](legal/final). The owner
+approved it on 15 December 2026 and it was published on mydeviceservice.com the same day.
+Answer 6 says cash or UPI at collection while online payment is off; add the Cashfree
+option back when the live keys are in, then rerun the command.
 
-After owner approval, an administrator can preview and import the entries in a non-production environment. The production guard remains in place.
+To change an answer, edit the JSON below and rerun the import. The command refuses to run once `APP_ENV=production`, so edit live answers in Admin → FAQs after that.
 
 ```bash
 ./bin/php artisan app:publish-faq --dry-run   # shows what would change
@@ -23,7 +25,7 @@ The command reads the JSON block below. Keep the summary table in sync with the 
 | 3 | What if my pincode is not covered? | Bring it to the shop; shop visits are open to every pincode. |
 | 4 | How long is the quote valid? | 7 days. |
 | 5 | What warranty do I get? | 30 days from handover. No warranty on diagnosis or data work. |
-| 6 | How do I pay? | Cashfree online, or cash/UPI at the shop. |
+| 6 | How do I pay? | Cash or UPI when you collect the device (online payment later). |
 | 7 | Can I get a refund? | Only for duplicate or wrong payments, or work not done. |
 | 8 | What if the repair fails? | We redo it free within the warranty period. |
 | 9 | Do you repair phones or tablets? | No. Laptop, MacBook and desktop only. |
@@ -62,14 +64,14 @@ The command reads the JSON block below. Keep the summary table in sync with the 
   },
   {
     "question": "What warranty do I get on a repair?",
-    "answer": "Every paid repair carries a 30-day warranty from handover. It covers the replaced part and our workmanship. Diagnosis, data backup and data recovery carry no warranty. A covered repair that fails is inspected and redone free of charge.",
+    "answer": "Repairs carry a 30-day warranty from handover. It covers the replaced part and our workmanship. Diagnosis, data backup and data recovery carry no warranty. A covered repair that fails is inspected and redone free of charge.",
     "category": "repair",
     "page": "repair",
     "sort_order": 5
   },
   {
     "question": "How can I pay?",
-    "answer": "You can pay online through Cashfree by UPI, card or netbanking, or pay by cash or UPI at the shop. We do not store your card or UPI credentials.",
+    "answer": "You pay after the repair, by cash or UPI when you collect your device, and you get a numbered receipt. Online payment will be added soon. We never ask for your card details or UPI PIN.",
     "category": "repair",
     "page": "repair",
     "sort_order": 6

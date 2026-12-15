@@ -31,6 +31,7 @@
                     @foreach ($categories as $item)
                         <button type="button" wire:click="selectCategory({{ $item->id }})"
                                 class="rounded-2xl border border-slate-200 p-4 text-left transition hover:border-brand-600 hover:bg-brand-50">
+                            <img src="/images/repair/device-{{ in_array($item->slug, ['laptop', 'macbook', 'desktop'], true) ? $item->slug : 'laptop' }}.svg" alt="" width="96" height="72" class="mb-3 h-[72px] w-24 rounded-xl">
                             <span class="block text-sm font-semibold text-slate-900">{{ $item->name }}</span>
                             <span class="mt-1 block text-xs text-slate-500">{{ __("Free diagnosis") }}</span>
                         </button>
@@ -90,11 +91,14 @@
                         @php $price = $servicePrices[$service->id] ?? ['min' => 0, 'max' => 0]; @endphp
                         <button type="button" wire:click="toggleService({{ $service->id }})"
                                 class="flex items-start justify-between gap-3 rounded-xl border px-4 py-3 text-left transition {{ in_array($service->id, $serviceIds, true) ? 'border-brand-600 bg-brand-50' : 'border-slate-200 hover:border-brand-400' }}">
-                            <span>
+                            <span class="flex items-start gap-3">
+                                <img src="{{ $service->imageUrl() }}" alt="" width="48" height="36" loading="lazy" class="h-9 w-12 shrink-0 rounded-lg">
+                                <span>
                                 <span class="block text-sm font-medium text-slate-900">{{ $service->name }}</span>
                                 <span class="mt-0.5 block text-xs text-slate-500">
                                     {{ $service->warranty_days > 0 ? __(':days-day warranty', ['days' => $service->warranty_days]) : __('No repair charge') }}
                                     @if ($service->turnaround) · {{ $service->turnaround }} @endif
+                                </span>
                                 </span>
                             </span>
                             <span class="whitespace-nowrap text-xs font-semibold text-brand-700">

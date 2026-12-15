@@ -48,3 +48,15 @@ it('shows each repair with its own starting price and no invented statistics', f
     expect($screen)->not->toBeNull();
     $this->get('/repair')->assertOk()->assertSee('Popular repairs and starting prices')->assertSee(money($screen['from']));
 });
+
+it('gives every catalogue service an illustration that exists on disk', function () {
+    $this->seed();
+
+    foreach (Service::all() as $service) {
+        expect(public_path(ltrim($service->imageUrl(), '/')))->toBeFile();
+    }
+
+    expect(RepairShowcase::imageFor('CMOS battery replacement'))->toBe('/images/repair/battery.svg')
+        ->and(RepairShowcase::imageFor('BIOS / password service'))->toBe('/images/repair/software.svg')
+        ->and(RepairShowcase::imageFor('Free diagnosis'))->toBe('/images/repair/diagnosis.svg');
+});
