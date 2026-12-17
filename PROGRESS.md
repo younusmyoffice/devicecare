@@ -2,7 +2,15 @@
 
 Status: ✅ done and verified · 🟡 partial · ⛔ not built
 
-_Last updated: 2026-12-15_
+_Last updated: 2026-12-17_
+
+## 17 December 2026 · repair release status review
+
+Reviewed dev at `d49f8b7` against GitHub and the [deployment history](docs/DEPLOY-LOG.md). GitHub and local dev matched. The last recorded release on both hosts is `7553073`. Subsequent commits changed deployment tooling and documentation only. Recorded release evidence includes 788 Pest passes, 85 desktop and 85 mobile passes, and live health 8/8. Public booking slots and 99 sitemap responses were checked on 15 December. This review used GitHub and local evidence only. Neither application host nor any live integration was checked.
+
+**Earlier item 31 verification on `ff719aa`.** The completed process returned exit 0. The isolated Pest run passed 782 tests with 4,281 assertions in 525.44 seconds. Pint passed 904 files and PHPStan level 5 reported zero errors using 1 GB and the project exclusions. Both Composer audits and the production npm audit reported zero advisories. Clean npm install and Vite build passed with 61 modules. Each of three sequential Playwright runs passed 85 desktop and 85 mobile tests, 510 passes in total. Desktop and mobile times were 23.0/34.3, 30.1/21.2 and 15.4/15.9 minutes respectively. Standalone Lighthouse ran three times per page. Median performance was 97 home, 100 laptop listing, 99 product, 100 repair booking and 100 scrap rates. Accessibility and best practices were 100 throughout. SEO was 100 except 66 on intentionally non-indexed booking. These results correct the partial account below and apply to the earlier code only.
+
+**Handoff.** Updated [current status](docs/STATUS.md) and [remaining work](BLOCKERS.md). First confirm public payment callbacks are restricted while payment mode is simulated. Staff enrolment is due by 22 December based on the deployment date. Inbox and phone checks and owner-authorised payment activation remain open. The documentation check, current handoff links and `git diff --check` passed. No application code changed and the application suites were not rerun for this review.
 
 ## 15 December 2026 · blue repair landing
 
