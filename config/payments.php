@@ -40,6 +40,7 @@ return [
     'payouts' => [
         'driver' => env('PAYOUT_DRIVER', 'manual'),
         'cashfree' => [
+            'webhook_secret' => env('CASHFREE_PAYOUT_WEBHOOK_SECRET'),
             'client_id' => env('CASHFREE_PAYOUT_CLIENT_ID') ?: env('CASHFREE_CLIENT_ID'),
             'client_secret' => env('CASHFREE_PAYOUT_CLIENT_SECRET') ?: env('CASHFREE_CLIENT_SECRET'),
             'api_version' => env('CASHFREE_API_VERSION', '2024-01-01'),
@@ -47,6 +48,7 @@ return [
             'base_url' => env('CASHFREE_PAYOUT_BASE_URL', 'https://sandbox.cashfree.com'),
         ],
         'razorpayx' => [
+            'webhook_secret' => env('RAZORPAYX_WEBHOOK_SECRET'),
             'key' => env('RAZORPAYX_KEY'),
             'secret' => env('RAZORPAYX_SECRET'),
             'account_number' => env('RAZORPAYX_ACCOUNT_NUMBER'),

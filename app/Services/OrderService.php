@@ -65,7 +65,7 @@ class OrderService
             ? ($data['gateway'] ?? $this->gateways->default())
             : null;
 
-        if ($gatewayName && ! $this->gateways->enabled($gatewayName) && ! $this->gateways->isFakeMode()) {
+        if ($gatewayName && (! $this->gateways->checkoutAvailable() || (! $this->gateways->enabled($gatewayName) && ! $this->gateways->isFakeMode()))) {
             throw ValidationException::withMessages(['payment_method' => 'That payment method is not available right now.']);
         }
 
@@ -181,6 +181,7 @@ class OrderService
      */
     public function createOnlinePayment(Order $order, ?string $gateway = null): array
     {
+        abort_unless($this->gateways->checkoutAvailable(), 403);
         $gateway = $gateway ?: ($order->payment_gateway ?: $this->gateways->default());
         $driver = $this->gateways->gateway($gateway);
 

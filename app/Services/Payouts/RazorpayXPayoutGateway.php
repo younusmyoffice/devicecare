@@ -113,7 +113,9 @@ class RazorpayXPayoutGateway implements PayoutGateway
 
     public function verifyWebhook(string $body, string $signature, ?string $timestamp = null): bool
     {
-        return $signature !== '' && hash_equals(hash_hmac('sha256', $body, $this->secret), $signature);
+        $secret = (string) config('payments.payouts.razorpayx.webhook_secret');
+
+        return filled($secret) && hash_equals(hash_hmac('sha256', $body, $secret), $signature);
     }
 
     protected function client()

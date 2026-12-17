@@ -6,7 +6,7 @@ The Coles Road shop in Frazer Town, Bengaluru 560005 is open Monday–Saturday, 
 
 - Sign in with your own account. At `/account/authenticator` enrol your authenticator within seven days. Enter a fresh code to confirm. Store the eight single-use recovery codes securely away from the phone. Never share a password or code. Ask the administrator for help if locked out.
 - Check the shop inbox. The 08:30 summary lists today's pickups and drops, quotes awaiting approval, uncollected devices and overdue cases. Watch for booking, quote decision, online payment, warranty, grievance, privacy and contact alerts throughout the day.
-- In **Repair jobs**, find a booking by code or customer. Check the service and appointment. Use the approved city PIN list. Keep nearby Karnataka routes disabled pending approval. Never promise an out-of-state pickup, a visit to perform repairs at home or a courier.
+- In **Repair jobs**, find a booking by code or customer. Check the service and appointment. Check the current approved PIN list. It includes city and selected nearby Karnataka addresses. Never promise an out-of-state pickup, a visit to perform repairs at home or a courier.
 
 ## Record custody at the counter or on a phone
 
@@ -27,7 +27,7 @@ The Coles Road shop in Frazer Town, Bengaluru 560005 is open Monday–Saturday, 
 - Move to **In progress**. Record parts and before/after photos. Test the device before marking **Ready**. The customer receives progress messages and a handover code. Verify the invoice against the approved amount, any authorised waiver and customer details. New invoices say **INVOICE** and **Not registered under GST**. Escalate any unexpected tax line.
 - For a drop, check the return slot and assignee on the run sheet. Mark the device out for drop when leaving. At the counter or destination, check the device and accessories with the customer. Complete the handover record. Enter the customer's six-digit code at handover. An expired code requires **Send delivery code**. Never release a device without a valid code.
 - Count cash with the customer. Verify UPI credit on the shop account. Use **Record payment** once with the correct method. Check the numbered PDF receipt and email. At `/staff/receipts` compare the day's cash and UPI totals by staff member against cash on hand and credited transactions. Report discrepancies before leaving.
-- For online payment use only the customer's authorised payment page when enabled. Rely on confirmed capture. Never collect card details in chat or on the phone. Escalate unexpected or duplicate captures to finance.
+- Online payment is disabled. Accept cash or verified UPI at handover. If the owner later enables online payment, rely on confirmed capture in the panel. Never collect card details in chat or on the phone. Escalate unexpected or duplicate captures to finance.
 
 ### Exceptions
 

@@ -1,31 +1,35 @@
 # mydeviceservice launch blockers
 
-## Current · 17 December 2026
+## Owner checklist · 17 December 2026
 
-The [15 December deployment log](docs/DEPLOY-LOG.md) records the repair site as public. Cash and UPI are collected at handover. Online payments remain on hold. The repository review did not inspect either host or provider settings.
+The [public repair launch](docs/DEPLOY-LOG.md) accepts cash and UPI at handover. **Leave online payments disabled.** Never put a secret, login code, recovery code or customer record in this file or in chat.
 
-### Four items to close
+### Needed from you now
 
-| Priority and owner | What remains and how to confirm it |
-| --- | --- |
-| 1 · Engineer and operator | Confirm immediately that public payment callbacks cannot change records while payments are simulated. The log documents a block on payment pages. Callback routes are separate and `WebhookController` skips gateway signature verification in fake mode. Confirm the hosted rules and restrict simulated callbacks to isolated tests. Record a regression check showing no unauthenticated state change outside tests. No hosted exposure was established by this review. |
-| 2 · Owner and staff | Has the existing staff account enrolled at `/account/authenticator` and stored all eight recovery codes? Enrol before the seven-day grace period ends on 22 December 2026, based on the 15 December migration. Who handles grievance and privacy replies at contact@mydeviceservice.com? Confirm the active staff list and sign off the workflow. |
-| 3 · Owner and QA | Did the Brevo test reach the inbox? Verify receipt of a sign-in code, quote and ready message with an authorised recipient. Record an Android and iPhone repair journey including uncertain-outcome approval, handover and warranty eligibility. The automated mobile run used browser emulation. The earlier [staff trial](docs/STAFF-TRIAL.md) predates these changes. Check the live templates against the approved policy text. |
-| 4 · Owner, payment administrator and release engineer | Are the live Cashfree client ID, client secret and webhook signing secret configured privately? Authorise a controlled payment, signed callback and settlement check before enabling public online payment. Verify both `CASHFREE_ENV` and `CASHFREE_BASE_URL` because the server URL separately defaults to sandbox. The preflight checks credentials and mode without validating this pairing. Back up first, verify production mode and live settings, run `app:go-live-check` and health checks, then enable links, lift the payment page block and restore FAQ 6 when verified. |
+- [ ] **Staff access by 22 December 2026.** If enrolment is still outstanding, sign in with your own account, go to `/account/authenticator` and complete setup. Save the eight recovery codes privately. The seven-day deadline follows the recorded 15 December migration. Confirm which named staff need access and who handles grievances and privacy replies at contact@mydeviceservice.com.
+- [ ] **Email and staff trial.** Confirm the Brevo test actually arrived. With an authorised recipient, check the sign-in code, written quote and ready message in the inbox. Confirm the staff member can record intake, disclose an uncertain outcome, deliver by code and record a cash or UPI receipt. Report only pass/fail and missing steps. The earlier shop trial predates these changes.
+- [ ] **Physical phones.** Have a tester complete the [repair-only phone check](docs/PHONE-TEST.md) on an Android phone and an iPhone using Safari. Record the device, browser, date and any failed step. No real payment is required.
+- [ ] **GitHub Actions.** The [CI annotation](https://github.com/younusmyoffice/devicecare/actions/runs/50018362670) says GitHub did not start the job. The GitHub account owner must check Billing & plans for a failed payment or an exhausted spending limit. Resolve the applicable issue or approve a runner arrangement. Engineering can then rerun CI on dev.
 
-### Settings that can stay at their defaults
+### Only when you want to enable a feature
 
-| Owner | Decision |
-| --- | --- |
-| Owner | What are the four rupee limits for admin and store manager waivers and returns? All remain ₹0 until approved. Should the unclaimed-device process be enabled? Notice and disposal stay off. Collection reminders still run. |
-| Owner | Which Google Business review URL should receive ratings? The blank link disables invitations. |
-| Lawyer and owner | Before any future AI activation, will counsel approve the [Anthropic disclosure](docs/AI-ASSISTANT.md) and changed staff-only wording? Which model, rates, transfer safeguards and daily cap are approved? Staff chat works with AI off. |
+| Feature | Decision | Until then |
+|---|---|---|
+| Cashfree | Confirm merchant approval, have the payment administrator set the live client ID, client secret and webhook signing secret privately, and separately authorise a controlled payment and settlement test. | Online checkout stays closed. No live payment has been authorised in this task. |
+| Charge exceptions | Specify four rupee limits, one waiver and one eligible return amount for each of admin and store manager. | All four limits stay ₹0. |
+| Collection notices | Confirm whether to enable formal notice and disposal with the approved policy. | Notices and disposal stay off. Reminders continue at 7, 30 and 90 days. |
+| Review invitations | Provide the Google Business review URL. | No review requests are sent. |
+| AI | Obtain counsel's approval for the [disclosure](docs/AI-ASSISTANT.md) and approve the provider, transfer safeguards, model and budget. | Staff answer chat. AI stays off. |
 
-### Already recorded
+### Release operator work
 
-The 53 catalogue entries and six policies were approved. Repairs carry 30 days from handover. Diagnosis and data services carry no warranty. All 11 FAQs were published and nearby pickup was enabled for the 33 additional Karnataka PINs at ₹0. The five appointment slots were confirmed in the booking flow. The legacy inventory found zero public files needing a move. The email worker was added and outgoing mail moved to Brevo. Renew its SMTP key before 15 December 2027 or after 90 days of inactivity if necessary. Retail stock and imported previews remain outside this launch.
+The safeguards and patched dependencies require a separate release. They have no effect on an older hosted build. Follow the [deployment guide](docs/PRODUCTION-DEPLOY.md), verify backups first, preserve the payment block and shared settings, deploy the new vendor directory, and verify the effective callback restrictions on staging before any approved public rollout. Check cached configuration, queues and both backup sets. Compare the hosted templates with the approved policies. Do not enable live payments as part of this release.
 
-## Historical handoffs
+The 53 catalogue entries, six approved policies, 11 published FAQs, 135 eligible Karnataka PINs and five booking slots are already recorded. No retail inventory, additional provider keys or change to the Zoho plan is needed for this scope. Brevo sends mail and Zoho receives replies. Renew the SMTP credential before 15 December 2027 or if it expires through inactivity.
+
+<details>
+<summary>Historical handoffs, superseded by the checklist above</summary>
+
 
 The dated notes below describe prior environments and broader releases. The current table supersedes earlier price, warranty, stock, service and activation requests for this launch.
 
@@ -127,3 +131,5 @@ Still open, and none of it can be finished in code alone:
 | Grievance and privacy contacts | Confirm who is the grievance officer and the reply address. | The page and form use `contact@mydeviceservice.com` as a placeholder. |
 | Staff trial | Confirm the launch staff accounts and sign off the trial. | Production must not go live with demo accounts. |
 | Items 8–32 of `docs/agent-prompts/2026-12-14-remaining-work.md` | None of these is blocked by the owner; they are engineering work not yet done. | The launch checklist in that file is only partly complete. |
+
+</details>

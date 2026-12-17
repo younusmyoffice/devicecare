@@ -39,6 +39,12 @@ class CashfreePaymentGateway implements PaymentGateway
         }
     }
 
+    public static function productionEndpointConfigured(): bool
+    {
+        return config('payments.cashfree.environment') === 'production'
+            && rtrim((string) config('payments.cashfree.base_url'), '/') === 'https://api.cashfree.com/pg';
+    }
+
     public function name(): string
     {
         return 'cashfree';
@@ -158,17 +164,7 @@ class CashfreePaymentGateway implements PaymentGateway
 
     public function verifyWebhook(string $body, string $signature, ?string $timestamp = null): bool
     {
-        if ($this->webhookSecret === '' || $timestamp === null || $signature === '') {
-            return false;
-        }
-
-        if (! preg_match('/^([0-9]{10})(?:[0-9]{3})?$/D', $timestamp, $parts) || abs(time() - (int) $parts[1]) > 300) {
-            return false;
-        }
-
-        $expected = base64_encode(hash_hmac('sha256', $timestamp.$body, $this->webhookSecret, true));
-
-        return hash_equals($expected, $signature);
+        return CashfreeSignature::verified($body, $signature, $timestamp, $this->webhookSecret);
     }
 
     protected function client()

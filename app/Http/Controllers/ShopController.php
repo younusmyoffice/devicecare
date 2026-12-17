@@ -116,6 +116,7 @@ class ShopController extends Controller
 
     public function pay(Order $order, PaymentManager $gateways): View|RedirectResponse
     {
+        abort_unless($gateways->checkoutAvailable(), 403);
         Gate::authorize('own', $order);
 
         if ($order->payment_status === PaymentStatus::Paid) {
@@ -146,6 +147,7 @@ class ShopController extends Controller
 
     public function verifyPayment(Request $request, Order $order, PaymentManager $gateways, OrderService $orders): RedirectResponse
     {
+        abort_unless($gateways->checkoutAvailable(), 403);
         Gate::authorize('own', $order);
 
         $gateway = $gateways->gateway($order->payment_gateway ?: $gateways->default());

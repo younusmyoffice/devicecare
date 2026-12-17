@@ -42,9 +42,29 @@ class PaymentManager
         return config('payments.mode', 'fake') !== 'live';
     }
 
+    /** A hosted environment must never settle money using a simulated gateway. */
+    public static function simulationAllowed(): bool
+    {
+        if (app()->runningUnitTests() && PHP_SAPI === 'cli') {
+            return true;
+        }
+
+        return app()->environment('local') && config('app.e2e_mode')
+            && PHP_SAPI === 'cli-server'
+            && in_array(request()->server('REMOTE_ADDR'), ['127.0.0.1', '::1'], true)
+            && str_ends_with((string) config('database.connections.mysql.database'), '_e2e');
+    }
+
+    public function checkoutAvailable(): bool
+    {
+        return config('payments.show_online_links') && (! $this->isFakeMode() || self::simulationAllowed());
+    }
+
     public function gateway(?string $name = null): PaymentGateway
     {
         if ($this->isFakeMode()) {
+            abort_unless(self::simulationAllowed(), 403);
+
             return $this->resolved['fake'] ??= new FakePaymentGateway;
         }
 
@@ -64,6 +84,10 @@ class PaymentManager
      */
     public function options(): array
     {
+        if (! $this->checkoutAvailable()) {
+            return [];
+        }
+
         return array_map(fn (string $name): array => [
             'name' => $name,
             'label' => match ($name) {

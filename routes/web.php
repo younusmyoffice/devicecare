@@ -30,6 +30,7 @@ use App\Http\Controllers\SeoController;
 use App\Http\Controllers\ShopController;
 use App\Http\Controllers\TrackController;
 use App\Http\Controllers\WebhookController;
+use App\Http\Middleware\VerifyPaymentWebhook;
 use App\Livewire\Auth\Login;
 use App\Livewire\Scrap\PickupWizard;
 use App\Livewire\Sell\QuoteWizard;
@@ -238,12 +239,12 @@ Route::get('/staff/support/attachments/{id}', [InboundSupportController::class, 
 
 Route::post('/webhooks/razorpay', [WebhookController::class, 'razorpay'])
     ->withoutMiddleware([VerifyCsrfToken::class])
-    ->middleware('throttle:webhooks')
+    ->middleware(['throttle:webhooks', VerifyPaymentWebhook::class.':razorpay'])
     ->name('webhooks.razorpay');
 
 Route::post('/webhooks/cashfree', [WebhookController::class, 'cashfree'])
     ->withoutMiddleware([VerifyCsrfToken::class])
-    ->middleware('throttle:webhooks')
+    ->middleware(['throttle:webhooks', VerifyPaymentWebhook::class.':cashfree'])
     ->name('webhooks.cashfree');
 
 Route::get('/amc-visits/{visit}/report', [AmcController::class, 'report'])
@@ -270,7 +271,7 @@ Route::get('/payouts/{payout}/receipt', PayoutReceiptController::class)
 
 Route::post('/webhooks/payouts', [WebhookController::class, 'payouts'])
     ->withoutMiddleware([VerifyCsrfToken::class])
-    ->middleware('throttle:webhooks')
+    ->middleware(['throttle:webhooks', VerifyPaymentWebhook::class.':payouts'])
     ->name('webhooks.payouts');
 
 /* -------------------------------- Pages -------------------------------- */

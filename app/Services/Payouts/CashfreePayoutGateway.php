@@ -3,6 +3,7 @@
 namespace App\Services\Payouts;
 
 use App\Contracts\PayoutGateway;
+use App\Services\Payments\CashfreeSignature;
 use Illuminate\Support\Facades\Http;
 use RuntimeException;
 
@@ -114,13 +115,7 @@ class CashfreePayoutGateway implements PayoutGateway
 
     public function verifyWebhook(string $body, string $signature, ?string $timestamp = null): bool
     {
-        $secret = (string) config('payments.cashfree.webhook_secret');
-
-        if ($secret === '' || $timestamp === null || $signature === '') {
-            return false;
-        }
-
-        return hash_equals(base64_encode(hash_hmac('sha256', $timestamp.$body, $secret, true)), $signature);
+        return CashfreeSignature::verified($body, $signature, $timestamp, (string) config('payments.payouts.cashfree.webhook_secret'));
     }
 
     protected function client()

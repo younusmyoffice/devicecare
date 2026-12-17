@@ -50,7 +50,7 @@ class FakePaymentGateway implements PaymentGateway
 
     public function verifyWebhook(string $body, string $signature, ?string $timestamp = null): bool
     {
-        return $signature !== '' && $signature === hash_hmac('sha256', $body, 'fake-secret');
+        return hash_equals(hash_hmac('sha256', $body, 'fake-secret'), $signature);
     }
 
     public function refund(string $gatewayPaymentId, int $amountPaise, array $notes = [], ?string $gatewayOrderId = null): array

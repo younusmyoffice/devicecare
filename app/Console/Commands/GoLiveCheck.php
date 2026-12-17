@@ -4,6 +4,7 @@ namespace App\Console\Commands;
 
 use App\Http\Middleware\RequireStaffFactor;
 use App\Models\User;
+use App\Services\Payments\CashfreePaymentGateway;
 use App\Services\Payments\PaymentManager;
 use App\Services\PickupArea;
 use App\Services\StaffChat;
@@ -140,6 +141,8 @@ class GoLiveCheck extends Command
         }
 
         if (in_array('cashfree', $active, true)) {
+            $this->check('Cashfree production endpoint', CashfreePaymentGateway::productionEndpointConfigured(),
+                'Check CASHFREE_ENV and CASHFREE_BASE_URL together');
             foreach (['CASHFREE_CLIENT_ID' => 'Cashfree live client ID', 'CASHFREE_CLIENT_SECRET' => 'Cashfree live secret key', 'CASHFREE_WEBHOOK_SECRET' => 'Cashfree webhook signing secret'] as $env => $label) {
                 $key = match ($env) {
                     'CASHFREE_CLIENT_ID' => 'payments.cashfree.client_id',
@@ -151,7 +154,11 @@ class GoLiveCheck extends Command
         }
 
         $payout = (string) config('payments.payouts.driver');
-        $this->check('Payout method is real', $payout !== 'fake', 'PAYOUT_DRIVER='.$payout.' (needs manual or a live provider)');
+        $this->check('Payout method is real', in_array($payout, ['manual', 'cashfree', 'razorpayx'], true), 'PAYOUT_DRIVER='.$payout.' (needs manual or a live provider)');
+        if (in_array($payout, ['cashfree', 'razorpayx'], true)) {
+            $this->check('Payout signing key', filled(config("payments.payouts.$payout.webhook_secret")),
+                'Configure the dedicated payout webhook secret');
+        }
     }
 
     protected function checkMessaging(): void

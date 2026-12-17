@@ -24,7 +24,7 @@
                 @endforeach
             </div>
             @if ($job->canBill() && $job->amount_paid < $job->invoiceTotal())
-                @if (config('payments.show_online_links'))
+                @if (app(\App\Services\Payments\PaymentManager::class)->checkoutAvailable())
                     <a href="{{ route('payables.pay', ['repair', $job->code]) }}" class="btn-accent mt-4">{{ __('Pay online now') }}</a>
                 @else
                     <p class="mt-4 text-sm text-slate-600">{{ __('Pay by cash or UPI when you collect your device.') }}</p>

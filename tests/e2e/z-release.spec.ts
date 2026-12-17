@@ -1,4 +1,5 @@
 import { expect, test, type Page } from '@playwright/test';
+import { createHmac } from 'node:crypto';
 import { execFileSync } from 'node:child_process';
 import { loginCustomer, loginStaff } from './helpers';
 
@@ -21,13 +22,22 @@ test('cashfree checkout rejects an unverified return, settles a signed webhook a
     await page.locator('#pay-now').click();
     await expect(page.getByText(/Payment is not complete yet/)).toBeVisible();
 
-    const webhook = await page.request.post('/webhooks/cashfree', {
+    const body = JSON.stringify({
+        type: 'PAYMENT_SUCCESS_WEBHOOK',
         data: {
-            type: 'PAYMENT_SUCCESS_WEBHOOK',
-            data: {
-                order: { order_id: records.pendingGateway },
-                payment: { cf_payment_id: 'cf_e2e_paid', payment_amount: 100.0 },
-            },
+            order: { order_id: records.pendingGateway },
+            payment: { cf_payment_id: 'cf_e2e_paid', payment_amount: 100.0 },
+        },
+    });
+    const unsigned = await page.request.post('/webhooks/cashfree', { data: body });
+    expect(unsigned.status()).toBe(400);
+    await page.reload();
+    await expect(page.locator('#pay-now')).toBeVisible();
+    const webhook = await page.request.post('/webhooks/cashfree', {
+        data: body,
+        headers: {
+            'Content-Type': 'application/json',
+            'X-Webhook-Signature': createHmac('sha256', 'fake-secret').update(body).digest('hex'),
         },
     });
     expect(webhook.ok()).toBeTruthy();

@@ -43,6 +43,6 @@ class FakePayoutGateway implements PayoutGateway
 
     public function verifyWebhook(string $body, string $signature, ?string $timestamp = null): bool
     {
-        return $signature === hash_hmac('sha256', $body, 'fake-payout-secret');
+        return hash_equals(hash_hmac('sha256', $body, 'fake-payout-secret'), $signature);
     }
 }

@@ -57,6 +57,7 @@ class PayablePaymentController extends Controller
 
     public function pay(string $type, string $code, PaymentManager $gateways): View|RedirectResponse
     {
+        abort_unless($gateways->checkoutAvailable(), 403);
         if ($redirect = $this->paidRepair($type, $code)) {
             return $redirect;
         }
@@ -122,6 +123,7 @@ class PayablePaymentController extends Controller
 
     public function verify(Request $request, string $type, string $code, PaymentManager $gateways): RedirectResponse
     {
+        abort_unless($gateways->checkoutAvailable(), 403);
         if ($redirect = $this->paidRepair($type, $code)) {
             return $redirect;
         }

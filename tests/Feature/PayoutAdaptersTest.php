@@ -6,7 +6,7 @@ use Illuminate\Support\Facades\Http;
 
 it('submits RazorpayX beneficiary and payout amounts and reconciles their status', function (bool $upi) {
     config(['payments.payouts.razorpayx.base_url' => 'https://payout.test', 'payments.payouts.razorpayx.key' => 'fixture',
-        'payments.payouts.razorpayx.secret' => 'fixture-secret', 'payments.payouts.razorpayx.account_number' => '1234']);
+        'payments.payouts.razorpayx.secret' => 'api-fixture', 'payments.payouts.razorpayx.webhook_secret' => 'fixture-secret', 'payments.payouts.razorpayx.account_number' => '1234']);
     Http::preventStrayRequests();
     Http::fake([
         '*/contacts' => Http::response(['id' => 'contact']), '*/fund_accounts' => Http::response(['id' => 'fund']),
@@ -19,7 +19,8 @@ it('submits RazorpayX beneficiary and payout amounts and reconciles their status
     $result = $driver->initiatePayout(['amount' => 12550, 'reference' => 'test-reference', 'beneficiary_id' => $fund['id']] + $details);
     expect($result['status'])->toBe('processing')->and($driver->fetchStatus($result['id'])['status'])->toBe('paid');
     Http::assertSent(fn ($request) => str_ends_with($request->url(), '/payouts') && $request['amount'] === 12550 && $request['mode'] === ($upi ? 'UPI' : 'NEFT'));
-    expect($driver->verifyWebhook('body', hash_hmac('sha256', 'body', 'fixture-secret')))->toBeTrue();
+    expect($driver->verifyWebhook('body', hash_hmac('sha256', 'body', 'fixture-secret')))->toBeTrue()
+        ->and($driver->verifyWebhook('body', hash_hmac('sha256', 'body', 'api-fixture')))->toBeFalse();
 })->with([true, false]);
 
 it('converts paise at the Cashfree transfer boundary and handles a reversed payout', function () {

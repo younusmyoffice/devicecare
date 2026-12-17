@@ -12,6 +12,7 @@ use Illuminate\Database\Eloquent\Relations\MorphTo;
  * @property-read Model|null $payable
  * @property-read User|null $paidBy
  * @property int $amount
+ * @property PayoutStatus $status
  * @property PayoutMethod $method
  */
 class Payout extends Model

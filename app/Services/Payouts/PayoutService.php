@@ -8,6 +8,7 @@ use App\Models\Payout;
 use App\Models\User;
 use Barryvdh\DomPDF\Facade\Pdf;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Str;
 use Illuminate\Validation\ValidationException;
@@ -219,18 +220,29 @@ class PayoutService
     {
         $mapped = match (strtolower($status)) {
             'paid', 'processed', 'success' => PayoutStatus::Paid,
-            'failed', 'rejected', 'reversed' => PayoutStatus::Failed,
-            default => PayoutStatus::Processing,
+            'failed', 'rejected' => PayoutStatus::Failed,
+            'reversed' => PayoutStatus::Reversed,
+            'processing', 'pending', 'queued' => PayoutStatus::Processing,
+            default => null,
         };
 
-        $payout->update(array_filter([
-            'gateway_payout_id' => $gatewayId ?: $payout->gateway_payout_id,
-            'status' => $mapped,
-            'paid_at' => $mapped === PayoutStatus::Paid ? now() : null,
-            'raw' => $raw ?: $payout->raw,
-        ]));
+        return DB::transaction(function () use ($payout, $mapped, $gatewayId, $raw) {
+            $current = Payout::lockForUpdate()->findOrFail($payout->id);
+            if (! $mapped || $current->gateway !== $payout->gateway || $current->reference !== $payout->reference
+                || ($gatewayId && $current->gateway_payout_id && $current->gateway_payout_id !== $current->reference
+                    && $current->gateway_payout_id !== $gatewayId && $current->gateway !== 'fake')
+                || ($current->status->isFinal() && ! ($current->status === PayoutStatus::Paid && $mapped === PayoutStatus::Reversed))) {
+                return $current;
+            }
+            $current->update([
+                'gateway_payout_id' => $gatewayId ?: $current->gateway_payout_id,
+                'status' => $mapped,
+                'paid_at' => $mapped === PayoutStatus::Paid ? now() : $current->paid_at,
+                'raw' => $raw ?: $current->raw,
+            ]);
 
-        return $payout->fresh();
+            return $current;
+        });
     }
 
     /**

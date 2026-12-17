@@ -24,7 +24,7 @@ it('reconciles pending and processed Razorpay callbacks without double counting'
     $order = Order::factory()->paid()->create(['total' => 20000, 'razorpay_payment_id' => 'pay_ref']);
     $order->payments()->create(['method' => 'razorpay', 'gateway' => 'razorpay', 'gateway_id' => 'pay_ref', 'amount' => 20000, 'status' => 'paid']);
     foreach (['created', 'processed', 'processed', 'failed'] as $status) {
-        $this->postJson('/webhooks/razorpay', [
+        $this->postSimulatedRazorpay([
             'event' => 'refund.'.$status, 'payload' => ['refund' => ['entity' => [
                 'id' => 'rfnd_test', 'payment_id' => 'pay_ref', 'amount' => 4000, 'status' => $status,
             ]]],

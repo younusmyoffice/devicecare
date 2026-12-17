@@ -15,6 +15,7 @@ class PaymentController extends Controller
 {
     public function create(Request $request, string $code, OrderService $orders, PaymentManager $gateways): JsonResponse
     {
+        abort_unless($gateways->checkoutAvailable(), 403);
         $data = $request->validate(['gateway' => ['nullable', 'string', 'in:razorpay,cashfree']]);
 
         $order = $this->findOrder($request, $code);
@@ -46,6 +47,7 @@ class PaymentController extends Controller
 
     public function verify(Request $request, string $code, OrderService $orders, PaymentManager $gateways): JsonResponse
     {
+        abort_unless($gateways->checkoutAvailable(), 403);
         $data = $request->validate([
             'gateway' => ['required', 'string', 'in:razorpay,cashfree'],
             'gateway_payment_id' => ['required', 'string', 'max:191'],

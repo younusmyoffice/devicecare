@@ -1,4 +1,24 @@
-# Real-phone test — 15 minutes per device
+# Repair-only phone check
+
+Use [staging](HOSTINGER-STAGING.md) with the trial lead, a synthetic customer and a test device. Verify that the release with the payment safeguards is installed and notifications are isolated. The operator can retrieve test codes from the protected staging mail log. Do not use a live customer, request a fixed sign-in code, share the logs or enter payment details. Keep payment links disabled.
+
+1. On Android Chrome and iPhone Safari, open the repair page, choose cookie preferences and sign in by email code. Confirm the keyboard does not obscure the controls.
+2. Select a laptop, MacBook or desktop. Complete one shop visit and one pickup across the two phones. Check the selected mode, date and slot highlight, price and pickup PIN. Reject an out-of-area PIN. The booking must show no inspection fee.
+3. With a staff tester, assign a technician before pickup. Record condition, accessories, serial, estimated value and two non-sensitive test photos. Check the job card on the phone.
+4. Have staff send a quote flagged **Uncertain outcome**. Verify the warning and the reason. Confirm approval is blocked without acknowledgement. Approve and check the recorded acknowledgement on the invoice.
+5. Check staff chat and tracking. At **Ready**, confirm the code is accepted once at handover. Verify the account shows cash or UPI instructions and no online link. Record a simulated counter receipt on the test record only. Check the PDF and 30-day warranty from handover. No money changes hands.
+6. Check that a second test account cannot view the first account's job or receipt. Sign out. Record the test result without personal information and ask the operator to close the test records.
+
+| Device | Browser / version | Date | Steps 1–6 | Failed step or issue |
+|---|---|---|---|---|
+| Android | Chrome | | Pending | |
+| iPhone | Safari | | Pending | |
+
+## Earlier full-service test plan
+
+The remaining instructions apply to the older all-services staging setup. Do not enable the shop or change launch flags to run them on the repair site.
+
+### Real-phone test — 15 minutes per device
 
 Run this on a real **Android** phone and a real **iPhone** against staging before launch. It covers the customer journey only: browsing, OTP login, a repair booking, the support chat, checkout up to the payment step, and installing the site to the home screen.
 

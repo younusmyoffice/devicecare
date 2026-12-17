@@ -29,6 +29,7 @@ class OrderRefunds
 
     public function request(Order $order, ?int $amount, ?string $key, ?string $reason): Order
     {
+        abort_if($this->gateways->isFakeMode() && ! PaymentManager::simulationAllowed(), 403);
         $key ??= (string) Str::uuid();
         [$paid, $refund] = DB::transaction(function () use ($order, $amount, $key, $reason) {
             $order = Order::lockForUpdate()->findOrFail($order->id);

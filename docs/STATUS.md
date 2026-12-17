@@ -6,9 +6,9 @@
 
 The repair scope covers laptop, MacBook and desktop bookings, 53 approved services, 135 Karnataka pickup PINs, five slots of eight bookings each, 11 published FAQs, intake, quotes, handover, warranty, staff chat and compliance workflows. [Feature inventory](FEATURES.md) and [staff guide](STAFF-GUIDE.md) cover items 8–30. AI and the other business lines stay off.
 
-Release evidence for `7553073` records 788 Pest passes and 85 desktop plus 85 mobile browser passes. Live health was 8/8. Staging was 7/8 because upload backups are intentionally disabled there to manage shared storage. The [earlier complete gate run](../PROGRESS.md) on `ff719aa` included three full browser runs and standalone Lighthouse. Those results predate the later UI changes.
+On 17 December, dev added payment and payout callback authentication, restricted simulations to isolated tests, blocked disabled checkout and patched PHP dependencies. [Local verification](../PROGRESS.md) passed 816 Pest tests, Pint, PHPStan, Vite, three Chromium desktop/mobile pairs, Firefox and cached Lighthouse. WebKit passed 85/85 on a full rerun after an intermittent staff assignment click timeout. Both Composer audits and both npm audits were clean.
 
-[Four outstanding checks](../BLOCKERS.md) cover payment safeguards, staff enrolment and ownership, phone and email verification, and controlled Cashfree activation. The earlier directions to open the site and change Zoho plans are obsolete. Brevo handles outgoing email and Zoho receives replies. Refer to the deployment log for current access and mail settings.
+The release operator still needs to deploy the safeguards and patched dependencies to staging and verify them before any public release. Keep live payments off. The [owner checklist](../BLOCKERS.md) covers staff access, inbox and phone checks and GitHub Actions billing. Brevo sends mail and Zoho receives replies.
 
 ### Previous measurements
 

@@ -29,7 +29,7 @@ it('verifies the Cashfree captured status and exact amount through the customer 
 
 it('ignores an order-only Razorpay notice without a payment reference', function () {
     $order = Order::factory()->create(['payment_method' => 'razorpay', 'razorpay_order_id' => null, 'gateway_order_id' => null]);
-    $this->postJson('/webhooks/razorpay', ['event' => 'order.paid', 'payload' => ['order' => ['entity' => [
+    $this->postSimulatedRazorpay(['event' => 'order.paid', 'payload' => ['order' => ['entity' => [
         'id' => 'order_unknown', 'amount_paid' => $order->total,
     ]]]])->assertOk();
     expect($order->fresh()->payment_status)->toBe(PaymentStatus::Pending);

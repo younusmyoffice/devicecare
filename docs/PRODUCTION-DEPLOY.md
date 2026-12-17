@@ -3,29 +3,15 @@
 First deployed 10 December 2026 from `main` at `99eb589` (release archive SHA-256
 `cc612f40eca63e2d8e6ea17e7350e810dffd489a9fb20d3149504e96b57432c4`).
 
-**Current release: `ff719aa`, deployed 15 December 2026** (see [DEPLOY-LOG.md](DEPLOY-LOG.md); earlier notes below describe `bfb82c0`, 13 December 2026) (still private: `APP_ENV=staging`,
-Basic Auth, noindex). Repair-only flags set, `PAYMENT_MODE=fake` until the Cashfree live keys
-are entered, `OTP_DRIVER=email`, `BACKUP_DISKS=local,s3` (Backblaze B2) with an encrypted
-archive password (copy kept in the owner's private file on the deploy Mac). Catalogue loaded
-(3 categories, 14 brands, 83 models, 53 services), the six approved legal pages published, and a
-B2 backup downloaded, decrypted and checked. Vendor was copied from the previous release and
-completed with `composer install --prefer-dist`, because a fresh install on the server falls
-back to git clones and is killed. `MAIL_URL=` and `MAIL_EHLO_DOMAIN=` must not be present-but-empty
-(they break SMTP); `MAIL_HOST=smtppro.zoho.in`. **Open:** Zoho rejects the mailbox login, so email
-(and email OTP) does not work until a Zoho app password is entered with
-`deploy/set-production-env.sh MAIL_PASSWORD`.
+## Public site and payment hold
 
-## Current mode: private pre-launch
+The [deployment log](DEPLOY-LOG.md) records `7553073` on the public site and [staging](HOSTINGER-STAGING.md) on 15 December 2026. The public site is indexable. The separate staging site is noindex and logs notifications. Changes pushed to dev still require a separate, approved release. The earlier private setup and Zoho SMTP instructions no longer apply. Keep the existing shared environment and uploads. Never seed a hosted database.
 
-The site runs with `APP_ENV=staging` behind Basic Auth with `X-Robots-Tag: noindex`.
-`APP_ENV=production` deliberately refuses to boot until the active payment gateway,
-mail, OTP and any enabled messaging or shipping credentials are set
-(`AppServiceProvider::guardProductionServices`), so production mode is switched on
-only after those keys are entered. Payments are fake, OTP uses the staging fixed
-code, mail is logged and AI is disabled.
+Website email goes through Brevo. Replies go to the Zoho inbox at contact@mydeviceservice.com. Both the default and notifications workers must run. Check the scheduler, queue delays and free disk space before a release. Verify both the database and private/public upload archives on local and B2 disks before changing the public release.
 
-The database is new and separate from staging: production skeleton only
-(`ProductionSeeder`), one super admin, zero products. Nothing was copied from staging.
+While live payments are on hold, keep `APP_ENV=staging`, `APP_DEBUG=false`, `PAYMENT_MODE=fake`, `PAYMENT_SHOW_ONLINE_LINKS=false` and `PAYOUT_DRIVER=manual`. Keep the web server block on payment pages. This configuration supports staff-recorded cash and UPI at handover. Production boot deliberately refuses simulated payments.
+
+The new application checks protect the checkout and callback routes independently. With the hold in effect, simulated gateway callbacks and manual payout callbacks return HTTP 403 before any financial lookup. The application also denies direct simulated checkout and verification, including requests from signed-in users. Signed simulations are limited to the CLI testing process and the local loopback browser test server with `E2E_MODE` and an isolated `_e2e` database. Keep `E2E_MODE=false` on both hosted sites.
 
 ## Repair-only launch settings
 
@@ -43,31 +29,26 @@ FEATURE_SHOP=false
 FEATURE_BUYBACK=false
 FEATURE_SCRAP=false
 
-BRAND_EMAIL=support@mydeviceservice.com
-MAIL_FROM_ADDRESS=support@mydeviceservice.com
-
+BRAND_EMAIL=contact@mydeviceservice.com
+MAIL_FROM_ADDRESS=contact@mydeviceservice.com
 BUSINESS_GST_REGISTERED=false
 
-PAYMENT_MODE=live
+PAYMENT_MODE=fake
+PAYMENT_SHOW_ONLINE_LINKS=false
 ACTIVE_PAYMENT_GATEWAYS=cashfree
-# Leave Razorpay keys blank; only active gateways are validated.
-CASHFREE_CLIENT_ID=...
-CASHFREE_CLIENT_SECRET=...
-CASHFREE_WEBHOOK_SECRET=...
-CASHFREE_ENV=production
-
+PAYOUT_DRIVER=manual
+E2E_MODE=false
+AI_ENABLED=false
 OTP_DRIVER=email
+OTP_STAGING_FIXED_CODE=false
 SMS_DRIVER=disabled
 WHATSAPP_DRIVER=disabled
 SHIPPING_DRIVER=disabled
 
 MAIL_MAILER=smtp
-MAIL_HOST=smtppro.zoho.in     # Zoho mailbox on our own domain; use an app password
-MAIL_PORT=465
-MAIL_SCHEME=smtps
-MAIL_USERNAME=...
-MAIL_PASSWORD=...
-MAIL_FROM_ADDRESS=...
+MAIL_HOST=smtp-relay.brevo.com
+MAIL_PORT=587
+MAIL_SCHEME=smtp
 ```
 
 `BUSINESS_GST_REGISTERED=false` removes GSTIN, HSN/SAC, GST splits and "incl. GST"
@@ -216,25 +197,19 @@ missing S3 backup, and cleanup of old backups on both disks.
 - Encrypted database backup created and listed healthy; sitemap generated (20 URLs).
 - `app:go-live-check`: 19 pass. The remaining fails are all the live-credential items plus `APP_ENV`.
 
-## Next release
+## Next approved release
 
-Build locally from `main` (`git archive`, `npm ci && npm run build`, `composer install --no-dev -o`),
-upload, extract to `mydeviceservice/releases/<sha>`, link `.env`, `storage` and `public/storage`, take and
-verify a backup, `migrate --force` (never seed), `optimize`, then switch `mydeviceservice/current`. Roll back
-by pointing `current` at the previous release (restore the database too if the schema changed).
+1. Prepare the approved commit in a clean build with `npm ci`, `npm run build` and `./bin/php composer.phar install --no-dev --prefer-dist --optimize-autoloader`. Include the new Composer lock and its matching vendor directory. Confirm disk space before uploading. Keep the previous release available for rollback.
+2. Take and verify backups first. Extract into a new release directory. Link `.env`, `storage` and `public/storage` to the existing shared resources. Preserve all credentials. Run migrations with `--force` only if pending. Refresh optimised caches, switch the current symlink and restart queue workers.
+3. With the payment hold in effect, check the enabled flags, staff login, repair pages, inbox, both worker queues, heartbeat and backups. Verify disabled checkout and rejected callbacks on a controlled staging fixture. Check that the payment and payout records remain unchanged. Keep the public payment block in place. If a check fails, roll back the release link, rebuild caches and restart workers.
+4. A failed production preflight is expected while the environment and gateway checks are on hold. Investigate any other failures separately. Do not change those settings to get a green report.
 
-## Going public
+## Future Cashfree activation requires separate approval
 
-1. Enter the Cashfree live keys and Zoho mailbox credentials in `shared/.env`; keep
-   the Razorpay keys blank and `ACTIVE_PAYMENT_GATEWAYS=cashfree`.
-2. Confirm the repair-only flags, `BUSINESS_GST_REGISTERED=false`,
-   `OTP_DRIVER=email`, and `SMS_DRIVER` / `WHATSAPP_DRIVER` / `SHIPPING_DRIVER=disabled`
-   unless the owner has approved those channels.
-3. Set `APP_ENV=production`, `OTP_STAGING_FIXED_CODE=false`,
-   `APP_STAGING_BASIC_AUTH=0`, `APP_STAGING_NOINDEX=false`; run `optimize`.
-4. `app:go-live-check` must pass; then submit the sitemap.
-5. Keep shop, buyback and scrap off until their stock, payouts and legal inputs are
-   approved; enabling a flag restores its routes, menus, sitemap entries and AI tools.
+- Obtain owner approval for activation and a controlled payment and settlement check. Configure the client ID, client secret and webhook signing secret privately. The [Cashfree webhook verification guide](https://www.cashfree.com/devstudio/preview/pg/tools/webhookVerification) describes verification over the original request body. Preserve the raw request and timestamp. The app enforces a five-minute clock window. Check clock synchronisation.
+- Confirm `ACTIVE_PAYMENT_GATEWAYS=cashfree` and the effective admin selection. Set `CASHFREE_ENV=production` and `CASHFREE_BASE_URL=https://api.cashfree.com/pg` together. The SDK mode and API URL are separate. Keep `PAYOUT_DRIVER=manual`. The optional online payout drivers require separate signing credentials (`CASHFREE_PAYOUT_WEBHOOK_SECRET` or `RAZORPAYX_WEBHOOK_SECRET`) only if enabled later.
+- Change `PAYMENT_MODE` to live and `APP_ENV` to production together only during that approved cutover. Rebuild caches and run `app:go-live-check` and `app:health-check`. Keep checkout restricted to the approved tester while verifying payment, signed notification, duplicate delivery, receipt and settlement. The checkout switch now gates direct checkout requests too. Enable it for the controlled check only behind the access restriction.
+- After verification and release approval, open checkout to customers, confirm the links, and update FAQ 6. If verification fails, close access, restore the prior environment and caches, and reconcile any in-flight payments with the provider before retrying.
 
 ## Restore customer files and database together
 

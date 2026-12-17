@@ -47,7 +47,7 @@ it('marks an order paid from a captured payment webhook', function () {
         ]]],
     ];
 
-    $this->postJson('/webhooks/razorpay', $payload)->assertOk();
+    $this->postSimulatedRazorpay($payload)->assertOk();
 
     $order->refresh();
     expect($order->payment_status)->toBe(PaymentStatus::Paid)
@@ -64,10 +64,10 @@ it('ignores a replayed payment webhook', function () {
         ]]],
     ];
 
-    $this->postJson('/webhooks/razorpay', $payload)->assertOk();
+    $this->postSimulatedRazorpay($payload)->assertOk();
     $paidAt = $order->fresh()->paid_at;
 
-    $this->postJson('/webhooks/razorpay', $payload)->assertOk();
+    $this->postSimulatedRazorpay($payload)->assertOk();
 
     expect($order->fresh()->paid_at->equalTo($paidAt))->toBeTrue()
         ->and($order->payments()->count())->toBe(1);
@@ -76,7 +76,7 @@ it('ignores a replayed payment webhook', function () {
 it('records a failed payment without changing order status', function () {
     $order = webhookOrder();
 
-    $this->postJson('/webhooks/razorpay', [
+    $this->postSimulatedRazorpay([
         'event' => 'payment.failed',
         'payload' => ['payment' => ['entity' => [
             'id' => 'pay_fail_1', 'order_id' => $order->razorpay_order_id, 'amount' => $order->total,
@@ -100,8 +100,8 @@ it('does not duplicate a refund webhook', function () {
         ]]],
     ];
 
-    $this->postJson('/webhooks/razorpay', $payload)->assertOk();
-    $this->postJson('/webhooks/razorpay', $payload)->assertOk();
+    $this->postSimulatedRazorpay($payload)->assertOk();
+    $this->postSimulatedRazorpay($payload)->assertOk();
 
     expect($order->payments()->where('method', 'refund')->count())->toBe(1)
         ->and($order->fresh()->payment_status)->toBe(PaymentStatus::Refunded);

@@ -29,6 +29,7 @@ use App\Services\Ai\Tools\VerifyCustomer;
 use App\Services\Crm\CustomerTimeline;
 use App\Services\Crm\LeadCapture;
 use App\Services\NotificationService;
+use App\Services\Payments\CashfreePaymentGateway;
 use App\Services\Payments\PaymentManager;
 use App\Services\Shipping\FakeShippingProvider;
 use App\Services\Shipping\ShiprocketShippingProvider;
@@ -169,6 +170,9 @@ class AppServiceProvider extends ServiceProvider
         }
 
         if (in_array('cashfree', $active, true)) {
+            if (! CashfreePaymentGateway::productionEndpointConfigured()) {
+                $missing[] = 'CASHFREE_ENV=production and CASHFREE_BASE_URL=https://api.cashfree.com/pg';
+            }
             foreach (['CASHFREE_CLIENT_ID' => 'payments.cashfree.client_id', 'CASHFREE_CLIENT_SECRET' => 'payments.cashfree.client_secret', 'CASHFREE_WEBHOOK_SECRET' => 'payments.cashfree.webhook_secret'] as $env => $key) {
                 if (! config($key)) {
                     $missing[] = $env;
@@ -176,8 +180,15 @@ class AppServiceProvider extends ServiceProvider
             }
         }
 
-        if (config('payments.payouts.driver') !== 'manual') {
-            if (config('payments.payouts.driver') === 'cashfree') {
+        $payout = config('payments.payouts.driver');
+        if (! in_array($payout, ['manual', 'cashfree', 'razorpayx'], true)) {
+            $missing[] = 'PAYOUT_DRIVER';
+        }
+        if (in_array($payout, ['cashfree', 'razorpayx'], true)) {
+            if (blank(config("payments.payouts.$payout.webhook_secret"))) {
+                $missing[] = $payout === 'cashfree' ? 'CASHFREE_PAYOUT_WEBHOOK_SECRET' : 'RAZORPAYX_WEBHOOK_SECRET';
+            }
+            if ($payout === 'cashfree') {
                 foreach (['services cashfree payout client id' => 'payments.payouts.cashfree.client_id', 'services cashfree payout secret' => 'payments.payouts.cashfree.client_secret'] as $env => $key) {
                     if (! config($key)) {
                         $missing[] = $env;
@@ -185,7 +196,7 @@ class AppServiceProvider extends ServiceProvider
                 }
             }
 
-            if (config('payments.payouts.driver') === 'razorpayx') {
+            if ($payout === 'razorpayx') {
                 foreach (['RAZORPAYX_KEY' => 'payments.payouts.razorpayx.key', 'RAZORPAYX_SECRET' => 'payments.payouts.razorpayx.secret', 'RAZORPAYX_ACCOUNT_NUMBER' => 'payments.payouts.razorpayx.account_number'] as $env => $key) {
                     if (! config($key)) {
                         $missing[] = $env;
