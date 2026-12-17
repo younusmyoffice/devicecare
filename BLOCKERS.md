@@ -12,7 +12,7 @@ The [public repair launch](docs/DEPLOY-LOG.md) accepts cash and UPI at handover.
 
 ### GitHub stays free
 
-No owner action is required for CI. Keep the repository private. Do not purchase minutes, increase spending or upgrade the plan. [Hosted CI on `7581479`](https://github.com/younusmyoffice/devicecare/actions/runs/50122364003) was blocked before startup. Run all six gates and dependency audits locally and record the results in [PROGRESS.md](PROGRESS.md). Use hosted checks only within verified free usage.
+No owner action is required for CI. Keep the repository private. Do not purchase minutes, increase spending or upgrade the plan. [Hosted CI on `7581479`](https://github.com/younusmyoffice/devicecare/actions/runs/50122364003) was blocked before startup. Run all six gates and dependency audits locally and record the results in [PROGRESS.md](PROGRESS.md). Use a `[skip actions]` tip commit for dev pushes. Run [local deployments](docs/LOCAL-DEPLOY.md) only with separate approval for the target. The Mac rehearsal does not verify Hostinger access, backup encryption support or the running site.
 
 ### Only when you want to enable a feature
 

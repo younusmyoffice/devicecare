@@ -1,5 +1,7 @@
 # Production deployment — mydeviceservice.com
 
+For repeat releases from the Mac, follow [local deployment](LOCAL-DEPLOY.md).
+
 First deployed 10 December 2026 from `main` at `99eb589` (release archive SHA-256
 `cc612f40eca63e2d8e6ea17e7350e810dffd489a9fb20d3149504e96b57432c4`).
 

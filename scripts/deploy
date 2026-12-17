@@ -1,0 +1,125 @@
+#!/usr/bin/env python3
+"""Prepare or deploy the committed dev release from this Mac. Default is offline."""
+import argparse
+import hashlib
+import os
+from pathlib import Path
+import shlex
+import subprocess as sp
+import tarfile
+import tempfile
+
+ROOT = Path(__file__).resolve().parents[1]
+HOST = "u972902690@145.79.58.70"
+SOURCES = """app artisan bootstrap composer.json composer.lock config database lang public
+resources routes docs/business-content/*.json docs/legal/final docs/FAQ-DRAFT.md
+tests/ai-evals/cases.json""".split()
+
+
+def git(*args):
+    return sp.check_output(["git", *args], cwd=ROOT, text=True).strip()
+
+
+def require(ok, message):
+    if not ok:
+        raise SystemExit(message)
+
+
+def digest(path):
+    sha = hashlib.sha256()
+    with path.open("rb") as src:
+        for chunk in iter(lambda: src.read(1024 * 1024), b""):
+            sha.update(chunk)
+    return sha.hexdigest()
+
+
+def build(commit, archive):
+    archive.parent.mkdir(mode=0o700, parents=True, exist_ok=True)
+    with tempfile.TemporaryDirectory(dir=archive.parent) as tmp:
+        folder = Path(tmp)
+        tree = folder / "release"
+        tree.mkdir()
+        source = folder / "git.tar"
+        sp.run(["git", "archive", "--format=tar", "-o", source, commit, "--",
+                *SOURCES, "package.json", "package-lock.json", "vite.config.js"],
+               cwd=ROOT, check=True)
+        sp.run(["tar", "-xf", source], cwd=tree, check=True)
+        for command in (["npm", "ci"],
+                        [ROOT / "bin/php", ROOT / "composer.phar", "install", "--no-dev",
+                         "--no-scripts", "--prefer-dist", "--no-interaction",
+                         "--optimize-autoloader", "--no-progress"],
+                        ["npm", "run", "build"]):
+            sp.run(command, cwd=tree, check=True)
+        for name in ("vendor/autoload.php", "public/build/manifest.json", "artisan",
+                     "public/index.php", "bootstrap/app.php"):
+            require((tree / name).is_file(), "Missing " + name)
+        out = folder / "bundle.tar.gz"
+        with tarfile.open(out, "w:gz", compresslevel=4) as bundle:
+            for path in sorted(tree.iterdir()):
+                if path.name not in ("node_modules", "package.json", "package-lock.json", "vite.config.js"):
+                    bundle.add(path, arcname=path.name)
+        with tarfile.open(out) as bundle:
+            for entry in bundle:
+                p = Path(entry.name)
+                require(not p.is_absolute() and ".." not in p.parts and
+                        (entry.isfile() or entry.isdir()) and
+                        p.name != ".env" and not p.name.startswith(".env.") and
+                        p.parts[0] != "storage" and entry.name not in ("public/hot", "public/storage"),
+                        "Unexpected release entry " + entry.name)
+        out.replace(archive)
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("target", choices=["staging", "production", "prod"])
+    action = parser.add_mutually_exclusive_group()
+    action.add_argument("--build", action="store_true", help="package staging locally, without SSH")
+    action.add_argument("--apply", metavar="SHA", help="deploy the exact full dev SHA after local QA")
+    args = parser.parse_args()
+    stage = args.target == "staging"
+    target = "staging" if stage else "production"
+    commit = git("rev-parse", "HEAD")
+    archive = ROOT / "storage/releases" / ("mydeviceservice-" + commit + ".tar.gz")
+    manifest = archive.with_suffix(".sha256")
+    receipt = archive.with_suffix(".staged")
+    print(f"{target} | {commit} | {archive}", flush=True)
+    require(git("branch", "--show-current") == "dev", "Switch to dev first")
+    if not args.build and not args.apply:
+        print("Offline preview only. Apply verifies the target and backup, migrates, switches, then checks health.")
+        return
+    require(not git("status", "--porcelain", "--untracked-files=no"), "Commit tracked changes first")
+    if args.build:
+        require(stage, "Production reuses the exact staged archive")
+        build(commit, archive)
+        checksum = digest(archive)
+        manifest.write_text(checksum + "\n")
+        print("SHA-256", checksum)
+        return
+    require(args.apply == commit, "Supply the full current dev SHA")
+    require(archive.is_file(), "Run scripts/deploy staging --build first")
+    checksum = digest(archive)
+    require(manifest.is_file() and manifest.read_text().strip() == checksum, "Archive changed since build")
+    if not stage:
+        require(receipt.is_file() and receipt.read_text().strip() == checksum,
+                "First deploy this exact archive to staging")
+        require(input(f"Type 'production {commit}' to publish after staging review: ") ==
+                "production " + commit, "Cancelled")
+    require(git("ls-remote", "--exit-code", "origin", "refs/heads/dev").split()[0] == commit,
+            "origin/dev differs from HEAD")
+    remote = (ROOT / "deploy/hostinger-release.sh").read_text()
+    verifier = (ROOT / "deploy/verify-release.php").read_text()
+    command = shlex.join(["bash", "-c", remote, "release", target, commit, checksum, verifier])
+    key = os.environ.get("SSH_KEY", str(Path.home() / ".ssh/digipark_deploy"))
+    with archive.open("rb") as stream:
+        sp.run(["ssh", "-T", "-oBatchMode=yes", "-oStrictHostKeyChecking=yes",
+                "-oIdentitiesOnly=yes", "-p", "65002", "-i", key, HOST, command],
+               stdin=stream, check=True)
+    if stage:
+        receipt.write_text(checksum + "\n")
+
+
+if __name__ == "__main__":
+    try:
+        main()
+    except sp.CalledProcessError as error:
+        raise SystemExit(f"{error.cmd[0]} failed ({error.returncode}). Check the release log above.")
