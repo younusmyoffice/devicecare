@@ -2,7 +2,11 @@
 
 Status: ✅ done and verified · 🟡 partial · ⛔ not built
 
-_Last updated: 2026-12-17_
+_Last updated: 2026-12-18_
+
+## 18 December 2026 · local deployment tooling
+
+Preserve commit `9462b9a` on dev and push under a GitHub Actions skip marker. Verify the remote and run the full suite locally in isolation. Compare the MyDigiLeads workflow and the current Hostinger layout before building staging and production commands. Do not deploy or change billing, credentials or payment settings.
 
 ## 17 December 2026 · free GitHub usage only
 
