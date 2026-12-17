@@ -4,6 +4,10 @@ Status: ✅ done and verified · 🟡 partial · ⛔ not built
 
 _Last updated: 2026-12-17_
 
+## 17 December 2026 · free GitHub usage only
+
+The owner requires free GitHub use only. Hosted CI on `7581479` did not start. Remove payment requests from the active owner checklist and keep local verification in place. Updated BLOCKERS.md, docs/STATUS.md and docs/OWNER-TODO.md. The AI docs check and git diff check passed. The existing dev push triggers hosted CI and free capacity was not verified. Keep this documentation commit local until a free push path is confirmed. No workflow, account or application changes.
+
 ## 17 December 2026 · payment safeguards
 
 **Review and regression tests.** At `d69c82b`, the payment callbacks skip verification in simulated mode. Payouts accept unsigned local events and a missing identifier can match a null column. Cashfree's browser environment and server endpoint are independent. First demonstrate rejection and unchanged records in an isolated database, then close the callback and checkout paths, check configuration, and run the complete gates sequentially. Keep real collections disabled, use only synthetic fixtures and leave both hosts untouched. Owner tasks are tracked in [BLOCKERS.md](BLOCKERS.md).

@@ -2,7 +2,7 @@
 
 ## Repair launch
 
-Use the [current owner checklist](../BLOCKERS.md) for staff access, inbox and device checks, and GitHub Actions. The [15 December deployment log](DEPLOY-LOG.md) supersedes the earlier private-launch instructions. Online payments remain disabled. Keep credentials and recovery codes private.
+Use the [current owner checklist](../BLOCKERS.md) for staff access, inbox and device checks. GitHub stays free and requires no billing action. The [15 December deployment log](DEPLOY-LOG.md) supersedes the earlier private-launch instructions. Online payments remain disabled. Keep credentials and recovery codes private.
 
 ## B. Later services (buyback, scrap, shop): start now, no rush
 

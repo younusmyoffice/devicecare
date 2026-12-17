@@ -8,7 +8,7 @@ The repair scope covers laptop, MacBook and desktop bookings, 53 approved servic
 
 On 17 December, dev added payment and payout callback authentication, restricted simulations to isolated tests, blocked disabled checkout and patched PHP dependencies. [Local verification](../PROGRESS.md) passed 816 Pest tests, Pint, PHPStan, Vite, three Chromium desktop/mobile pairs, Firefox and cached Lighthouse. WebKit passed 85/85 on a full rerun after an intermittent staff assignment click timeout. Both Composer audits and both npm audits were clean.
 
-The release operator still needs to deploy the safeguards and patched dependencies to staging and verify them before any public release. Keep live payments off. The [owner checklist](../BLOCKERS.md) covers staff access, inbox and phone checks and GitHub Actions billing. Brevo sends mail and Zoho receives replies.
+The release operator still needs to deploy the safeguards and patched dependencies to staging and verify them before any public release. Keep live payments off. The [owner checklist](../BLOCKERS.md) covers staff access, inbox and phone checks. GitHub use is free only. Run all gates locally while hosted CI is unavailable. Brevo sends mail and Zoho receives replies.
 
 ### Previous measurements
 

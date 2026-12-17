@@ -9,7 +9,10 @@ The [public repair launch](docs/DEPLOY-LOG.md) accepts cash and UPI at handover.
 - [ ] **Staff access by 22 December 2026.** If enrolment is still outstanding, sign in with your own account, go to `/account/authenticator` and complete setup. Save the eight recovery codes privately. The seven-day deadline follows the recorded 15 December migration. Confirm which named staff need access and who handles grievances and privacy replies at contact@mydeviceservice.com.
 - [ ] **Email and staff trial.** Confirm the Brevo test actually arrived. With an authorised recipient, check the sign-in code, written quote and ready message in the inbox. Confirm the staff member can record intake, disclose an uncertain outcome, deliver by code and record a cash or UPI receipt. Report only pass/fail and missing steps. The earlier shop trial predates these changes.
 - [ ] **Physical phones.** Have a tester complete the [repair-only phone check](docs/PHONE-TEST.md) on an Android phone and an iPhone using Safari. Record the device, browser, date and any failed step. No real payment is required.
-- [ ] **GitHub Actions.** The [CI annotation](https://github.com/younusmyoffice/devicecare/actions/runs/50018362670) says GitHub did not start the job. The GitHub account owner must check Billing & plans for a failed payment or an exhausted spending limit. Resolve the applicable issue or approve a runner arrangement. Engineering can then rerun CI on dev.
+
+### GitHub stays free
+
+No owner action is required for CI. Keep the repository private. Do not purchase minutes, increase spending or upgrade the plan. [Hosted CI on `7581479`](https://github.com/younusmyoffice/devicecare/actions/runs/50122364003) was blocked before startup. Run all six gates and dependency audits locally and record the results in [PROGRESS.md](PROGRESS.md). Use hosted checks only within verified free usage.
 
 ### Only when you want to enable a feature
 
