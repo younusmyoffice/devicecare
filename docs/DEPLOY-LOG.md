@@ -2,6 +2,14 @@
 
 Newest first. Server details and the full procedure are in [PRODUCTION-DEPLOY.md](PRODUCTION-DEPLOY.md).
 
+## 18 December 2026 · mobile Support 16aeb60
+
+Staging `16aeb6006ba4-jpVLn14F` and production `16aeb6006ba4-N6G6JpVn` use the same archive SHA-256 `83b6f748361928ef5d9fefe22561acdbbfadef902d282782fa3043016f2cb3b9`. Previous releases 8a10745 retained. Shared environment and upload links verified. No migration applied. Online payments and AI remain off.
+
+- Staging verified encrypted database backup `2026-12-18-09-06-43-jpVLn14F.zip` with SHA-256 `170d754ce8c3c76027e8a52185b699e38edfc9df223946b3f9688261d414024d`. Production went ahead without a fresh backup on the owner's updated instruction. B2 denied reads on the download or Class B cap before deployment. Health remained 6/8 on production and 8/8 on staging. Backup schedules, spending and normal deployment script unchanged.
+- Hostinger quota stopped the first production extraction before switching. Removed that incomplete copy. The one-time procedure hard-linked 25,276 identical dependency files from the previous production release and copied the changed file. Never edit linked files in place. The extraction rule also omitted 73 nested vendor templates and translations. Restored them from the same archive, rebuilt views, verified all 27,666 production files against the archive and repeated smoke checks.
+- Both hosts passed iPhone 13 WebKit and Pixel 5 Chromium Support open and close on home and booking with the installation prompt visible on booking. Desktop and mobile booking reached verification. Both queues processed cache probes. All 40 staging and 100 public sitemap URLs returned 200. Payment callbacks and the production payment page returned 403. Staging transactional chat, ticket, intake, approval, handover, simulated receipt and Customer 360 passed and rolled back. No live messages or payments.
+
 ## 18 December 2026 · staging and production 8a10745
 
 Promoted the same SHA-256 archive `29611c1f9d0fa2f13bbe4256ba279a07478e0f1a184384ba38ed16f9627f4602` at commit `8a107458637d71a46307b2cb8f85ab7f642ea218` through staging `8a107458637d-FecONJO9` and production `8a107458637d-oqi8YU0M`. Previous releases `bb5a8dbbe3fb-RpNwRxil` and `7553073` retained. Shared environment and storage links verified. No pending migrations or seeding. Live payments remain off.

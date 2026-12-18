@@ -2,13 +2,13 @@
 
 ## Current
 
-18 December 2026 · [Release 8a10745](DEPLOY-LOG.md) passed 8/8 health on mydeviceservice.com and staging.mydeviceservice.com. Production is indexable and takes cash or UPI at handover. Keep APP_ENV=staging, simulated payments, hidden online links, manual payouts and the payment page block. The separate staging site uses noindex and logged messages.
+18 December 2026 · [Release 16aeb60](DEPLOY-LOG.md) is active on both sites. Health is 8/8 on staging and 6/8 on production due to the Backblaze read cap. Production is indexable and takes cash or UPI at handover. Keep APP_ENV=staging, simulated payments, hidden online links, manual payouts and the payment page block. The separate staging site uses noindex and logged messages.
 
 The repair scope covers laptop, MacBook and desktop bookings, 53 approved services, 135 Karnataka pickup PINs, five slots of eight bookings each, 11 published FAQs, intake, quotes, handover, warranty, staff chat and compliance workflows. [Feature inventory](FEATURES.md) and [staff guide](STAFF-GUIDE.md) cover items 8–30. AI and the other business lines stay off.
 
 On 17 December, dev added payment and payout callback authentication, restricted simulations to isolated tests, blocked disabled checkout and patched PHP dependencies. [Local verification](../PROGRESS.md) passed 816 Pest tests, Pint, PHPStan, Vite, three Chromium desktop/mobile pairs, Firefox and cached Lighthouse. WebKit passed 85/85 on a full rerun after an intermittent staff assignment click timeout. Both Composer audits and both npm audits were clean.
 
-Both hosts have the payment safeguards. Dev additionally fixes the mobile install prompt covering Support. The fix passed all local gates and iPhone WebKit emulation and awaits release. The [owner checklist](../BLOCKERS.md) covers staff access, inbox and phone checks. GitHub stays free and local tests remain required. Check account quota before extracting another release.
+Both hosts have the payment safeguards. Mobile Support passed on both hosts with install instructions visible. The [owner checklist](../BLOCKERS.md) covers staff access, inbox and phone checks. GitHub stays free and local tests remain required. Check account quota before extracting another release.
 
 ### Previous measurements
 

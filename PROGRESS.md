@@ -4,6 +4,16 @@ Status: ✅ done and verified · 🟡 partial · ⛔ not built
 
 _Last updated: 2026-12-18_
 
+## 18 December 2026 · mobile Support release 16aeb60
+
+Owner approved staging verification and production promotion with fresh backups. Verified dev matches origin/dev. Build once in an isolated clone. Check quota, test Support with iOS install guidance visible, run smoke tests and promote only after staging passes. Keep all payment blocks.
+
+Staging 16aeb6006ba4-jpVLn14F passed 8/8 health, 40 URLs, both queues, transactional repair and support checks, web booking, and iPhone WebKit and Pixel Chromium prompt tests. Production 8a10745 remains active. B2 reported Class B transaction or download cap exceeded on both archives. At 00:00 UTC on 19 December recheck B2 reads and health, ensure staging and origin still match 16aeb60, then run scripts/deploy prod --apply 16aeb6006ba4d6cb4e9b34e667290c8cd89fa9ba from storage/logs/rollout-16aeb60/release with the staged archive. Verify both backup hashes and production smoke tests. No billing changes.
+
+Owner subsequently asked to leave backups. For this release only, use the staging-verified archive and retain previous production, skipping new backups and refusing migrations. B2 still cannot verify either archive set. Keep reporting these failures and leave scheduled backups and normal release scripts unchanged.
+
+**Handoff.** Both hosts serve 16aeb60. Quota recovery, file verification and repeat smoke results are in the [deployment log](docs/DEPLOY-LOG.md). Mobile Support and both worker checks passed. No new production backup was made. B2 read limits leave two production health checks unresolved. Preserve the previous releases. Review quota and B2 request usage before the next release.
+
 ## 18 December 2026 · remaining launch checks
 
 Check aggregate staff enrolment deadlines, transport and delivery evidence without changing personal credentials or sending messages. Exercise login, authenticator, recovery and repair journeys in the isolated local database. Check mobile browsers and document any physical device or inbox checks still required. Keep payments disabled.
