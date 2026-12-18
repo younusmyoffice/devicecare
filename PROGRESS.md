@@ -4,6 +4,16 @@ Status: ✅ done and verified · 🟡 partial · ⛔ not built
 
 _Last updated: 2026-12-18_
 
+## 18 December 2026 · staging release bb5a8db
+
+Owner authorised staging only. Verify the pinned archive, staging identity and backup before migration. Keep online payments disabled. Check public and staff workflows, callbacks, queues and health after switching. Production stays untouched.
+
+Staging had no backup password, online links defaulted on and AMC was enabled. Verified a fresh database dump before changing staging only. Enabled encrypted backups, disabled online links and hid AMC without altering plans. Verified the encrypted archive. The script then verified another backup and rolled back to 7553073 on sitemap HTTP 403. The generated sitemap had mode 0600. Reproduce in the offline fixture, fix the public file mode only, then rerun the original archive with a corrected deployment helper.
+
+Sitemap regression reproduced and fixed. Five deployment tests passed. The next attempt verified the backup and sitemap, then restored 7553073 on an unsigned Cashfree 200. The old release returns that response, the candidate CLI route includes VerifyPaymentWebhook and the PHP realpath cache TTL is 120 seconds. Verify the active HTTP asset against the new manifest after cache expiry and retain strict 403 checks.
+
+**Handoff.** Staging verified at bb5a8db. The corrected local helper ran against the unchanged pinned archive in an isolated checkout. All six deployment rehearsals passed, including rollback for stale HTTP assets and checking mode 0644 on the sitemap. See [deployment evidence](docs/DEPLOY-LOG.md). Production unchanged. Any future public release needs separate approval and staging of the selected dev tip.
+
 ## 18 December 2026 · local deployment tooling
 
 Preserve commit `9462b9a` on dev and push under a GitHub Actions skip marker. Verify the remote and run the full suite locally in isolation. Compare the MyDigiLeads workflow and the current Hostinger layout before building staging and production commands. Do not deploy or change billing, credentials or payment settings.

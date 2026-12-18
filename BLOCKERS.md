@@ -12,7 +12,7 @@ The [public repair launch](docs/DEPLOY-LOG.md) accepts cash and UPI at handover.
 
 ### GitHub stays free
 
-No owner action is required for CI. Keep the repository private. Do not purchase minutes, increase spending or upgrade the plan. [Hosted CI on `7581479`](https://github.com/younusmyoffice/devicecare/actions/runs/50122364003) was blocked before startup. Run all six gates and dependency audits locally and record the results in [PROGRESS.md](PROGRESS.md). Use a `[skip actions]` tip commit for dev pushes. Run [local deployments](docs/LOCAL-DEPLOY.md) only with separate approval for the target. The Mac rehearsal does not verify Hostinger access, backup encryption support or the running site.
+No owner action is required for CI. Keep the repository private. Do not purchase minutes, increase spending or upgrade the plan. [Hosted CI on `7581479`](https://github.com/younusmyoffice/devicecare/actions/runs/50122364003) was blocked before startup. Run all six gates and dependency audits locally and record the results in [PROGRESS.md](PROGRESS.md). Use a `[skip actions]` tip commit for dev pushes. Run [local deployments](docs/LOCAL-DEPLOY.md) only with separate approval for the target. Staging verified on 18 December with an encrypted database backup and 8/8 health checks.
 
 ### Only when you want to enable a feature
 
@@ -26,7 +26,7 @@ No owner action is required for CI. Keep the repository private. Do not purchase
 
 ### Release operator work
 
-The safeguards and patched dependencies require a separate release. They have no effect on an older hosted build. Follow the [deployment guide](docs/PRODUCTION-DEPLOY.md), verify backups first, preserve the payment block and shared settings, deploy the new vendor directory, and verify the effective callback restrictions on staging before any approved public rollout. Check cached configuration, queues and both backup sets. Compare the hosted templates with the approved policies. Do not enable live payments as part of this release.
+The safeguards and patched dependencies passed [staging verification](docs/DEPLOY-LOG.md) on bb5a8db. Public deployment still needs separate approval. Follow the [deployment guide](docs/PRODUCTION-DEPLOY.md), verify backups first, preserve the payment block and shared settings, deploy the new vendor directory, and verify the effective callback restrictions on staging before any approved public rollout. Check cached configuration, queues and both backup sets. Compare the hosted templates with the approved policies. Do not enable live payments as part of this release.
 
 The 53 catalogue entries, six approved policies, 11 published FAQs, 135 eligible Karnataka PINs and five booking slots are already recorded. No retail inventory, additional provider keys or change to the Zoho plan is needed for this scope. Brevo sends mail and Zoho receives replies. Renew the SMTP credential before 15 December 2027 or if it expires through inactivity.
 

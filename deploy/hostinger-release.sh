@@ -104,12 +104,24 @@ artisan route:cache
 artisan event:cache
 artisan migrate --force
 artisan sitemap:generate
+# Static XML is served by the web server under a separate identity.
+chmod 0644 public/sitemap.xml
 # View cache is shared. Restore it even if compilation fails before the switch.
 rollback=1
 artisan view:cache
 switch "$release"
 links
 artisan queue:restart
+# Long-lived PHP workers can resolve current to the old release for 120 seconds.
+echo 'Waiting for Hostinger PHP path cache expiry'
+sleep 125
+css=$("$php" -r 'echo json_decode(file_get_contents("public/build/manifest.json"), true, 512, JSON_THROW_ON_ERROR)["resources/css/app.css"]["file"];')
+[[ -n "$css" ]]
+for sample in 1 2 3; do
+    html=$(curl -fsS --max-time 30 -H 'Cache-Control: no-cache' "$site/?release=$commit-$sample")
+    [[ "$html" == *"$css"* ]] || { echo "Unexpected stylesheet, expected $css"; exit 1; }
+done
+echo "HTTP stylesheet verified $css"
 for path in / /up /login /repair /repair/book /warranty /sitemap.xml; do
     status=$(curl -sS --max-time 30 -D "$work/headers" -o /dev/null -w '%{http_code}' "$site$path")
     echo "$path $status"

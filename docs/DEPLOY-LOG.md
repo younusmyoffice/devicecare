@@ -2,6 +2,15 @@
 
 Newest first. Server details and the full procedure are in [PRODUCTION-DEPLOY.md](PRODUCTION-DEPLOY.md).
 
+## 18 December 2026 · staging only
+
+Deployed `bb5a8dbbe3fbe543fdf9c75b695d7c89e498ead5` to staging.mydeviceservice.com. The active release is `bb5a8dbbe3fb-RpNwRxil`, previous `7553073`. Archive SHA-256 `604b49df24c8892e78c3adea7d866a3d9c78c27e9e969f98ec18101ce815a477`. No pending migrations. Production was untouched.
+
+- Verified the initial unencrypted local SQL archive before correcting staging settings. Preserved the prior environment privately, generated a staging-only backup password on the host, disabled AMC and online links, and kept fake payments and manual payouts. The fresh pre-switch AES-256 database backup `2026-12-18-06-05-12-RpNwRxil.zip` passed decryption and table coverage with SHA-256 `0ee5e8fd1298e975d1cdc79e15798c1b29458a15d6e47ddfa1f04717e956570b`. No hosted restore attempted. Existing uploads retained.
+- Two trial switches automatically restored the previous release after a sitemap 403 and an unsigned Cashfree 200. Set the generated public XML to 0644. Allow PHP path caches to expire and check the built stylesheet three times. Final signed-off checks returned 200 on seven routes and every one of 40 sitemap URLs. Unsigned Cashfree, Razorpay and payout requests returned 403 twice. Payments stayed at 16 and payouts at zero.
+- Browser checks at 1280 and 390 pixels covered noindex, support widget and Dell Latitude 5420 booking through the logged mobile OTP prompt. No OTP sent. Desktop included login, staff login, tracking, contact, FAQ, warranty, privacy, grievance and refund pages. Account and staff routes redirected guests. Shop, buyback, AMC and scrap pages returned 404 as intended.
+- Transactional service checks used a synthetic customer and the staging admin role for chat, ticket handoff and reply, intake, diagnosis, quote approval, cash receipt, delivery code and Customer 360. Rolled back synthetic business records. Widget opens created five guest conversations separately. Both queue workers processed cache-only probes. Final health 8/8 with fresh heartbeat and zero failed jobs. Interactive staff sign-in, real inbox delivery and physical devices still need owner checks.
+
 ## 15 December 2026 — staging.mydeviceservice.com, live folder renamed, digiscrap removed
 
 - Production was already current (`7553073`); only docs had changed since.

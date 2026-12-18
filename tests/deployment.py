@@ -38,19 +38,22 @@ class Release(unittest.TestCase):
             (old / 'storage').symlink_to(shared / 'storage')
             (old / 'public/storage').symlink_to(shared / 'storage/app/public')
         self.stub('flock', 'exit 0')
+        self.stub('sleep', 'exit 0')
         self.stub('curl', """
 while [[ $# -gt 1 ]]; do
     if [[ $1 == -D ]]; then echo "X-Robots-Tag: $INDEX" > "$2"; fi
     shift
 done
 case "$1" in
+    */?release=*) echo "${ASSET:-assets/new.css}" ;;
     */webhooks/*) echo 403 ;;
     */repair) echo "${REPAIR:-200}" ;;
     *) echo 200 ;;
 esac""")
         self.stub('php', """
 echo "$2 ${3:-}" >> "$HOME/commands"
-if [[ $1 == -r ]]; then exec "$PHP_LOCAL" "$@"; fi
+if [[ $1 == -r ]]; then exec "$PHP_LOCAL" -d display_errors=stderr "$@"; fi
+if [[ $2 == sitemap:generate ]]; then touch public/sitemap.xml; fi
 if [[ $2 == app:health-check ]]; then
     "$PHP_LOCAL" -d display_errors=stderr -r 'echo json_encode(["ok"=>true,"results"=>array_fill(0,8,["ok"=>true])]);'
 fi
@@ -63,6 +66,10 @@ exec python3 -c 'import os,sys;os.replace(sys.argv[1],sys.argv[2])' "$2" "$3" ""
         with tarfile.open(fileobj=stream, mode='w:gz') as archive:
             entry = tarfile.TarInfo('public/index.php')
             archive.addfile(entry)
+            manifest = b'{"resources/css/app.css":{"file":"assets/new.css"}}'
+            entry = tarfile.TarInfo('public/build/manifest.json')
+            entry.size = len(manifest)
+            archive.addfile(entry, io.BytesIO(manifest))
         self.bundle = stream.getvalue()
 
     def stub(self, name, body):
@@ -116,6 +123,7 @@ exec python3 -c 'import os,sys;os.replace(sys.argv[1],sys.argv[2])' "$2" "$3" ""
         self.release('production')
         for name in ['staging', 'mydeviceservice']:
             current = self.base / name / 'current'
+            self.assertEqual((current / "public/sitemap.xml").stat().st_mode & 0o777, 0o644)
             self.assertTrue((current / '.verified-release').is_file())
             self.assertEqual((current / '.env').read_text(), 'fixture')
             self.assertEqual((current / 'public/storage').resolve(), current.parent / 'shared/storage/app/public')
@@ -133,6 +141,10 @@ exec python3 -c 'import os,sys;os.replace(sys.argv[1],sys.argv[2])' "$2" "$3" ""
         self.release(ok=False, REPAIR='500')
         self.assertEqual((self.base / 'staging/current').resolve().name, 'previous')
         self.assertEqual((self.home / 'commands').read_text().count('queue:restart'), 2)
+
+    def test_stale_php_release_rolls_back(self):
+        self.release(ok=False, ASSET='assets/old.css')
+        self.assertEqual((self.base / 'staging/current').resolve().name, 'previous')
 
     def test_target_mismatch(self):
         self.release('other', ok=False)
