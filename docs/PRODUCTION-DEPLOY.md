@@ -7,7 +7,7 @@ First deployed 10 December 2026 from `main` at `99eb589` (release archive SHA-25
 
 ## Public site and payment hold
 
-The [deployment log](DEPLOY-LOG.md) records `7553073` on the public site and [staging](HOSTINGER-STAGING.md) on 15 December 2026. The public site is indexable. The separate staging site is noindex and logs notifications. Changes pushed to dev still require a separate, approved release. The earlier private setup and Zoho SMTP instructions no longer apply. Keep the existing shared environment and uploads. Never seed a hosted database.
+The [deployment log](DEPLOY-LOG.md) records `8a10745` on the public site and [staging](HOSTINGER-STAGING.md) on 18 December 2026. The public site is indexable. The separate staging site is noindex and logs notifications. Changes pushed to dev still require a separate, approved release. The earlier private setup and Zoho SMTP instructions no longer apply. Keep the existing shared environment and uploads. Never seed a hosted database.
 
 Website email goes through Brevo. Replies go to the Zoho inbox at contact@mydeviceservice.com. Both the default and notifications workers must run. Check the scheduler, queue delays and free disk space before a release. Verify both the database and private/public upload archives on local and B2 disks before changing the public release.
 

@@ -4,6 +4,14 @@ Status: ✅ done and verified · 🟡 partial · ⛔ not built
 
 _Last updated: 2026-12-18_
 
+## 18 December 2026 · release 8a10745
+
+Owner authorised staging and then production for 8a10745 with live payments off. Verified dev equals origin/dev and only deployment tooling, tests and docs changed since bb5a8db. Build in an isolated clone, rehearse the helper, verify staging, then verify production backups and promote the identical archive. No real messages, payments or AI calls.
+
+Staging at 8a10745 passed 8/8 health, 40/40 sitemap URLs, desktop and mobile booking to verification, both queue probes, rejected callbacks, transactional repairs, support and Customer 360. Six local deployment tests passed. Production preflight was healthy with fake payments, links off, manual payouts, the payment page block and both backup disks. Proceed with the owner-approved promotion after the script verifies fresh encrypted database and upload backups.
+
+**Handoff.** Both targets verified at 8a10745. First production extraction hit the account quota. Removed three failed copies and reverified both backup sets before retry. Production 8/8, all 100 sitemap URLs, two workers, blocked payment page and callbacks passed. Browser rerun through public DNS passed desktop and mobile through email verification after a direct connection timeout. See [deployment evidence](docs/DEPLOY-LOG.md) for archive hashes and limitations. Check account quota before the next release. Keep payment hold and complete the owner checklist.
+
 ## 18 December 2026 · staging release bb5a8db
 
 Owner authorised staging only. Verify the pinned archive, staging identity and backup before migration. Keep online payments disabled. Check public and staff workflows, callbacks, queues and health after switching. Production stays untouched.

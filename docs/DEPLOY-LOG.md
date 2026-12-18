@@ -2,6 +2,22 @@
 
 Newest first. Server details and the full procedure are in [PRODUCTION-DEPLOY.md](PRODUCTION-DEPLOY.md).
 
+## 18 December 2026 · staging and production 8a10745
+
+Promoted the same SHA-256 archive `29611c1f9d0fa2f13bbe4256ba279a07478e0f1a184384ba38ed16f9627f4602` at commit `8a107458637d71a46307b2cb8f85ab7f642ea218` through staging `8a107458637d-FecONJO9` and production `8a107458637d-oqi8YU0M`. Previous releases `bb5a8dbbe3fb-RpNwRxil` and `7553073` retained. Shared environment and storage links verified. No pending migrations or seeding. Live payments remain off.
+
+| Verified archive | SHA-256 |
+|---|---|
+| Staging database, 2026-12-18-06-44-36-FecONJO9.zip | `4c7e90e6e7db6a7bf122deec510f78c4ca9d9f73414b00225eecaae8ffcea31d` |
+| Production database, 2026-12-18-06-50-17-oqi8YU0M.zip | `5fc0ff263b2a02d341b3c8db7411b83f54c820454db4d8a77aff86db9722e77b` |
+| Production uploads, 2026-12-18-06-50-17-oqi8YU0M.zip | `3cb8d1e508c361eacf49ccce9892007ef7674b3ca69fac4d155964c9e24a98d3` |
+
+Encrypted archive reads and database table coverage passed. Production local and B2 copies matched. No restore performed. The first production extraction hit the account quota before switching. Removed only failed extraction MpsjShoW and previously rolled-back staging copies bSEisjxQ and F8ymG84v. Repeated backups on retry. Check account quota before future releases because filesystem free space did not reflect this limit.
+
+Both sites passed 8/8 health, both queue probes, scheduler, HTTP routes, indexing headers, hidden features, guest redirects and three unsigned callback checks (403). Every sitemap URL returned 200, 40 on staging and 100 on production. Desktop and mobile booking reached the verification screen on each site. An initial production slot timeout and connection closure on the direct host test did not repeat via public DNS. All observed Livewire responses in the passing run were 200. No recent application errors. Payment page blocked on production (403), zero production payment or payout rows.
+
+Staging transaction tests passed chat, ticket handoff and reply, booking, intake, diagnosis, approval, synthetic cash receipt, delivery and Customer 360. Synthetic business records were rolled back. Production checks stopped before sending OTP or submitting a booking. No real messages, payments or AI calls. Staff sign-in, inbox receipt and physical devices remain owner checks.
+
 ## 18 December 2026 · staging only
 
 Deployed `bb5a8dbbe3fbe543fdf9c75b695d7c89e498ead5` to staging.mydeviceservice.com. The active release is `bb5a8dbbe3fb-RpNwRxil`, previous `7553073`. Archive SHA-256 `604b49df24c8892e78c3adea7d866a3d9c78c27e9e969f98ec18101ce815a477`. No pending migrations. Production was untouched.

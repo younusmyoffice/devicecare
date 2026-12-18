@@ -26,7 +26,7 @@ No owner action is required for CI. Keep the repository private. Do not purchase
 
 ### Release operator work
 
-The safeguards and patched dependencies passed [staging verification](docs/DEPLOY-LOG.md) on bb5a8db. Public deployment still needs separate approval. Follow the [deployment guide](docs/PRODUCTION-DEPLOY.md), verify backups first, preserve the payment block and shared settings, deploy the new vendor directory, and verify the effective callback restrictions on staging before any approved public rollout. Check cached configuration, queues and both backup sets. Compare the hosted templates with the approved policies. Do not enable live payments as part of this release.
+[Release 8a10745](docs/DEPLOY-LOG.md) passed staging and production verification. Live payments stay disabled. Before the next release check Hostinger account disk and file quotas as well as filesystem free space. Retain the last verified rollback releases and backups.
 
 The 53 catalogue entries, six approved policies, 11 published FAQs, 135 eligible Karnataka PINs and five booking slots are already recorded. No retail inventory, additional provider keys or change to the Zoho plan is needed for this scope. Brevo sends mail and Zoho receives replies. Renew the SMTP credential before 15 December 2027 or if it expires through inactivity.
 
