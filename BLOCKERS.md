@@ -1,14 +1,19 @@
 # mydeviceservice launch blockers
 
-## Owner checklist · 17 December 2026
+## Owner checklist · 18 December 2026
 
 The [public repair launch](docs/DEPLOY-LOG.md) accepts cash and UPI at handover. **Leave online payments disabled.** Never put a secret, login code, recovery code or customer record in this file or in chat.
 
 ### Needed from you now
 
-- [ ] **Staff access by 22 December 2026.** If enrolment is still outstanding, sign in with your own account, go to `/account/authenticator` and complete setup. Save the eight recovery codes privately. The seven-day deadline follows the recorded 15 December migration. Confirm which named staff need access and who handles grievances and privacy replies at contact@mydeviceservice.com.
-- [ ] **Email and staff trial.** Confirm the Brevo test actually arrived. With an authorised recipient, check the sign-in code, written quote and ready message in the inbox. Confirm the staff member can record intake, disclose an uncertain outcome, deliver by code and record a cash or UPI receipt. Report only pass/fail and missing steps. The earlier shop trial predates these changes.
-- [ ] **Physical phones.** Have a tester complete the [repair-only phone check](docs/PHONE-TEST.md) on an Android phone and an iPhone using Safari. Record the device, browser, date and any failed step. No real payment is required.
+- [ ] **Enrol the one active production staff account by 21 December.** The server deadline is 22 December 2026 at 01:05 IST. At the 18 December check it was still unenrolled. Sign in at [Staff login](https://mydeviceservice.com/admin/login), open [Authenticator](https://mydeviceservice.com/account/authenticator) in the same browser, add the time-based setup key to your authenticator and verify a fresh code. Store all eight recovery codes privately. Sign out and sign back in with a new code. Confirm you can open the staff panel. Report only pass or fail.
+- [ ] **Confirm responsibility.** Name the people who need staff access and their roles, and who monitors grievance and privacy replies at contact@mydeviceservice.com. Staging has three active staff accounts with enrolment due 22 December at 19:46 IST. Confirm which should remain active and have each retained account holder enrol separately on staging.
+- [ ] **Check actual inbox delivery.** Confirm whether the earlier Brevo test arrived. With a consenting recipient, check the sign-in code, written quote and ready-for-collection email for a legitimate repair. Check spam too. Report only the message type, approximate time and inbox, spam or missing. If no repair is available, authorise a controlled mail test and identify the permitted test recipient. Do not submit real customer data or codes.
+- [ ] **Run one staff trial on physical phones.** Use [the staging phone checklist](docs/PHONE-TEST.md) with Android Chrome and iPhone Safari. Cover the keyboard, camera uploads, shop visit and pickup, uncertain-outcome acknowledgement, support, receipt PDF and handover by code. Use synthetic records and simulated counter receipts only. Record device, browser, date and failed step. Until the mobile fix ships, dismiss the installation prompt if it covers Support.
+
+### Verified without owner action
+
+On 18 December, a disposable staging support account passed sign-in, enforced authenticator enrolment, one-time recovery, rejection of recovery reuse and staff inbox access using emulated Pixel 5 and iPhone 13 browsers. The account was removed. Existing accounts were unchanged. Production authenticated to Brevo over STARTTLS without sending anything. The app recorded one OTP as sent since 15 December. Neither result proves inbox delivery. Both workers passed their probes. No live payments were enabled.
 
 ### GitHub stays free
 

@@ -8,7 +8,7 @@ The repair scope covers laptop, MacBook and desktop bookings, 53 approved servic
 
 On 17 December, dev added payment and payout callback authentication, restricted simulations to isolated tests, blocked disabled checkout and patched PHP dependencies. [Local verification](../PROGRESS.md) passed 816 Pest tests, Pint, PHPStan, Vite, three Chromium desktop/mobile pairs, Firefox and cached Lighthouse. WebKit passed 85/85 on a full rerun after an intermittent staff assignment click timeout. Both Composer audits and both npm audits were clean.
 
-The safeguards and patched dependencies are deployed on both hosts. The [owner checklist](../BLOCKERS.md) covers staff access, inbox and phone checks. GitHub stays free and local tests remain required. Check account quota before extracting another release.
+Both hosts have the payment safeguards. Dev additionally fixes the mobile install prompt covering Support. The fix passed all local gates and iPhone WebKit emulation and awaits release. The [owner checklist](../BLOCKERS.md) covers staff access, inbox and phone checks. GitHub stays free and local tests remain required. Check account quota before extracting another release.
 
 ### Previous measurements
 

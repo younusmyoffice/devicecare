@@ -1,8 +1,8 @@
 # Repair-only phone check
 
-Use [staging](HOSTINGER-STAGING.md) with the trial lead, a synthetic customer and a test device. Verify that the release with the payment safeguards is installed and notifications are isolated. The operator can retrieve test codes from the protected staging mail log. Do not use a live customer, request a fixed sign-in code, share the logs or enter payment details. Keep payment links disabled.
+Use [staging](HOSTINGER-STAGING.md) with the trial lead, a synthetic customer and a test device. Verify that the release with the payment safeguards is installed and notifications are isolated. Staging currently logs mobile OTPs. Arrange a test session with the operator who can enter the synthetic code privately. Production uses email OTP. Do not use a live customer, request a fixed sign-in code, share the logs or enter payment details. Keep payment links disabled.
 
-1. On Android Chrome and iPhone Safari, open the repair page, choose cookie preferences and sign in by email code. Confirm the keyboard does not obscure the controls.
+1. On Android Chrome and iPhone Safari, open the repair page, choose cookie preferences and sign in using the configured staging verification method. Confirm the keyboard does not obscure the controls.
 2. Select a laptop, MacBook or desktop. Complete one shop visit and one pickup across the two phones. Check the selected mode, date and slot highlight, price and pickup PIN. Reject an out-of-area PIN. The booking must show no inspection fee.
 3. With a staff tester, assign a technician before pickup. Record condition, accessories, serial, estimated value and two non-sensitive test photos. Check the job card on the phone.
 4. Have staff send a quote flagged **Uncertain outcome**. Verify the warning and the reason. Confirm approval is blocked without acknowledgement. Approve and check the recorded acknowledgement on the invoice.
@@ -13,6 +13,8 @@ Use [staging](HOSTINGER-STAGING.md) with the trial lead, a synthetic customer an
 |---|---|---|---|---|
 | Android | Chrome | | Pending | |
 | iPhone | Safari | | Pending | |
+
+On 18 December 2026, the local Chromium mobile and iPhone 13 WebKit profiles completed sign-in, three repairs, PDF checks, handover, warranty and chat-to-ticket tests. WebKit passed after fixing the install prompt overlap locally. Native Safari automation was disabled and no physical phones were available. The table above is reserved for real device results.
 
 ## Earlier full-service test plan
 

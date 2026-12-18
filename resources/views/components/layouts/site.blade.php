@@ -157,6 +157,7 @@
         {{ $slot }}
     </main>
 
+    <x-pwa-install />
     <x-site.footer />
     <x-site.chat-launcher />
     <x-site.mobile-bar />
@@ -171,7 +172,6 @@
     @if ($needsLivewire)
         @livewireScripts
     @endif
-    <x-pwa-install />
     <x-pwa-update />
 
     @stack('scripts')

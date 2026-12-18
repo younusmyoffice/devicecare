@@ -90,3 +90,20 @@ test.describe('PWA', () => {
         }
     });
 });
+
+test('mobile install prompt leaves the support launcher usable', async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.addInitScript(() => Object.defineProperty(navigator, 'userAgent', {
+        value: 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 Mobile',
+    }));
+    await page.goto('/repair/book');
+    await expect(page.locator('#pwa-install-ios')).toBeVisible();
+    await expect(page.locator('#pwa-install')).toBeVisible();
+    const launcher = page.getByRole('button', { name: 'Support', exact: true });
+    const banner = await page.locator('#pwa-install').boundingBox();
+    const button = await launcher.boundingBox();
+    expect(banner && button && (banner.y >= button.y + button.height ||
+        banner.y + banner.height <= button.y)).toBe(true);
+    await launcher.click();
+    await expect(page.getByRole('dialog', { name: 'Support', exact: true })).toBeVisible();
+});

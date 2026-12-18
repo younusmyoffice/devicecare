@@ -1,6 +1,6 @@
 <div
     id="pwa-install"
-    class="fixed inset-x-3 bottom-3 z-40 mx-auto hidden max-w-md rounded-2xl border border-slate-200 bg-white p-3 shadow-xl"
+    class="mx-3 hidden max-w-md sm:mx-auto lg:fixed lg:inset-x-3 lg:bottom-3 lg:z-40 rounded-2xl border border-slate-200 bg-white p-3 shadow-xl"
     role="dialog"
     aria-label="{{ __('Install the app') }}"
 >
@@ -27,6 +27,12 @@
     (function () {
         var banner = document.getElementById('pwa-install');
         if (!banner) return;
+
+        // The homepage and dashboard already have install instructions.
+        if (document.getElementById('pwa-install-section')) {
+            banner.remove();
+            return;
+        }
 
         var standalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
         if (standalone || localStorage.getItem('pwa_prompt_dismissed') === '1') return;

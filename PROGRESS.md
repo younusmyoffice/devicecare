@@ -4,6 +4,16 @@ Status: ✅ done and verified · 🟡 partial · ⛔ not built
 
 _Last updated: 2026-12-18_
 
+## 18 December 2026 · remaining launch checks
+
+Check aggregate staff enrolment deadlines, transport and delivery evidence without changing personal credentials or sending messages. Exercise login, authenticator, recovery and repair journeys in the isolated local database. Check mobile browsers and document any physical device or inbox checks still required. Keep payments disabled.
+
+Production staff count 1, enrolment pending by 22 December 01:05 IST. SMTP authenticated over TLS. Staging synthetic support login, enrolment, recovery and replay checks passed and the account was removed. Focused Pest passed 33 tests. Mobile Chromium passed both launch journeys. iPhone WebKit completed three repairs but the install banner intercepted Support. Add regression coverage, correct the mobile prompt placement and repeat the tests. Native Safari automation is off and physical phones are unavailable.
+
+The new overlap regression failed before the fix. Moved the mobile prompt into normal flow and used existing inline instructions on the home and account pages. All four iPhone WebKit cases passed on rerun including the previously blocked support journey. Updated the owner checklist with actual deadlines, the distinction between SMTP authentication and receipt, and the physical device plan. Run all six gates on the aligned isolated clone before pushing. Hosted release remains 8a10745.
+
+**Handoff.** All six local gates passed. Pest 816 tests and 4,443 assertions, Pint 911 files, PHPStan level 5 clean, Vite built, Playwright 86 desktop and 86 mobile passes, standalone Lighthouse performance 100/100/100/99/100. Both Composer and both npm audits reported zero advisories. No existing credentials were changed. SMTP authentication and one recorded OTP send do not confirm receipt. The [owner checklist](BLOCKERS.md) lists the remaining account, inbox and physical phone steps. Release the mobile fix separately after approval. Payments remain disabled.
+
 ## 18 December 2026 · release 8a10745
 
 Owner authorised staging and then production for 8a10745 with live payments off. Verified dev equals origin/dev and only deployment tooling, tests and docs changed since bb5a8db. Build in an isolated clone, rehearse the helper, verify staging, then verify production backups and promote the identical archive. No real messages, payments or AI calls.
