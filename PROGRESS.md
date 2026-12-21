@@ -4,7 +4,11 @@ Status: ✅ done and verified · 🟡 partial · ⛔ not built
 
 _Last updated: 2026-12-21_
 
-## 21 December 2026 · off-site verification investigation
+## 21 December 2026 · production promotion
+
+Deployed 9c4eef7 from main and dev to production with the owner's one-time backup deferral. Staging and production receipts match. Shared environment and uploads retained. No pending migrations. All 27,667 files verified. Production passed 8/8 at 15:56 IST, staging 6/6, seven pages 200 and three disabled callbacks 403. Live payments and staging backups remain off. Keep 16aeb6006ba4-N6G6JpVn because production references its dependency folders. Resolve Hostinger quota and verify full off-site downloads after the reset. See BLOCKERS.md.
+
+## Earlier on 21 December 2026 · off-site verification investigation
 
 Backblaze LIST worked but HEAD and GET failed with 403 under a daily cap. A failing regression showed the original check accepted a shorter off-site copy. The new check lists once per disk and prefix, matches the newest local path and positive size, checks freshness and compares simple single-part ETags. The production release verifier still requires remote SHA-256 readback. One-off candidate health passed 8/8 against production without installing it.
 

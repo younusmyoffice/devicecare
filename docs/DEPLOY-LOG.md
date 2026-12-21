@@ -2,6 +2,10 @@
 
 Newest first. Server details and the full procedure are in [PRODUCTION-DEPLOY.md](PRODUCTION-DEPLOY.md).
 
+## 21 December 2026 · production 9c4eef7
+
+Owner deferred the fresh backup for this deployment only. No pending migrations. Both hosts use the same staged archive. After two incomplete extractions hit the file quota, removed only those incomplete directories and reused verified matching files. Keep 16aeb6006ba4-N6G6JpVn in place because vendor symlinks depend on it. All 27,667 production files matched the archive. At 15:56 IST production passed 8/8, staging 6/6, seven public routes returned 200 and three disabled callbacks returned 403. Backup metadata checks passed. Full Backblaze download verification remains pending.
+
 ## 21 December 2026 · Backblaze monitoring
 
 Staging 65cd548 passed 6/6 with backups disabled. All 27,667 packaged files matched SHA-256, all seven pages returned 200 and disabled callbacks returned 403. Production stayed on 16aeb60. The daily cap prevented full off-site readback. See [release operator work](../BLOCKERS.md#release-operator-work).

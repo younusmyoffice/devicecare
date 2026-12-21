@@ -2,7 +2,7 @@
 
 ## Current
 
-21 December 2026 · [Staging backup monitoring fix and production 16aeb60](DEPLOY-LOG.md) passed 6/6 and 6/8 checks respectively. Only production schedules backups. Both local production archives decrypted. Backblaze metadata matches, but the daily cap blocks full readback and production promotion. Production is indexable and takes cash or UPI at handover. Keep APP_ENV=staging, simulated payments, hidden online links, manual payouts and the payment page block. The separate staging site uses noindex and logged messages.
+21 December 2026 · [Release 9c4eef7](DEPLOY-LOG.md) passed 8/8 on production and 6/6 on staging. Only production schedules backups. Full off-site download verification remains pending. Keep the previous production release for its shared dependency directories. Production is indexable and takes cash or UPI at handover. Keep APP_ENV=staging, simulated payments, hidden online links, manual payouts and the payment page block. The separate staging site uses noindex and logged messages.
 
 The repair scope covers laptop, MacBook and desktop bookings, 53 approved services, 135 Karnataka pickup PINs, five slots of eight bookings each, 11 published FAQs, intake, quotes, handover, warranty, staff chat and compliance workflows. [Feature inventory](FEATURES.md) and [staff guide](STAFF-GUIDE.md) cover items 8–30. AI and the other business lines stay off.
 

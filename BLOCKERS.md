@@ -31,9 +31,10 @@ No owner action is required for CI. Keep the repository private. Do not purchase
 
 ### Release operator work
 
-Production remains on [16aeb60](docs/DEPLOY-LOG.md). On 21 December, both encrypted Hostinger archives decrypted and the database table check passed. The matching Backblaze objects listed with the expected names, sizes and single-part ETags. A one-off run of the proposed health command on production passed 8/8. Staging passed 6/6 with the fix and no scheduled backups. Production passed 6/8 at 14:51 IST. Installed health checks still fail on individual object requests. Backblaze rejected a download with HTTP 403 citing the download or Class B cap. Listing metadata does not prove recovery.
+[Production 9c4eef7](docs/DEPLOY-LOG.md) passed 8/8 on 21 December. Staging passed 6/6 with backups disabled. Both local archives decrypted earlier and Backblaze metadata matched. The owner deferred a fresh backup for this deployment only.
 
-- **Release operator** — Retry after the [daily reset](https://www.backblaze.com/docs/en/cloud-storage-data-caps-and-alerts) at 05:30 IST on 22 December. Require fresh local and downloaded database and upload archives to pass the deployment verifier, including SHA-256 comparisons, before switching production. Check 8/8 health afterwards. Leave staging backups and online payments off.
+- **Keep production release 16aeb6006ba4-N6G6JpVn in place.** Hostinger hit its file quota. Production uses symlinks to verified vendor directories in this previous release. Resolve quota and deploy independent dependencies before retiring it.
+- **Release operator** — After the [Backblaze daily reset](https://www.backblaze.com/docs/en/cloud-storage-data-caps-and-alerts) at 05:30 IST on 22 December, verify full database and upload archive downloads against local SHA-256 hashes. The earlier download returned HTTP 403 under the daily cap. Normal future releases require fresh verified backups.
 - **Owner only if reads still fail after reset** — Check Backblaze Caps & Alerts for the binding limit and other consumers. Share the limit type and reset status only. No spending change is required for the retry.
 
 The 53 catalogue entries, six approved policies, 11 published FAQs, 135 eligible Karnataka PINs and five booking slots are already recorded. No retail inventory, additional provider keys or change to the Zoho plan is needed for this scope. Brevo sends mail and Zoho receives replies. Renew the SMTP credential before 15 December 2027 or if it expires through inactivity.
