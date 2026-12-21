@@ -1,12 +1,12 @@
 # mydeviceservice launch blockers
 
-## Owner checklist · 18 December 2026
+## Owner checklist · 21 December 2026
 
 The [public repair launch](docs/DEPLOY-LOG.md) accepts cash and UPI at handover. **Leave online payments disabled.** Never put a secret, login code, recovery code or customer record in this file or in chat.
 
 ### Needed from you now
 
-- [ ] **Enrol the one active production staff account by 21 December.** The server deadline is 22 December 2026 at 01:05 IST. At the 18 December check it was still unenrolled. Sign in at [Staff login](https://mydeviceservice.com/admin/login), open [Authenticator](https://mydeviceservice.com/account/authenticator) in the same browser, add the time-based setup key to your authenticator and verify a fresh code. Store all eight recovery codes privately. Sign out and sign back in with a new code. Confirm you can open the staff panel. Report only pass or fail.
+- [ ] **Enrol the one active production staff account by 21 December.** The server deadline is 22 December 2026 at 01:05 IST. At the 21 December check it was still unenrolled. Sign in at [Staff login](https://mydeviceservice.com/admin/login), open [Authenticator](https://mydeviceservice.com/account/authenticator) in the same browser, add the time-based setup key to your authenticator and verify a fresh code. Store all eight recovery codes privately. Sign out and sign back in with a new code. Confirm you can open the staff panel. Report only pass or fail.
 - [ ] **Confirm responsibility.** Name the people who need staff access and their roles, and who monitors grievance and privacy replies at contact@mydeviceservice.com. Staging has three active staff accounts with enrolment due 22 December at 19:46 IST. Confirm which should remain active and have each retained account holder enrol separately on staging.
 - [ ] **Check actual inbox delivery.** Confirm whether the earlier Brevo test arrived. With a consenting recipient, check the sign-in code, written quote and ready-for-collection email for a legitimate repair. Check spam too. Report only the message type, approximate time and inbox, spam or missing. If no repair is available, authorise a controlled mail test and identify the permitted test recipient. Do not submit real customer data or codes.
 - [ ] **Run one staff trial on physical phones.** Use [the staging phone checklist](docs/PHONE-TEST.md) with Android Chrome and iPhone Safari. Cover the keyboard, camera uploads, shop visit and pickup, uncertain-outcome acknowledgement, support, receipt PDF and handover by code. Use synthetic records and simulated counter receipts only. Record device, browser, date and failed step. Confirm Support opens with the installation instructions visible.
@@ -17,7 +17,7 @@ On 18 December, a disposable staging support account passed sign-in, enforced au
 
 ### GitHub stays free
 
-No owner action is required for CI. Keep the repository private. Do not purchase minutes, increase spending or upgrade the plan. [Hosted CI on `7581479`](https://github.com/younusmyoffice/devicecare/actions/runs/50122364003) was blocked before startup. Run all six gates and dependency audits locally and record the results in [PROGRESS.md](PROGRESS.md). Use a `[skip actions]` tip commit for dev pushes. Run [local deployments](docs/LOCAL-DEPLOY.md) only with separate approval for the target. Staging verified on 18 December with an encrypted database backup and 8/8 health checks.
+No owner action is required for CI. Keep the repository private. Do not purchase minutes, increase spending or upgrade the plan. [Hosted CI on `7581479`](https://github.com/younusmyoffice/devicecare/actions/runs/50122364003) was blocked before startup. Run all six gates and dependency audits locally and record the results in [PROGRESS.md](PROGRESS.md). Use a `[skip actions]` tip commit for dev pushes. Run [local deployments](docs/LOCAL-DEPLOY.md) only with separate approval for the target. Staging passed 6/6 checks on 21 December with backups disabled.
 
 ### Only when you want to enable a feature
 
@@ -31,7 +31,7 @@ No owner action is required for CI. Keep the repository private. Do not purchase
 
 ### Release operator work
 
-[Release 16aeb60](docs/DEPLOY-LOG.md) is on both hosts. Production health is 6/8 because Backblaze denied database and upload backup reads after a daily cap was reached. This release proceeded without a fresh production backup on the owner's instruction. Scheduled backups remain configured. Recheck after the reset and review the five-minute health check's archive requests and Hostinger file quota before the next release. Preserve rollback releases and keep payments off.
+Production remains on [16aeb60](docs/DEPLOY-LOG.md). On 21 December, both encrypted Hostinger archives decrypted and the database table check passed. Production health remains 6/8. Backblaze reads still fail after an earlier daily cap. Verify current off-site database and upload copies before widening launch. Check request quotas and Hostinger file limits before the next release. Staging runs 12337df with no backup jobs.
 
 The 53 catalogue entries, six approved policies, 11 published FAQs, 135 eligible Karnataka PINs and five booking slots are already recorded. No retail inventory, additional provider keys or change to the Zoho plan is needed for this scope. Brevo sends mail and Zoho receives replies. Renew the SMTP credential before 15 December 2027 or if it expires through inactivity.
 

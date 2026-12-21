@@ -6,7 +6,7 @@ _Last updated: 2026-12-21_
 
 ## 21 December 2026 · staging backup policy rollout
 
-Confirmed the interrupted run completed 823 Pest tests (4,459 assertions), Pint 912 files, PHPStan, Vite, 86 desktop and 86 mobile checks and standalone Lighthouse (98/99/99/98/94). Six deployment tests passed. Verified production still runs its backup jobs and B2 reads still fail. Apply the backup policy to staging only, retain existing files and production schedules, then verify all six operational checks and the absence of staging backup jobs.
+Confirmed the interrupted run completed 823 Pest tests (4,459 assertions), Pint 912 files, PHPStan, Vite, 86 desktop and 86 mobile checks and standalone Lighthouse (98/99/99/98/94). Six deployment tests passed. Verified production still runs its backup jobs and B2 reads still fail. Deployed 12337df to staging only. All 27,667 release files matched. Seven routes returned 200, three disabled callbacks returned 403, health passed 6/6 and no backup jobs remain. All 35 historical staging archives remain. Production 16aeb60 passed 6/8 with five scheduled backup tasks. Both local encrypted archives decrypted. Verify off-site copies next. The owner still needs to enrol staff 2FA, confirm roles and inbox delivery and complete physical phone checks before wider launch. See BLOCKERS.md.
 
 ## 18 December 2026 · production-only backups
 
