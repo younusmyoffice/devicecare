@@ -31,7 +31,10 @@ No owner action is required for CI. Keep the repository private. Do not purchase
 
 ### Release operator work
 
-Production remains on [16aeb60](docs/DEPLOY-LOG.md). On 21 December, both encrypted Hostinger archives decrypted and the database table check passed. Production health remains 6/8. Backblaze reads still fail after an earlier daily cap. Verify current off-site database and upload copies before widening launch. Check request quotas and Hostinger file limits before the next release. Staging runs 12337df with no backup jobs.
+Production remains on [16aeb60](docs/DEPLOY-LOG.md). On 21 December, both encrypted Hostinger archives decrypted and the database table check passed. The matching Backblaze objects listed with the expected names, sizes and single-part ETags. A one-off run of the proposed health command on production passed 8/8. Installed health checks still fail on individual object requests. Backblaze rejected a download with HTTP 403 citing the download or Class B cap. Listing metadata does not prove recovery.
+
+- **Release operator** — Retry after the [daily reset](https://www.backblaze.com/docs/en/cloud-storage-data-caps-and-alerts) at 05:30 IST on 22 December. Require fresh local and downloaded database and upload archives to pass the deployment verifier, including SHA-256 comparisons, before switching production. Check 8/8 health afterwards. Leave staging backups and online payments off.
+- **Owner only if reads still fail after reset** — Check Backblaze Caps & Alerts for the binding limit and other consumers. Share the limit type and reset status only. No spending change is required for the retry.
 
 The 53 catalogue entries, six approved policies, 11 published FAQs, 135 eligible Karnataka PINs and five booking slots are already recorded. No retail inventory, additional provider keys or change to the Zoho plan is needed for this scope. Brevo sends mail and Zoho receives replies. Renew the SMTP credential before 15 December 2027 or if it expires through inactivity.
 

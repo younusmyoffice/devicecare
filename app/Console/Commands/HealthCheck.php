@@ -13,7 +13,7 @@ use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\Schema;
 use Illuminate\Support\Facades\Storage;
-use Spatie\Backup\BackupDestination\BackupDestination;
+use League\Flysystem\FileAttributes;
 
 /**
  * Operational health check for the app, database, queue, scheduler, backups
@@ -168,22 +168,41 @@ class HealthCheck extends Command
             $fresh = true;
             $details = [];
 
+            // LIST returns timestamps and sizes. Avoid a separate HEAD per retained archive.
+            $archives = [];
             foreach ($disks as $disk) {
-                $destination = BackupDestination::create($disk, $name);
+                foreach (Storage::disk($disk)->getDriver()->listContents($name, false) as $file) {
+                    if ($file instanceof FileAttributes && str_ends_with($file->path(), '.zip')) {
+                        $archives[$disk][$file->path()] = $file;
+                    }
+                }
+            }
 
-                if (! $destination->isReachable()) {
+            $reference = in_array('local', $disks, true) ? 'local' : $disks[0];
+            $newest = collect($archives[$reference] ?? [])->sortByDesc(
+                fn (FileAttributes $file) => [$file->lastModified(), $file->path()]
+            )->first();
+            if (! $newest) {
+                $this->record($label, false, $reference.': no backup found');
+
+                return;
+            }
+
+            foreach ($disks as $disk) {
+                $copy = $archives[$disk][$newest->path()] ?? null;
+                $latest = $copy?->lastModified();
+                if (! $latest || ! $copy->fileSize() || $copy->fileSize() !== $newest->fileSize()) {
                     $fresh = false;
-                    $error = $destination->connectionError();
-                    $details[] = $disk.': unreachable'.($error ? ' ('.$error->getMessage().')' : '');
+                    $details[] = $disk.': missing, empty or mismatched archive';
 
                     continue;
                 }
 
-                $latest = $destination->newestBackup()?->date()->timestamp;
-
-                if ($latest === null) {
+                $etag = trim($copy->extraMetadata()['ETag'] ?? '', '"');
+                if ($reference === 'local' && $disk === 's3' && preg_match('/^[a-f0-9]{32}$/i', $etag)
+                    && strtolower($etag) !== md5_file(Storage::disk('local')->path($newest->path()))) {
                     $fresh = false;
-                    $details[] = $disk.': no backup found';
+                    $details[] = $disk.': archive ETag mismatch';
 
                     continue;
                 }

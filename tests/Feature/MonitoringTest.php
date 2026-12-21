@@ -1,6 +1,7 @@
 <?php
 
 use App\Mail\OperationsAlert;
+use Illuminate\Filesystem\FilesystemAdapter;
 use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Log;
@@ -8,6 +9,9 @@ use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\Process;
 use Illuminate\Support\Facades\Storage;
 use League\Flysystem\AwsS3V3\AwsS3V3Adapter;
+use League\Flysystem\DirectoryListing;
+use League\Flysystem\FileAttributes;
+use League\Flysystem\FilesystemOperator;
 use Spatie\Backup\Config\Config;
 
 function healthyBackup(string $disk = 'drill'): void
@@ -274,3 +278,33 @@ it('requires production backups even during the payment hold', function () {
     config(['app.url' => 'https://mydeviceservice.com', 'app.env' => 'staging', 'backup.backup.destination.disks' => []]);
     $this->artisan('app:health-check', ['--no-alert' => true])->assertFailed();
 });
+
+it('rejects an off-site archive that differs from the latest local copy', function () {
+    healthySignals();
+    Storage::fake('s3');
+    config(['backup.backup.destination.disks' => ['local', 's3']]);
+    foreach (['DeviceCare', 'DeviceCare-uploads'] as $dir) {
+        $path = $dir.'/'.now()->format('Y-m-d-H-i-s').'.zip';
+        Storage::disk('local')->put($path, 'fixture');
+        Storage::disk('s3')->put($path, 'short');
+    }
+    $this->artisan('app:health-check', ['--no-alert' => true])->assertFailed();
+});
+
+it('uses one listing per prefix and checks single-part ETags without object requests', function (bool $matches) {
+    healthySignals();
+    config(['backup.backup.destination.disks' => ['s3', 'local']]);
+    $driver = Mockery::mock(FilesystemOperator::class);
+    $disk = Mockery::mock(FilesystemAdapter::class);
+    $disk->shouldReceive('getDriver')->twice()->andReturn($driver);
+    Storage::set('s3', $disk);
+    foreach (['DeviceCare', 'DeviceCare-uploads'] as $dir) {
+        $path = $dir.'/'.now()->format('Y-m-d-H-i-s').'.zip';
+        Storage::disk('local')->put($path, 'fixture');
+        $etag = md5($matches ? 'fixture' : 'changed');
+        $file = new FileAttributes($path, 7, null, time(), null, ['ETag' => '"'.$etag.'"']);
+        $driver->shouldReceive('listContents')->once()->with($dir, false)
+            ->andReturn(new DirectoryListing([$file]));
+    }
+    $this->artisan('app:health-check', ['--no-alert' => true])->assertExitCode($matches ? 0 : 1);
+})->with([true, false]);

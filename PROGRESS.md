@@ -3,6 +3,12 @@
 Status: ✅ done and verified · 🟡 partial · ⛔ not built
 
 _Last updated: 2026-12-21_
+## 21 December 2026 · off-site verification investigation
+
+Backblaze LIST worked but HEAD and GET failed with 403 under a daily cap. A failing regression showed the original check accepted a shorter off-site copy. The new check lists once per disk and prefix, matches the newest local path and positive size, checks freshness and compares simple single-part ETags. The production release verifier still requires remote SHA-256 readback. One-off candidate health passed 8/8 against production without installing it.
+
+All 17 monitoring tests, 6 deployment tests, 826 Pest tests (4,468 assertions), Pint (912 files), PHPStan, Vite, 86 desktop and 86 mobile checks passed. Composer and npm audits clean. Standalone Lighthouse first missed 90 on scrap rates, then product and booking during CPU throttling. Full unchanged rerun passed 97/96/94/98/100. Deploy to staging first, then require fresh verified production backups. Keep live payments and staging backups disabled.
+
 
 ## 21 December 2026 · staging backup policy rollout
 
