@@ -2,6 +2,10 @@
 
 Newest first. Server details and the full procedure are in [PRODUCTION-DEPLOY.md](PRODUCTION-DEPLOY.md).
 
+## 21 December 2026 · Backblaze monitoring
+
+Staging 65cd548 passed 6/6 with backups disabled. All 27,667 packaged files matched SHA-256, all seven pages returned 200 and disabled callbacks returned 403. Production stayed on 16aeb60. The daily cap prevented full off-site readback. See [release operator work](../BLOCKERS.md#release-operator-work).
+
 ## 21 December 2026 · staging only 12337df
 
 Staging passed 6/6 health checks, stylesheet and noindex checks, seven HTTP 200 checks and three disabled webhook checks (403). No migrations were pending. To conserve inodes the local extraction helper hard-linked identical vendor files from the previous staging release. All 27,667 packaged files matched SHA-256 after extraction. No staging backup ran. All 35 historical archives remain and no backup jobs are scheduled. Production stayed on 16aeb60 with five scheduled backup tasks and simulated payments.
