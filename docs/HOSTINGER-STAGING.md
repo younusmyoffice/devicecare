@@ -1,5 +1,7 @@
 # Hostinger staging
 
+Backups are production-only. Staging runs no scheduled database or upload backups, cleanup or backup monitoring. Historical archives are retained.
+
 For repeat releases from the Mac, follow [local deployment](LOCAL-DEPLOY.md).
 
 **Current as of 18 December 2026.** [Release 16aeb60](DEPLOY-LOG.md) passed 8/8 health checks. Staging is https://staging.mydeviceservice.com (no site password since 15 December 2026 at the owner's request; every page still sends `X-Robots-Tag: noindex`; `APP_ENV=staging`, mail/SMS/WhatsApp `log` drivers). It mirrors the production layout:

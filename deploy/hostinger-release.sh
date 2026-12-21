@@ -64,10 +64,10 @@ cat > "$work/archive"
 printf '%s  %s\n' "$digest" "$work/archive" | sha256sum -c -
 verify() { "$php" "$work/verify.php" "$target" "$@"; }
 verify check
-name="$(date -u +%Y-%m-%d-%H-%M-%S)-${work##*.}.zip"
-artisan backup:run --only-db --disable-notifications --filename="$name"
-verify db "$name"
 if [[ "$target" == production ]]; then
+    name="$(date -u +%Y-%m-%d-%H-%M-%S)-${work##*.}.zip"
+    artisan backup:run --only-db --disable-notifications --filename="$name"
+    verify db "$name"
     artisan backup:run --only-files --config=upload_backup --disable-notifications --filename="$name"
     verify uploads "$name"
 fi
@@ -76,11 +76,9 @@ health() {
     artisan app:health-check --json --no-alert > "$work/health.json" || rc=$?
     "$php" -r '
         $report = json_decode(file_get_contents($argv[1]), true, 512, JSON_THROW_ON_ERROR);
-        if (count($report["results"]) < 8 || (int)$argv[3] !== ($report["ok"] ? 0 : 1)) exit(1);
+        if (count($report["results"]) < ($argv[2] === "staging" ? 6 : 8) || (int)$argv[3] !== ($report["ok"] ? 0 : 1)) exit(1);
         foreach ($report["results"] as $row) {
             if ($row["ok"] === true) continue;
-            if ($argv[2] === "staging" && $row["check"] === "Last files backup"
-                && str_contains($row["detail"], "no backup found")) continue;
             fwrite(STDERR, "Failed health check: ".$row["check"].PHP_EOL);
             exit(1);
         }

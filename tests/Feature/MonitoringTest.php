@@ -1,6 +1,7 @@
 <?php
 
 use App\Mail\OperationsAlert;
+use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Mail;
@@ -256,4 +257,20 @@ it('backs up both upload roots without recursively copying archives, logs or gen
             ->toEqualCanonicalizing(['local/device-intakes/sample.jpg', 'public/invoices/test.pdf']);
         $zip->close();
     }
+});
+
+it('does not read backup disks on staging while still checking the six operational signals', function () {
+    healthySignals();
+    config(['app.url' => 'https://staging.mydeviceservice.com', 'backup.backup.destination.disks' => []]);
+    $status = Artisan::call('app:health-check', ['--json' => true, '--no-alert' => true]);
+    $checks = json_decode(Artisan::output(), true)['results'];
+    expect($status)->toBe(0)
+        ->and($checks)->toHaveCount(6)
+        ->and(array_column($checks, 'check'))->not->toContain('Last database backup', 'Last files backup');
+});
+
+it('requires production backups even during the payment hold', function () {
+    healthySignals();
+    config(['app.url' => 'https://mydeviceservice.com', 'app.env' => 'staging', 'backup.backup.destination.disks' => []]);
+    $this->artisan('app:health-check', ['--no-alert' => true])->assertFailed();
 });

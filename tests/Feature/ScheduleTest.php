@@ -1,7 +1,10 @@
 <?php
 
+use Illuminate\Console\Events\CommandStarting;
 use Illuminate\Console\Scheduling\Schedule;
 use Illuminate\Support\Facades\Artisan;
+use Symfony\Component\Console\Input\ArrayInput;
+use Symfony\Component\Console\Output\NullOutput;
 
 /*
 |--------------------------------------------------------------------------
@@ -66,3 +69,22 @@ it('writes a scheduler heartbeat after the scheduled callback runs', function ()
     $event->run(app());
     expect(cache('scheduler_last_run'))->not->toBeNull();
 });
+
+it('selects backups by site even when both hosts use the staging environment', function (string $url, int $expected) {
+    config(['app.url' => $url, 'app.env' => 'staging']);
+    $schedule = new Schedule;
+    Illuminate\Support\Facades\Schedule::swap($schedule);
+    require base_path('routes/console.php');
+    $events = collect($schedule->events())->pluck('command')->filter();
+    expect($events->filter(fn ($command) => str_contains($command, 'backup:')))->toHaveCount($expected)
+        ->and($events->implode(' '))->toContain('app:health-check', 'sitemap:generate');
+})->with([
+    ['https://staging.mydeviceservice.com/', 0],
+    ['https://mydeviceservice.com', 5],
+]);
+
+it('rejects manual archive jobs on staging', function (string $command) {
+    config(['app.url' => 'https://staging.mydeviceservice.com']);
+    $event = new CommandStarting($command, new ArrayInput([]), new NullOutput);
+    expect(fn () => event($event))->toThrow(RuntimeException::class, 'Backups run only on production.');
+})->with(['backup:run', 'backup:clean', 'backup:monitor']);

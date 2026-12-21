@@ -55,7 +55,7 @@ echo "$2 ${3:-}" >> "$HOME/commands"
 if [[ $1 == -r ]]; then exec "$PHP_LOCAL" -d display_errors=stderr "$@"; fi
 if [[ $2 == sitemap:generate ]]; then touch public/sitemap.xml; fi
 if [[ $2 == app:health-check ]]; then
-    "$PHP_LOCAL" -d display_errors=stderr -r 'echo json_encode(["ok"=>true,"results"=>array_fill(0,8,["ok"=>true])]);'
+    "$PHP_LOCAL" -d display_errors=stderr -r 'echo json_encode(["ok"=>true,"results"=>array_fill(0,getenv("INDEX")==="noindex"?6:8,["ok"=>true])]);'
 fi
 [[ "${3:-}" != "${FAIL:-none}" ]]""")
         self.stub('mv', """[[ $1 == -Tf ]] || exit 1
@@ -120,6 +120,9 @@ exec python3 -c 'import os,sys;os.replace(sys.argv[1],sys.argv[2])' "$2" "$3" ""
     def test_promotion_preserves_shared_storage(self):
         self.release('production', ok=False)
         self.release()
+        staging = (self.home / 'commands').read_text()
+        self.assertNotIn('backup:', staging)
+        self.assertNotIn('staging db', staging)
         self.release('production')
         for name in ['staging', 'mydeviceservice']:
             current = self.base / name / 'current'
@@ -128,14 +131,20 @@ exec python3 -c 'import os,sys;os.replace(sys.argv[1],sys.argv[2])' "$2" "$3" ""
             self.assertEqual((current / '.env').read_text(), 'fixture')
             self.assertEqual((current / 'public/storage').resolve(), current.parent / 'shared/storage/app/public')
         commands = (self.home / 'commands').read_text()
-        self.assertLess(commands.index('staging db'), commands.index('migrate --force'))
+        production = commands[len(staging):]
+        self.assertLess(production.index('production db'), production.index('migrate --force'))
+        self.assertLess(production.index('production uploads'), production.index('migrate --force'))
         self.assertIn('production uploads', commands)
         self.assertNotIn('seed', commands)
 
     def test_invalid_backup_stops_before_migration(self):
-        self.release(ok=False, FAIL='db')
-        self.assertNotIn('migrate', (self.home / 'commands').read_text())
-        self.assertEqual((self.base / 'staging/current').resolve().name, 'previous')
+        self.release()
+        commands = self.home / 'commands'
+        for failure in ('db', 'uploads'):
+            commands.write_text('')
+            self.release('production', ok=False, FAIL=failure)
+            self.assertNotIn('migrate', commands.read_text())
+            self.assertEqual((self.base / 'mydeviceservice/current').resolve().name, 'previous')
 
     def test_failed_smoke_restores_previous_release(self):
         self.release(ok=False, REPAIR='500')

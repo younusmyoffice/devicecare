@@ -3,6 +3,7 @@
 namespace App\Console\Commands;
 
 use App\Mail\OperationsAlert;
+use App\Services\BackupPolicy;
 use Illuminate\Console\Command;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Cache;
@@ -34,7 +35,9 @@ class HealthCheck extends Command
         $this->checkDatabase();
         $this->checkQueue();
         $this->checkScheduler();
-        $this->checkBackup();
+        if (BackupPolicy::enabled()) {
+            $this->checkBackup();
+        }
         $this->checkStorage();
         $this->checkErrors();
 

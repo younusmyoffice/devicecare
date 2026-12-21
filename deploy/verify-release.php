@@ -79,12 +79,16 @@ requireRelease(! config('ai.enabled') && config('features.repairs')
     && ! array_diff(array_keys(array_filter(config('features'))), ['repairs']), 'unexpected active features');
 requireRelease((bool) config('app.staging_noindex') === $stage
     && (! $stage || config('mail.default') === 'log'), 'indexing or mail settings');
+if ($stage) {
+    requireRelease($mode === 'check', 'backups are production only');
+    exit(0);
+}
 $disks = config('backup.backup.destination.disks');
 $password = config('backup.backup.password');
 requireRelease(ZipArchive::isEncryptionMethodSupported(ZipArchive::EM_AES_256)
     && ZipArchive::isEncryptionMethodSupported(ZipArchive::EM_AES_256, false), 'AES-256 ZIP support required');
 requireRelease(is_string($password) && $password !== '' && in_array('local', $disks, true)
-    && ($stage || in_array('s3', $disks, true)), 'backup encryption or destinations missing');
+    && in_array('s3', $disks, true), 'backup encryption or destinations missing');
 if ($mode === 'check') {
     exit(0);
 }

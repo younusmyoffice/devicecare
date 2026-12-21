@@ -4,6 +4,7 @@ namespace App\Console\Commands;
 
 use App\Http\Middleware\RequireStaffFactor;
 use App\Models\User;
+use App\Services\BackupPolicy;
 use App\Services\Payments\CashfreePaymentGateway;
 use App\Services\Payments\PaymentManager;
 use App\Services\PickupArea;
@@ -57,7 +58,9 @@ class GoLiveCheck extends Command
         $this->checkFakeDrivers();
         $this->checkDemoData();
         $this->checkDefaultPasswords();
-        $this->checkBackups();
+        if (BackupPolicy::enabled()) {
+            $this->checkBackups();
+        }
         $this->checkSitemap();
         $this->checkPolicies();
         $this->checkRepairOnlyScope();

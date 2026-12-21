@@ -2,7 +2,15 @@
 
 Status: ✅ done and verified · 🟡 partial · ⛔ not built
 
-_Last updated: 2026-12-18_
+_Last updated: 2026-12-21_
+
+## 21 December 2026 · staging backup policy rollout
+
+Confirmed the interrupted run completed 823 Pest tests (4,459 assertions), Pint 912 files, PHPStan, Vite, 86 desktop and 86 mobile checks and standalone Lighthouse (98/99/99/98/94). Six deployment tests passed. Verified production still runs its backup jobs and B2 reads still fail. Apply the backup policy to staging only, retain existing files and production schedules, then verify all six operational checks and the absence of staging backup jobs.
+
+## 18 December 2026 · production-only backups
+
+Both live hosts currently use APP_ENV=staging. Verified five backup schedules on staging and database backup in the deployment helper. Use the configured production host to select backup work, cover manual commands and health checks, and remove backup work from staging releases. Retain existing archives, production settings and payment hold. Test before applying to staging.
 
 ## 18 December 2026 · mobile Support release 16aeb60
 

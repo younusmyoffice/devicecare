@@ -85,7 +85,7 @@ def main():
     print(f"{target} | {commit} | {archive}", flush=True)
     require(git("branch", "--show-current") == "dev", "Switch to dev first")
     if not args.build and not args.apply:
-        print("Offline preview only. Apply verifies the target and backup, migrates, switches, then checks health.")
+        print("Offline preview only. Apply verifies the target and production-only backups, migrates, switches, then checks health.")
         return
     require(not git("status", "--porcelain", "--untracked-files=no"), "Commit tracked changes first")
     if args.build:

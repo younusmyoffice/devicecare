@@ -26,6 +26,7 @@ use App\Services\Ai\Tools\TrackOrder;
 use App\Services\Ai\Tools\TrackPickup;
 use App\Services\Ai\Tools\TrackRepair;
 use App\Services\Ai\Tools\VerifyCustomer;
+use App\Services\BackupPolicy;
 use App\Services\Crm\CustomerTimeline;
 use App\Services\Crm\LeadCapture;
 use App\Services\NotificationService;
@@ -36,8 +37,10 @@ use App\Services\Shipping\ShiprocketShippingProvider;
 use App\Services\ShopAlerts;
 use App\Services\VisitFunnel;
 use Illuminate\Cache\RateLimiting\Limit;
+use Illuminate\Console\Events\CommandStarting;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Event;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\Facades\URL;
@@ -87,6 +90,15 @@ class AppServiceProvider extends ServiceProvider
 
     public function boot(): void
     {
+        if ($this->app->runningInConsole()) {
+            Event::listen(CommandStarting::class, function ($event): void {
+                if (in_array($event->command, ['backup:run', 'backup:clean', 'backup:monitor'], true)
+                    && ! BackupPolicy::enabled()) {
+                    throw new RuntimeException('Backups run only on production.');
+                }
+            });
+        }
+
         $notifyClaim = function (WarrantyClaim $claim): void {
             $job = $claim->repairJob;
             if ($job) {
