@@ -1,15 +1,19 @@
 # mydeviceservice launch blockers
 
-## Owner checklist · 21 December 2026
+## Owner checklist · 24 December 2026
 
 The [public repair launch](docs/DEPLOY-LOG.md) accepts cash and UPI at handover. **Leave online payments disabled.** Never put a secret, login code, recovery code or customer record in this file or in chat.
 
 ### Needed from you now
 
-- [ ] **Enrol the one active production staff account by 21 December.** The server deadline is 22 December 2026 at 01:05 IST. At the 21 December check it was still unenrolled. Sign in at [Staff login](https://mydeviceservice.com/admin/login), open [Authenticator](https://mydeviceservice.com/account/authenticator) in the same browser, add the time-based setup key to your authenticator and verify a fresh code. Store all eight recovery codes privately. Sign out and sign back in with a new code. Confirm you can open the staff panel. Report only pass or fail.
+- [ ] **Enrol the one active production staff account now.** The deadline passed on 22 December 2026 at 01:05 IST. At the 24 December check it was still unenrolled. Sign in at [Staff login](https://mydeviceservice.com/admin/login), open [Authenticator](https://mydeviceservice.com/account/authenticator) in the same browser, add the time-based setup key to your authenticator and verify a fresh code. Store all eight recovery codes privately. Sign out and sign back in with a new code. Confirm you can open the staff panel. Report only pass or fail.
 - [ ] **Confirm responsibility.** Name the people who need staff access and their roles, and who monitors grievance and privacy replies at contact@mydeviceservice.com. Staging has three active staff accounts with enrolment due 22 December at 19:46 IST. Confirm which should remain active and have each retained account holder enrol separately on staging.
 - [ ] **Check actual inbox delivery.** Confirm whether the earlier Brevo test arrived. With a consenting recipient, check the sign-in code, written quote and ready-for-collection email for a legitimate repair. Check spam too. Report only the message type, approximate time and inbox, spam or missing. If no repair is available, authorise a controlled mail test and identify the permitted test recipient. Do not submit real customer data or codes.
 - [ ] **Run one staff trial on physical phones.** Use [the staging phone checklist](docs/PHONE-TEST.md) with Android Chrome and iPhone Safari. Cover the keyboard, camera uploads, shop visit and pickup, uncertain-outcome acknowledgement, support, receipt PDF and handover by code. Use synthetic records and simulated counter receipts only. Record device, browser, date and failed step. Confirm Support opens with the installation instructions visible.
+
+### Evidence from 24 December
+
+Production recorded one OTP to the support inbox in 30 days. There were no current repair bookings or assigned tickets. The super administrator role alone does not identify who handles customer enquiries. No signed-in Zoho mailbox or physical test phone was available. The isolated browser test database has one completed shop visit and two completed pickups with booking, quote and ready notices generated. Staging logs OTP and email locally. Use [the staging booking form](https://staging.mydeviceservice.com/repair/book) for the device trials and a separately approved inbox for delivery tests.
 
 ### Verified without owner action
 
@@ -29,13 +33,20 @@ No owner action is required for CI. Keep the repository private. Do not purchase
 | Review invitations | Provide the Google Business review URL. | No review requests are sent. |
 | AI | Obtain counsel's approval for the [disclosure](docs/AI-ASSISTANT.md) and approve the provider, transfer safeguards, model and budget. | Staff answer chat. AI stays off. |
 
+### Search visibility
+
+The [SEO checklist](docs/SEO.md) covers release checks and sitemap submission. Confirm who manages the verified Google Search Console and Bing properties and the Google Business Profile before external updates. No search platform changes have been made.
+
+### Dependency follow-up
+
+24 December · Composer flags [OpenSpout spreadsheet readers](https://github.com/openspout/openspout/security/advisories/GHSA-84qc-g7hh-cwgg). Filament Actions 4.17.4 requires OpenSpout 4.x and the published fix is in 5.16.1. The bulk importer uses PhpSpreadsheet. Avoid enabling OpenSpout spreadsheet readers until a compatible fix is available. Recheck the locked and installed audits before the next release.
+
 ### Release operator work
 
 [Production 9c4eef7](docs/DEPLOY-LOG.md) passed 8/8 on 21 December. Staging passed 6/6 with backups disabled. Both local archives decrypted earlier and Backblaze metadata matched. The owner deferred a fresh backup for this deployment only.
 
 - **Keep production release 16aeb6006ba4-N6G6JpVn in place.** Hostinger hit its file quota. Production uses symlinks to verified vendor directories in this previous release. Resolve quota and deploy independent dependencies before retiring it.
-- **Release operator** — After the [Backblaze daily reset](https://www.backblaze.com/docs/en/cloud-storage-data-caps-and-alerts) at 05:30 IST on 22 December, verify full database and upload archive downloads against local SHA-256 hashes. The earlier download returned HTTP 403 under the daily cap. Normal future releases require fresh verified backups.
-- **Owner only if reads still fail after reset** — Check Backblaze Caps & Alerts for the binding limit and other consumers. Share the limit type and reset status only. No spending change is required for the retry.
+On 23 December, both latest production backups downloaded from Backblaze and matched the local SHA-256 hashes. No restore was performed. Future releases still require fresh verified backups.
 
 The 53 catalogue entries, six approved policies, 11 published FAQs, 135 eligible Karnataka PINs and five booking slots are already recorded. No retail inventory, additional provider keys or change to the Zoho plan is needed for this scope. Brevo sends mail and Zoho receives replies. Renew the SMTP credential before 15 December 2027 or if it expires through inactivity.
 

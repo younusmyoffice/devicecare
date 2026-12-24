@@ -1,4 +1,4 @@
-<x-layouts.site :title="$brand->name.' '.$category->name.' repair'" :description="'Model-wise '.$brand->name.' repair prices. '.ucfirst(repair_service_modes_label()).' and written warranty.'">
+<x-layouts.site :title="$brand->name.' '.$category->name.' Repair in Bengaluru'" :description="'Choose your '.$brand->name.' '.$category->name.' model to check repair prices in Bengaluru. Get a free diagnosis, a written quote and a 30-day repair warranty.'">
     <div class="container-page py-8">
         <nav class="text-xs text-slate-500"><a href="{{ route('repair.index') }}" class="hover:underline">{{ __("Repair") }}</a> / <a href="{{ route('repair.category', $category) }}" class="hover:underline">{{ $category->name }}</a> / <span>{{ $brand->name }}</span></nav>
         <h1 class="mt-2 text-3xl font-bold">{{ $brand->name }} {{ strtolower($category->name) }} repair</h1>

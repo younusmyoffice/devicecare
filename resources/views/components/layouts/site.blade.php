@@ -9,6 +9,14 @@
 
 @php
     $brand = brand('name');
+    $noindex = $noindex || config('app.staging_noindex') || request()->routeIs(
+        'login', 'track.*', 'account.*', 'factor.*', 'repair.quote.*', 'repair.book', 'cart.index', 'checkout'
+    );
+    $title ??= request()->routeIs('login') ? __('Sign in') : null;
+    $canonical = url()->current();
+    if (request()->routeIs('blog.index', 'reviews') && request()->integer('page') > 1) {
+        $canonical .= '?page='.request()->integer('page');
+    }
     $available = collect([
         'repairs' => 'Repair',
         'shop' => 'Buy',
@@ -21,7 +29,7 @@
     $metaDescription = $description ?? (feature_enabled('repairs')
         ? ucfirst(repair_devices_label()).' repair by '.repair_service_modes_label().', with upfront starting prices and a written warranty.'
         : 'Device maintenance and support for homes and businesses across India.');
-    $metaImage = $image ?? (setting('brand.og_image') ? asset('storage/'.setting('brand.og_image')) : asset('images/logo.svg'));
+    $metaImage = $image ?? (setting('brand.og_image') ? asset('storage/'.setting('brand.og_image')) : asset('icons/icon-512.png'));
 
     // Livewire ships ~160 KB of JavaScript. Only pages that mount a Livewire
     // component need it; everything else stays a plain server-rendered page.
@@ -43,16 +51,15 @@
     @if ($noindex)
         <meta name="robots" content="noindex, nofollow">
     @else
-        <link rel="canonical" href="{{ url()->current() }}">
+        <link rel="canonical" href="{{ $canonical }}">
+        <meta property="og:type" content="website">
+        <meta property="og:site_name" content="{{ $brand }}">
+        <meta property="og:title" content="{{ $metaTitle }}">
+        <meta property="og:description" content="{{ $metaDescription }}">
+        <meta property="og:url" content="{{ $canonical }}">
+        <meta property="og:image" content="{{ $metaImage }}">
+        <meta name="twitter:card" content="{{ $metaImage === asset('icons/icon-512.png') ? 'summary' : 'summary_large_image' }}">
     @endif
-
-    <meta property="og:type" content="website">
-    <meta property="og:site_name" content="{{ $brand }}">
-    <meta property="og:title" content="{{ $metaTitle }}">
-    <meta property="og:description" content="{{ $metaDescription }}">
-    <meta property="og:url" content="{{ url()->current() }}">
-    <meta property="og:image" content="{{ $metaImage }}">
-    <meta name="twitter:card" content="summary_large_image">
 
     @if (setting('brand.favicon'))
         <link rel="icon" href="{{ asset('storage/'.setting('brand.favicon')) }}">
@@ -114,6 +121,8 @@
     @stack('head')
 
     @php
+        $address = (string) brand('address');
+        $localAddress = preg_match('/^(.+),\s*Bengaluru,\s*Karnataka\s+(\d{6})$/iu', $address, $parts);
         $businessSchema = array_filter([
             '@context' => 'https://schema.org',
             '@type' => 'LocalBusiness',
@@ -121,6 +130,8 @@
             'name' => $brand,
             'url' => url('/'),
             'logo' => asset('icons/icon-512.png'),
+            'image' => setting('brand.og_image') ? asset('storage/'.setting('brand.og_image')) : asset('icons/icon-512.png'),
+            'areaServed' => $localAddress ? 'Bengaluru' : null,
             'telephone' => brand('phone'),
             'email' => brand('email'),
             'priceRange' => '₹₹',
@@ -132,14 +143,23 @@
             ]],
             'address' => array_filter([
                 '@type' => 'PostalAddress',
-                'streetAddress' => brand('address'),
+                'streetAddress' => $parts[1] ?? $address,
+                'addressLocality' => $localAddress ? 'Bengaluru' : null,
+                'addressRegion' => $localAddress ? 'Karnataka' : null,
+                'postalCode' => $parts[2] ?? null,
                 'addressCountry' => 'IN',
             ]),
         ]);
     @endphp
-    <script type="application/ld+json">{!! json_encode($businessSchema, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) !!}</script>
+    <script type="application/ld+json">{!! json_encode($businessSchema, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_HEX_TAG) !!}</script>
     @if ($schema)
-        <script type="application/ld+json">{!! json_encode($schema, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) !!}</script>
+        <script type="application/ld+json">{!! json_encode($schema, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_HEX_TAG) !!}</script>
+    @endif
+    @if (! $noindex && request()->routeIs('home'))
+        <script type="application/ld+json">{!! json_encode(['@context' => 'https://schema.org', '@type' => 'WebSite', 'url' => url('/'), 'name' => $brand, 'publisher' => ['@id' => url('/').'#business']], JSON_UNESCAPED_SLASHES | JSON_HEX_TAG) !!}</script>
+    @endif
+    @if (! $noindex && request()->routeIs('repair.index', 'repair.category', 'repair.brand', 'repair.model'))
+        @include('pages.repair.search-schema')
     @endif
     @stack('schema')
 </head>

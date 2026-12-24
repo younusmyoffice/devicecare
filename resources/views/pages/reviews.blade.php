@@ -1,4 +1,4 @@
-<x-layouts.site title="Customer reviews" description="Read verified customer reviews for laptop, MacBook and desktop repairs in Bengaluru.">
+<x-layouts.site title="Customer reviews" description="Read verified customer reviews for laptop, MacBook and desktop repairs in Bengaluru." :noindex="$count === 0">
     <div class="container-page py-10">
         <div class="flex flex-wrap items-end justify-between gap-3">
             <div>

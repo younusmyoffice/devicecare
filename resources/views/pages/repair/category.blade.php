@@ -1,4 +1,4 @@
-<x-layouts.site :title="$category->name.' repair'" :description="'Expert '.$category->name.' repair with upfront pricing. '.ucfirst(repair_service_modes_label()).'. Choose your brand and model.'">
+<x-layouts.site :title="$category->name.' Repair in Bengaluru'" :description="'Find '.$category->name.' repair services and starting prices by brand and model. Visit our Frazer Town workshop or book pickup and drop in Bengaluru.'">
     <div class="container-page py-8">
         <nav class="text-xs text-slate-500"><a href="{{ route('home') }}" class="hover:underline">{{ __("Home") }}</a> / <a href="{{ route('repair.index') }}" class="hover:underline">{{ __("Repair") }}</a> / <span>{{ $category->name }}</span></nav>
         <h1 class="mt-2 text-3xl font-bold">{{ $category->name }} repair</h1>

@@ -1,4 +1,4 @@
-<x-layouts.site :title="__(':place computer repair', ['place' => $city->name])" :description="__('Check your pincode for pickup and drop, or visit our shop.')">
+<x-layouts.site :title="$city->name.' Computer Repair Pickup and Drop'" :description="'Check your PIN code for laptop, MacBook and desktop pickup and drop in '.$city->name.'. See available areas and book a repair.'">
     <section class="bg-brand-900 py-10 text-white">
         <div class="container-page">
             <p class="text-xs font-semibold uppercase tracking-wide text-accent-300">{{ __("Service area") }}</p>

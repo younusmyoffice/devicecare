@@ -1,4 +1,4 @@
-<x-layouts.site :title="feature_enabled('mobile_repair') ? 'Laptop, MacBook & mobile repair' : 'Laptop, MacBook & computer repair in Bengaluru'" :description="(feature_enabled('mobile_repair') ? 'Upfront repair pricing for laptops, MacBooks, mobiles and tablets. ' : 'Laptop, MacBook and desktop repair in Bengaluru with starting prices for every repair. ').'Free diagnosis, written quote and 30-day warranty. '.ucfirst(repair_service_modes_label()).'.'">
+<x-layouts.site :title="feature_enabled('mobile_repair') ? 'Laptop, MacBook & mobile repair prices' : 'Laptop, MacBook & computer repair prices in Bengaluru'" :description="'Compare starting prices for '.repair_devices_label().' repairs in Bengaluru. Get a free diagnosis and approve your written quote before work begins.'">
     <section class="relative overflow-hidden bg-gradient-to-br from-brand-950 via-brand-800 to-brand-600 text-white">
         <div class="container-page grid gap-8 py-12 lg:grid-cols-2 lg:items-center lg:py-16">
             <div>

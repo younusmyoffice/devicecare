@@ -1,4 +1,4 @@
-<x-layouts.site :title="__('Contact us')" :description="__('Call, WhatsApp or email us about a laptop, MacBook or desktop repair.')">
+<x-layouts.site title="Contact Our Frazer Town Repair Shop" description="Call, WhatsApp or email our Coles Road workshop in Frazer Town, Bengaluru. Check opening hours and arrange a repair or pickup.">
     <div class="container-page grid gap-8 py-10 lg:grid-cols-2">
         <div>
             <h1 class="text-3xl font-bold">{{ __("Talk to us") }}</h1>

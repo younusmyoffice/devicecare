@@ -2,7 +2,29 @@
 
 Status: ✅ done and verified · 🟡 partial · ⛔ not built
 
-_Last updated: 2026-12-21_
+_Last updated: 2026-12-24_
+## 24 December 2026 · SEO release
+
+All six gates passed on the release candidate. Pest 831 tests and 5,188 assertions, Pint 912 files, PHPStan level 5, Vite, 86 desktop and 86 mobile tests, Lighthouse performance 96/96/93/94/92. The booking form is deliberately noindex. Six deployment tests passed. Both npm audits passed. CommonMark, PKI Framework and Axios updated. OpenSpout remains blocked on Filament compatibility. Verify staging and production using the same package with fresh verified production backups. Preserve payment hold and staging noindex.
+
+
+## 24 December 2026 · SEO preparation
+
+Audited the live homepage, repair routes, robots and sitemap. Prepared local Bengaluru metadata, structured address, WebSite, Service and breadcrumb markup, PNG sharing fallback, indexing exclusions and active brand sitemap entries. Three regression tests initially failed. The isolated 45-test run passed with 574 assertions and the expanded SEO suite passed 8 tests with 891 assertions, including overlapping cases. Changed PHP files passed Pint and PHPStan. Vite and documentation checks passed. No deployment or search property changes. Next run release gates, resolve hosting quota, publish through staging and confirm search property access as described in docs/SEO.md.
+
+
+## 24 December 2026 · operational checks
+
+Production recorded one OTP to the business inbox in the last 30 days, no current repair jobs and no assigned tickets. The only active staff account is a super administrator with overdue 2FA. No named operator confirmed. Staging uses logged codes, logged mail and fake payments. Existing isolated test data confirms three completed bookings and notification generation. No physical phone or authenticated mailbox was available. Next confirm the operator and test recipient, verify Zoho inbox placement and complete both physical trials. No messages sent or production records changed.
+
+
+## 23 December 2026 · launch review
+
+Production passed 8/8 at 15:18 IST. Both latest off-site archives matched local SHA-256 hashes after full reads. Booking returned HTTP 200. Payments remain disabled. Before wider promotion complete overdue staff enrolment, confirm staff ownership and test real inbox delivery and physical phones. Retain the previous release pending quota work.
+
+## 21 December 2026 · main sync at 19:16 IST
+
+Pushed 0302077 to main and verified origin/dev matches. Only four documentation files changed outside deployment inputs. Retained 9c4eef7 on both hosts. All 27,667 production checksums matched, seven public routes returned 200, production passed 8/8 and staging 6/6. Live payments and staging backups remain off. Follow BLOCKERS.md for staff enrolment, full backup readback and dependency retention.
 
 ## 21 December 2026 · production promotion
 

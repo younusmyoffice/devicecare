@@ -1,8 +1,10 @@
 <?php
 
 use App\Models\City;
+use App\Models\DeviceCategory;
 use App\Models\Post;
 use App\Models\Product;
+use App\Models\Testimonial;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 
 uses(RefreshDatabase::class);
@@ -74,4 +76,77 @@ it('serves a sitemap that lists the key pages and a robots file that points to i
         ->and($sitemap)->toContain('/laptops')->toContain('/repair')->toContain('/scrap-rates');
 
     expect($this->get('/robots.txt')->assertOk()->getContent())->toContain('Sitemap:');
+});
+
+it('describes the Bengaluru workshop and uses a raster share image', function () {
+    config(['features.mobile_repair' => false]);
+    $this->get('/?utm_source=poster')->assertOk()
+        ->assertSee('<title>Laptop, MacBook and Desktop Repair in Bengaluru', false)
+        ->assertSee('property="og:image" content="'.asset('icons/icon-512.png').'"', false)
+        ->assertSee('"addressLocality":"Bengaluru"', false)
+        ->assertSee('"postalCode":"560005"', false)
+        ->assertSee('"@type":"WebSite"', false)
+        ->assertSee('rel="canonical" href="'.url('/').'"', false);
+});
+
+it('lists active repair brands once and omits inactive and catch-all models', function () {
+    $category = DeviceCategory::where('slug', 'laptop')->firstOrFail();
+    $model = $category->models()->active()->with('brand')->firstOrFail();
+    $brand = $model->brand;
+    $brandUrl = route('repair.brand', [$category, $brand]);
+    $modelUrl = route('repair.model', [$category, $brand, $model]);
+    $other = $category->models()->create(['brand_id' => $brand->id, 'name' => 'Other test laptop', 'slug' => 'other-test-laptop', 'is_active' => true]);
+    $otherUrl = route('repair.model', [$category, $brand, $other]);
+    $xml = $this->get('/sitemap.xml')->assertOk()->getContent();
+    expect(substr_count($xml, '<loc>'.$brandUrl.'</loc>'))->toBe(1);
+    expect($xml)->toContain($modelUrl)->not->toContain($otherUrl);
+    $this->get($otherUrl)->assertOk()->assertSee('noindex, nofollow');
+    $this->get($modelUrl)->assertOk()->assertSee('"@type":"BreadcrumbList"', false)
+        ->assertSee('"@type":"Service"', false)->assertSee('"item":"'.$brandUrl.'"', false);
+    $brand->update(['is_active' => false]);
+    $this->get('/sitemap.xml')->assertDontSee($brandUrl, false);
+    $this->get(route('repair.category', $category))->assertDontSee($modelUrl, false);
+});
+
+it('keeps private workflows and staging out of search results', function () {
+    foreach (['/login', '/track', '/repair/book'] as $path) {
+        $this->get($path)->assertOk()->assertSee('noindex, nofollow')->assertDontSee('rel="canonical"', false);
+    }
+    config(['app.staging_noindex' => true]);
+    $this->get('/')->assertOk()->assertSee('noindex, nofollow')->assertDontSee('rel="canonical"', false);
+});
+
+it('keeps empty content collections out of the sitemap and search results', function () {
+    Post::query()->update(['is_published' => false]);
+    Testimonial::query()->update(['is_active' => false]);
+    $xml = $this->get('/sitemap.xml')->assertOk();
+    foreach (['/blog', '/reviews'] as $path) {
+        $xml->assertDontSee('<loc>'.url($path).'</loc>', false);
+        $this->get($path)->assertOk()->assertSee('noindex, nofollow');
+    }
+});
+
+it('gives each launch repair sitemap entry an indexable canonical and unique title', function () {
+    config(['features.mobile_repair' => false, 'features.doorstep_repair' => false,
+        'features.shop' => false, 'features.buyback' => false, 'features.scrap' => false, 'features.amc' => false]);
+    $this->artisan('app:seed-repair-catalogue')->assertSuccessful();
+    $xml = simplexml_load_string($this->get('/sitemap.xml')->assertOk()->getContent());
+    $titles = [];
+    foreach ($xml->url as $entry) {
+        $url = (string) $entry->loc;
+        if (! str_starts_with($url, url('/repair'))) {
+            continue;
+        }
+        $html = $this->get($url)->assertOk()->assertDontSee('name="robots" content="noindex', false)
+            ->assertSee('rel="canonical" href="'.$url.'"', false)->getContent();
+        preg_match('#<title>(.*?)</title>#s', $html, $title);
+        expect($title[1])->not->toBeEmpty();
+        $titles[] = $title[1];
+        preg_match_all('#<script type="application/ld\+json">(.*?)</script>#s', $html, $blocks);
+        foreach ($blocks[1] as $block) {
+            expect(json_decode($block, true))->toBeArray();
+        }
+    }
+    expect(count($titles))->toBeGreaterThan(10);
+    expect(array_count_values($titles))->each->toBe(1);
 });

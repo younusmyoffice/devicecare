@@ -41,9 +41,9 @@ class RepairController extends Controller
 
         return view('pages.repair.category', [
             'category' => $category,
-            'brands' => Brand::active()->whereHas('models', fn ($q) => $q->where('category_id', $category->id))->get(),
+            'brands' => Brand::active()->whereHas('models', fn ($q) => $q->active()->where('category_id', $category->id))->get(),
             'services' => Service::availableForRepair()->where(fn ($q) => $q->where('category_id', $category->id)->orWhereNull('category_id'))->get(),
-            'popularModels' => DeviceModel::active()->with('brand')->where('category_id', $category->id)->take(8)->get(),
+            'popularModels' => DeviceModel::active()->whereHas('brand', fn ($q) => $q->active())->with('brand')->where('category_id', $category->id)->take(8)->get(),
         ]);
     }
 

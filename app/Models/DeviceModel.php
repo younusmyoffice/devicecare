@@ -58,6 +58,11 @@ class DeviceModel extends Model
         return $query->where('is_active', true);
     }
 
+    public function isCatchAll(): bool
+    {
+        return preg_match('/^other(?:-|$)/i', $this->slug) === 1;
+    }
+
     public function fullName(): string
     {
         return trim(($this->brand?->name ?? '').' '.$this->name);

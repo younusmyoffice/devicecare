@@ -1,4 +1,6 @@
-<x-layouts.site>
+<x-layouts.site
+    :title="feature_enabled('repairs') ? (feature_enabled('mobile_repair') ? 'Laptop, MacBook and Mobile Repair in Bengaluru' : 'Laptop, MacBook and Desktop Repair in Bengaluru') : null"
+    :description="feature_enabled('repairs') ? 'Get a free diagnosis and written quote at our Frazer Town workshop. Book pickup and drop in Bengaluru or visit us for repairs with a 30-day warranty.' : null">
     <section class="relative overflow-hidden bg-gradient-to-br from-brand-950 via-brand-800 to-brand-600 text-white">
         <div class="container-page grid gap-10 py-12 lg:grid-cols-2 lg:items-center lg:py-20">
             <div>

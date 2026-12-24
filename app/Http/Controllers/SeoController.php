@@ -7,6 +7,7 @@ use App\Models\DeviceCategory;
 use App\Models\Page;
 use App\Models\Post;
 use App\Models\Product;
+use App\Models\Testimonial;
 use Illuminate\Http\Response;
 
 class SeoController extends Controller
@@ -17,7 +18,13 @@ class SeoController extends Controller
 
         $urls->push(['loc' => route('home'), 'priority' => '1.0']);
 
-        $static = ['about' => '0.5', 'contact' => '0.5', 'faq' => '0.6', 'reviews' => '0.6', 'blog.index' => '0.7'];
+        $static = ['about' => '0.5', 'contact' => '0.5', 'faq' => '0.6'];
+        if (Testimonial::visible()->exists()) {
+            $static['reviews'] = '0.6';
+        }
+        if (Post::published()->exists()) {
+            $static['blog.index'] = '0.7';
+        }
         if (feature_enabled('repairs')) {
             $static = ['repair.index' => '0.9'] + $static;
         }
@@ -41,7 +48,12 @@ class SeoController extends Controller
             foreach (DeviceCategory::repairable()->get() as $category) {
                 $urls->push(['loc' => route('repair.category', $category), 'priority' => '0.8']);
 
-                foreach ($category->models()->active()->with('brand')->get() as $model) {
+                foreach ($category->models()->active()->whereHas('brand', fn ($query) => $query->active())->with('brand')->get() as $model) {
+                    $urls->push(['loc' => route('repair.brand', [$category, $model->brand]), 'priority' => '0.7']);
+                    if ($model->isCatchAll()) {
+                        continue;
+                    }
+
                     $urls->push([
                         'loc' => route('repair.model', [$category, $model->brand, $model]),
                         'priority' => '0.7',

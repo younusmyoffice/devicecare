@@ -1,4 +1,4 @@
-<x-layouts.site :title="$brand->name.' '.$model->name.' repair price'" :description="'Transparent repair prices for '.$brand->name.' '.$model->name.'. '.repair_service_modes_label().', written warranty.'">
+<x-layouts.site :title="$brand->name.' '.$model->name.' Repair Prices in Bengaluru'" :description="'Check starting prices for '.$brand->name.' '.$model->name.' repairs in Bengaluru. Visit our Frazer Town workshop or book pickup and drop for a free diagnosis.'" :noindex="$model->isCatchAll()">
     <div class="container-page py-8">
         <nav class="text-xs text-slate-500"><a href="{{ route('repair.index') }}" class="hover:underline">{{ __("Repair") }}</a> / <a href="{{ route('repair.category', $category) }}" class="hover:underline">{{ $category->name }}</a> / <a href="{{ route('repair.brand', [$category, $brand]) }}" class="hover:underline">{{ $brand->name }}</a> / <span>{{ $model->name }}</span></nav>
 
