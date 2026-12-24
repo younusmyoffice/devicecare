@@ -60,6 +60,7 @@ it('emits valid JSON-LD on every indexable page', function () {
 
         foreach ($blocks[1] as $json) {
             expect(json_decode($json, true))->toBeArray("{$path} has invalid JSON-LD");
+            expect(json_decode($json, true)['@context'] ?? null)->toBe('https://schema.org', $path);
             $found++;
         }
     }
@@ -145,6 +146,7 @@ it('gives each launch repair sitemap entry an indexable canonical and unique tit
         preg_match_all('#<script type="application/ld\+json">(.*?)</script>#s', $html, $blocks);
         foreach ($blocks[1] as $block) {
             expect(json_decode($block, true))->toBeArray();
+            expect(json_decode($block, true)['@context'] ?? null)->toBe('https://schema.org', $url);
         }
     }
     expect(count($titles))->toBeGreaterThan(10);

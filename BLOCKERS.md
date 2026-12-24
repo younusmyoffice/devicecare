@@ -43,10 +43,9 @@ The [SEO checklist](docs/SEO.md) covers release checks and sitemap submission. C
 
 ### Release operator work
 
-[Production 9c4eef7](docs/DEPLOY-LOG.md) passed 8/8 on 21 December. Staging passed 6/6 with backups disabled. Both local archives decrypted earlier and Backblaze metadata matched. The owner deferred a fresh backup for this deployment only.
+Release 52615fe unpacked independent dependencies on both hosts. Keep 16aeb6006ba4-N6G6JpVn while 9c4eef7 remains a rollback option. Its vendor links still need that directory. Fresh production database and upload backups passed remote checksums before 52615fe.
 
-- **Keep production release 16aeb6006ba4-N6G6JpVn in place.** Hostinger hit its file quota. Production uses symlinks to verified vendor directories in this previous release. Resolve quota and deploy independent dependencies before retiring it.
-On 23 December, both latest production backups downloaded from Backblaze and matched the local SHA-256 hashes. No restore was performed. Future releases still require fresh verified backups.
+On 24 December one daily repair summary timed out. Both workers processed probes and SMTP authenticated. After backup the release operator moved that single failed job to an encrypted private archive at operations/failed-daily-summary-20261224.enc and verified decryption. No resend. Check the next daily summary for delivery.
 
 The 53 catalogue entries, six approved policies, 11 published FAQs, 135 eligible Karnataka PINs and five booking slots are already recorded. No retail inventory, additional provider keys or change to the Zoho plan is needed for this scope. Brevo sends mail and Zoho receives replies. Renew the SMTP credential before 15 December 2027 or if it expires through inactivity.
 

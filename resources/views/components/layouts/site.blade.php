@@ -150,13 +150,14 @@
                 'addressCountry' => 'IN',
             ]),
         ]);
+        $websiteSchema = ['@context' => 'https://schema.org', '@type' => 'WebSite', 'url' => url('/'), 'name' => $brand, 'publisher' => ['@id' => url('/').'#business']];
     @endphp
     <script type="application/ld+json">{!! json_encode($businessSchema, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_HEX_TAG) !!}</script>
     @if ($schema)
         <script type="application/ld+json">{!! json_encode($schema, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_HEX_TAG) !!}</script>
     @endif
     @if (! $noindex && request()->routeIs('home'))
-        <script type="application/ld+json">{!! json_encode(['@context' => 'https://schema.org', '@type' => 'WebSite', 'url' => url('/'), 'name' => $brand, 'publisher' => ['@id' => url('/').'#business']], JSON_UNESCAPED_SLASHES | JSON_HEX_TAG) !!}</script>
+        <script type="application/ld+json">{!! json_encode($websiteSchema, JSON_UNESCAPED_SLASHES | JSON_HEX_TAG) !!}</script>
     @endif
     @if (! $noindex && request()->routeIs('repair.index', 'repair.category', 'repair.brand', 'repair.model'))
         @include('pages.repair.search-schema')

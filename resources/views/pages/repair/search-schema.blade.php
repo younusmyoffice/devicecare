@@ -30,5 +30,6 @@
             'areaServed' => 'Bengaluru',
         ],
     ];
+    $repairSchema = ['@context' => 'https://schema.org', '@graph' => $graph];
 @endphp
-<script type="application/ld+json">{!! json_encode(['@context' => 'https://schema.org', '@graph' => $graph], JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_HEX_TAG) !!}</script>
+<script type="application/ld+json">{!! json_encode($repairSchema, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_HEX_TAG) !!}</script>

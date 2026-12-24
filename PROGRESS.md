@@ -2,7 +2,11 @@
 
 Status: ✅ done and verified · 🟡 partial · ⛔ not built
 
-_Last updated: 2026-12-24_
+_Last updated: 2026-12-25_
+## 24 December 2026 · structured data correction
+
+After 52615fe deployed, live inspection found Blade interpreting the inline schema context key. Two stricter assertions failed. Moved the arrays into PHP blocks. Updated eloquent-power-joins to 4.4.1 after a new advisory. The final candidate passed 831 Pest tests with 5,408 assertions, 912 Pint files, PHPStan, Vite, 86 desktop and 86 mobile tests, six deployment rehearsals and standalone Lighthouse (98/100/100/100/100). A random test quote URL contained the letters AMC and triggered a hidden-offer check. All mobile checks passed on a full unchanged rerun. Both npm audits clear. OpenSpout remains the sole Composer finding. Stage first, then take fresh verified production backups, switch and check every live schema context.
+
 ## 24 December 2026 · SEO release
 
 All six gates passed on the release candidate. Pest 831 tests and 5,188 assertions, Pint 912 files, PHPStan level 5, Vite, 86 desktop and 86 mobile tests, Lighthouse performance 96/96/93/94/92. The booking form is deliberately noindex. Six deployment tests passed. Both npm audits passed. CommonMark, PKI Framework and Axios updated. OpenSpout remains blocked on Filament compatibility. Verify staging and production using the same package with fresh verified production backups. Preserve payment hold and staging noindex.
