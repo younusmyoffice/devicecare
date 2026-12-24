@@ -3,6 +3,10 @@
 Status: ✅ done and verified · 🟡 partial · ⛔ not built
 
 _Last updated: 2026-12-25_
+## 25 December 2026 · SEO release verified
+
+Published 52231ad on staging then production. All 27,693 files matched on each host. Fresh database and upload archives passed decryption and off-site SHA-256 checks. Health passed 6/6 and 8/8, both queue probes passed on each site and all three disabled production callbacks returned 403. All 46 staging and 98 production sitemap URLs passed with unique titles and valid schema contexts. One live request timed out and succeeded on retry. Next confirm search property access and follow the OpenSpout advisory in BLOCKERS.md.
+
 ## 24 December 2026 · structured data correction
 
 After 52615fe deployed, live inspection found Blade interpreting the inline schema context key. Two stricter assertions failed. Moved the arrays into PHP blocks. Updated eloquent-power-joins to 4.4.1 after a new advisory. The final candidate passed 831 Pest tests with 5,408 assertions, 912 Pint files, PHPStan, Vite, 86 desktop and 86 mobile tests, six deployment rehearsals and standalone Lighthouse (98/100/100/100/100). A random test quote URL contained the letters AMC and triggered a hidden-offer check. All mobile checks passed on a full unchanged rerun. Both npm audits clear. OpenSpout remains the sole Composer finding. Stage first, then take fresh verified production backups, switch and check every live schema context.

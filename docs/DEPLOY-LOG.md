@@ -2,6 +2,12 @@
 
 Newest first. Server details and the full procedure are in [PRODUCTION-DEPLOY.md](PRODUCTION-DEPLOY.md).
 
+## 25 December 2026 · SEO release 52231ad
+
+Promoted the same archive from staging to production after fresh verified production database and upload backups. Both sites matched 27,693 file hashes. Shared environment and storage retained. No migrations needed. Production health 8/8, staging 6/6, both queues processed probes on each host. All seven public routes passed per host. Cashfree, Razorpay and payout callbacks returned 403. Payment links remain hidden.
+
+The initial 52615fe release exposed a Blade directive collision in inline JSON-LD. Two new assertions reproduced it. After correction, the live crawl validated schema contexts, canonicals, descriptions, share metadata and unique titles across 98 production URLs. One request required a retry. Staging passed 46 URLs with noindex. Booking, login, tracking and the sampled generic model remained outside search. See [local gate results](../PROGRESS.md).
+
 ## 21 December 2026 · production 9c4eef7
 
 Owner deferred the fresh backup for this deployment only. No pending migrations. Both hosts use the same staged archive. After two incomplete extractions hit the file quota, removed only those incomplete directories and reused verified matching files. Keep 16aeb6006ba4-N6G6JpVn in place because vendor symlinks depend on it. All 27,667 production files matched the archive. At 15:56 IST production passed 8/8, staging 6/6, seven public routes returned 200 and three disabled callbacks returned 403. Backup metadata checks passed. Full Backblaze download verification remains pending.

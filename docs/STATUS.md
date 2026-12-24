@@ -2,9 +2,7 @@
 
 ## Current
 
-24 December 2026 · [Local SEO preparation](SEO.md) covers Bengaluru repair metadata, structured data, sitemap visibility and private pages. The expanded SEO suite passed 8 tests. These changes await release and search property verification.
-
-21 December 2026 · [Release 9c4eef7](DEPLOY-LOG.md) passed 8/8 on production and 6/6 on staging. Only production schedules backups. On 23 December production again passed 8/8 and both full off-site downloads matched their local SHA-256 hashes. The sole active staff account still needs authenticator enrolment. Keep the previous production release for its shared dependency directories. Production is indexable and takes cash or UPI at handover. Keep APP_ENV=staging, simulated payments, hidden online links, manual payouts and the payment page block. The separate staging site uses noindex and logged messages.
+25 December 2026 · [Release 52231ad](DEPLOY-LOG.md) is active on both hosts. [SEO verification](SEO.md) passed on all 98 production and 46 staging sitemap URLs. Production passed 8/8, staging 6/6. Both use independent dependencies. Production is indexable with cash or UPI at handover. Keep simulated payments, hidden online links, manual payouts, the payment page block and APP_ENV=staging. Staging remains noindex with logged messages and no backup jobs. Only production schedules backups. Search property submission remains pending.
 
 The repair scope covers laptop, MacBook and desktop bookings, 53 approved services, 135 Karnataka pickup PINs, five slots of eight bookings each, 11 published FAQs, intake, quotes, handover, warranty, staff chat and compliance workflows. [Feature inventory](FEATURES.md) and [staff guide](STAFF-GUIDE.md) cover items 8–30. AI and the other business lines stay off.
 
