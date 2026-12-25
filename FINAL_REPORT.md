@@ -236,7 +236,7 @@ Lighthouse performance medians are listed in home, laptop listing, product detai
 
 ## Staging verification
 
-/home/u972902690/devicecare-staging-backups/digiscrap-20261204T144749Z.sql.gz: OK
+/home/HOST_ACCOUNT/devicecare-staging-backups/digiscrap-20261204T144749Z.sql.gz: OK
 364550
 
 PASS catalog retains all 3257 pre-deployment products
@@ -512,7 +512,7 @@ The staging application runs dev revision `46a99c8`, including all application c
 
 Lighthouse columns are home, laptop listing, product detail, repair booking and scrap rates, in that order. Each phase passed the repository's performance, accessibility, best-practices and applicable SEO thresholds. The transactional booking page is deliberately noindex. The browser suites include axe checks and two mobile skips for screenshot scenarios already exercised at three widths in the desktop run. Pint, PHPStan and the Vite build passed before each phase commit.
 
-The production-dependency release archive was built with Composer. A verified pre-migration SQL dump is stored privately on the staging account at `/home/u972902690/devicecare-staging-backups/digiscrap-20261203T144948Z.sql.gz`. The release uses the existing environment file and shared uploads. Deployment applied migrations and the CRM backfill without seeding. External smoke checks exercised the support widget, authenticated ticket inbox and Customer 360 tickets tab.
+The production-dependency release archive was built with Composer. A verified pre-migration SQL dump is stored privately on the staging account at `/home/HOST_ACCOUNT/devicecare-staging-backups/digiscrap-20261203T144948Z.sql.gz`. The release uses the existing environment file and shared uploads. Deployment applied migrations and the CRM backfill without seeding. External smoke checks exercised the support widget, authenticated ticket inbox and Customer 360 tickets tab.
 
 Staging uses the fake AI driver. The evaluation command's fail-closed guard and 40-case corpus were tested. Live model accuracy, provider cost and latency remain unmeasured. Open owner decisions include live credentials, inbound email and WhatsApp integration, policy approval and production SLA targets. Coverage-driver and native Safari limitations remain recorded in BLOCKERS.md.
 

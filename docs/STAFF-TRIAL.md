@@ -15,10 +15,10 @@ were never written into this repository.
 - Services: `PAYMENT_MODE=fake`, `ACTIVE_PAYMENT_GATEWAYS=cashfree`,
   `BUSINESS_GST_REGISTERED=false`, `OTP_DRIVER=log`, SMS/WhatsApp/shipping `log`.
 - Verified database backup before deployment:
-  `/home/u972902690/devicecare-staging-backups/pre-ad892bd-20261212T154226Z/staging.sql.gz`
+  `/home/HOST_ACCOUNT/devicecare-staging-backups/pre-ad892bd-20261212T154226Z/staging.sql.gz`
   (95 tables, 60 INSERT statements, gzip stream valid). Nothing was seeded.
 - Trial accounts and passwords were generated on staging and stored outside the
-  repository in `/home/u972902690/devicecare-private/staff-trial-2026-12-12.txt`
+  repository in `/home/HOST_ACCOUNT/devicecare-private/staff-trial-2026-12-12.txt`
   (`chmod 600`, deleted after sign-off).
 
 ## Accounts used
@@ -35,7 +35,7 @@ repair-only launch, so that role has no work in this trial. Provision one when t
 services are enabled.
 
 The provisioning script and credential file were removed from
-`/home/u972902690/devicecare-private/` and the four accounts were disabled after
+`/home/HOST_ACCOUNT/devicecare-private/` and the four accounts were disabled after
 sign-off. The script created staff users with `type=staff`, verified phone and email,
 one role each and a generated 16-character password. A super admin can reproduce the
 same setup under **Admin → Users**; never paste a generated password into chat,

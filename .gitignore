@@ -65,3 +65,8 @@ project-ai-kit.zip
 /.claude/launch.json
 /OPENAI_APPLICATION_PREP.md
 /OPEN_SOURCE_READINESS_REPORT.md
+
+/storage/lighthouse/*.json
+/OWNER_CHECKLIST.md
+/PULL_REQUEST.md
+/LAUNCH_DRAFTS.md

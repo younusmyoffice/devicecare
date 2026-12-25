@@ -958,3 +958,9 @@ Recovered completed logs after interruption. Exit status zero for the final isol
 
 ### Local handoff · 26 December 2026
 Pest passed 840 tests and 5,449 assertions, PCOV 14,202/16,217 lines. Chromium passed 88 desktop and 88 mobile cases. Eight targeted cross-browser cases passed. Standalone Lighthouse passed five pages with the existing transactional noindex exception. See [the results](docs/maintenance/project-status.md). The branch is for local review. No push, deployment, published release or application. Next obtain owner clearance for rights, attribution, private disclosure and branch governance before publication.
+
+### Publication follow-up
+Baseline f0fa1cc clean. Audit public assets, settings and attribution, then prepare local pilot and approval materials. Ownership and license fields remain blank. No remote writes.
+
+### Distribution fixtures
+Verified the preview tag contains a catalog archive of 2,506 files. Archived original tracked business inputs privately. Replace reference inputs with synthetic fixtures, drop generated browser reports from tracking and remove the obsolete scanner exception. Validate isolated import behavior before community work.

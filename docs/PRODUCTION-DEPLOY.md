@@ -128,7 +128,7 @@ A second run reports that every page is already up to date. Titles must be:
 The seeder corrects the two older placeholder titles (`Returns & Refunds Policy`,
 `Shipping & Delivery Policy`) but it does not rewrite bodies.
 
-## Layout (Hostinger account u972902690, SSH 145.79.58.70:65002)
+## Layout (Hostinger account HOST_ACCOUNT, SSH host.example.invalid:65002)
 
 ```text
 ~/domains/mydeviceservice.com/
@@ -141,7 +141,7 @@ The seeder corrects the two older placeholder titles (`Returns & Refunds Policy`
   mydeviceservice/hostinger-default/  Hostinger's placeholder page, moved aside
 ```
 
-Database `u972902690_dcprod` (user of the same name) on 127.0.0.1. Cron (Hostinger API):
+Database `HOST_ACCOUNT_dcprod` (user of the same name) on 127.0.0.1. Cron (Hostinger API):
 `schedule:run`, `queue:work --stop-when-empty --max-time=50` (default queue) and
 `queue:work --queue=notifications --stop-when-empty --max-time=50` every minute from
 `mydeviceservice/current`. Every customer email and OTP uses the `notifications` queue, so that

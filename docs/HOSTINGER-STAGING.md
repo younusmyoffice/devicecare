@@ -9,7 +9,7 @@ For repeat releases from the Mac, follow [local deployment](LOCAL-DEPLOY.md).
 ```
 ~/domains/mydeviceservice.com/staging/current         -> releases/<sha>
 ~/domains/mydeviceservice.com/staging/releases/<sha>  release; .env and storage link to ../../shared
-~/domains/mydeviceservice.com/staging/shared/.env     staging settings (DB u972902690_dcstage)
+~/domains/mydeviceservice.com/staging/shared/.env     staging settings (DB HOST_ACCOUNT_dcstage)
 ~/domains/mydeviceservice.com/staging/shared/storage  uploads, private files, logs
 ~/domains/mydeviceservice.com/public_html/staging     subdomain root: .htaccess + public -> staging/current/public
 ```
@@ -28,7 +28,7 @@ Branch: `dev`; application revision deployed: `ec8325e`.
 
 ## Live layout
 
-Account root: `/home/u972902690/domains/mytechpark.com/public_html/digiscrap`.
+Account root: `/home/HOST_ACCOUNT/domains/mytechpark.com/public_html/digiscrap`.
 - Git checkout: `releases/dev`, with a dedicated read-only GitHub deploy key.
 - Root `public` points to `releases/dev/public`.
 - Existing `.env` and `storage` are shared through links in the release.

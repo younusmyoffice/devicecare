@@ -35,7 +35,7 @@ You are a senior Laravel engineer finishing **DeviceCare**, a production web app
 - Fix any missing step, undocumented env var, or seeder dependency. Update README "Installation" so the steps exactly match what worked.
 
 ### 4. Scheduler and sitemap on staging
-- Staging (https://digiscrap.mytechpark.com, Hostinger shared hosting, no SSH) runs commands via cron. Confirm the cron `schedule:run` entry exists for `/home/u972902690/domains/mytechpark.com/public_html/digiscrap` with `/opt/alt/php83/usr/bin/php`.
+- Staging (https://digiscrap.mytechpark.com, Hostinger shared hosting, no SSH) runs commands via cron. Confirm the cron `schedule:run` entry exists for `/home/HOST_ACCOUNT/domains/mytechpark.com/public_html/digiscrap` with `/opt/alt/php83/usr/bin/php`.
 - Confirm the heartbeat updates and `/sitemap.xml` is generated and valid. If not, fix the schedule, then redeploy using `deploy/hostinger-setup.sh`. It never re-seeds a non-empty database.
 - Re-run the staging smoke checks: every public page returns 200, `.env`, `storage` and `vendor` are blocked, and `noindex` is present on staging.
 
