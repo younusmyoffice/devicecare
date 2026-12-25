@@ -39,7 +39,7 @@ The [SEO checklist](docs/SEO.md) covers release checks and sitemap submission. C
 
 ### Dependency follow-up
 
-24 December · Composer flags [OpenSpout spreadsheet readers](https://github.com/openspout/openspout/security/advisories/GHSA-84qc-g7hh-cwgg). Filament Actions 4.17.4 requires OpenSpout 4.x and the published fix is in 5.16.1. The bulk importer uses PhpSpreadsheet. Avoid enabling OpenSpout spreadsheet readers until a compatible fix is available. Recheck the locked and installed audits before the next release.
+OpenSpout advisory GHSA-84qc-g7hh-cwgg affects the previous deployed lock. The readiness branch pins 4.33.1 within Filament 4 constraints. Recheck installed and locked audits and release the patch through the approved deployment process.
 
 ### Release operator work
 
