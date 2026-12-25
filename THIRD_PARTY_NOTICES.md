@@ -12,3 +12,11 @@ This inventory records provenance and open questions. It grants no rights.
 | Examples | Review seeder fixtures, policy drafts, workbooks and commercial contact details before a public package. Reference data is not confirmed inventory. |
 
 For each release compare `composer licenses --format=json` and `npm ls --all` with both lockfiles. Inspect transitive licenses, vendor notices, font attribution and the actual archive. Include any required license texts. The [owner decision](docs/maintenance/license-proposal.md) is pending.
+
+## Included notices
+
+- [Heroicons 2.2.0](docs/maintenance/notices/Heroicons.txt) and the [Blade wrapper](docs/maintenance/notices/Blade-Heroicons.txt). The wrapper references Heroicons ^2.2.
+- [Livewire](docs/maintenance/notices/Livewire.txt). Preserve additional notices in compiled JS.
+- [Inter OFL text](docs/maintenance/notices/Inter.txt) from the Fontsource Inter package. The bundled 13 WOFF2 font names identify Inter and carry “Copyright 2016 The Inter Project Authors”. Keep the embedded metadata. The package notice has a later date. Confirm exact build provenance before redistribution.
+
+These notices do not clear the remaining operator and third-party materials.

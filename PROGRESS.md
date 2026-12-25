@@ -949,3 +949,6 @@ The staging example now leaves its password blank. Review uncovered a configurat
 
 ### Demo verification
 Compose served seven routes, processed a no-op queue job and ran scheduled commands. CLI Tinker needed a writable config path for the unprivileged container user. Set XDG_CONFIG_HOME there and check a clean rebuild with retained volumes. The heading checker caught a broken historical contents link.
+
+### Attribution and archive review
+All 13 local WOFF2 files identify the Inter project. Add upstream library notices and an explicitly non-operative MIT template. Continue checking production-independent evidence. Rights approval is unresolved.
