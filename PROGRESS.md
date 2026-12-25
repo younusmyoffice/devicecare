@@ -952,3 +952,9 @@ Compose served seven routes, processed a no-op queue job and ran scheduled comma
 
 ### Attribution and archive review
 All 13 local WOFF2 files identify the Inter project. Add upstream library notices and an explicitly non-operative MIT template. Continue checking production-independent evidence. Rights approval is unresolved.
+
+### Final evidence and handoff preparation
+Recovered completed logs after interruption. Exit status zero for the final isolated Pest, Chromium pair and separate Lighthouse run. Verified browser checkout against application files and lockfiles. Prepare the local evidence bundle, validate documentation links and record outstanding owner decisions.
+
+### Local handoff · 26 December 2026
+Pest passed 840 tests and 5,449 assertions, PCOV 14,202/16,217 lines. Chromium passed 88 desktop and 88 mobile cases. Eight targeted cross-browser cases passed. Standalone Lighthouse passed five pages with the existing transactional noindex exception. See [the results](docs/maintenance/project-status.md). The branch is for local review. No push, deployment, published release or application. Next obtain owner clearance for rights, attribution, private disclosure and branch governance before publication.
