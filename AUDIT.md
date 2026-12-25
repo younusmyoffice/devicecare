@@ -2,7 +2,7 @@
 
 Date: 28 November 2026 · Commit base: `2685ba8` · Laravel 12 · Livewire 3 · Filament 4
 
-This audit follows `END_TO_END_COMPLETION_PROMPT.md`. It records what exists, what
+This audit follows [archived completion prompt](docs/archive/END_TO_END_COMPLETION_PROMPT.md). It records what exists, what
 proves it, and what was missing and has now been built. Remaining gaps are either
 fixed in this pass or listed in `BLOCKERS.md`.
 

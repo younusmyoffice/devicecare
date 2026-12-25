@@ -261,7 +261,7 @@ Production credentials, business inventory and warranties, approved legal wordin
 # DeviceCare — End-to-End Completion Report
 
 Date: 28 November 2026
-Scope: `END_TO_END_COMPLETION_PROMPT.md` sections 1–8
+Scope: [archived completion prompt](docs/archive/END_TO_END_COMPLETION_PROMPT.md) sections 1–8
 Base commit: `2685ba8` · Completion commits: `97f26aa`, `6c8def3`, `19e04e6`
 
 ---

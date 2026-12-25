@@ -1,6 +1,6 @@
 # Testing
 
-Run the commands from the repository root. The PHP wrapper loads the extensions required on the development Mac.
+First follow [database isolation](development/testing.md). Set E2E_DISPOSABLE=1 only for an isolated server. Run commands from the repository root. The PHP wrapper loads the extensions required on the development Mac.
 
 | Check | Command and prerequisites |
 |---|---|

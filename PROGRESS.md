@@ -937,3 +937,9 @@ Audit recorded. Fresh clone dependencies installed, baseline PCOV running on a p
 
 ### Weekend regression and verification
 The first full run had 833 PHP passes and one booking failure. Four desktop journeys also stopped at Sunday validation. A fixed Saturday regression reproduced the wrong default. Correct it and rerun both suites. Initial container build needed a writable vendor directory. No remote changes.
+
+### Verification automation and community documentation
+Twelve local synthetic screens captured. Composer metadata now follows the locked PHP floor. Prepare least-privilege CI, contribution files, gallery and operator-independent instructions. License decision still pending.
+
+### Release review
+Clean native install and Compose demo verified. Browser gallery uses synthetic seed records. Additional Hindi keyboard and icon checks passed across Chromium desktop and mobile, Firefox and WebKit. Patched Composer and npm audits clean. Continue full suites and independent Lighthouse, validate the final candidate without publishing.
