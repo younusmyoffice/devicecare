@@ -1,6 +1,6 @@
 # Hostinger staging
 
-Backups are production-only. Staging runs no scheduled database or upload backups, cleanup or backup monitoring. Historical archives are retained.
+Backups are production-only. Staging runs no scheduled database or upload backups, cleanup or backup monitoring. Historical staging archives were removed on 25 December 2026.
 
 For repeat releases from the Mac, follow [local deployment](LOCAL-DEPLOY.md).
 
@@ -16,7 +16,7 @@ For repeat releases from the Mac, follow [local deployment](LOCAL-DEPLOY.md).
 
 The subdomain's `.htaccess` returns 404 for any other host, so `mydeviceservice.com/staging/` never serves staging. Crons: `schedule:run`, the default queue and the `notifications` queue, each from `staging/current`. Deploy a release exactly like production, but into `staging/`, and set secrets with `TARGET=staging bash deploy/set-production-env.sh KEY`.
 
-The old staging at `digiscrap.mytechpark.com` was removed on 15 December 2026 (files, subdomain, crons and database). Its final database dump is `~/backups/digiscrap-final-20261215.sql.gz`. Everything below is the history of that old staging.
+The old staging at `digiscrap.mytechpark.com` was removed on 15 December 2026 (files, subdomain, crons and database). Its final database dump was deleted on 25 December 2026. Everything below is the history of that old staging.
 
 ---
 

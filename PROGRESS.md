@@ -3,6 +3,10 @@
 Status: ✅ done and verified · 🟡 partial · ⛔ not built
 
 _Last updated: 2026-12-25_
+## 25 December 2026 · Archive cleanup
+
+Removed 35 staging archives, retired staging dumps, 11 empty logs and 31 older production archives on Hostinger. Removed 28 corresponding visible Backblaze objects. Historical B2 versions were not inspected. Verified the nightly and pre-deploy database and upload sets before and after cleanup with decryption, SQL coverage and matching remote hashes. Both hosts retain 52231ad and previous 52615fe (known JSON-LD issue). Home, repair and sitemap returned 200 on both. Payment holds verified. Moved 38 local items to Mac Trash, retaining source media and both release packages. Next check the next nightly production run. No retention settings changed.
+
 ## 25 December 2026 · SEO release verified
 
 Published 52231ad on staging then production. All 27,693 files matched on each host. Fresh database and upload archives passed decryption and off-site SHA-256 checks. Health passed 6/6 and 8/8, both queue probes passed on each site and all three disabled production callbacks returned 403. All 46 staging and 98 production sitemap URLs passed with unique titles and valid schema contexts. One live request timed out and succeeded on retry. Next confirm search property access and follow the OpenSpout advisory in BLOCKERS.md.
