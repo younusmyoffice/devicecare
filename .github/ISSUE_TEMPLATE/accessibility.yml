@@ -1,0 +1,61 @@
+name: Accessibility
+description: Which control, keyboard sequence or assistive technology is affected?
+body:
+- type: markdown
+  attributes:
+    value: For security issues follow SECURITY.md privately. Use only synthetic data here.
+- type: textarea
+  id: field0
+  attributes:
+    label: Problem
+    description: Which control, keyboard sequence or assistive technology is affected?
+  validations:
+    required: true
+- type: textarea
+  id: field1
+  attributes:
+    label: Reproduction
+    description: List steps or a concrete example.
+  validations:
+    required: true
+- type: textarea
+  id: field2
+  attributes:
+    label: Expected behavior
+    description: What should happen?
+  validations:
+    required: true
+- type: textarea
+  id: field3
+  attributes:
+    label: Actual behavior
+    description: What happens now?
+  validations:
+    required: true
+- type: textarea
+  id: field4
+  attributes:
+    label: Environment and versions
+    description: Commit, PHP, database, OS, browser and viewport where relevant.
+  validations:
+    required: true
+- type: textarea
+  id: field5
+  attributes:
+    label: Proposed solution
+    description: Describe options and trade-offs.
+  validations:
+    required: false
+- type: textarea
+  id: field6
+  attributes:
+    label: Screenshots
+    description: Attach redacted synthetic examples only.
+  validations:
+    required: false
+- type: checkboxes
+  attributes:
+    label: Privacy review
+    options:
+    - label: I removed credentials and personal information.
+      required: true
