@@ -28,7 +28,7 @@
 19. [Hosting & Deployment](#19-hosting--deployment)
 20. [Launch Checklist](#20-launch-checklist)
 21. [Post-Launch & Growth](#21-post-launch--growth)
-22. [Estimated Running Costs](#22-estimated-running-costs)
+22. [Estimated Running Costs](#22-estimated-running-costs-approx-india-per-month)
 23. [Open Decisions](#23-open-decisions)
 
 ---
