@@ -934,3 +934,6 @@ Starting at 962f04b on a local branch. GitHub reports a public preview default, 
 
 ### Community setup and testing
 Audit recorded. Fresh clone dependencies installed, baseline PCOV running on a private database. Next isolate browser resets, restrict sample data, add local Compose and check the documentation and workflows.
+
+### Weekend regression and verification
+The first full run had 833 PHP passes and one booking failure. Four desktop journeys also stopped at Sunday validation. A fixed Saturday regression reproduced the wrong default. Correct it and rerun both suites. Initial container build needed a writable vendor directory. No remote changes.

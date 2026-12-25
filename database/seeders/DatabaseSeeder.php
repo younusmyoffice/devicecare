@@ -28,6 +28,12 @@ class DatabaseSeeder extends Seeder
 {
     public function run(): void
     {
+        if (! app()->environment('local', 'testing')) {
+            $this->call(ProductionSeeder::class);
+
+            return;
+        }
+
         $this->locations();
         $this->seedServiceArea();
         $this->catalog();
@@ -621,11 +627,6 @@ class DatabaseSeeder extends Seeder
     private function accessAndUsers(): void
     {
         $this->seedAccessControl();
-
-        // Never create demo accounts (or their sample records) on a production install.
-        if (app()->environment('production')) {
-            return;
-        }
 
         $cityId = DB::table('cities')->where('slug', 'bengaluru')->value('id');
         $bengaluru = DB::table('cities')->where('slug', 'bengaluru')->value('id');
