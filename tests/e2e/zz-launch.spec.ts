@@ -1,17 +1,16 @@
 import { test, expect, type Page, type Locator } from '@playwright/test';
 import { execFileSync, spawn, type ChildProcess } from 'node:child_process';
-import { existsSync } from 'node:fs';
+import { port as dbPort, query as mysqlQuery } from '../../scripts/e2e-db.mjs';
 import { loginStaff } from './helpers';
 
 const port = process.env.MDS_ISOLATED === '1' ? 8912 : 8909;
 const url = 'http://127.0.0.1:' + port;
 const database = process.env.MDS_ISOLATED === '1' ? 'mydeviceservice_launch_e2e' : 'devicecare_launch_e2e';
-const mysql = existsSync('/Applications/XAMPP/xamppfiles/bin/mysql') ? '/Applications/XAMPP/xamppfiles/bin/mysql' : 'mysql';
 const email = 'launch-repair@example.test';
 let server: ChildProcess;
 const env = {
     ...process.env, APP_ENV: 'local', APP_URL: url, APP_DEBUG: 'false', E2E_MODE: '1', API_ENABLED: 'false',
-    DB_CONNECTION: 'mysql', DB_DATABASE: database, DB_HOST: '127.0.0.1', DB_URL: '', CACHE_PREFIX: 'launch_e2e_', CACHE_STORE: 'database',
+    DB_CONNECTION: 'mysql', DB_DATABASE: database, DB_SOCKET: '', DB_PORT: dbPort, DB_HOST: '127.0.0.1', DB_URL: '', CACHE_PREFIX: 'launch_e2e_', CACHE_STORE: 'database',
     MAIL_MAILER: 'array', QUEUE_CONNECTION: 'sync', OTP_DRIVER: 'email', OTP_SEND_LIMIT: '10',
     SMS_DRIVER: 'disabled', WHATSAPP_DRIVER: 'disabled', PAYMENT_MODE: 'fake', ACTIVE_PAYMENT_GATEWAYS: 'cashfree',
     AI_DRIVER: 'fake', AI_ENABLED: 'false', BUSINESS_GST_REGISTERED: 'false', FEATURE_REPAIRS: 'true',
@@ -30,7 +29,7 @@ test.beforeAll(async () => {
 test.afterAll(() => server?.kill());
 
 // Only read the disposable fixture database. The app writes via the real web forms.
-const sql = (query: string) => execFileSync(mysql, ['-u', 'root', '-N', '-B', database, '-e', query], { encoding: 'utf8' }).trim();
+const sql = (query: string) => mysqlQuery(['-N', '-B', database, '-e', query]).trim();
 function message(key: string, code = '') {
     const body = sql("select body from notification_logs where channel='email' and status='sent' and template_key='"+key+"' and recipient='"+email+"' order by id desc limit 1");
     expect(body).toBeTruthy();

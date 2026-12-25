@@ -6,6 +6,10 @@ DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 EXT="$DIR/.php-ext"
 PHP_BIN="${DEVICECARE_PHP_BIN:-/opt/local/bin/php83}"
 
+if [ ! -x "$PHP_BIN" ] && [ -z "$DEVICECARE_PHP_BIN" ]; then
+  PHP_BIN=php
+fi
+
 if [ -d "$EXT/scan" ]; then
   DEFAULT_SCAN="$("$PHP_BIN" -n -r 'echo PHP_CONFIG_FILE_SCAN_DIR;')"
   export PHP_INI_SCAN_DIR="$EXT/scan${DEFAULT_SCAN:+:$DEFAULT_SCAN}"
