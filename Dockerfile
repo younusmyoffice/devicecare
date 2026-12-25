@@ -18,6 +18,6 @@ COPY --from=frontend /src/public/build public/build
 RUN mkdir -p vendor bootstrap/cache storage/app/public storage/app/private storage/framework/cache/data storage/framework/sessions storage/framework/views storage/logs \
     && chown -R www-data:www-data vendor storage bootstrap/cache
 USER www-data
-ENV APP_ENV=local COMPOSER_HOME=/tmp/composer
+ENV APP_ENV=local XDG_CONFIG_HOME=/tmp/config COMPOSER_HOME=/tmp/composer
 RUN composer install --prefer-dist --no-interaction --no-progress && php artisan storage:link
 ENTRYPOINT ["sh", "docker/demo.sh"]

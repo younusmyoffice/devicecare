@@ -946,3 +946,6 @@ Clean native install and Compose demo verified. Browser gallery uses synthetic s
 
 ### Final defensive checks
 The staging example now leaves its password blank. Review uncovered a configuration hazard if a blank value is used with basic auth enabled. Verify fail-closed behavior with tests. Ensure browser fixtures use the same explicit loopback connection as the reset command.
+
+### Demo verification
+Compose served seven routes, processed a no-op queue job and ran scheduled commands. CLI Tinker needed a writable config path for the unprivileged container user. Set XDG_CONFIG_HOME there and check a clean rebuild with retained volumes. The heading checker caught a broken historical contents link.
