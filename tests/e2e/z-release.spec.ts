@@ -1,3 +1,4 @@
+import { databaseEnv } from '../../scripts/e2e-db.mjs';
 import { expect, test, type Page } from '@playwright/test';
 import { createHmac } from 'node:crypto';
 import { execFileSync } from 'node:child_process';
@@ -8,7 +9,7 @@ let records: Fixtures;
 
 test.beforeAll(() => {
     const output = execFileSync('./bin/php', ['tests/e2e/fixtures/order-scenarios.php'], {
-        encoding: 'utf8', env: { ...process.env, DB_CONNECTION: 'mysql', DB_DATABASE: process.env.MDS_ISOLATED === '1' ? 'mydeviceservice_e2e' : 'devicecare_e2e', APP_ENV: 'testing' },
+        encoding: 'utf8', env: { ...process.env, ...databaseEnv(), APP_ENV: 'testing' },
     });
     records = JSON.parse(output.slice(output.indexOf('{')));
 });

@@ -61,6 +61,7 @@ jobs:
         env:
           E2E_DISPOSABLE: '1'
         run: |
+          node --test tests/e2e-db.test.mjs
           npx playwright install --with-deps chromium
           npm run test:e2e
       - name: Audit dependencies
