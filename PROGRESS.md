@@ -943,3 +943,6 @@ Twelve local synthetic screens captured. Composer metadata now follows the locke
 
 ### Release review
 Clean native install and Compose demo verified. Browser gallery uses synthetic seed records. Additional Hindi keyboard and icon checks passed across Chromium desktop and mobile, Firefox and WebKit. Patched Composer and npm audits clean. Continue full suites and independent Lighthouse, validate the final candidate without publishing.
+
+### Final defensive checks
+The staging example now leaves its password blank. Review uncovered a configuration hazard if a blank value is used with basic auth enabled. Verify fail-closed behavior with tests. Ensure browser fixtures use the same explicit loopback connection as the reset command.
