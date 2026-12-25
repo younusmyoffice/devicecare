@@ -17,3 +17,7 @@ A renamed panel can leave the demo guide stale. Compare docs/getting-started/dem
 ## Clarify intake versus sellable stock
 
 New operators may confuse inventory and product units. Expand docs/user-guides/administrator.md using app/Services/InventoryService.php. Walk a synthetic device from acquisition through listing and reservation. Verify quantities against tests/Feature/LifecycleTest.php and validate all links. Labels: documentation, help wanted. Difficulty: small.
+
+## Separate operator deployment settings from public code
+
+The local deploy helper and verification script still reference a particular hosting account. Move host and database identifiers into a private operator configuration while retaining environment isolation. Missing settings must stop before any network access. Add offline tests for missing values, cross-environment mismatches and correct selection. Never post actual account values or run a deployment to demonstrate this issue.

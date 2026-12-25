@@ -157,4 +157,6 @@ Still open, and none of it can be finished in code alone:
 </details>
 
 ## Community distribution
-Confirm the rights holder, scope, years and license for original work. Resolve media, reference catalog and branding permissions before distribution. Confirm a private vulnerability channel and verified Git identity. Review the default branch with maintainers before any settings change.
+Confirm the rights holder, scope, years and license for original work. Resolve media, reference catalog and branding permissions before distribution. Confirm a monitored private vulnerability channel. Future local attribution uses the verified account ID and GitHub noreply format. Check the author link after an authorized push. Review the default branch with maintainers before any settings change.
+
+The holder, authority and MIT fields were unanswered. The [asset review](docs/maintenance/ASSETS.md) records the two historical downloads including 2,506 catalog images. Decide whether to withdraw them and how to handle earlier public references. Clear branding, dependencies, operator-specific scripts, templates and prior Git identity metadata. Keep publication, settings changes, external announcements and release tagging on hold. Actions is enabled remotely. Confirm external triggers and local-only validation before any PR.

@@ -13,3 +13,7 @@ These are possible evaluations, not customers or endorsements.
 | Community repair group | Test a volunteer intake workflow | Can a new user complete it by keyboard? |
 
 Use synthetic data first. Verify authorization, local rules and terminology before any real pilot.
+
+## Comparing trials
+
+Follow the [pilot protocol](PILOT_PROGRAM.md). A technician can check whether a booking reaches the correct queue. A refurbisher can compare a damaged and undamaged sample without initiating a payout. A collection coordinator can compare per-piece and weight-based intake without dispatching a vehicle. Record task completion and confusion separately. A successful installation alone does not demonstrate continued use.

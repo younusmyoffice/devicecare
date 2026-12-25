@@ -964,3 +964,9 @@ Baseline f0fa1cc clean. Audit public assets, settings and attribution, then prep
 
 ### Distribution fixtures
 Verified the preview tag contains a catalog archive of 2,506 files. Archived original tracked business inputs privately. Replace reference inputs with synthetic fixtures, drop generated browser reports from tracking and remove the obsolete scanner exception. Validate isolated import behavior before community work.
+
+### Pilot and publication preparation
+Isolated source catalog tests passed (3 tests, 50 assertions) using the dedicated demo account after the initial local database login failed. Documentation checks passed after staging the new inventory. Prepare pilot documents, private outreach drafts, settings snapshot and approval boundary.
+
+### Publication verification and handoff
+The clean Compose build, seed and optional six-row import succeeded. Health, home, booking, quote, collection and the demo SVG returned 200. Private reporting is off and Actions enabled. No deploy job or repository webhook found. Review external integrations separately. The full engineering baseline remains historical. No PHP application, frontend or test files changed. Rerun full checks after clearance before recommending any release. Local handoff includes a private diff inventory, ZIP directory findings, launch drafts and revised application preparation. Next obtain the holder, authority, licensing decision, asset dispositions and explicit scoped approval before any remote write.

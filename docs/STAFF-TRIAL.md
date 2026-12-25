@@ -25,10 +25,10 @@ were never written into this repository.
 
 | Trial account | Role | Panel | Staging phone | Staging email |
 | --- | --- | --- | --- | --- |
-| Trial Admin | `admin` | `/admin` | 9100000101 | trial.admin@staging.devicecare.in |
-| Trial Store Manager | `store_manager` | `/admin` | 9100000102 | trial.manager@staging.devicecare.in |
-| Trial Technician | `technician` | `/technician` | 9100000103 | trial.technician@staging.devicecare.in |
-| Trial Support Agent | `support_agent` | `/admin` | 9100000105 | trial.support@staging.devicecare.in |
+| Trial Admin | `admin` | `/admin` | withheld | withheld |
+| Trial Store Manager | `store_manager` | `/admin` | withheld | withheld |
+| Trial Technician | `technician` | `/technician` | withheld | withheld |
+| Trial Support Agent | `support_agent` | `/admin` | withheld | withheld |
 
 A pickup agent was not provisioned: buyback and scrap are disabled in the
 repair-only launch, so that role has no work in this trial. Provision one when those
