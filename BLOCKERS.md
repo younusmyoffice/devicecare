@@ -155,3 +155,6 @@ Still open, and none of it can be finished in code alone:
 | Items 8–32 of `docs/agent-prompts/2026-12-14-remaining-work.md` | None of these is blocked by the owner; they are engineering work not yet done. | The launch checklist in that file is only partly complete. |
 
 </details>
+
+## Community distribution
+Confirm the rights holder, scope, years and license for original work. Resolve media, reference catalog and branding permissions before distribution. Confirm a private vulnerability channel and verified Git identity. Review the default branch with maintainers before any settings change.

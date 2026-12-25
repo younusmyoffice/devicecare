@@ -928,3 +928,9 @@ Part B of `docs/agent-prompts/2026-12-14-remaining-work.md`, items 2–7.
 | 5 | [x] | `LaunchDecisionsTest` checks that the nearby switch still rejects Hosur (635109) and Hyderabad (500081) while Sarjapura (562125) is covered. |
 | 6 | [x] | `config/brand.php` defaults to `contact@mydeviceservice.com`; seeders, views, the error page and backup alerts read the setting. `BrandEmailTest` fails on any literal address in views, app, lang or seeders. `phpunit.xml` pins the testing address so a local `.env` cannot leak an old identity. |
 | 7 | [x] | `shop_hours()` reads `brand.hours`; the footer, contact page and booking wizard use it, the wizard shows "Closed on Sunday" and rejects a Sunday date, the LocalBusiness JSON-LD lists Monday–Saturday 09:00–20:00, and a new FAQ entry answers the question. |
+
+## Open-source readiness · audit and isolated verification
+Starting at 962f04b on a local branch. GitHub reports a public preview default, no release and private reporting off. Verify a fresh checkout and Docker using synthetic databases. Rights and remote settings require owner review. No deployments.
+
+### Community setup and testing
+Audit recorded. Fresh clone dependencies installed, baseline PCOV running on a private database. Next isolate browser resets, restrict sample data, add local Compose and check the documentation and workflows.
