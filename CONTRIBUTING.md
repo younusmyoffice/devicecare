@@ -1,6 +1,6 @@
 # Contributing
 
-Start with [the first contribution guide](docs/community/FIRST_CONTRIBUTION.md). Until the owner settles licensing, discuss proposals first and hold code contributions that depend on redistribution rights. Read the [conduct policy](CODE_OF_CONDUCT.md).
+Start with [the first contribution guide](docs/community/FIRST_CONTRIBUTION.md). Submit only original work you can license under [MIT](LICENSE). Document upstream rights separately. Read the [conduct policy](CODE_OF_CONDUCT.md).
 
 ## Prepare
 

@@ -28,3 +28,33 @@ Three local measurements per page using cached configuration and templates. The 
 | Scrap rates | 100 | 100 | 100 | 100 |
 
 The initial booking failure was reproduced on Saturday and fixed without relaxing the Sunday closure. Measurements do not certify accessibility, physical devices, security or provider delivery. Review [remaining decisions](../../BLOCKERS.md#community-distribution) and [release procedure](release-process.md).
+
+## v0.1.0-rc.1 local release verification
+
+These checks describe the candidate, including synthetic workshop inputs. The earlier table is the comparison baseline. The full PHP run completed using PCOV on a disposable database. For browser checks, an initial desktop pass was followed by another full desktop run with the updated assets. The mobile database was reset and seeded independently. No live integrations were exercised.
+
+| Check | Prior baseline | Candidate |
+|---|---|---|
+| Pest | 840 tests, 5,449 assertions | 843 passed, 5,459 assertions, 1,270.39 seconds |
+| PHP coverage | 14,202/16,217 lines (87.57%) | 14,207/16,218 lines across 691 files (87.60%) |
+| Chromium | 88 desktop, 88 mobile | 88 desktop, 88 mobile passed. Desktop rerun 25.6 minutes, mobile 23.8 minutes |
+| Focused browser checks | 8 | 8 passed in 43.5 seconds across Firefox, WebKit and both Chromium profiles. Overlaps the main suite |
+| Static checks and build | Passed | Pint, configured PHPStan, clean npm install, Vite build, Node database guard and six offline deployment tests passed |
+| Dependency checks | Missing-license warning | Strict Composer validation passed. Both Composer audits and npm audit reported zero advisories |
+| Docker | 7 routes | Clean Compose install, seed and 7 HTTP 200 responses. 8 demo users, 12 example products and zero testimonials or seeded business metrics |
+
+Checks do not establish physical device support, provider delivery or adoption. The candidate was evaluated locally. Hosted CI and public release verification remain separate steps.
+
+### Standalone Lighthouse comparison
+
+Three mobile measurements per page per run. Performance medians follow the page order in the earlier table.
+
+| Page | Earlier baseline | First candidate run | Candidate rerun |
+|---|---:|---:|---:|
+| Home | 99 | 81 | 99 |
+| Laptop listing | 100 | 98 | 99 |
+| Product detail | 100 | 100 | 98 |
+| Repair booking | 99 | 99 | 97 |
+| Scrap rates | 100 | 100 | 100 |
+
+The first run failed the homepage performance floor of 90. The representative trace showed 720 ms total blocking time. All three homepage samples on the unchanged rerun were 99–100. The cause of the variation is unconfirmed. Keep monitoring on subsequent release builds. Both runs measured 100 for accessibility and best practices on every page, with SEO 100 except booking at 66. The pre-existing noindex rule and all thresholds stayed unchanged. The second run passed all configured targets.

@@ -1,13 +1,1 @@
 sku,title,slug,brand,condition,grade,cpu,ram,storage,screen_size,qty,price_inr,mrp_inr,warranty_months,photos,is_active,notes
-DCL-FM15IN2N,Dell Latitude 5420,dell-latitude-5420,Dell,refurbished,A,Intel Core i5 11th Gen,16GB DDR4,512GB,"14"" FHD IPS",2,33999,62999,6,,0,"First group. Replace qty with counted sellable units; match both units to serials. 6-month warranty proposed."
-DCL-GL12DKHC,HP EliteBook 840 G8,hp-elitebook-840-g8,HP,refurbished,A,Intel Core i7 11th Gen,16GB DDR4,512GB,"14"" FHD IPS",2,44999,89999,6,,0,"Hold. Catalog 3 vs 2 available serials; reconcile before approving any qty."
-DCL-MHQOIBWJ,Lenovo ThinkPad T14 Gen 2,lenovo-thinkpad-t14-gen-2,Lenovo,refurbished,A+,Intel Core i5 11th Gen,16GB DDR4,512GB,"14"" FHD",2,39999,74999,6,,0,"Hold. Catalog 4 vs 2 available serials; reconcile before approving any qty."
-DCL-WYXUK225,Asus VivoBook 15,asus-vivobook-15,Asus,second_hand,B,AMD Ryzen 5 5500U,8GB DDR4,512GB,"15.6"" FHD",2,24999,54999,6,,0,"First group. Replace qty with counted sellable units; match both units to serials."
-DCL-TV4LSWUV,MacBook Air M1,macbook-air-m1,Apple,refurbished,A,Apple M1,8GB Unified,256GB,"13.3"" Retina",2,54999,99990,6,,0,"Hold. Catalog 3 vs 2 available serials; confirm Activation Lock removed."
-DCL-GF0PIHUA,MacBook Pro 13 M1,macbook-pro-13-m1,Apple,refurbished,A+,Apple M1,8GB Unified,512GB,"13.3"" Retina",2,69999,122990,6,,0,"Hold. Catalog 4 vs 2 available serials; confirm Activation Lock removed."
-DCL-1QZ4XDCJ,Dell XPS 13 9310,dell-xps-13-9310,Dell,refurbished,A,Intel Core i7 11th Gen,16GB LPDDR4,512GB,"13.4"" FHD+",2,54999,119999,6,,0,"First group. Replace qty with counted sellable units; match both units to serials."
-DCL-BVYTXAY9,HP Pavilion 15,hp-pavilion-15,HP,second_hand,B,AMD Ryzen 5 5500U,8GB DDR4,512GB,"15.6"" FHD",2,26999,58999,6,,0,"Hold. Catalog 3 vs 2 available serials; reconcile before approving any qty."
-DCL-TPIFNJNE,Lenovo IdeaPad Slim 5,lenovo-ideapad-slim-5,Lenovo,open_box,A+,AMD Ryzen 5 7530U,16GB DDR4,512GB,"14"" WUXGA",2,34999,67999,12,,0,"Hold. Catalog 4 vs 2 available serials; the 12-month warranty needs separate approval."
-DCL-QQ53IWST,Acer Aspire 5,acer-aspire-5,Acer,second_hand,C,Intel Core i5 11th Gen,8GB DDR4,256GB,"15.6"" HD",2,18999,44999,6,,0,"First group. Match both units to serials and photograph the grade C wear."
-DCL-AX8BU46B,Asus ZenBook 14,asus-zenbook-14,Asus,refurbished,A,Intel Core i7 11th Gen,16GB LPDDR4,512GB,"14"" FHD",2,42999,94999,6,,0,"Hold. Catalog 3 vs 2 available serials; reconcile before approving any qty."
-DCL-VPGEBP20,Dell Inspiron 15 3511,dell-inspiron-15-3511,Dell,second_hand,B,Intel Core i5 11th Gen,8GB DDR4,512GB,"15.6"" FHD",2,22999,52999,6,,0,"Hold. Catalog 4 vs 2 available serials; reconcile before approving any qty."

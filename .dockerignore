@@ -19,6 +19,6 @@ public/sitemap.xml
 !composer.lock
 !package*.json
 !vite.config.js
-!docs/legal/final/*.md
+!docs/examples/**
 !docs/business-content/*.json
 !docker/demo.sh

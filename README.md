@@ -1,12 +1,14 @@
 # DeviceCare
 
+[![Original code, documentation and fixtures licensed under MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+
 Self-hosted software for electronics repair, refurbishment, device buyback and e-waste management.
 
 [![CI](https://github.com/younusmyoffice/devicecare/actions/workflows/ci.yml/badge.svg?branch=dev)](https://github.com/younusmyoffice/devicecare/actions/workflows/ci.yml)
 [![Open issues](https://img.shields.io/github/issues/younusmyoffice/devicecare)](https://github.com/younusmyoffice/devicecare/issues)
 [![PHP requirement](https://img.shields.io/github/composer/php-v/younusmyoffice/devicecare/dev)](composer.json)
 
-**Distribution review in progress.** The repository is public. Licensing and media permissions still need owner review. See [third-party notices](THIRD_PARTY_NOTICES.md).
+**Candidate v0.1.0-rc.1** is for evaluation with fictional records. Keep local installations on loopback. See [release notes](RELEASE_NOTES.md) for limitations.
 
 ## Why DeviceCare exists
 
@@ -98,4 +100,6 @@ Start with [contributing](CONTRIBUTING.md), [accessibility](docs/development/acc
 
 ## License and acknowledgements
 
-The owner has not confirmed a project-wide license. The [MIT proposal](docs/maintenance/license-proposal.md) grants no permissions. Thanks to the Laravel, Livewire, Filament, Tailwind, Heroicons, Inter, Pest and Playwright projects. Their releases retain their respective licenses.
+Copyright (c) 2026 mydeviceservice. The [MIT license](LICENSE) covers original application code, documentation and fixtures. It grants no trademark rights or permission to reuse logos, commercial photographs or restricted catalogs. Read the [scope](docs/maintenance/license-proposal.md) and [third-party notices](THIRD_PARTY_NOTICES.md).
+
+Thanks to the Laravel, Livewire, Filament, Tailwind, Heroicons, Inter, Pest and Playwright communities.

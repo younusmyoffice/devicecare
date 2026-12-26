@@ -1,23 +1,16 @@
 # Distribution inventory
 
-Applies to the local community candidate. File presence and provenance checks do not grant rights. Keep publication on hold until the owner reviews each unresolved category.
+## Candidate scope
 
-| Material | Location and evidence | Distribution decision |
-|---|---|---|
-| Original application and guides | app, routes, resources, tests, docs and project configuration | Confirm authors, client and employment rights, holder and years before any MIT grant. |
-| Catalog, photos and rates | docs/business-content now has six fictional models, eight invented rates, one synthetic contact and one new geometric illustration | Use these fixtures only. Do not bundle the public storage directory or real inventory. The default import now reads synthetic rows. |
-| Manufacturer marks | Model and brand names occur in seeds, product examples and guides. No separate manufacturer logo collection identified in tracked images | Review descriptive uses and screenshots. No endorsement or trademark grant. |
-| Operator artwork | public/images/logo.svg, public/favicon.ico and favicon.svg, four PWA PNGs and 17 repair SVGs | Verify source, ownership and brand permission. Replace uncleared artwork before publication. Keep the deployed artwork untouched. |
-| Gallery and sample media | Twelve demo JPEGs under docs/images/screenshots, tiny test PNG under tests/e2e/fixtures | Synthetic data, with visible operator branding subject to approval. Check the test fixture and final gallery for provenance. |
-| Fonts | Thirteen Inter WOFF2 files under public/fonts | Retain embedded metadata and OFL. Resolve build provenance and notice dates before packaging. |
-| Icons and generated clients | 1,288 Blade Heroicons SVGs, six Livewire files including maps, 32 public/js files and one public/css file | Preserve [notices](../../THIRD_PARTY_NOTICES.md). Check embedded code, source maps and transitive notices against the release lockfiles. |
-| Operator documents | docs/day-one, its workbook and CSV files, docs/legal, historic plans and deployment guides | Review data, authorship and business terms privately. Exclude operational records and unapproved policies. Check dependencies before removing required templates. |
-| Historical material | Catalog history includes eaf4ce6 and the preview default. Tag staging-ec8325e also has two attached archives | Hold reuse. Removing current files does not remove prior Git objects or existing downloads. |
+- Copyright (c) 2026 mydeviceservice. Original code, documentation and original fixtures use the [MIT license](../../LICENSE). Third-party works retain their [separate notices](../../THIRD_PARTY_NOTICES.md).
+- The optional import uses six fictional notebooks, eight example rates in paise, one example contact and a simple SVG illustration. The inventory CSV has headers only. Real inventory and business workbooks are outside this release.
+- The gallery documents a local evaluation using seeded records. Public-facing names identify the project, operator or example products. No trademark or logo permission is included. Do not treat named devices as licensed photographs or current inventory.
+- The 17 repair illustrations are in-repository vector drawings. No external images are loaded by these SVGs. The small test image is used for synthetic intake. The public package omits uploaded product images.
+- All 32 published JavaScript files, the Filament stylesheet, six Livewire distribution files, 1,288 Heroicons, 31 backup translations and the retained font assets matched installed dependency files by SHA-256. Removed five unused static Inter subsets with unresolved build provenance.
+- The local CMS exercise uses fictional FAQ and policy records. Operator approvals, legal drafts, commercial intake and supplier records are private. Deployment examples contain no operator credentials. Deployment requires independent operator provisioning and approval.
 
-## Historical release review
+## Historical downloads
 
-Read-only ZIP directory inspection of devicecare-ec8325e.zip showed 23,218 entries including third-party dependencies and the reference catalog. The separate source-catalog-media-20261130.zip lists 1,080 PNG, 832 JPEG and 594 WebP entries. This inspection checked filenames and counts only. There is no documented permission here to redistribute those images.
+Release staging-ec8325e includes devicecare-ec8325e.zip with 23,218 entries, third-party dependencies and 3,245 reference listings. The separate source-catalog-media-20261130.zip contains 1,080 PNG, 832 JPEG and 594 WebP entries. Neither attachment is offered as a community release. Permission to redistribute the supplier material has not been established.
 
-Ask the owner to review the existing public downloads immediately. Recommend withdrawing the media attachment and restricting or replacing the old bundle if permission is unavailable. Any change to published material needs separate authorization. Preserve approved records privately. Never use these downloads as candidate release assets.
-
-Review Git history, hosting settings and the actual downloadable source, including automatically generated GitHub source archives. A curated attachment alone cannot resolve material still present on a branch or tag. Keep operator deployments separate from publication.
+The preview branch, its staging tag, main and dev each had the old reference catalog in GitHub-generated source archives at inspection. Removing an attachment does not remove those objects or historical downloads. Keep withdrawal decisions separate from branch promotion. Do not rewrite history or delete a tag without specific authority.

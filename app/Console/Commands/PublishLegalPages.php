@@ -36,11 +36,13 @@ class PublishLegalPages extends Command
         $dryRun = (bool) $this->option('dry-run');
         $changed = 0;
 
+        $directory = app()->environment('local', 'testing') ? 'docs/examples/policies/' : 'docs/legal/final/';
+
         foreach (self::PAGES as $file => $target) {
-            $path = base_path('docs/legal/final/'.$file);
+            $path = base_path($directory.$file);
 
             if (! is_file($path)) {
-                $this->error('Missing approved text: docs/legal/final/'.$file);
+                $this->error('Missing policy text: '.$directory.$file);
 
                 return self::FAILURE;
             }
@@ -89,7 +91,7 @@ class PublishLegalPages extends Command
         if ($dryRun) {
             $this->info($changed.' page(s) would change. Dry run; nothing saved.');
         } else {
-            $this->info($changed.' page(s) published from docs/legal/final.');
+            $this->info($changed.' page(s) published from '.$directory);
         }
 
         return self::SUCCESS;

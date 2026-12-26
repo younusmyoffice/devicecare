@@ -1,15 +1,13 @@
 # Security policy
 
-There is no stable supported release or promised backport window. Review the current integration branch and identify the precise affected commit. The staging prerelease is historical.
+## Report a vulnerability
 
-## Reporting privately
+Use [GitHub private vulnerability reporting](https://github.com/younusmyoffice/devicecare/security/advisories/new). Sign in to GitHub and include the affected revision, role, preconditions, impact and a minimal reproduction with invented records. Private reporting was verified enabled on this repository during release preparation.
 
-Check [Security](https://github.com/younusmyoffice/devicecare/security) for **Report a vulnerability**. At audit time private reporting was disabled and no dedicated security address was verified. If unavailable, request a private channel from the owner without disclosing the issue, then wait for a verified private route. Never send customer records, production exports, secrets or exploitation details through public issues.
+Do not disclose security details in public issues, discussions or pull requests. Remove passwords, tokens, identity documents, customer details and deployment information. If reporting becomes unavailable, ask the maintainer for a private channel without including the vulnerability.
 
-Privately include version, affected role, preconditions, synthetic reproduction, impact and possible remediation. Redact IDs, session data, credentials and attachments. Coordinate publication after a fix is available.
+## Support and handling
 
-## Maintenance
+There is no stable release or guaranteed backport window. Include the exact revision even for a prerelease. The maintainer reproduces issues in isolation, checks affected versions, reviews authorization and regression tests, then coordinates fixes and disclosure. Rotate exposed credentials separately. A source change alone cannot revoke them.
 
-Reproduce in isolation, restrict access to reports, determine affected versions, test regression and authorization boundaries, review dependencies and prepare a patch and advisory. Coordinate rotation of any exposed secrets with the operator. Deleting a file does not revoke credentials. No response deadline is promised.
-
-The local demo uses predictable credentials. Never expose it to a network. Check [deployment safeguards](docs/deployment/production.md) before accepting real data.
+Local demos have predictable credentials and fictional policies. Keep them on loopback. See the [deployment safeguards](docs/deployment/production.md) before considering an operational installation.

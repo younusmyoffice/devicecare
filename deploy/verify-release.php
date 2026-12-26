@@ -66,7 +66,7 @@ $app = require getcwd().'/bootstrap/app.php';
 $app->make(Kernel::class)->bootstrap();
 [$script, $target, $mode] = $argv;
 $stage = $target === 'staging';
-$database = $stage ? 'u972902690_dcstage' : 'u972902690_dcprod';
+$database = $stage ? '__HOST_ACCOUNT___dcstage' : '__HOST_ACCOUNT___dcprod';
 $url = $stage ? 'https://staging.mydeviceservice.com' : 'https://mydeviceservice.com';
 requireRelease(in_array($target, ['staging', 'production'], true)
     && rtrim(config('app.url'), '/') === $url

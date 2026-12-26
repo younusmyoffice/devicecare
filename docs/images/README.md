@@ -2,7 +2,9 @@
 
 Captured in Chromium at 1366 × 860 and 390 × 844. The blank photo tiles are the actual demo fallback. Inventory starts empty. Staff and customer histories use only seeded records. Existing operator branding in templates is distinct from the project name.
 
-To reproduce use a fresh [local install](../getting-started/installation.md) with all service flags enabled and the log OTP driver. Use APP_URL=http://127.0.0.1:8997, BRAND_NAME="Community Demo", BRAND_PHONE=0000000000, BRAND_EMAIL and BRAND_SUPPORT_EMAIL set to demo@example.test. Start the server on 127.0.0.1 port 8997. Run `SYNTHETIC_DEMO=1 node scripts/demo-gallery.mjs`. Check storage/screenshots/gallery manually before copying any images. Never use a shared database or real accounts.
+To reproduce, install the [local demo](../deployment/docker.md) on a fresh project, seed once and run npm ci and npx playwright install chromium. Use SYNTHETIC_DEMO=1 DEMO_PORT=18080 node scripts/demo-gallery.mjs from the checkout. The script only connects to loopback. Verify the local project is disposable before using the seeded identities. Check storage/screenshots/gallery manually before copying any images.
+
+The [demo icon generator](../../scripts/demo-icons.mjs) draws the device glyph locally. The operator name identifies the example installation. No trademark permission is implied.
 
 ## Homepage
 
@@ -46,8 +48,8 @@ To reproduce use a fresh [local install](../getting-started/installation.md) wit
 
 ## Technician
 
-![Technician menu with parts and assigned repairs](screenshots/technician.jpg)
+![Technician view of assigned repair jobs](screenshots/technician.jpg)
 
 ## Pickup agent
 
-![Agent panel with buyback and scrap pickup links](screenshots/agent.jpg)
+![Pickup agent view of synthetic scrap collections](screenshots/agent.jpg)

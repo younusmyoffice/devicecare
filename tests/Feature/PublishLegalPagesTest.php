@@ -1,5 +1,6 @@
 <?php
 
+use App\Models\Faq;
 use App\Models\Page;
 use Database\Seeders\ProductionSeeder;
 
@@ -66,3 +67,13 @@ it('never lets the production seeder overwrite published approved text', functio
     expect(Page::where('slug', 'privacy-policy')->value('body'))->toBe($body)
         ->and(Page::where('slug', 'privacy-policy')->value('needs_legal_review'))->toBeFalse();
 });
+
+it('keeps synthetic policies and FAQ records out of hosted environments', function (string $environment) {
+    app()->detectEnvironment(fn () => $environment);
+
+    $this->artisan('app:publish-legal-pages')->assertFailed();
+    $this->artisan('app:publish-faq')->assertFailed();
+
+    expect(Page::count())->toBe(0)
+        ->and(Faq::count())->toBe(0);
+})->with(['staging', 'production']);

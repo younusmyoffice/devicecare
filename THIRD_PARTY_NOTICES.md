@@ -1,24 +1,16 @@
-# Third-party materials
+# Third-party notices
 
-This inventory records provenance and open questions. It grants no rights.
+Copyright (c) 2026 mydeviceservice applies to the original work described in [license scope](docs/maintenance/license-proposal.md). Third-party works retain their respective copyright and license terms. No manufacturer trademark, logo, supplier media or commercial catalog rights are granted.
 
-| Material | Source and action |
-| --- | --- |
-| Framework, panels, components | Laravel, Filament and Livewire use MIT. See installed package notices and [lock](composer.lock). Preserve bundled notices under public/js, public/css and public/vendor/livewire. |
-| Icons | public/vendor/blade-heroicons contains [Heroicons](https://github.com/tailwindlabs/heroicons) (MIT) distributed via Blade Heroicons. Retain upstream and wrapper notices. |
-| Type | public/fonts includes Inter and Filament Inter subsets. Compare binaries and preserve the [Inter OFL](https://github.com/rsms/inter/blob/master/LICENSE.txt) before redistribution. |
-| Assets | Review public/images, icons, logos and screenshots with the owner. No trademark permission is implied. Demo screenshots depict local seed data. |
-| Catalog | [Synthetic import examples](docs/business-content/README.md) replace third-party records. Historical Git objects and releases still require review. |
-| Examples | Review seeder fixtures, policy drafts, workbooks and commercial contact details before a public package. Reference data is not confirmed inventory. |
+| Material | Source and notice |
+|---|---|
+| Framework and starter | [Laravel](docs/maintenance/notices/Laravel.txt), MIT |
+| Published admin CSS and JavaScript | [Filament 4.17.4](docs/maintenance/notices/Filament.txt), MIT. Preserve embedded upstream notices. |
+| Livewire scripts and maps | [Livewire](docs/maintenance/notices/Livewire.txt), MIT. Retain notices in bundles and maps. |
+| Blade icons | [Heroicons](docs/maintenance/notices/Heroicons.txt) and [Blade Heroicons](docs/maintenance/notices/Blade-Heroicons.txt), MIT |
+| Backup translations | [Spatie Laravel Backup](docs/maintenance/notices/Spatie-Backup.txt), MIT |
+| Inter fonts | [SIL Open Font License 1.1](docs/maintenance/notices/Inter.txt). Preserve embedded notices including Copyright 2016 The Inter Project Authors. Files match the installed Filament package. |
 
-For each release compare `composer licenses --format=json` and `npm ls --all` with both lockfiles. Inspect transitive licenses, vendor notices, font attribution and the actual archive. Include any required license texts. The [owner decision](docs/maintenance/license-proposal.md) is pending.
+Dependencies installed by Composer or npm retain their own licenses. Consult composer.lock, package-lock.json and installed package notices before bundling or redistributing any dependencies. Run composer licenses and npm ls --all in the locked installation. The source package omits installed dependencies, operator archives and generated frontend builds.
 
-## Included notices
-
-- [Heroicons 2.2.0](docs/maintenance/notices/Heroicons.txt) and the [Blade wrapper](docs/maintenance/notices/Blade-Heroicons.txt). The wrapper references Heroicons ^2.2.
-- [Livewire](docs/maintenance/notices/Livewire.txt). Preserve additional notices in compiled JS.
-- [Inter OFL text](docs/maintenance/notices/Inter.txt) from the Fontsource Inter package. The bundled 13 WOFF2 font names identify Inter and carry “Copyright 2016 The Inter Project Authors”. Keep the embedded metadata. The package notice has a later date. Confirm exact build provenance before redistribution.
-
-These notices do not clear the remaining operator and third-party materials.
-
-See the [asset inventory](docs/maintenance/ASSETS.md) for the historical ZIP review and current publication holds.
+The [distribution inventory](docs/maintenance/ASSETS.md) describes included examples, exclusions and historical archive concerns.

@@ -461,14 +461,10 @@ class DatabaseSeeder extends Seeder
     {
         $settings = [
             ['brand.name', 'Mydeviceservice.com', 'brand'],
-            ['brand.phone', '+91 80 4718 2200', 'brand'],
+            ['brand.phone', '0000000000', 'brand'],
             ['brand.email', config('brand.email'), 'brand'],
             ['brand.support_email', config('brand.support_email'), 'brand'],
-            ['brand.whatsapp', '918047182200', 'brand'],
-            ['stats.customers', '25,000+', 'stats'],
-            ['stats.repairs', '48,000+', 'stats'],
-            ['stats.rating', '4.8', 'stats'],
-            ['stats.cities', '6', 'stats'],
+            ['brand.whatsapp', '0000000000', 'brand'],
             ['otp.test_code', '123456', 'otp'],
             ['shop.cod_max_amount', '3000000', 'shop'],
             ['shop.free_shipping_threshold', '0', 'shop'],
@@ -520,23 +516,6 @@ class DatabaseSeeder extends Seeder
             DB::table('faqs')->insert([
                 'question' => $question, 'answer' => $answer, 'category' => $category,
                 'page' => $page, 'sort_order' => $sort, 'is_active' => true,
-                'created_at' => now(), 'updated_at' => now(),
-            ]);
-        }
-
-        $testimonials = [
-            ['Ananya Rao', 'Bengaluru', 'Laptop screen replacement', 5, 'Booked at 10am, technician arrived by 2pm and replaced the screen at my desk. The final price matched the online quote exactly.'],
-            ['Rohit Menon', 'Hyderabad', 'Buyback', 5, 'Sold my old MacBook Air. The pickup agent was on time, checked everything in ten minutes and the UPI transfer landed before he left.'],
-            ['Priya Nair', 'Chennai', 'E-waste pickup', 5, 'Cleared out two old laptops and a box of cables. They weighed everything in front of me and paid instantly. Got a data destruction certificate too.'],
-            ['Karthik Shetty', 'Bengaluru', 'Motherboard repair', 4, 'A local shop said my ThinkPad board was unrepairable. mydeviceservice fixed it in three days for less than half the cost of a new board.'],
-            ['Sneha Kulkarni', 'Pune', 'Battery replacement', 5, 'Battery health went from 62% to 97%. Transparent pricing and a proper invoice for my company reimbursement.'],
-            ['Arjun Verma', 'Delhi', 'Refurbished laptop', 5, 'Bought a refurbished EliteBook. Cosmetically it looks new, battery lasts a full workday, and the condition report was accurate.'],
-        ];
-
-        foreach ($testimonials as [$name, $city, $service, $rating, $comment]) {
-            DB::table('testimonials')->insert([
-                'name' => $name, 'city' => $city, 'service' => $service, 'rating' => $rating,
-                'comment' => $comment, 'is_featured' => true, 'is_active' => true,
                 'created_at' => now(), 'updated_at' => now(),
             ]);
         }
@@ -661,7 +640,7 @@ class DatabaseSeeder extends Seeder
         if ($customer) {
             DB::table('addresses')->insert([
                 'user_id' => $customer->id, 'label' => 'Home', 'name' => $customer->name,
-                'phone' => $customer->phone, 'line1' => 'Flat 402, Prestige Residency',
+                'phone' => $customer->phone, 'line1' => 'Unit 01, Example Building',
                 'line2' => '12th Main, Indiranagar', 'landmark' => 'Near Metro Station',
                 'city_id' => $bengaluru, 'pincode' => '560038', 'is_default' => true,
                 'created_at' => now(), 'updated_at' => now(),
@@ -779,8 +758,8 @@ class DatabaseSeeder extends Seeder
                 'payment_method' => PaymentMethod::Razorpay->value,
                 'subtotal' => $product->price, 'discount' => 0, 'shipping' => 0,
                 'tax' => (int) round($product->price * 18 / 118), 'total' => $product->price,
-                'shipping_address' => json_encode(['name' => $customer->name, 'line1' => 'Flat 402, Prestige Residency', 'city' => 'Bengaluru', 'state' => 'Karnataka', 'pincode' => '560038', 'phone' => $customer->phone]),
-                'billing_address' => json_encode(['name' => $customer->name, 'line1' => 'Flat 402, Prestige Residency', 'city' => 'Bengaluru', 'state' => 'Karnataka', 'pincode' => '560038']),
+                'shipping_address' => json_encode(['name' => $customer->name, 'line1' => 'Unit 01, Example Building', 'city' => 'Bengaluru', 'state' => 'Karnataka', 'pincode' => '560038', 'phone' => $customer->phone]),
+                'billing_address' => json_encode(['name' => $customer->name, 'line1' => 'Unit 01, Example Building', 'city' => 'Bengaluru', 'state' => 'Karnataka', 'pincode' => '560038']),
                 'customer_name' => $customer->name, 'customer_phone' => $customer->phone,
                 'customer_email' => $customer->email, 'delivery_type' => 'shipping',
                 'razorpay_order_id' => 'order_demo_'.Str::random(10), 'razorpay_payment_id' => 'pay_demo_'.Str::random(10),
@@ -815,7 +794,7 @@ class DatabaseSeeder extends Seeder
                 'user_id' => $customer->id, 'device_model_id' => $air->id, 'variant' => 'default',
                 'answers' => json_encode([]), 'estimated_price' => (int) $base,
                 'final_price' => null, 'agent_id' => $agent?->id,
-                'address_snapshot' => json_encode(['name' => $customer->name, 'phone' => $customer->phone, 'line1' => 'Flat 402, Prestige Residency', 'city' => 'Bengaluru', 'pincode' => '560038']),
+                'address_snapshot' => json_encode(['name' => $customer->name, 'phone' => $customer->phone, 'line1' => 'Unit 01, Example Building', 'city' => 'Bengaluru', 'pincode' => '560038']),
                 'pincode' => '560038', 'slot_date' => now()->addDays(2)->toDateString(),
                 'status' => BuybackStatus::AgentAssigned->value,
                 'seller_name' => $customer->name, 'seller_phone' => $customer->phone, 'seller_email' => $customer->email,
@@ -830,7 +809,7 @@ class DatabaseSeeder extends Seeder
             $pickupId = DB::table('scrap_pickups')->insertGetId([
                 'code' => CodeGenerator::next('SCR'),
                 'user_id' => $customer->id, 'type' => 'household',
-                'address_snapshot' => json_encode(['name' => $customer->name, 'phone' => $customer->phone, 'line1' => 'Flat 402, Prestige Residency', 'city' => 'Bengaluru', 'pincode' => '560038']),
+                'address_snapshot' => json_encode(['name' => $customer->name, 'phone' => $customer->phone, 'line1' => 'Unit 01, Example Building', 'city' => 'Bengaluru', 'pincode' => '560038']),
                 'pincode' => '560038', 'slot_date' => now()->addDays(2)->toDateString(),
                 'agent_id' => $agent?->id,
                 'status' => ScrapStatus::Requested->value,

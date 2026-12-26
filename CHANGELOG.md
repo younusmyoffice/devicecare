@@ -1,6 +1,11 @@
 # Changelog
 
-## Unreleased
+## v0.1.0-rc.1 · proposed
+
+- Apply MIT to the original code, documentation and fixtures. Retain separate notices for bundled dependencies.
+- Replace supplier references with synthetic data and remove unsupported demo testimonials and business metrics.
+- Separate operator policies from demo fixtures. Supply private documents and SSH_TARGET independently for authorized operator work.
+- Replace legacy icons with locally generated geometry and refresh the twelve-view demo gallery.
 
 - Added a local Compose demo, contributor guides, community forms and CI browser checks.
 - Restricted sample seeding to local and testing. Updated OpenSpout to 4.33.1.

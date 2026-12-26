@@ -1,7 +1,15 @@
 x-demo: &demo
   image: devicecare-local:demo
+  pull_policy: never
   environment:
     APP_ENV: local
+    BRAND_EMAIL: demo@example.test
+    BRAND_SUPPORT_EMAIL: demo@example.test
+    BRAND_ADDRESS: "Unit 01, Example Building"
+    BRAND_PHONE: "0000000000"
+    BRAND_WHATSAPP: "0000000000"
+    SMS_DRIVER: log
+    WHATSAPP_DRIVER: log
     APP_DEBUG: "false"
     APP_URL: http://127.0.0.1:${DEMO_PORT:-18080}
     DB_CONNECTION: mysql

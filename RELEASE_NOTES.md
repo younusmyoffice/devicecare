@@ -1,9 +1,26 @@
-# Proposed 0.1.0-rc.1
+# DeviceCare v0.1.0-rc.1
 
-Unpublished candidate scope for evaluation. Existing repair, resale, buyback, collection and support modules are described in the [feature map](docs/FEATURES.md). See [changes](CHANGELOG.md) for the weekend booking correction, safer seed behavior, dependency patch and local setup.
+Proposed first open-source evaluation release. [Original code, documentation and fixtures](LICENSE) are available under MIT. See [third-party notices](THIRD_PARTY_NOTICES.md).
 
-Use [installation](docs/getting-started/installation.md) with PHP 8.3 and locked dependencies. Existing installs should follow [upgrades](docs/deployment/upgrades.md). No new migration relative to 962f04b. Older bases must inspect `migrate:status` and the full migration range. Keep existing data and keys. Do not reseed. Browser runners now need E2E_DISPOSABLE and a dedicated server.
+## Try it locally
 
-Known constraints include operator-specific branding and backup checks, partial translation, pending licensing and no verified stable support policy. Confirm private disclosure, package rights, live provider readiness and device tests before approval. No release has been published by this work.
+Verify the archive digest against SHA256SUMS, extract into a new directory and open a shell there. Use Docker Compose v2 with a fresh project and no existing database volumes.
 
-The proposed v0.1.0-rc.1 switches the optional source import to fictional products and rates. Never import these examples into an operator installation. [Asset clearance](docs/maintenance/ASSETS.md) includes earlier releases and automatic source archives. Proposed downloads are reviewed source and a SHA-256 manifest only. No operator bundles, catalog photos, uploads, private reports or environment files are proposed.
+~~~sh
+docker compose up -d --build
+docker compose run --rm --no-deps web db:seed --no-interaction
+~~~
+
+Seed once. Visit [the local demo](http://127.0.0.1:18080/) and use the [demo accounts](docs/getting-started/demo.md). Stop with docker compose down. See [native setup](docs/getting-started/installation.md) for PHP 8.3 development.
+
+## What to evaluate
+
+Book a weekday repair, review a quotation and follow a job through handover. Try optional inventory, buyback, collection, warranty, reporting and staff workflows with synthetic records. The wizard skips Sunday, test database resets require explicit isolation and incomplete staging authentication fails closed.
+
+## Known limitations
+
+This candidate has no stable support window. Hosted installation needs independent security, tax, legal and provider setup. Example policy files and FAQs are fictional. Existing operators must provision approved texts outside Git. No migration is added relative to dev at 962f04b. Never seed an existing installation. Optional AI support is experimental, disabled in Compose and tested with a fake driver. Some staff text remains English. Local browser results cannot certify physical devices or accessibility.
+
+## Review and contribution
+
+Use [testing instructions](docs/development/testing.md), [contribution guidelines](CONTRIBUTING.md), the [pilot worksheet](docs/community/FEEDBACK_GUIDE.md) and [private security reporting](SECURITY.md). Planned attachments are the reviewed source archive and SHA256SUMS. Never reuse historical catalog downloads.

@@ -4,7 +4,9 @@ import { mkdirSync } from 'node:fs';
 import assert from 'node:assert/strict';
 
 assert.equal(process.env.SYNTHETIC_DEMO, '1', 'Confirm a fresh demo with SYNTHETIC_DEMO=1');
-const baseURL = 'http://127.0.0.1:8997';
+const port = Number(process.env.DEMO_PORT ?? 8997);
+assert.ok(Number.isInteger(port) && port > 0 && port <= 65535);
+const baseURL = 'http://127.0.0.1:' + port;
 const dir = 'storage/screenshots/gallery';
 mkdirSync(dir, { recursive: true });
 const browser = await chromium.launch();
@@ -41,7 +43,8 @@ try {
         await page.getByRole('textbox',{name:/^Password/}).fill('password');
         await page.getByRole('button',{name:/sign in/i}).click();
         await page.waitForURL(url => !url.pathname.endsWith('/login'));
-        await capture(role,'/'+role);
+        const view = {admin:'/admin', technician:'/technician/repair-jobs', agent:'/agent/scrap-pickups'};
+        await capture(role,view[role]);
         if (role === 'admin') await capture('inventory','/admin/inventory-units');
     }
 } finally {

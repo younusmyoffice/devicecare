@@ -15,3 +15,7 @@ Baseline 962f04b, read-only GitHub CLI inspection. The account owns a public rep
 The [verification record](project-status.md) covers fixes, tests and installation. The release has a PHP 8.3 minimum because the locked dependency graph requires it. OpenSpout 4.33.1 resolved the earlier audit finding without a Filament upgrade. The new seeding guard delegates non-demo installs to ProductionSeeder. Basic Auth fails closed on incomplete staging credentials. Local browser fixtures now share a guarded loopback connection.
 
 Read-only settings inspection found unset homepage and topics, disabled Dependabot security updates, secret scanning and push protection. No Git user name or email was explicitly configured in this environment. The sampled GitHub commit 52231ad had no linked author. See [owner settings](github.md) and [attribution](../../MAINTAINERS.md). A targeted history scan found no common private-key headers, selected provider token patterns or full application key assignments. It is not a comprehensive privacy or ownership review.
+
+## Publication follow-up
+
+The initial snapshot above is historical. The owner subsequently authorized [MIT](../../LICENSE) for original code, documentation and fixtures and confirmed the primary maintainer. Private reporting, Discussions and Dependabot alerts were enabled and verified, alongside existing Issues and Actions. The local candidate replaces the catalog and excludes operator inputs and approval files. See [asset review](ASSETS.md) and [current settings](github.md). Earlier public objects remain accessible.

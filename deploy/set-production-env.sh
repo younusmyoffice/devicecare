@@ -13,7 +13,7 @@ set -euo pipefail
 [ $# -ge 1 ] || { echo "Usage: bash deploy/set-production-env.sh KEY [KEY ...]" >&2; exit 1; }
 
 SSH_KEY="${SSH_KEY:-$HOME/.ssh/digipark_deploy}"
-SSH_TARGET="${SSH_TARGET:-u972902690@145.79.58.70}"
+SSH_TARGET="${SSH_TARGET:?Set SSH_TARGET to the verified account@host}"
 SSH_PORT="${SSH_PORT:-65002}"
 case "${TARGET:-production}" in
   production) APP_DIR=mydeviceservice ;;

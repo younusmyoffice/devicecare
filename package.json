@@ -23,6 +23,6 @@
     },
     "name": "devicecare",
     "description": "Self-hosted electronics repair, refurbishment, buyback and e-waste collection platform",
-    "license": "UNLICENSED",
+    "license": "MIT",
     "repository": "github:younusmyoffice/devicecare"
 }
