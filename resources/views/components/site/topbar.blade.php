@@ -19,7 +19,7 @@
         </form>
 
         <div class="flex items-center gap-3">
-            <div class="flex items-center gap-1.5" aria-label="Language">
+            <div class="flex items-center gap-1.5" role="group" aria-label="{{ __('Language') }}">
                 <a href="{{ route('language.switch', 'en') }}" class="rounded px-1.5 py-0.5 {{ app()->getLocale() === 'en' ? 'bg-brand-800 font-semibold' : 'hover:text-accent-300' }}">{{ __("EN") }}</a>
                 <span aria-hidden="true" class="text-brand-600">·</span>
                 <a href="{{ route('language.switch', 'hi') }}" class="rounded px-1.5 py-0.5 {{ app()->getLocale() === 'hi' ? 'bg-brand-800 font-semibold' : 'hover:text-accent-300' }}">हिं</a>

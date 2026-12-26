@@ -5,7 +5,7 @@ Use `scripts/deploy` from the repository root. The legacy root `deploy.sh` is fo
 ## Prepare locally
 
 1. Run the full local gates in an isolated clone with test databases and fake providers. See [Testing](TESTING.md). Use `./bin/php` for Pest, Pint and PHPStan. Run the Vite build, Playwright and standalone Lighthouse. Check Composer and npm audits, `python3 tests/deployment.py` and `bash scripts/check-ai-docs.sh`. Review pending migrations for compatibility with the previous release. The deploy command does not run the test suite.
-2. Push approved work to dev with `[skip actions]` in the tip commit message. Confirm the remote SHA and review the local results. No paid GitHub services are required.
+2. Keep test automation enabled. Use reviewed PRs to dev. Set SSH_TARGET privately to the verified hosting account and host before an authorized deployment. Approved policies and FAQs must be provisioned privately. Confirm the remote SHA and review the local results. No paid GitHub services are required.
 3. From a clean tracked dev checkout, run the following. Untracked files are excluded. The two previews use no network. The build needs Python 3.9+, Node/npm, Git, tar, `./bin/php` and the local `composer.phar`. It installs dependencies inside a temporary directory.
 
 ```sh

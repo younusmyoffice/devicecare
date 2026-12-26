@@ -10,9 +10,9 @@ import tarfile
 import tempfile
 
 ROOT = Path(__file__).resolve().parents[1]
-HOST = "u972902690@145.79.58.70"
+HOST = os.environ.get("SSH_TARGET", "")
 SOURCES = """app artisan bootstrap composer.json composer.lock config database lang public
-resources routes docs/business-content/*.json docs/legal/final docs/FAQ-DRAFT.md
+resources routes docs/business-content/*.json docs/legal/final/README.md
 tests/ai-evals/cases.json""".split()
 
 
@@ -95,6 +95,7 @@ def main():
         manifest.write_text(checksum + "\n")
         print("SHA-256", checksum)
         return
+    require(HOST and not HOST.startswith("-") and "@" in HOST, "Set SSH_TARGET to the reviewed account@host")
     require(args.apply == commit, "Supply the full current dev SHA")
     require(archive.is_file(), "Run scripts/deploy staging --build first")
     checksum = digest(archive)
@@ -108,6 +109,9 @@ def main():
             "origin/dev differs from HEAD")
     remote = (ROOT / "deploy/hostinger-release.sh").read_text()
     verifier = (ROOT / "deploy/verify-release.php").read_text()
+    account = HOST.split("@")[0]
+    require(account.isalnum() and account.isascii(), "Invalid hosting account")
+    verifier = verifier.replace("__HOST_ACCOUNT__", account)
     command = shlex.join(["bash", "-c", remote, "release", target, commit, checksum, verifier])
     key = os.environ.get("SSH_KEY", str(Path.home() / ".ssh/digipark_deploy"))
     with archive.open("rb") as stream:

@@ -1,88 +1,73 @@
 name: CI
-
 on:
   push:
     branches: [main, dev, 'codex/**']
   pull_request:
-
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
 jobs:
   test:
     runs-on: ubuntu-latest
-
+    timeout-minutes: 90
     services:
       mysql:
         image: mysql:8.0
         env:
           MYSQL_ALLOW_EMPTY_PASSWORD: 'yes'
           MYSQL_DATABASE: devicecare_test
+          MYSQL_ROOT_HOST: '%'
         ports: ['3306:3306']
         options: >-
           --health-cmd="mysqladmin ping -h 127.0.0.1 -u root"
-          --health-interval=10s
-          --health-timeout=5s
-          --health-retries=10
-
+          --health-interval=10s --health-timeout=5s --health-retries=10
     steps:
-      - uses: actions/checkout@v4
-
-      - name: Check AI project documentation
-        run: bash scripts/check-ai-docs.sh
-
-      - name: Set up PHP
-        uses: shivammathur/setup-php@v2
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: make docs
+      - uses: shivammathur/setup-php@c91f2a269170e088f7ac26baf75b2ed61772ce8a # 2.41.0
         with:
           php-version: '8.3'
           extensions: mbstring, intl, pdo_mysql, bcmath, gd, zip, exif, iconv
           coverage: pcov
-
-      - name: Set up Node
-        uses: actions/setup-node@v4
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
-          node-version: '20'
-          cache: npm
-
-      - name: Cache Composer packages
-        uses: actions/cache@v4
-        with:
-          path: vendor
-          key: composer-${{ hashFiles('composer.lock') }}
-
-      - name: Copy environment
-        run: cp .env.example .env
-
-      - name: Install PHP dependencies
-        run: composer install --no-interaction --prefer-dist --no-progress
-
-      - name: Audit locked PHP dependencies
-        run: composer audit --locked
-
-      - name: Prepare environment
+          node-version: '24'
+          package-manager-cache: false
+      - name: Install locked dependencies
         run: |
+          cp .env.example .env
+          composer validate
+          composer install --no-interaction --prefer-dist --no-progress
           php artisan key:generate
-          sed -i 's/^DB_DATABASE=.*/DB_DATABASE=devicecare_test/' .env
-          sed -i 's/^DB_USERNAME=.*/DB_USERNAME=root/' .env
-          sed -i 's/^DB_PASSWORD=.*/DB_PASSWORD=/' .env
-
-      - name: Install and build frontend
-        run: |
           npm ci
-          npm audit
           npm run build
-
-      - name: Code style
-        run: vendor/bin/pint --test
-
-      - name: Static analysis
-        run: vendor/bin/phpstan analyse --no-progress --memory-limit=1G
-
-      - name: Migrate
-        run: php artisan migrate:fresh --seed --force
-
-      - name: Tests
-        run: vendor/bin/pest --coverage-clover=storage/coverage.xml
-
-      - name: Upload line coverage
-        uses: actions/upload-artifact@v4
+      - name: Check PHP
+        run: |
+          git ls-files -z '*.php' ':!*.blade.php' | xargs -0 -n 32 php -l
+          vendor/bin/pint --test
+          vendor/bin/phpstan analyse --no-progress --memory-limit=1G
+          vendor/bin/pest --coverage-clover=storage/coverage.xml
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: php-line-coverage
           path: storage/coverage.xml
+          retention-days: 7
+      - name: Chromium desktop and phone
+        env:
+          E2E_DISPOSABLE: '1'
+        run: |
+          node --test tests/e2e-db.test.mjs
+          npx playwright install --with-deps chromium
+          npm run test:e2e
+      - name: Audit dependencies
+        if: always() && !cancelled()
+        run: |
+          result=0
+          composer audit --locked || result=1
+          npm audit || result=1
+          exit "$result"

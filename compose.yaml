@@ -1,0 +1,76 @@
+x-demo: &demo
+  image: devicecare-local:demo
+  pull_policy: never
+  environment:
+    APP_ENV: local
+    BRAND_EMAIL: demo@example.test
+    BRAND_SUPPORT_EMAIL: demo@example.test
+    BRAND_ADDRESS: "Unit 01, Example Building"
+    BRAND_PHONE: "0000000000"
+    BRAND_WHATSAPP: "0000000000"
+    SMS_DRIVER: log
+    WHATSAPP_DRIVER: log
+    APP_DEBUG: "false"
+    APP_URL: http://127.0.0.1:${DEMO_PORT:-18080}
+    DB_CONNECTION: mysql
+    DB_HOST: db
+    DB_DATABASE: devicecare_demo
+    DB_USERNAME: demo
+    DB_PASSWORD: local-only
+    QUEUE_CONNECTION: database
+    CACHE_STORE: database
+    SESSION_DRIVER: database
+    MAIL_MAILER: log
+    PAYMENT_MODE: fake
+    SHIPPING_DRIVER: log
+    AI_DRIVER: fake
+    AI_ENABLED: "false"
+    OTP_DRIVER: log
+    FEATURE_SHOP: "true"
+    FEATURE_BUYBACK: "true"
+    FEATURE_SCRAP: "true"
+    FEATURE_AMC: "true"
+    FEATURE_DOORSTEP_REPAIR: "true"
+    FEATURE_MOBILE_REPAIR: "true"
+  volumes:
+    - data:/srv/demo/storage
+  depends_on:
+    init:
+      condition: service_completed_successfully
+
+services:
+  db:
+    image: mariadb:12.3.4
+    environment:
+      MARIADB_DATABASE: devicecare_demo
+      MARIADB_USER: demo
+      MARIADB_PASSWORD: local-only
+      MARIADB_RANDOM_ROOT_PASSWORD: "1"
+    volumes:
+      - db:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 5s
+      retries: 30
+      timeout: 4s
+  init:
+    <<: *demo
+    build: .
+    command: [init]
+    depends_on:
+      db:
+        condition: service_healthy
+  web:
+    <<: *demo
+    command: [serve, --host=0.0.0.0, --port=8080, --no-reload]
+    ports: ["127.0.0.1:${DEMO_PORT:-18080}:8080"]
+  worker:
+    <<: *demo
+    command: [queue:work, "--queue=notifications,default", --tries=3]
+  scheduler:
+    <<: *demo
+    command: [schedule:work]
+
+volumes:
+  data:
+  db:

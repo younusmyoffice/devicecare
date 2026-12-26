@@ -1,3 +1,4 @@
+import { databaseEnv } from './scripts/e2e-db.mjs';
 import { defineConfig, devices } from '@playwright/test';
 
 const PORT = Number(process.env.E2E_PORT ?? 8898);
@@ -66,8 +67,7 @@ export default defineConfig({
             PAYMENT_MODE: 'fake',
             SMS_DRIVER: 'log',
             WHATSAPP_DRIVER: 'log',
-            DB_CONNECTION: 'mysql', DB_HOST: '127.0.0.1', DB_PORT: '3306', DB_SOCKET: '', DB_URL: '',
-            DB_DATABASE: process.env.MDS_ISOLATED === '1' ? 'mydeviceservice_e2e' : 'devicecare_e2e',
+            ...databaseEnv(),
             API_ENABLED: 'false',
             // The E2E suite covers every service; launch flags are exercised in Pest.
             FEATURE_REPAIRS: 'true',

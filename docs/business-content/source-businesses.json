@@ -1,9 +1,11 @@
 {
-  "checked_on": "2026-11-30",
-  "identity_policy": "Third-party source profiles, not DeviceCare contact information",
+  "checked_on": "2026-01-01",
+  "identity_policy": "Synthetic example only",
   "businesses": [
-    {"name":"Fixora IT Services","source":"https://www.fixoraitservices.com/","phone":"+916366735843","email":"team@fixoraitservices.com","address":"3rd Floor, Alpine Murali Point, Bowring Hospital Rd, Tasker Town, Shivaji Nagar, Bengaluru 560001","published_service_city":"Bengaluru","address_pincode":"560001","service_pincodes":null,"appointment_hours":null,"appointment_capacity":null,"starting_repair_prices_paise":{"screen_replacement":250000,"battery_replacement":120000,"data_recovery":150000}},
-    {"name":"ScrapUncle / Swapeco Solutions Private Limited","source":"https://scrapuncle.com/","address":"C-171, Phase-1, Okhla Industrial Estate, New Delhi 110020","address_pincode":"110020","support_hours":"09:00–19:00","appointment_hours":null,"appointment_capacity":null,"service_pincodes":null,"note":"Support hours are not pickup slot availability"},
-    {"name":"Kabadiwalla Uncle","source":"https://www.kabadiwalla.in/cms-rates","phone":"+918920666322","service_pincodes":null,"appointment_hours":null,"appointment_capacity":null}
+    {
+      "name": "Example Workshop",
+      "source": "https://example.invalid/demo",
+      "email": "team@example.invalid"
+    }
   ]
 }

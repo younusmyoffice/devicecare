@@ -86,7 +86,7 @@ class PublishFaq extends Command
      */
     private function entries(): ?array
     {
-        $path = base_path('docs/FAQ-DRAFT.md');
+        $path = base_path(app()->environment('local', 'testing') ? 'docs/examples/faq.md' : 'docs/FAQ-DRAFT.md');
 
         if (! is_file($path)) {
             return null;

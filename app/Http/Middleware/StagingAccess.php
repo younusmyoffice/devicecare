@@ -28,7 +28,7 @@ class StagingAccess
             $givenUser = (string) $request->getUser();
             $givenPassword = (string) $request->getPassword();
 
-            if (! hash_equals($user, $givenUser) || ! hash_equals($password, $givenPassword)) {
+            if (blank($user) || blank($password) || ! hash_equals($user, $givenUser) || ! hash_equals($password, $givenPassword)) {
                 return response('Staging access requires credentials.', 401, [
                     'WWW-Authenticate' => 'Basic realm="mydeviceservice staging"',
                 ]);
