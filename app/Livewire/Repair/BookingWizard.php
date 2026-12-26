@@ -100,7 +100,8 @@ class BookingWizard extends Component
             $this->modelId = DeviceModel::active()->where('category_id', $this->categoryId)->where('brand_id', $this->brandId)->where('slug', $this->model)->value('id');
         }
 
-        $this->slotDate = now()->addDay()->toDateString();
+        $tomorrow = today()->addDay();
+        $this->slotDate = ($tomorrow->isSunday() ? $tomorrow->addDay() : $tomorrow)->toDateString();
         $this->serviceMode = ServiceMode::default()->value;
         $this->name = Auth::user()?->name ?? '';
         $this->email = Auth::user()?->email ?? '';

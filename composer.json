@@ -1,15 +1,17 @@
 {
     "$schema": "https://getcomposer.org/schema.json",
-    "name": "laravel/laravel",
+    "name": "younusmyoffice/devicecare",
     "type": "project",
-    "description": "The skeleton application for the Laravel framework.",
+    "license": "MIT",
+    "description": "Self-hosted electronics repair, refurbishment, buyback and e-waste collection platform",
     "keywords": [
         "laravel",
-        "framework"
+        "repair",
+        "buyback",
+        "recycling"
     ],
-    "license": "MIT",
     "require": {
-        "php": "^8.2",
+        "php": "^8.3",
         "anthropic-ai/sdk": "^1.15",
         "barryvdh/laravel-dompdf": "^3.0",
         "filament/filament": "^4.0",

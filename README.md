@@ -1,362 +1,105 @@
-# mydeviceservice
+# DeviceCare
 
-The Bengaluru repair service accepts laptops, MacBooks and desktop computers. Diagnosis is free. Customers can visit the shop or request pickup and drop for an [eligible Karnataka pincode](docs/SERVICE-AREA.md). The final price is set by a written quote after diagnosis.
+[![Original code, documentation and fixtures licensed under MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
-The launch configuration keeps mobile repair, doorstep visits, AMC, retail, buyback and recycling off. Full regression fixtures enable these modules separately. Check [current status](docs/STATUS.md) and [launch blockers](BLOCKERS.md) before preparing a release.
+Self-hosted software for electronics repair, refurbishment, device buyback and e-waste management.
 
-The backend ships three Filament panels (`/admin`, `/technician`, `/agent`) and a public Blade + Livewire 3 storefront.
+[![CI](https://github.com/younusmyoffice/devicecare/actions/workflows/ci.yml/badge.svg?branch=dev)](https://github.com/younusmyoffice/devicecare/actions/workflows/ci.yml)
+[![Open issues](https://img.shields.io/github/issues/younusmyoffice/devicecare)](https://github.com/younusmyoffice/devicecare/issues)
+[![PHP requirement](https://img.shields.io/github/composer/php-v/younusmyoffice/devicecare/dev)](composer.json)
 
-## Stack
+**Candidate v0.1.0-rc.1** is for evaluation with fictional records. Keep local installations on loopback. See [release notes](RELEASE_NOTES.md) for limitations.
 
-| Layer | Choice |
+## Why DeviceCare exists
+
+A repair shop needs to connect the customer's original estimate to a technician's diagnosis, an approved quote and a documented handover. A refurbisher needs to know where each unit came from and how much it cost to prepare for resale. DeviceCare puts these records in one Laravel application. The goal is to extend device life and make reuse and responsible collection easier to manage. Environmental outcomes have not been measured.
+
+Independent workshops, refurbishers, buyback operators and collection teams can [evaluate these workflows](docs/community/USE_CASES.md). The existing mydeviceservice installation uses a narrower Bengaluru computer repair configuration. It does not offer every module below.
+
+## Features and boundaries
+
+| Area | Implemented | Availability |
+| --- | --- | --- |
+| Repair | Slot and PIN checks, optional doorstep service, dispatch, diagnosis, quotes, handover, warranty and AMC visits | Service modes and categories are configurable |
+| Refurbishment | Unit intake, parts, costs, inventory aging, refurbished laptops, cart, orders, returns and GST invoices | Shop flag, seller-provided stock and tax settings |
+| Buyback | Condition-based estimates, inspection, final offer, payout and inventory intake | Optional, manual payouts by default |
+| E-waste | Rate estimates, pickups, weighing, processing and certificates | Optional, operator must verify disposal arrangements |
+| Operations | Role-scoped staff panels, customer support, cohort and gross profit reporting | Requires appropriate permissions and cost data |
+| Web and API | English and Hindi public UI, installable PWA, Sanctum REST endpoints | API off by default. Some staff and document text is English |
+| Integrations | Razorpay and Cashfree adapters, shipping and notification drivers | External accounts required for real use. Local demo simulates payments |
+| Experimental | Optional AI-assisted support | Disabled in the demo. No provider key needed |
+
+See the [implementation map](docs/FEATURES.md), [business workflows](docs/architecture/business-workflows.md) and [planned work](ROADMAP.md).
+
+## Screenshots
+
+Synthetic local records. The seed catalog deliberately includes products without photos.
+
+![Repair booking with category selection and booking steps](docs/images/screenshots/booking.jpg)
+
+| Staff overview | Collection estimate |
 | --- | --- |
-| Framework | Laravel 12, PHP 8.3 |
-| UI | Blade, Livewire 3, Alpine, Tailwind CSS 4 |
-| Admin | Filament 4 (three panels, role-gated) |
-| Auth | Email or phone OTP (session), Sanctum for API tokens |
-| Permissions | spatie/laravel-permission |
-| Media / audit | spatie/medialibrary, spatie/activitylog |
-| PDF | barryvdh/laravel-dompdf |
-| Payments | Cashfree (Razorpay available but inactive at launch; fake mode in local/test) |
-| Shipping | Shiprocket (fake provider in local/test) |
-| Tests | Pest 3 + PHPUnit 11 |
-| Static analysis | Larastan / PHPStan level 5 |
-| Style | Laravel Pint |
+| ![Administrator metrics and operations menu](docs/images/screenshots/admin.jpg) | ![Household pickup form with weight inputs](docs/images/screenshots/pickup.jpg) |
 
-Money is stored **only** as integer paise. Formatting uses `App\Support\Money` (Indian lakh/crore grouping, no ext-intl dependency).
+[All twelve views, including mobile](docs/images/README.md)
 
-## Requirements
+## Quick start
 
-- PHP 8.3 with `pdo_mysql`, `mbstring`, `openssl`, `xml`, `curl`, `intl`, `dom`, `fileinfo`
-- MySQL 8 / MariaDB 10.6+
-- Node 20+ and npm
-- Composer 2
+Use Docker Compose v2 or later. These instructions require a checkout containing `compose.yaml`. The current remote preview branch predates this setup. Until the branch is published, use a local checkout supplied by the maintainer and start at the Compose step.
 
-## Install from scratch
-
-These are the exact steps a fresh clone needs on a normal PHP 8.3 machine (no pre-built `vendor/`, `node_modules/` or `.env`):
-
-```bash
-# 1. Code
-git clone https://github.com/younusmyoffice/devicecare.git devicecare && cd devicecare
-
-# 2. Environment (required before Composer package discovery)
-cp .env.example .env
-
-# 3. PHP dependencies
-composer install --no-interaction --prefer-dist
-php artisan key:generate
-
-# 4. Database (MySQL 8 / MariaDB 10.6+)
-mysql -u root -e "CREATE DATABASE devicecare CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci"
-# point DB_DATABASE/DB_USERNAME/DB_PASSWORD in .env at it
-
-# 5. Schema + reference data + demo data (demo data is skipped in production)
-php artisan migrate --seed
-
-# 6. Public storage + front-end build
-php artisan storage:link
-npm ci
-npm run build
-
-# 7. Verify
-php artisan app:go-live-check --allow-demo   # staging/demo installs
-php artisan test
+```sh
+git clone https://github.com/younusmyoffice/devicecare.git
+cd devicecare
+docker compose up -d --build
+# Once, only with an empty local demo database
+docker compose run --rm --no-deps web db:seed --no-interaction
 ```
 
-Notes:
-- `API_ENABLED=false` by default; set it to `true` only if an external client needs `/api/v1`.
-- The seeder creates reference data (cities, catalogue, pages, settings) in every environment, and demo users/jobs only when `APP_ENV` is not `production`.
-- The front end needs the Vite build in `public/build`; a missing build shows an unstyled site.
-- On the Mac development machine in this repo, replace `php`/`composer` with `./bin/php` and `./bin/php composer.phar` (see the next section).
+Open [the demo](http://127.0.0.1:18080/), then [book a repair](http://127.0.0.1:18080/repair/book). Read [demo access](docs/getting-started/demo.md) before using the staff panels. Stop with `docker compose down`. Volumes persist.
 
-## Local setup (this machine)
+[Native installation](docs/getting-started/installation.md) · [Docker](docs/deployment/docker.md) · [Environment](docs/getting-started/configuration.md) · [Troubleshooting](docs/getting-started/troubleshooting.md)
 
-PHP on this Mac is installed through MacPorts and lacks `intl`, `iconv`, `exif` and `pdo_sqlite`. Those extensions were compiled into `.php-ext/` and are loaded by the `bin/php` wrapper. **Use `./bin/php` for every PHP, Composer and Artisan command here.**
+## Architecture and stack
 
-```bash
-# dependencies
-./bin/php composer.phar install
-npm install
+PHP 8.3, Laravel 12, Livewire 3, Filament 4, MySQL or MariaDB, Vite, Tailwind CSS and a database-backed queue. Monetary amounts are integer paise.
 
-# environment
-cp .env.example .env
-./bin/php artisan key:generate
-
-# database (MySQL via XAMPP)
-/Applications/XAMPP/xamppfiles/bin/mysql -u root -e "CREATE DATABASE devicecare CHARACTER SET utf8mb4"
-./bin/php artisan migrate:fresh --seed
-
-# storage + assets
-./bin/php artisan storage:link
-./bin/php artisan filament:assets
-npm run build
-
-# serve (see note below about the built-in server and intl)
-./bin/php artisan serve --port=8899
+```mermaid
+flowchart LR
+    Browser[Browser or installed PWA] --> Web[Blade and Livewire]
+    Staff --> Panels[Filament panels]
+    Client[Optional API client] --> API[Sanctum API]
+    Web --> Services[Laravel services]
+    Panels --> Services
+    API --> Services
+    Services --> SQL[(MySQL or MariaDB)]
+    Services --> Storage[Public and private disks]
+    Services --> Queue[Queued jobs]
+    Scheduler --> Queue
+    Queue --> Drivers[Configured providers]
 ```
 
-On a machine with a normal PHP build, replace `./bin/php` and `./bin/php composer.phar` with `php` and `composer`.
+[Components and database](docs/architecture/overview.md) · [API authentication and examples](docs/api/introduction.md) · [Deployment and backups](docs/deployment/production.md)
 
-`artisan serve` starts the built-in PHP server with the raw `php` binary, so on this machine the panel pages lose `intl` and fail with `The "intl" PHP extension is required`. Run the built-in server through the wrapper instead (from the project root):
+## Testing and contributing
 
-```bash
-cd public
-../bin/php -S 127.0.0.1:8899 -t . \
-  ../vendor/laravel/framework/src/Illuminate/Foundation/resources/server.php
+Use a disposable database. Pest refreshes tables and Playwright recreates two schemas. Read the [test setup](docs/development/testing.md) first.
+
+```sh
+npm ci && npm run build
+./bin/php vendor/bin/pest
+./bin/php vendor/bin/pint --test
+./bin/php vendor/bin/phpstan analyse --memory-limit=1G
+make docs
 ```
 
-Run `./bin/php artisan filament:assets` after every Filament upgrade; without published assets the panels render unstyled.
+Start with [contributing](CONTRIBUTING.md), [accessibility](docs/development/accessibility.md) or [localization](docs/development/localization.md). Read the [security policy](SECURITY.md) before reporting security issues. For routine help see [support](SUPPORT.md).
 
-## Demo accounts
+## Project information
 
-All demo users have the password `password`; the storefront signs in by emailed or
-SMS OTP, which is `123456` in local mode.
+[Documentation](docs/README.md) · [Maintainers](MAINTAINERS.md) · [Governance](GOVERNANCE.md) · [Changelog](CHANGELOG.md) · [Release notes](RELEASE_NOTES.md)
 
-| Role | Panel sign-in (email / `password`) | Phone (storefront OTP) | Panel |
-| --- | --- | --- | --- |
-| Owner (super admin) | admin@devicecare.in | 9000000001 | `/admin` |
-| Store manager | store@devicecare.in | 9000000007 | `/admin` |
-| Technician | technician@devicecare.in | 9000000002 | `/technician` |
-| Agent | agent@devicecare.in | 9000000003 | `/agent` |
-| Customer | — | 9000000004 | storefront |
+## License and acknowledgements
 
-Demo users are created only outside production.
+Copyright (c) 2026 mydeviceservice. The [MIT license](LICENSE) covers original application code, documentation and fixtures. It grants no trademark rights or permission to reuse logos, commercial photographs or restricted catalogs. Read the [scope](docs/maintenance/license-proposal.md) and [third-party notices](THIRD_PARTY_NOTICES.md).
 
-## Payments
-
-**Production is Cashfree-only.** Razorpay and Cashfree both exist behind
-`App\Contracts\PaymentGateway`, but launch sets `ACTIVE_PAYMENT_GATEWAYS=cashfree` and
-leaves the Razorpay keys blank. Only active gateways need credentials or webhooks.
-
-```dotenv
-PAYMENT_MODE=live              # live | fake; fake is refused in production
-ACTIVE_PAYMENT_GATEWAYS=cashfree
-
-CASHFREE_CLIENT_ID=...
-CASHFREE_CLIENT_SECRET=...
-CASHFREE_WEBHOOK_SECRET=...
-CASHFREE_ENV=production
-CASHFREE_BASE_URL=https://api.cashfree.com/pg
-```
-
-Cashfree checkout is created server-side; a browser callback is never trusted, and
-the server re-queries the payment before marking an order paid. Webhook
-`POST /webhooks/cashfree` handles `PAYMENT_SUCCESS_WEBHOOK`,
-`PAYMENT_FAILED_WEBHOOK` and `REFUND_STATUS_WEBHOOK`; the signature is
-`base64(HMAC-SHA256(timestamp + raw body, secret))` in `x-webhook-signature` with
-`x-webhook-timestamp`. Replays are idempotent. The same flow powers shop orders,
-repair quote payments (`/pay/repair/{code}`), AMC contracts (`/pay/amc/{code}`) and
-business quotations (`/pay/business/{code}`).
-
-For local or staging, set `PAYMENT_MODE=fake`; online orders are marked paid
-immediately so the flow can be exercised without keys. A fake mode is refused when
-`APP_ENV=production`. Sandbox test card: `4111 1111 1111 1111`, any future expiry,
-CVV `123`, OTP `123456`; test UPI `success@cashfree`.
-
-## Production checklist
-
-```dotenv
-APP_ENV=production
-APP_DEBUG=false
-APP_URL=https://mydeviceservice.com
-
-FEATURE_REPAIRS=true
-FEATURE_AMC=true
-FEATURE_SHOP=false
-FEATURE_BUYBACK=false
-FEATURE_SCRAP=false
-BUSINESS_GST_REGISTERED=false
-
-PAYMENT_MODE=live
-ACTIVE_PAYMENT_GATEWAYS=cashfree
-CASHFREE_CLIENT_ID=...
-CASHFREE_CLIENT_SECRET=...
-CASHFREE_WEBHOOK_SECRET=...
-CASHFREE_ENV=production
-
-OTP_DRIVER=email
-SMS_DRIVER=disabled
-WHATSAPP_DRIVER=disabled
-SHIPPING_DRIVER=disabled
-
-MAIL_MAILER=smtp
-MAIL_HOST=smtp.zoho.in        # or smtp.zoho.com
-MAIL_PORT=465
-MAIL_SCHEME=smtps
-MAIL_USERNAME=...
-MAIL_PASSWORD=...
-MAIL_FROM_ADDRESS=...
-```
-
-When `APP_ENV=production` the app fails fast on boot if a required active-gateway,
-mail or OTP setting is missing, and the fixed OTP `123456` is disabled. Disabled
-SMS, WhatsApp and shipping drivers are accepted only as explicit owner decisions.
-The seeder creates reference data only and never demo users; create the first
-administrator with:
-
-```bash
-./bin/php artisan app:create-admin
-./bin/php artisan app:go-live-check
-```
-
-`app:go-live-check` fails on demo accounts, fake/log drivers, `APP_DEBUG`, missing
-mail configuration, a missing sitemap, a stale scheduler heartbeat and no recent
-backup. On a staging copy seeded with demo data, remove it with
-`./bin/php artisan app:purge-demo-data --force` (keeps the catalogue and settings).
-
-## Cashfree payouts
-
-`PAYOUT_DRIVER=manual|cashfree|razorpayx`. Manual records cash/UPI/bank payouts made
-outside the system; the online drivers register a beneficiary (UPI VPA or bank
-account + IFSC) and request the transfer.
-
-```dotenv
-PAYOUT_DRIVER=manual
-# For automatic payouts, set cashfree and provide its payout credentials.
-CASHFREE_PAYOUT_BASE_URL=https://api.cashfree.com
-```
-
-- Payout webhook: `POST /webhooks/payouts`; `php artisan payouts:poll` (scheduled every 10 minutes) reconciles pending transfers.
-- Failed payouts keep the beneficiary details and can be retried from **Admin → Payouts → Retry**, or paid manually.
-- Every payout produces a PDF receipt (`/payouts/{payout}/receipt`, owner or staff only) and an activity-log entry.
-
-## Tests and quality gates
-
-```bash
-./bin/php -d memory_limit=1G vendor/bin/pest   # Pest suite (450 tests) — see note below
-npm run test:e2e              # Playwright browser suite, desktop + mobile (own server on :8898, own DB devicecare_e2e)
-npm run test:e2e:desktop      # one viewport only
-npm run test:e2e:mobile       # one viewport only
-npm run lighthouse            # Lighthouse mobile audit of 5 key pages → storage/lighthouse/
-composer run build-release    # upload-ready zip → storage/releases/
-php artisan test              # only on a PHP build with intl
-./vendor/bin/pint --test      # code style
-./vendor/bin/phpstan analyse  # Larastan level 5
-npm run build                 # Vite production build
-```
-
-The Playwright suite includes `a11y.spec.ts` (axe-core; fails on serious/critical WCAG violations across the storefront, account and checkout pages) and `screenshots.spec.ts` (full-page captures of every public page and each panel dashboard at 375, 768 and 1440 px in `storage/screenshots/`, with a horizontal-overflow assertion).
-
-Tests run against a dedicated MySQL schema, `devicecare_test` (see `BLOCKERS.md` for why SQLite is not used here). Locally, run Pest through `./bin/php`: `artisan test` re-spawns PHP without the wrapper's intl extension, which Filament needs.
-
-**Lighthouse (mobile preset, local, measured 26 Nov 2026)** — `npm run lighthouse`, reports in `storage/lighthouse/`. Targets: Performance ≥ 85, Accessibility ≥ 90, Best Practices ≥ 90, SEO ≥ 95.
-
-| Page | Performance | Accessibility | Best practices | SEO |
-| --- | --- | --- | --- | --- |
-| Home | 98 | 100 | 100 | 100 |
-| Laptop listing | 99 | 100 | 100 | 100 |
-| Product detail | 85 | 100 | 100 | 100 |
-| Repair booking | 89 | 100 | 100 | 66 (noindex by design) |
-| Scrap rates | 89 | 99 | 100 | 100 |
-
-Scores are from the PHP built-in server on this machine; production with OPcache and Cloudflare will be faster.
-
-## Project layout
-
-```
-app/
-  Enums/            20 backed enums with labels, colours and allowed transitions
-  Filament/         Admin (50 resources), Technician, Agent panels
-  Http/Controllers/ Public, account, webhook and SEO controllers
-  Livewire/         Auth, Repair booking wizard, Shop browser/cart/checkout,
-                    Sell quote wizard, Scrap pickup wizard
-  Models/           61 domain models
-  Services/         Business logic: pricing, cart, orders, repairs, buyback,
-                    scrap, inventory, invoices, certificates, notifications
-  Support/          Money, CodeGenerator, global helpers
-resources/views/
-  components/       Layout, header/footer, product card, account nav
-  livewire/         Wizard and component views
-  pages/            Every public, account and PDF view
-database/
-  migrations/       Full schema, all in 2026_01_01_* files
-  seeders/          DatabaseSeeder with the complete demo dataset
-```
-
-## Business rules encoded
-
-- Codes: `RPR-` repairs, `ORD-` orders, `SEL-` buyback requests, `SCR-` scrap pickups, `QTE-` business quotes, `INV-` invoices, `CRT-` certificates.
-- Repair lifecycle: booked → technician assigned → picked up → diagnosed → quote sent → approved/rejected → in progress → QC → ready → delivered → completed.
-- Quote approval uses an unguessable token link and is required before work starts.
-- Buyback pricing = base price − questionnaire deductions, floored at the model's floor price.
-- Scrap payout = actual weight × current city rate.
-- Orders are GST-inclusive (18%), split CGST/SGST intra-state or IGST inter-state.
-- COD is capped by `brand.cod_max_amount` (₹30,000 by default).
-- Technician and agent panels only expose records assigned to the signed-in user.
-
-## PWA is the app
-
-There is no native app: the site installs as a PWA on Android (Chrome/Edge install prompt), iOS Safari (Share → Add to Home Screen) and desktop. That keeps one codebase, one deploy and instant updates.
-
-- **Manifest** — `/manifest.webmanifest` is generated from branding settings (name, colours, icons, language) and includes `any` + `maskable` 192/512 icons and three shortcuts.
-- **Service worker** — `public/sw.js` caches the public shell only. `/admin`, `/technician`, `/agent`, `/account`, `/cart`, `/checkout`, `/pay`, `/api` and webhooks are never cached or served from cache.
-- **Offline** — `/offline` is the navigation fallback; the cart and account pages stay private and require a connection.
-- **Install surfaces** — a dismissible install banner plus an “Install our app” section on the home page and the customer dashboard; iOS gets explicit Add-to-Home-Screen steps.
-- **Updates** — when a new service worker installs, the page shows an “A new version is ready” bar with a refresh action.
-- **Staff apps** — the technician and agent panels are installable too, with their own manifests (`/panel-manifests/technician.webmanifest`, `/panel-manifests/agent.webmanifest`) and `start_url`, and a network-only service worker (`sw-panel.js`) so panel data is never cached.
-
-Web push (VAPID) is the notification channel for installed customers; set `VAPID_PUBLIC_KEY`/`VAPID_PRIVATE_KEY` and opt in from the profile page.
-
-## REST API (off by default)
-
-`/api/v1` exposes catalog, products, repairs, buyback, scrap, cart, orders, account and public tracking with Sanctum OTP tokens, plus a staff surface (`/staff/jobs`, `/staff/visits`, `/staff/pickups`) for technicians and pickup agents.
-
-The API ships **disabled**: set `API_ENABLED=true` in `.env` (config `api.enabled`) to expose it. While disabled, every `/api/v1/*` request returns `404`. The feature tests set the flag in `phpunit.xml`. Full reference and curl examples: [`docs/api.md`](docs/api.md).
-
-## Deployment
-
-Production files live in `deploy/`:
-
-- `deploy.sh` — pull, install, build, migrate and cache on a VPS.
-- `deploy/supervisor-devicecare.conf` — queue workers and the scheduler loop.
-- `deploy/crontab.example` — one-minute `schedule:run` entry.
-- `.env.production.example` — complete production environment template.
-- `.github/workflows/ci.yml` — Pint, PHPStan, build and the MySQL-backed test suite.
-
-Health check: `/up`. Scheduled jobs: `orders:expire-pending`, `amc:send-expiry-reminders`, `backup:run`, `sitemap:generate` (see `routes/console.php`).
-
-## Documentation
-
-- `ADMIN_GUIDE.md` — owner/office guide to the admin panel.
-- `STAFF_GUIDE.md` — technician and pickup agent daily workflow.
-- `GO_LIVE.md` — Hostinger staging → production checklist.
-
-- `PROGRESS.md` — milestone-by-milestone status.
-- `DECISIONS.md` — architecture and product decisions with rationale.
-- `BLOCKERS.md` — known constraints, environment caveats and follow-ups.
-
-### Additional QA (30 November 2026)
-
-Growth/inventory reports are described in ADMIN_GUIDE.md. PCOV measured 77.04%
-line coverage (9,199/11,940 executable statements), with 454 tests / 2,006 assertions
-passing. CI now uploads Clover coverage; an 85% threshold is not yet met.
-
-Cross-browser runs: `node scripts/e2e-prepare.mjs` then
-`npx playwright test --project=firefox` or `--project=webkit` after
-`npx playwright install firefox webkit`. Run them sequentially because they share
-the E2E database and report directory. WebKit is an engine test, not actual Safari
-or iOS-device certification. Firefox offline emulation has an explicit expected
-failure; actual isolated-server shutdown produced the correct offline page.
-
-The clean-clone QA used a separate MySQL schema and the local PHP wrapper for
-machine-specific extensions. Do not use the development database for QA seeding.
-
-To reproduce the Firefox real network-loss check against an already seeded QA
-schema: `QA_DATABASE=devicecare_e2e node scripts/verify-firefox-offline.mjs`.
-It starts its own server on port 8896, registers the worker, stops only that server
-and asserts the offline heading on an uncached navigation.
-
-## Support and CRM verification
-
-The assistant uses the fake driver during local QA and automated tests. Staff can use the Support inbox and CRM group in the admin panel. On an existing database, run `./bin/php artisan migrate` and `./bin/php artisan crm:backfill-activities`. The backfill can be repeated.
-
-For an opt-in provider evaluation, configure the live driver, API key, model token prices and a positive budget in a dedicated local evaluation environment. Run `./bin/php artisan ai:eval`. The command uses the 40 synthetic cases in `tests/ai-evals/cases.json` and fixture tool responses. It records pass rate, cost in paise and latency in `storage/ai-evals/report.json`. Actual provider calls incur charges. Tests and CI reject the command.
-
-## Orders, refunds and inbound support
-
-Order amounts, refunds and credit notes use integer paise. Refund submission reserves the requested amount against the capture until the gateway settles or fails it. Both providers reconcile callbacks against the same refund record. Set `RETURN_WINDOW_DAYS` to change the seven-day delivery return window.
-
-Customer product reviews require a delivered purchase and staff moderation. Partner invitations expire after 48 hours and require the invited account to sign in. Staff identity uploads accept JPEG, PNG and PDF files up to 4 MiB. The dedicated private identity disk and the database belong in backups. Set `BUYBACK_PROOF_RETENTION_DAYS` to configure the default 90-day retention for closed buybacks.
-
-Mailgun posts inbound email to `/webhooks/support/email` using `MAILGUN_INBOUND_SIGNING_KEY`. Twilio posts WhatsApp messages to `/webhooks/support/whatsapp` using `TWILIO_INBOUND_ACCOUNT_SID`, `TWILIO_INBOUND_AUTH_TOKEN` and the exact externally configured `TWILIO_INBOUND_WEBHOOK_URL`. Missing credentials disable each endpoint. Signed provider retries are deduplicated. Replies carrying the parent message reference thread under the same sender. Each message accepts at most three JPEG, PNG or PDF attachments of 2 MiB each.
+Thanks to the Laravel, Livewire, Filament, Tailwind, Heroicons, Inter, Pest and Playwright communities.

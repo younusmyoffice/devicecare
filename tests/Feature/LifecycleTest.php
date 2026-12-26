@@ -14,10 +14,12 @@ use App\Models\Product;
 use App\Models\ScrapItem;
 use App\Models\Service;
 use App\Models\User;
+use App\Services\BuybackPricingService;
 use App\Services\BuybackService;
 use App\Services\CartService;
 use App\Services\CertificateService;
 use App\Services\InventoryService;
+use App\Services\InvoiceService;
 use App\Services\OrderService;
 use App\Services\RepairService;
 use App\Services\ScrapService;
@@ -46,14 +48,18 @@ it('runs a repair job from booking to completed', function () {
 
     expect($job->status)->toBe(RepairStatus::Booked);
 
+    expect($job->technician_id)->toBeNull();
     $repairs->assignTechnician($job, $technician);
+    expect($job->fresh()->technician_id)->toBe($technician->id);
     $repairs->transition($job, RepairStatus::PickedUp);
     $repairs->transition($job, RepairStatus::Diagnosed);
     $repairs->sendQuote($job, 450000, [], 'Display cable replaced');
 
     expect($job->fresh()->status)->toBe(RepairStatus::QuoteSent);
 
+    expect($job->fresh()->approved_at)->toBeNull();
     $repairs->approveQuote($job->fresh());
+    expect($job->fresh()->status)->toBe(RepairStatus::Approved);
 
     foreach ([RepairStatus::InProgress, RepairStatus::QualityCheck, RepairStatus::Ready, RepairStatus::Delivered, RepairStatus::Completed] as $status) {
         $repairs->transition($job->fresh(), $status);
@@ -63,6 +69,9 @@ it('runs a repair job from booking to completed', function () {
 
     expect($job->status)->toBe(RepairStatus::Completed);
     expect($job->approved_at)->not->toBeNull();
+    expect($job->warranty_until?->toDateString())->toBe($job->warranty_days
+        ? $job->completed_at->copy()->addDays($job->warranty_days)->toDateString()
+        : null);
     expect($job->statusLogs()->count())->toBeGreaterThan(5);
 });
 
@@ -75,6 +84,8 @@ it('completes an online and a cash-on-delivery order', function () {
 
     $this->actingAs($user);
     $carts->add($product, 1);
+    expect($carts->cart()->items()->sole()->price)->toBe(1500000);
+    expect($product->fresh()->stock_qty)->toBe(5);
 
     $online = $orders->place($user, $carts->cart(), [
         'payment_method' => 'razorpay',
@@ -82,6 +93,7 @@ it('completes an online and a cash-on-delivery order', function () {
         'shipping_address' => ['line1' => '1 Test Road', 'pincode' => '560001', 'city' => 'Bengaluru', 'state' => 'Karnataka', 'phone' => $user->phone],
     ]);
 
+    expect($product->fresh()->stock_qty)->toBe(4);
     $orders->createOnlinePayment($online);
     $orders->markPaid($online, 'pay_test_123', ['source' => 'test']);
 
@@ -94,6 +106,9 @@ it('completes an online and a cash-on-delivery order', function () {
     $orders->transition($online, OrderStatus::Delivered, $user, 'Delivered');
 
     expect($online->fresh()->status)->toBe(OrderStatus::Delivered);
+    $invoice = app(InvoiceService::class)->forOrder($online->fresh());
+    expect(app(InvoiceService::class)->forOrder($online->fresh())->id)->toBe($invoice->id);
+    expect($online->invoices()->count())->toBe(1);
 
     $carts->add($product->fresh(), 1);
 
@@ -128,6 +143,8 @@ it('takes a buyback from request to a listed product', function () {
         'pincode' => '560001',
     ]);
 
+    $estimate = app(BuybackPricingService::class)->estimate($model, []);
+    expect($request->estimated_price)->toBe($estimate['base'])->toBeGreaterThanOrEqual($estimate['floor']);
     $buyback->assignAgent($request, $agent);
     $buyback->submitInspection($request->fresh(), 1200000, ['screen' => 'good'], 'Minor scratches');
 
@@ -172,6 +189,7 @@ it('pays a household scrap pickup and issues a certificate', function () {
     ], [$item->id => 3]);
 
     $scrap->assignAgent($pickup, $agent);
+    expect($pickup->fresh()->agent_id)->toBe($agent->id);
     $weighed = [];
 
     foreach ($pickup->items as $pickupItem) {
@@ -184,6 +202,7 @@ it('pays a household scrap pickup and issues a certificate', function () {
     $pickup = $pickup->fresh();
     expect($pickup->status->value)->toBe('paid');
     expect($pickup->final_amount)->toBeGreaterThan(0);
+    expect((int) $pickup->items()->sum('amount'))->toBe($pickup->final_amount);
 
     $certificate = app(CertificateService::class)->issue($pickup, CertificateType::Recycling, ['SN-1', 'SN-2'], 2.5);
 

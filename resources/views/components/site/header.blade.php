@@ -7,11 +7,11 @@
 @endphp
 <header class="sticky top-0 z-30 border-b border-slate-200 bg-white/95 backdrop-blur">
     <div class="container-page flex items-center justify-between gap-4 py-3">
-        <a href="{{ route('home') }}" class="flex shrink-0 items-center gap-2" aria-label="{{ brand('name') }} home">
+        <a href="{{ route('home') }}" class="flex shrink-0 items-center gap-2" aria-label="{{ __(':brand home', ['brand' => brand('name')]) }}">
             <img src="{{ asset('images/logo.svg') }}" alt="{{ brand('name') }}" class="h-9 w-auto" width="180" height="36">
         </a>
 
-        <nav class="hidden items-center gap-1 lg:flex" aria-label="Main">
+        <nav class="hidden items-center gap-1 lg:flex" aria-label="{{ __('Main') }}">
             @if (feature_enabled('repairs'))
                 <a href="{{ route('repair.index') }}" class="rounded-lg px-3 py-2 text-sm font-medium text-slate-700 hover:bg-brand-50 hover:text-brand-800">{{ __('Repair') }}</a>
             @endif
@@ -59,7 +59,7 @@
             @else
                 <a href="{{ route('login') }}" class="btn-primary btn-sm hidden sm:inline-flex">{{ __('Login') }}</a>
             @endauth
-            <button type="button" id="nav-toggle" class="rounded-lg p-2 text-slate-700 lg:hidden" aria-label="Toggle menu" aria-controls="mobile-nav" aria-expanded="false">
+            <button type="button" id="nav-toggle" class="rounded-lg p-2 text-slate-700 lg:hidden" aria-label="{{ __('Toggle menu') }}" aria-controls="mobile-nav" aria-expanded="false">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="h-6 w-6" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
             </button>
         </div>

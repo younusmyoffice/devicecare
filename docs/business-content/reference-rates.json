@@ -1,17 +1,48 @@
 {
-  "status": "reference_only_not_approved_for_sale",
-  "checked_on": "2026-11-30",
-  "source": "https://www.kabadiwalla.in/cms-rates",
+  "status": "synthetic_demo_only",
+  "source": "https://example.invalid/demo",
+  "checked_on": "2026-01-01",
   "currency": "INR",
-  "notes": "Competitor advertised rates; market and bulk rates vary. DeviceCare service area, rates and acceptance policy require owner confirmation.",
   "items": [
-    {"name":"Copper","unit":"kg","rate_paise":55000},
-    {"name":"Brass","unit":"kg","rate_paise":38000},
-    {"name":"Aluminium","unit":"kg","rate_paise":15000},
-    {"name":"Iron","unit":"kg","rate_paise":2600},
-    {"name":"Metal e-waste","unit":"kg","rate_paise":3000},
-    {"name":"Plastic e-waste","unit":"kg","rate_paise":1600},
-    {"name":"Scrap laptop","unit":"piece","rate_paise":50000},
-    {"name":"Computer CPU","unit":"piece","rate_paise":25000}
+    {
+      "name": "Example material 1",
+      "unit": "kg",
+      "rate_paise": 125
+    },
+    {
+      "name": "Example material 2",
+      "unit": "kg",
+      "rate_paise": 250
+    },
+    {
+      "name": "Example material 3",
+      "unit": "kg",
+      "rate_paise": 375
+    },
+    {
+      "name": "Example material 4",
+      "unit": "kg",
+      "rate_paise": 500
+    },
+    {
+      "name": "Example material 5",
+      "unit": "kg",
+      "rate_paise": 625
+    },
+    {
+      "name": "Example material 6",
+      "unit": "kg",
+      "rate_paise": 750
+    },
+    {
+      "name": "Example material 7",
+      "unit": "piece",
+      "rate_paise": 875
+    },
+    {
+      "name": "Example material 8",
+      "unit": "piece",
+      "rate_paise": 1000
+    }
   ]
 }

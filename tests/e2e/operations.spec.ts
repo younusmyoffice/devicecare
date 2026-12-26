@@ -1,3 +1,4 @@
+import { databaseEnv } from '../../scripts/e2e-db.mjs';
 import { expect, test, type Page } from '@playwright/test';
 import { execFileSync } from 'node:child_process';
 import path from 'node:path';
@@ -124,7 +125,7 @@ test.describe('Admin operations', () => {
         await shot(page, testInfo, '62-admin-repair-delivered');
 
         execFileSync('./bin/php', ['tests/e2e/fixtures/order-scenarios.php', '--seeded-refund'], {
-            env: { ...process.env, DB_CONNECTION: 'mysql', DB_DATABASE: process.env.MDS_ISOLATED === '1' ? 'mydeviceservice_e2e' : 'devicecare_e2e', APP_ENV: 'testing' },
+            env: { ...process.env, ...databaseEnv(), APP_ENV: 'testing' },
         });
         await page.goto('/admin/orders');
         const refund = page.locator('table tbody tr').filter({ has: page.getByRole('button', { name: 'Refund' }) }).first();
