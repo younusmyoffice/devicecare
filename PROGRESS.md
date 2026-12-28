@@ -63,3 +63,27 @@ Isolated PHP passed 843 tests and 5,459 assertions with PCOV 14,207/16,218 lines
 
 ### Owner review checkpoint
 The first Lighthouse homepage median was 81. The unchanged isolated rerun passed all five targets with performance 99, 99, 98, 97 and 100. Both runs are documented. The candidate has a complete local gallery, licensed source and synthetic examples. Both private historical ZIP backups passed checksum and integrity checks. GitHub and Hostinger reported no automatic deployment path. Next review the exact Git SHA, source digest and old asset IDs before any push or withdrawal. The OpenAI evidence review is deferred until public links are verified.
+
+### Post-merge reproducibility review
+The approved tree matches main at 0cf1ed1 and the prepared archive checksum passed. Recheck isolated installation, browser reliability, configuration and contributor instructions. The prerelease remains on hold.
+
+### Independent demo configuration
+The isolated archive installed and served seven Docker routes. A fictional shop name was lost during seeding. Verify the existing default and a custom identity separately. Pace serial browser logins within Filament's normal limit. Retain the original archive for comparison.
+
+### Verification and documentation
+Custom shop regression failed on the original demo title. The updated demo retained its configured name and email and the targeted suite passed 13 tests with 66 assertions. Verify the integrated suite and gallery, refresh contributor instructions, and distinguish published history from local patches.
+
+### Compose startup
+The custom Compose demo returned the expected shop name, but the first request immediately after restart got an empty reply. A later request returned HTTP 200. Add an explicit readiness check and repeat the restart with preserved demo volumes.
+
+### Source review
+The Compose readiness check passed a restart with preserved data. A separately extracted local source snapshot installed in 168 seconds and returned HTTP 200 for seven routes. Both synthetic document screenshots were inspected. Registering the new images in Git resolved two documentation link failures. Finish the browser and coverage runs before promotion.
+
+### Local verification handoff
+The original main archive passed 843 PHP tests and 5,459 assertions. The integrated local changes passed 844 PHP tests and 5,466 assertions. Both measured 14,207 of 16,218 covered statements (87.60%). Pint, PHPStan, Vite, dependency checks, source checks and offline deployment tests passed. Chromium passed 88 desktop and 88 mobile scenarios, including both pickup-agent cases without retries. Eight additional browser checks passed. Standalone Lighthouse performance medians were 99, 100, 100, 99 and 100. Booking SEO was 66 under the existing noindex policy. No external publication or deployment occurred. Next review the local delta, rerun hosted CI only after authorization and rebuild the candidate from the approved merged SHA.
+
+### Community integration
+The reviewed demo changes match the verified local patch. Both deployment targets have no linked Git repository or automatic deployment configured. Promote through dev and main only after checking CI at each step. Leave v0.1.0-rc.1 at 0cf1ed1. Review hosted results on the PRs. No operator deployment or payment changes are included.
+
+### Dependency audit follow-up
+PR 3 passed 844 PHP tests and both 88-case browser profiles. Composer then flagged two advisories affecting Carbon below 3.17.0. Update only the locked Carbon version from 3.15.2 to 3.17.0 and rerun the full hosted checks before integration. The published archive remains unchanged.

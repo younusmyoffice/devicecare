@@ -1,6 +1,6 @@
 # Synthetic demo gallery
 
-Captured in Chromium at 1366 × 860 and 390 × 844. The blank photo tiles are the actual demo fallback. Inventory starts empty. Staff and customer histories use only seeded records. Existing operator branding in templates is distinct from the project name.
+The initial twelve views were captured in Chromium at 1366 × 860 and 390 × 844. The blank photo tiles are the actual demo fallback. Inventory starts empty. Staff and customer histories use only seeded records. Existing operator branding in templates is distinct from the project name.
 
 To reproduce, install the [local demo](../deployment/docker.md) on a fresh project, seed once and run npm ci and npx playwright install chromium. Use SYNTHETIC_DEMO=1 DEMO_PORT=18080 node scripts/demo-gallery.mjs from the checkout. The script only connects to loopback. Verify the local project is disposable before using the seeded identities. Check storage/screenshots/gallery manually before copying any images.
 
@@ -53,3 +53,13 @@ The [demo icon generator](../../scripts/demo-icons.mjs) draws the device glyph l
 ## Pickup agent
 
 ![Pickup agent view of synthetic scrap collections](screenshots/agent.jpg)
+
+## Written repair approval and invoicing
+
+These two additional examples use the fictional Maple Repairs shop. The customer sees the diagnosis and amount before consenting. The invoice records the same completed repair. These are synthetic examples with no provider transaction.
+
+![A repair quote with the diagnosis, ₹2,000 price and approval and decline controls](screenshots/repair-quote.jpg)
+
+![The resulting invoice for the approved screen replacement](screenshots/repair-invoice.jpg)
+
+For these examples use a disposable shop with tax registration disabled and a synthetic customer. Assign a technician, diagnose the device and send the quote. Capture the customer view with Playwright without including the address bar or private approval URL. After approval and completion render the first page of the generated PDF. Review both images for identifiers before sharing.
