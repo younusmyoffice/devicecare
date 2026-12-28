@@ -84,3 +84,6 @@ The original main archive passed 843 PHP tests and 5,459 assertions. The integra
 
 ### Community integration
 The reviewed demo changes match the verified local patch. Both deployment targets have no linked Git repository or automatic deployment configured. Promote through dev and main only after checking CI at each step. Leave v0.1.0-rc.1 at 0cf1ed1. Review hosted results on the PRs. No operator deployment or payment changes are included.
+
+### Dependency audit follow-up
+PR 3 passed 844 PHP tests and both 88-case browser profiles. Composer then flagged two advisories affecting Carbon below 3.17.0. Update only the locked Carbon version from 3.15.2 to 3.17.0 and rerun the full hosted checks before integration. The published archive remains unchanged.
