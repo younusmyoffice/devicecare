@@ -43,3 +43,14 @@ it('requires a session for personal pages and protects the API separately', func
     $this->get('/technician/repair-jobs')->assertForbidden();
     $this->get('/agent/scrap-pickups')->assertForbidden();
 });
+
+it('preserves an independent repair shop identity through demo seeding', function () {
+    config(['brand.name' => 'Maple Repairs', 'brand.email' => 'hello@example.test']);
+    $this->seed();
+
+    $this->assertDatabaseHas('settings', ['key' => 'brand.name', 'value' => 'Maple Repairs']);
+    expect(brand('name'))->toBe('Maple Repairs')
+        ->and(brand('email'))->toBe('hello@example.test')
+        ->and(setting('seo.default_title'))->toStartWith('Maple Repairs');
+    $this->get('/')->assertOk()->assertSee('Maple Repairs')->assertDontSee('images/logo.svg');
+});

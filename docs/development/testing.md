@@ -38,3 +38,9 @@ Run `npm run lighthouse` on its own against the seeded local demo after enabling
 | PWA, warranty, invoices and mobile | PwaTest, pwa.spec.ts, z-release.spec.ts, zz-launch.spec.ts |
 
 These are paths under tests/Feature and tests/e2e. A passing suite does not prove physical device compatibility or provider delivery.
+
+## Make shortcuts
+
+On a new empty Compose project use `make setup` once. It builds and seeds. For later runs use `make start` and `make stop`. These retain volumes. In a native checkout with installed dependencies use `make build` for Vite and `make lint` for Pint and PHPStan. After confirming the disposable server and exporting the variables above use `E2E_DISPOSABLE=1 make test` for Pest. This flag only acknowledges the destructive nature of the tests. It cannot verify ownership of the database.
+
+Run `make check-source` from Git to inspect the committed HEAD archive. It checks required files, synthetic catalog size, selected credential patterns and unwanted paths. It does not inspect uncommitted edits, grant asset rights or replace a manual content review.

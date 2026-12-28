@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+- Honor the configured shop name and page title in fresh local demos. Display the independent shop name in place of the operator logo. Existing installations keep their settings.
+- Wait for the demo health endpoint before returning from make up. Add native validation shortcuts and inspect committed source archives in CI.
+- Pace synthetic staff logins, document the main branch and include a matched fictional repair quote and invoice.
+
 ## v0.1.0-rc.1 · proposed
 
 - Apply MIT to the original code, documentation and fixtures. Retain separate notices for bundled dependencies.

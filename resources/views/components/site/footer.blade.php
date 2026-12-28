@@ -7,7 +7,11 @@
 <footer class="mt-10 bg-slate-900 text-slate-300">
     <div class="container-page grid gap-8 py-12 sm:grid-cols-2 lg:grid-cols-4">
         <div>
-            <img src="{{ asset('images/logo.svg') }}" alt="{{ brand('name') }}" class="mb-4 h-9 w-auto rounded bg-white px-2" width="180" height="36">
+            @if (brand('name') === 'Mydeviceservice.com')
+                <img src="{{ asset('images/logo.svg') }}" alt="{{ brand('name') }}" class="mb-4 h-9 w-auto rounded bg-white px-2" width="180" height="36">
+            @else
+                <span class="block max-w-48 break-words font-bold">{{ brand('name') }}</span>
+            @endif
             <p class="text-sm leading-relaxed text-slate-400">
                 {{ feature_enabled('amc') ? __('Repair for :devices by :modes, plus AMC and preventive maintenance for businesses.', ['devices' => repair_devices_label(), 'modes' => repair_service_modes_label()]) : __('Repair for :devices by :modes, with upfront starting prices and a written warranty.', ['devices' => repair_devices_label(), 'modes' => repair_service_modes_label()]) }}
             </p>

@@ -38,10 +38,19 @@ export async function clearCart(page: Page) {
 }
 
 /** Filament panel login (email + password) for admin, technician or agent. */
+// One serial Playwright worker shares Filament's five logins per minute per IP.
+// Pace real form submissions across panels, without changing server throttles.
+const staffSubmissions: number[] = [];
+
 export async function loginStaff(page: Page, who: keyof typeof STAFF, panel: 'admin' | 'technician' | 'agent') {
     await page.goto(`/${panel}/login`);
     await page.getByRole('textbox', { name: /Email address/ }).fill(STAFF[who].email);
     await page.getByRole('textbox', { name: /^Password/ }).fill(STAFF[who].password);
+    if (staffSubmissions.length >= 5) {
+        const remaining = staffSubmissions.shift()! + 61_000 - Date.now();
+        if (remaining > 0) await new Promise(resolve => setTimeout(resolve, remaining));
+    }
+    staffSubmissions.push(Date.now());
     await page.getByRole('button', { name: /sign in/i }).click();
     await page.waitForURL((url) => !url.pathname.endsWith(`/${panel}/login`), { timeout: 30_000 });
     await page.waitForLoadState('networkidle');

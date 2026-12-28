@@ -2,11 +2,11 @@
 
 [![Original code, documentation and fixtures licensed under MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
-Self-hosted software for electronics repair, refurbishment, device buyback and e-waste management.
+Self-hosted Laravel software for independent computer repair shops. Track a device from booking and written quotation through technician handover, invoicing and warranty. Refurbishment, buyback and recycling are optional.
 
-[![CI](https://github.com/younusmyoffice/devicecare/actions/workflows/ci.yml/badge.svg?branch=dev)](https://github.com/younusmyoffice/devicecare/actions/workflows/ci.yml)
+[![CI](https://github.com/younusmyoffice/devicecare/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/younusmyoffice/devicecare/actions/workflows/ci.yml)
 [![Open issues](https://img.shields.io/github/issues/younusmyoffice/devicecare)](https://github.com/younusmyoffice/devicecare/issues)
-[![PHP requirement](https://img.shields.io/github/composer/php-v/younusmyoffice/devicecare/dev)](composer.json)
+[![PHP requirement](https://img.shields.io/github/composer/php-v/younusmyoffice/devicecare/main)](composer.json)
 
 **Candidate v0.1.0-rc.1** is for evaluation with fictional records. Keep local installations on loopback. See [release notes](RELEASE_NOTES.md) for limitations.
 
@@ -45,7 +45,7 @@ Synthetic local records. The seed catalog deliberately includes products without
 
 ## Quick start
 
-Use Docker Compose v2 or later. These instructions require a checkout containing `compose.yaml`. The current remote preview branch predates this setup. Until the branch is published, use a local checkout supplied by the maintainer and start at the Compose step.
+Use Docker Compose v2 or later. The default branch is main. Start with the source checkout below. Avoid the historical staging release because it predates the community setup and includes restricted catalog material.
 
 ```sh
 git clone https://github.com/younusmyoffice/devicecare.git

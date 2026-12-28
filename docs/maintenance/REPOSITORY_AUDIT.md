@@ -1,5 +1,7 @@
 # DeviceCare repository audit
 
+Historical snapshot only. For current decisions see [repository administration](github.md) and [distribution inventory](ASSETS.md).
+
 Baseline 962f04b, read-only GitHub CLI inspection. The account owns a public repository. Unprotected branches are codex/staging-catalog-preview (default at ec8325e), main and dev. One staging tag and corresponding prerelease exist, no stable release. Issues enabled, discussions and private reporting off. Zero stars, forks and issue/PR records returned. No third-party adoption established. Two Git author identities across 164 commits, one machine-local address predominates. GitHub returned no linked author for the baseline. Do not equate identities with contributors.
 
 ## Findings in priority order
