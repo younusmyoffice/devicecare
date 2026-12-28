@@ -11,6 +11,8 @@
 
 ## Historical downloads
 
-Release staging-ec8325e includes devicecare-ec8325e.zip with 23,218 entries, third-party dependencies and 3,245 reference listings. The separate source-catalog-media-20261130.zip contains 1,080 PNG, 832 JPEG and 594 WebP entries. Neither attachment is offered as a community release. Permission to redistribute the supplier material has not been established.
+Release staging-ec8325e includes devicecare-ec8325e.zip with 23,218 entries, third-party dependencies and 3,245 reference listings. The withdrawn source-catalog-media-20261130.zip contained 1,080 PNG, 832 JPEG and 594 WebP entries. Only the historical application ZIP remains attached. Do not reuse it as a community release. Permission to redistribute the supplier material has not been established.
 
 The preview branch, its staging tag, main and dev each had the old reference catalog in GitHub-generated source archives at inspection. Removing an attachment does not remove those objects or historical downloads. Keep withdrawal decisions separate from branch promotion. Do not rewrite history or delete a tag without specific authority.
+
+The two Maple Repairs examples show a synthetic ₹2,000 diagnosis and invoice. They contain no operator uploads. Inspect any replacement for customer details, payment identifiers, approval links and barcodes.

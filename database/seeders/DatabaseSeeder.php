@@ -459,8 +459,10 @@ class DatabaseSeeder extends Seeder
 
     private function content(): void
     {
+        $name = config('brand.name');
+        $operator = $name === 'Mydeviceservice.com';
         $settings = [
-            ['brand.name', 'Mydeviceservice.com', 'brand'],
+            $operator ? ['brand.name', 'Mydeviceservice.com', 'brand'] : ['brand.name', $name, 'brand'],
             ['brand.phone', '0000000000', 'brand'],
             ['brand.email', config('brand.email'), 'brand'],
             ['brand.support_email', config('brand.support_email'), 'brand'],
@@ -468,7 +470,7 @@ class DatabaseSeeder extends Seeder
             ['otp.test_code', '123456', 'otp'],
             ['shop.cod_max_amount', '3000000', 'shop'],
             ['shop.free_shipping_threshold', '0', 'shop'],
-            ['seo.default_title', 'mydeviceservice — laptop, MacBook and desktop repairs', 'seo'],
+            ['seo.default_title', ($operator ? 'mydeviceservice' : $name).' — laptop, MacBook and desktop repairs', 'seo'],
         ];
 
         foreach ($settings as [$key, $value, $group]) {

@@ -3,6 +3,8 @@ x-demo: &demo
   pull_policy: never
   environment:
     APP_ENV: local
+    BRAND_NAME: "${DEMO_SHOP_NAME:-Mydeviceservice.com}"
+    APP_NAME: "${DEMO_SHOP_NAME:-DeviceCare}"
     BRAND_EMAIL: demo@example.test
     BRAND_SUPPORT_EMAIL: demo@example.test
     BRAND_ADDRESS: "Unit 01, Example Building"
