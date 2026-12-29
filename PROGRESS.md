@@ -87,3 +87,11 @@ The reviewed demo changes match the verified local patch. Both deployment target
 
 ### Dependency audit follow-up
 PR 3 passed 844 PHP tests and both 88-case browser profiles. Composer then flagged two advisories affecting Carbon below 3.17.0. Update only the locked Carbon version from 3.15.2 to 3.17.0 and rerun the full hosted checks before integration. The published archive remains unchanged.
+
+### Workshop location
+Review the shared address, local override, map links and structured data. Keep pickup coverage and historical customer records independent. Verify with isolated tests before handoff.
+
+The shared shop address, local environment override, map and SEO output and staff instructions now use the new location. The contact regression failed before the fix. All 43 targeted tests passed with 1,285 assertions, including email, documents and pickup coverage. Pint and docs checks passed. No hosted changes. Confirm the public shop address before publication and check operator overrides on each host.
+
+### Address rollout
+Both serving releases use the previous address. Staging uses the configuration default. Production has a stored shop setting to update only after a verified production backup. Preserve historical records and service areas. Verify the address, map targets and structured data on both domains.

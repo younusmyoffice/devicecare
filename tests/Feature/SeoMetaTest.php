@@ -85,9 +85,15 @@ it('describes the Bengaluru workshop and uses a raster share image', function ()
         ->assertSee('<title>Laptop, MacBook and Desktop Repair in Bengaluru', false)
         ->assertSee('property="og:image" content="'.asset('icons/icon-512.png').'"', false)
         ->assertSee('"addressLocality":"Bengaluru"', false)
-        ->assertSee('"postalCode":"560005"', false)
+        ->assertSee('"postalCode":"560051"', false)
         ->assertSee('"@type":"WebSite"', false)
         ->assertSee('rel="canonical" href="'.url('/').'"', false);
+});
+
+it('shows the same workshop address on the contact page and map link', function () {
+    $address = 'No. 51 & 52, 2nd Cross, New Bamboo Bazaar, Bangalore – 560051';
+    $this->get('/contact')->assertOk()->assertSee($address);
+    $this->get('/repair')->assertOk()->assertSee($address)->assertSee(urlencode($address), false);
 });
 
 it('lists active repair brands once and omits inactive and catch-all models', function () {
