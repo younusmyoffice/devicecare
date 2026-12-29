@@ -90,7 +90,7 @@ it('preserves operational defaults when optional environment lines are empty', f
 
 it('parses the production template and uses the shop address and hours when overrides are empty', function () {
     $template = Dotenv::parse(file_get_contents(base_path('.env.production.example')));
-    $expected = ['BRAND_ADDRESS' => 'Coles Road, Frazer Town, Bengaluru, Karnataka 560005', 'BRAND_HOURS' => 'Mon–Sat, 9:00–20:00'];
+    $expected = ['BRAND_ADDRESS' => 'No. 51 & 52, 2nd Cross, New Bamboo Bazaar, Bangalore – 560051', 'BRAND_HOURS' => 'Mon–Sat, 9:00–20:00'];
     $originals = [];
     try {
         foreach (array_keys($expected) as $key) {

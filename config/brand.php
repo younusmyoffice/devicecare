@@ -11,7 +11,7 @@ return [
     'hours' => env('BRAND_HOURS') ?: 'Mon–Sat, 9:00–20:00',
     'gst_registered' => (bool) env('BUSINESS_GST_REGISTERED', true),
     'gstin' => env('BRAND_GSTIN', '29ABCDE1234F1Z5'),
-    'address' => env('BRAND_ADDRESS') ?: 'Coles Road, Frazer Town, Bengaluru, Karnataka 560005',
+    'address' => env('BRAND_ADDRESS') ?: 'No. 51 & 52, 2nd Cross, New Bamboo Bazaar, Bangalore – 560051',
     'consent_version' => '2026-12-14',
     'state' => env('BRAND_STATE') ?: 'Karnataka',
     'state_code' => env('BRAND_STATE_CODE') ?: '29',

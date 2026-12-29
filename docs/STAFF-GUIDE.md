@@ -1,6 +1,6 @@
 # mydeviceservice shop guide
 
-The Coles Road shop in Frazer Town, Bengaluru 560005 is open Monday–Saturday, 09:00–20:00. We repair laptops, MacBooks and desktop computers. Customers visit the shop or use our staff pickup and drop service. Diagnosis is free.
+Our shop is at No. 51 & 52, 2nd Cross, New Bamboo Bazaar, Bangalore – 560051. We are open Monday–Saturday, 09:00–20:00. We repair laptops, MacBooks and desktop computers. Customers visit the shop or use our staff pickup and drop service. Diagnosis is free.
 
 ## Start a shift
 

@@ -8,7 +8,7 @@ beforeEach(function () {
         'brand.phone' => '+91 85530 92000',
         'brand.support_email' => 'support@mydeviceservice.com',
         'brand.email' => 'support@mydeviceservice.com',
-        'brand.address' => 'Coles Road, Frazer Town, Bengaluru',
+        'brand.address' => 'No. 51 & 52, 2nd Cross, New Bamboo Bazaar, Bangalore – 560051',
     ]);
 });
 
@@ -26,6 +26,7 @@ it('renders each customer email with the brand, support contact and policy link'
     expect($html)->toContain('Mydeviceservice.com')
         ->not->toContain('DeviceCare')
         ->not->toContain('care@')
+        ->toContain(e(config('brand.address')))
         ->toContain('support@mydeviceservice.com')
         ->toContain('+91 85530 92000')
         ->toContain(route('pages.show', $policySlug));
