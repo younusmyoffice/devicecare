@@ -97,3 +97,6 @@ The shared shop address, local environment override, map and SEO output and staf
 Both serving releases use the previous address. Staging uses the configuration default. Production has a stored shop setting to update only after a verified production backup. Preserve historical records and service areas. Verify the address, map targets and structured data on both domains.
 
 The pre-deployment audit identified advisories in five PHP dependencies. Update the affected locks within their existing major versions and verify the complete release before switching either site.
+
+### Spreadsheet dependency
+The dev push audit identified two newer OpenSpout advisories after the address PR passed. Update to 4.33.2 and repeat the checks. Local PHP and browser suites passed. Repeat standalone Lighthouse after a listing performance miss.
