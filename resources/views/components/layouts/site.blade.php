@@ -122,7 +122,7 @@
 
     @php
         $address = (string) brand('address');
-        $localAddress = preg_match('/^(.+),\s*Bengaluru,\s*Karnataka\s+(\d{6})$/iu', $address, $parts);
+        $localAddress = preg_match('/^(.+),\s*(?:Bengaluru|Bangalore)(?:,\s*Karnataka)?\s*(?:[–-]\s*)?(\d{6})$/iu', $address, $parts);
         $businessSchema = array_filter([
             '@context' => 'https://schema.org',
             '@type' => 'LocalBusiness',

@@ -16,7 +16,7 @@ Last updated: 13 December 2026.
 | --- | --- | --- |
 | Udyam (MSME) registration | Government of India | Free |
 | GST registration | GST portal | Free (but you then charge GST) |
-| A facility in an industrial area (not the Frazer Town shop) | You (buy or rent) | Your main cost |
+| A facility in an industrial area (separate from the New Bamboo Bazaar shop) | You (buy or rent) | Your main cost |
 | Consent to Establish (CTE), Air and Water Acts | KSPCB | Fee based on project cost *(verify)* |
 | Consent to Operate (CTO), Air and Water Acts | KSPCB | Fee based on project cost *(verify)* |
 | Recycler registration on the EPR portal | CPCB | About ₹15,000 for 5 years; ₹7,500 to renew *(verify)* |
@@ -46,7 +46,7 @@ Last updated: 13 December 2026.
 
 ## Phase 2: Facility (biggest step)
 
-- [ ] **Find premises in a KSPCB-approved industrial area**, for example a KIADB or KSSIDC estate. Residential and commercial areas like Frazer Town are not allowed for recycling.
+- [ ] **Find premises in a KSPCB-approved industrial area**, for example a KIADB or KSSIDC estate. Residential and commercial areas are not allowed for recycling.
 - [ ] **Plan the layout.** It needs separate areas for receiving and weighing, dismantling, storage of hazardous parts (batteries, CRTs, capacitors), storage of sorted output, and an office.
 - [ ] **Floors and storage:** impermeable flooring, covered storage protected from rain, secondary containment for batteries.
 - [ ] **Equipment:** dismantling benches and tools, a calibrated weighing scale with a Legal Metrology stamp, data-wiping tools and a hard-drive shredder or crusher if you offer data destruction, fire extinguishers, PPE, first aid.
