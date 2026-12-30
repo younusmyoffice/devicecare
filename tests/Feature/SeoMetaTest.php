@@ -158,3 +158,43 @@ it('gives each launch repair sitemap entry an indexable canonical and unique tit
     expect(count($titles))->toBeGreaterThan(10);
     expect(array_count_values($titles))->each->toBe(1);
 });
+
+it('describes local repair services in page copy and search previews', function () {
+    $this->artisan('app:seed-repair-catalogue')->assertSuccessful();
+    $city = City::active()->firstOrFail();
+    $this->get(route('locations.city', $city))->assertOk()
+        ->assertSeeText('desktop repair pickup and drop in '.$city->name);
+    foreach ([
+        'laptop' => 'laptop screen replacement',
+        'macbook' => 'MacBook battery replacement',
+        'desktop' => 'desktop motherboard repair',
+    ] as $slug => $term) {
+        $page = $this->get('/repair/'.$slug)->assertOk()->assertSeeText($term);
+        foreach (['name="description"', 'property="og:description"'] as $tag) {
+            expect($page->getContent())->toContain('<meta '.$tag.' content="Compare prices for '.$term);
+        }
+    }
+    foreach (['/', '/repair'] as $path) {
+        $this->get($path)->assertOk()->assertSeeText('computer repair shop in Bengaluru');
+    }
+});
+
+it('matches model search offers to the visible repair price table', function () {
+    $category = DeviceCategory::where('slug', 'laptop')->firstOrFail();
+    $model = $category->models()->active()->with('brand')->firstOrFail();
+    $page = $this->get(route('repair.model', [$category, $model->brand, $model]))->assertOk();
+    $device = $model->brand->name.' '.$model->name;
+    $page->assertSeeText('Repair costs for '.$device.' in Bengaluru');
+    preg_match_all('#<script type="application/ld\+json">(.*?)</script>#s', $page->getContent(), $blocks);
+    $schema = collect($blocks[1])->map(fn ($block) => json_decode($block, true))
+        ->first(fn ($item) => isset($item['@graph'][1]['hasOfferCatalog']));
+    $offers = $schema['@graph'][1]['hasOfferCatalog']['itemListElement'];
+    $names = $page->viewData('prices')->pluck('service.name')->unique()->values()->all();
+    expect($names)->not->toBeEmpty()
+        ->and(array_column(array_column($offers, 'itemOffered'), 'serviceType'))->toBe($names);
+    foreach ($offers as $offer) {
+        $type = $offer['itemOffered']['serviceType'];
+        $page->assertSeeText($type);
+        expect($offer['itemOffered']['name'])->toBe($device.' — '.$type);
+    }
+});
