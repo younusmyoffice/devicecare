@@ -91,7 +91,7 @@ class CatalogController extends Controller
         $model = DeviceModel::active()->whereHas('category', fn ($q) => $q->repairable())->with('category', 'brand')->findOrFail($data['device_model_id']);
 
         $services = Service::availableForRepair()
-            ->where(fn ($q) => $q->where('category_id', $model->category_id)->orWhereNull('category_id'))
+            ->forRepairCategory($model->category_id)
             ->orderBy('sort_order')
             ->get();
 
