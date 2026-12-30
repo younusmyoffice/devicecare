@@ -30,6 +30,20 @@
             'areaServed' => 'Bengaluru',
         ],
     ];
+    if ($deviceModel && $repairServices) {
+        $graph[1]['hasOfferCatalog'] = [
+            '@type' => 'OfferCatalog',
+            'name' => $title,
+            'itemListElement' => array_map(static fn ($service) => [
+                '@type' => 'Offer',
+                'itemOffered' => [
+                    '@type' => 'Service',
+                    'name' => $maker->name.' '.$deviceModel->name.' — '.$service,
+                    'serviceType' => $service,
+                ],
+            ], $repairServices),
+        ];
+    }
     $repairSchema = ['@context' => 'https://schema.org', '@graph' => $graph];
 @endphp
 <script type="application/ld+json">{!! json_encode($repairSchema, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_HEX_TAG) !!}</script>

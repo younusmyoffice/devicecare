@@ -1,4 +1,4 @@
-<x-layouts.site :title="$brand->name.' '.$model->name.' Repair Prices in Bengaluru'" :description="'Check starting prices for '.$brand->name.' '.$model->name.' repairs in Bengaluru. Visit our workshop or book pickup and drop for a free diagnosis.'" :noindex="$model->isCatchAll()">
+<x-layouts.site :repair-services="$prices->pluck('service.name')->unique()->values()->all()" :title="$brand->name.' '.$model->name.' Repair Prices in Bengaluru'" :description="'Check starting prices for '.$brand->name.' '.$model->name.' repairs in Bengaluru. Visit our workshop or book pickup and drop for a free diagnosis.'" :noindex="$model->isCatchAll()">
     <div class="container-page py-8">
         <nav class="text-xs text-slate-500"><a href="{{ route('repair.index') }}" class="hover:underline">{{ __("Repair") }}</a> / <a href="{{ route('repair.category', $category) }}" class="hover:underline">{{ $category->name }}</a> / <a href="{{ route('repair.brand', [$category, $brand]) }}" class="hover:underline">{{ $brand->name }}</a> / <span>{{ $model->name }}</span></nav>
 
@@ -12,6 +12,7 @@
 
         <div class="card mt-6 overflow-hidden">
             <table class="w-full text-sm">
+                <caption class="px-4 py-3 text-left font-semibold">{{ __('Repair costs for :device in Bengaluru', ['device' => $brand->name.' '.$model->name]) }}</caption>
                 <thead class="bg-slate-50 text-left text-xs uppercase tracking-wide text-slate-500">
                     <tr><th class="px-4 py-3">{{ __("Repair") }}</th><th class="px-4 py-3">{{ __("Price range") }}</th><th class="px-4 py-3">{{ __("Turnaround") }}</th><th class="px-4 py-3"></th></tr>
                 </thead>

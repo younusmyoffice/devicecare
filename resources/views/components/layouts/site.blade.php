@@ -3,6 +3,7 @@
     'description' => null,
     'image' => null,
     'schema' => null,
+    'repairServices' => [],
     'noindex' => false,
     'livewire' => null,
 ])

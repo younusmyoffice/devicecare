@@ -1,7 +1,7 @@
 <section id="visit" class="section bg-white">
     <div class="container-page grid gap-6 lg:grid-cols-2 lg:items-center">
         <div>
-            <h2 class="section-title">{{ __('Visit our Bengaluru shop') }}</h2>
+            <h2 class="section-title">{{ __('Visit our computer repair shop in Bengaluru') }}</h2>
             <p class="section-sub">{{ __('Walk in for a free diagnosis or call us to book a pickup.') }}</p>
             <dl class="mt-6 space-y-4 text-sm">
                 <div><dt class="font-semibold text-slate-900">{{ __('Address') }}</dt><dd class="mt-1 text-slate-600">{{ brand('address') }}</dd></div>

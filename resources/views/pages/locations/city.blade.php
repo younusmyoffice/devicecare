@@ -3,7 +3,7 @@
         <div class="container-page">
             <p class="text-xs font-semibold uppercase tracking-wide text-accent-300">{{ __("Service area") }}</p>
             <h1 class="mt-2 text-3xl font-extrabold">{{ brand('name') }} in {{ $city->name }}</h1>
-            <p class="mt-2 max-w-2xl text-sm text-white/80">{{ __('Check your pincode for pickup and drop, or visit our shop.') }}</p>
+            <p class="mt-2 max-w-2xl text-sm text-white/80">{{ __('Check your PIN code for laptop, MacBook or desktop repair pickup and drop in :city.', ['city' => $city->name]) }}</p>
             <div class="mt-5 flex flex-wrap gap-3">
                 <a href="{{ route('repair.book') }}" class="btn-accent">{{ __("Book a repair") }}</a>
                 @if (feature_enabled('scrap'))
