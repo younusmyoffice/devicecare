@@ -431,7 +431,7 @@ class BookingWizard extends Component
         $deviceModel = $this->modelId ? DeviceModel::active()->where('category_id', $this->categoryId)->where('brand_id', $this->brandId)->find($this->modelId) : null;
 
         $services = $category
-            ? Service::availableForRepair()->where(fn ($q) => $q->where('category_id', $category->id)->orWhereNull('category_id'))->get()
+            ? Service::availableForRepair()->forRepairCategory($category->id)->get()
             : collect();
 
         $pricing = app(PricingService::class);

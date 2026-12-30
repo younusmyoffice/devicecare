@@ -50,6 +50,20 @@ class Service extends Model
         return $query->active()->where(fn ($q) => $q->whereNull('category_id')->orWhereHas('category', fn ($cat) => $cat->repairable()));
     }
 
+    public function scopeForRepairCategory($query, int $categoryId)
+    {
+        // A dedicated desktop menu replaces generic repairs such as laptop batteries.
+        $dedicated = DeviceCategory::whereKey($categoryId)->where('slug', 'desktop')
+            ->whereHas('services', fn ($services) => $services->active())->exists();
+
+        return $query->where(function ($services) use ($categoryId, $dedicated) {
+            $services->where('category_id', $categoryId);
+            if (! $dedicated) {
+                $services->orWhereNull('category_id');
+            }
+        });
+    }
+
     public function imageUrl(): string
     {
         return RepairShowcase::imageFor((string) $this->name);
