@@ -68,11 +68,15 @@ class RepairService
                 throw ValidationException::withMessages(['device_category_id' => __('Choose an available device.')]);
             }
 
-            if (! empty($data['device_model_id']) && ! DeviceModel::active()->whereKey($data['device_model_id'])
-                ->when($category, fn ($q) => $q->where('category_id', $category))
-                ->when($data['brand_id'] ?? null, fn ($q, $brand) => $q->where('brand_id', $brand))
-                ->whereHas('category', fn ($q) => $q->repairable())->exists()) {
-                throw ValidationException::withMessages(['device_model_id' => __('Choose an available device.')]);
+            if (! empty($data['device_model_id'])) {
+                $modelCategory = DeviceModel::active()->whereKey($data['device_model_id'])
+                    ->when($category, fn ($q) => $q->where('category_id', $category))
+                    ->when($data['brand_id'] ?? null, fn ($q, $brand) => $q->where('brand_id', $brand))
+                    ->whereHas('category', fn ($q) => $q->repairable())->value('category_id');
+                if (! $modelCategory) {
+                    throw ValidationException::withMessages(['device_model_id' => __('Choose an available device.')]);
+                }
+                $category ??= $modelCategory;
             }
 
             if (! $addressId && $user && ! empty($data['address'])) {
@@ -90,7 +94,7 @@ class RepairService
 
             $ids = $data['service_ids'] ?? [];
             $services = Service::availableForRepair()->whereIn('id', $ids)
-                ->when($category, fn ($q) => $q->where(fn ($s) => $s->whereNull('category_id')->orWhere('category_id', $category)))->get();
+                ->when($category, fn ($q) => $q->forRepairCategory($category))->get();
             if ($services->count() !== count(array_unique($ids))) {
                 throw ValidationException::withMessages(['service_ids' => __('Choose an available service.')]);
             }

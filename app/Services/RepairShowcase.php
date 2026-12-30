@@ -143,4 +143,21 @@ class RepairShowcase
 
         return false;
     }
+
+    /** @return Collection<int, DeviceModel> */
+    public function popularModels(DeviceCategory $category): Collection
+    {
+        $models = $category->models()->active()->whereHas('brand', fn ($q) => $q->active())->with('brand');
+        if ($category->slug !== 'desktop') {
+            return $models->take(8)->get();
+        }
+
+        // Imported brand IDs differ by installation. Use the desktop catalogue order.
+        $catalogue = require database_path('data/repair-catalogue.php');
+        $desktop = collect($catalogue['categories'])->firstWhere('slug', 'desktop');
+        $rank = collect($desktop['brands'] ?? [])->flatten()->flip();
+
+        return $models->get()->sortBy(fn (DeviceModel $model) => $rank->get($model->name, PHP_INT_MAX))
+            ->take(8)->values();
+    }
 }
